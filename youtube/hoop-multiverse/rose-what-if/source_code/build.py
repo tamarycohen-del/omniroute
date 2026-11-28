@@ -41,11 +41,23 @@ txt = txt.replace("g.quadraticCurveTo(-18, 34, -26, 8); g.closePath(); g.fill();
 txt = txt.replace("g.strokeStyle = '#e9eef7'", "g.strokeStyle = (LK.side || '#e9eef7')")
 txt = txt.replace('const court = (x, y, w, o = {}) => { g.save(); g.translate(x, y); const h = w * 0.2;', 'const court = (x, y, w, o = {}) => { g.save(); g.translate(x, y); const h = o.h || w * 0.2;')
 assert 'o.h || w * 0.2' in txt
+leg_old = "bone(hx, 0, kx, ky, 54, sk); bone(kx, ky, fx, fy - 10, 38, sk); bulge(kx, ky, fx, fy, 0.3, 24, sk);"
+assert leg_old in txt, 'leg pattern'
+txt = txt.replace(leg_old, leg_old + " if (LK.kneeSleeve) { bone(lerp(hx, kx, 0.66), lerp(0, ky, 0.66), kx, ky, 58, LK.kneeSleeve); bone(kx, ky, lerp(kx, fx, 0.40), lerp(ky, fy - 10, 0.40), 42, LK.kneeSleeve); }")
+arm_old = "if (LK.sleeve) bone(ex, ey, lerp(ex, hx, 0.78), lerp(ey, hy, 0.78), 37, LK.sleeve);"
+assert arm_old in txt, 'arm pattern'
+txt = txt.replace(arm_old, arm_old + " if (LK.tattoo) { g.save(); g.strokeStyle = 'rgba(25,12,8,0.6)'; g.lineWidth = 5; const cx0 = lerp(ex, hx, 0.42), cy0 = lerp(ey, hy, 0.42); g.beginPath(); g.moveTo(cx0 - 9, cy0); g.lineTo(cx0 + 9, cy0); g.moveTo(cx0, cy0 - 12); g.lineTo(cx0, cy0 + 12); g.stroke(); g.fillStyle = 'rgba(25,12,8,0.38)'; g.beginPath(); g.ellipse(lerp(sx, ex, 0.55), lerp(sy, ey, 0.55), 13, 22, Math.atan2(ey - sy, ex - sx), 0, 7); g.fill(); g.restore(); }")
+shoe_old = "g.fillStyle = back ? '#c9ccd3' : '#ffffff';"
+assert shoe_old in txt, 'shoe pattern'
+txt = txt.replace(shoe_old, "g.fillStyle = LK.shoeCol ? (back ? '#0e0e11' : LK.shoeCol) : (back ? '#c9ccd3' : '#ffffff');")
+stache_old = "g.fillStyle = '#7b3f2c'; g.beginPath(); g.ellipse(26, 38, 13, 4, 0, 0, 7); g.fill();"
+assert stache_old in txt, 'lips pattern'
+txt = txt.replace(stache_old, "if (!LK.beard && LK.stache) { g.fillStyle = '#1a0d08'; g.beginPath(); g.moveTo(8, 27); g.quadraticCurveTo(24, 21, 40, 27); g.lineTo(40, 31); g.quadraticCurveTo(24, 27, 8, 31); g.closePath(); g.fill(); g.fillStyle = 'rgba(26,13,8,0.45)'; g.beginPath(); g.ellipse(14, 58, 16, 9, 0.2, 0, 7); g.fill(); }\n  " + stache_old)
 assert 'if (LK.hair)' in txt and 'if (LK.beard)' in txt and 'LK.band' in txt, 'gating failed'
 looks = '''
 const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
-  rose: { skin: '#7b4a2f', skinD: '#4a2c1c', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '1', numc: '#ffffff', numo: '#111111', hair: true, beard: false, band: null },
+  rose: { skin: '#9a6443', skinD: '#6b4129', jc: '#cf1f2f', jc2: '#8d0b20', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#111111', numo: '#ffffff', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
 };
 '''

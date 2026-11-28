@@ -57,7 +57,7 @@ const motes = (a = 1) => { for (let i = 0; i < 60; i++) { const x = (hash(i) * 1
 
 const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
-  rose: { skin: '#7b4a2f', skinD: '#4a2c1c', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '1', numc: '#ffffff', numo: '#111111', hair: true, beard: false, band: null },
+  rose: { skin: '#9a6443', skinD: '#6b4129', jc: '#cf1f2f', jc2: '#8d0b20', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#111111', numo: '#ffffff', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
 };
 // ---------- player rig (from the QA'd KD rig) ----------
@@ -88,17 +88,17 @@ const player = (x, y, s, pose, o = {}) => { const LK = o.look || LOOK.jordan; g.
   g.save(); g.translate(0, hipY);
   const L = (i) => limb(i ? 20 : -20, 0, p.hip[i], 215, p.kn[i], 215, 0);
   const leg = (i, back) => { const hx = i ? 20 : -20; const [kx, ky, fx, fy] = L(i); const sk = back ? LK.skinD : LK.skin;
-    bone(hx, 0, kx, ky, 54, sk); bone(kx, ky, fx, fy - 10, 38, sk); bulge(kx, ky, fx, fy, 0.3, 24, sk); if (!back) { rim(hx, 0, kx, ky, 54); rim(kx, ky, fx, fy, 38); }
+    bone(hx, 0, kx, ky, 54, sk); bone(kx, ky, fx, fy - 10, 38, sk); bulge(kx, ky, fx, fy, 0.3, 24, sk); if (LK.kneeSleeve) { bone(lerp(hx, kx, 0.66), lerp(0, ky, 0.66), kx, ky, 58, LK.kneeSleeve); bone(kx, ky, lerp(kx, fx, 0.40), lerp(ky, fy - 10, 0.40), 42, LK.kneeSleeve); } if (!back) { rim(hx, 0, kx, ky, 54); rim(kx, ky, fx, fy, 38); }
     // sock + shoe (pointing forward = +x)
     g.fillStyle = back ? '#cfd3da' : '#f4f5f8'; g.beginPath(); g.ellipse(fx, fy - 26, 21, 22, 0, 0, 7); g.fill();
-    g.fillStyle = back ? '#c9ccd3' : '#ffffff'; g.beginPath(); g.moveTo(fx - 30, fy - 12); g.quadraticCurveTo(fx - 34, fy + 12, fx - 22, fy + 14); g.lineTo(fx + 52, fy + 14); g.quadraticCurveTo(fx + 66, fy + 8, fx + 56, fy - 4); g.quadraticCurveTo(fx + 20, fy - 10, fx + 8, fy - 26); g.lineTo(fx - 24, fy - 26); g.closePath(); g.fill();
+    g.fillStyle = LK.shoeCol ? (back ? '#0e0e11' : LK.shoeCol) : (back ? '#c9ccd3' : '#ffffff'); g.beginPath(); g.moveTo(fx - 30, fy - 12); g.quadraticCurveTo(fx - 34, fy + 12, fx - 22, fy + 14); g.lineTo(fx + 52, fy + 14); g.quadraticCurveTo(fx + 66, fy + 8, fx + 56, fy - 4); g.quadraticCurveTo(fx + 20, fy - 10, fx + 8, fy - 26); g.lineTo(fx - 24, fy - 26); g.closePath(); g.fill();
     g.fillStyle = back ? '#9aa1ad' : LK.sole; g.fillRect(fx - 28, fy + 8, 82, 7); g.fillStyle = LK.trim; g.fillRect(fx + 2, fy - 10, 26, 6);
     return [kx, ky]; };
   const sleeve = (i, back) => { const hx = i ? 20 : -20; const [kx, ky] = L(i); const ex = lerp(hx, kx, 0.55), ey = lerp(0, ky, 0.55); bone(hx, -10, ex, ey, 86, LK.trim); bone(hx, -10, lerp(hx, ex, 0.97), lerp(-10, ey, 0.97), 74, back ? LK.jc2 : LK.jc); };
   const torsoTop = [Math.sin(p.lean) * 300, -Math.cos(p.lean) * 300]; // same rotation as the jersey (g.rotate(lean))
   const shp = (sd) => [torsoTop[0] + sd * 56 * Math.cos(p.lean), torsoTop[1] + 18 + sd * 56 * Math.sin(p.lean)];
   const arm = (i, back) => { const sd = i ? 1 : -1; const [sx, sy] = shp(sd); const [ex, ey, hx, hy] = limb(sx, sy, p.sh[i], 205, p.el[i], 195, 0); const sk = back ? LK.skinD : LK.skin;
-    bone(sx, sy, ex, ey, 40, sk); bulge(sx, sy, ex, ey, 0.4, 25, sk); bone(ex, ey, hx, hy, 32, sk); bulge(ex, ey, hx, hy, 0.28, 19, sk); if (LK.sleeve) bone(ex, ey, lerp(ex, hx, 0.78), lerp(ey, hy, 0.78), 37, LK.sleeve); g.fillStyle = sk; g.beginPath(); g.arc(sx, sy, 30, 0, 7); g.fill(); if (!back) { rim(sx, sy, ex, ey, 40); rim(ex, ey, hx, hy, 32); }
+    bone(sx, sy, ex, ey, 40, sk); bulge(sx, sy, ex, ey, 0.4, 25, sk); bone(ex, ey, hx, hy, 32, sk); bulge(ex, ey, hx, hy, 0.28, 19, sk); if (LK.sleeve) bone(ex, ey, lerp(ex, hx, 0.78), lerp(ey, hy, 0.78), 37, LK.sleeve); if (LK.tattoo) { g.save(); g.strokeStyle = 'rgba(25,12,8,0.6)'; g.lineWidth = 5; const cx0 = lerp(ex, hx, 0.42), cy0 = lerp(ey, hy, 0.42); g.beginPath(); g.moveTo(cx0 - 9, cy0); g.lineTo(cx0 + 9, cy0); g.moveTo(cx0, cy0 - 12); g.lineTo(cx0, cy0 + 12); g.stroke(); g.fillStyle = 'rgba(25,12,8,0.38)'; g.beginPath(); g.ellipse(lerp(sx, ex, 0.55), lerp(sy, ey, 0.55), 13, 22, Math.atan2(ey - sy, ex - sx), 0, 7); g.fill(); g.restore(); } g.fillStyle = sk; g.beginPath(); g.arc(sx, sy, 30, 0, 7); g.fill(); if (!back) { rim(sx, sy, ex, ey, 40); rim(ex, ey, hx, hy, 32); }
     // wristband at the wrist, then the hand (palm + thumb) along the forearm
     const a = Math.atan2(hy - ey, hx - ex); const wx = lerp(ex, hx, 0.84), wy = lerp(ey, hy, 0.84); g.save(); g.translate(wx, wy); g.rotate(a); g.fillStyle = back ? '#c9ccd3' : '#fff'; g.fillRect(-12, -19, 24, 38); g.restore();
     g.save(); g.translate(hx, hy); g.rotate(a); g.fillStyle = sk; g.beginPath(); g.ellipse(22, 0, 30, 21, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(14, sd * -18 * (o.flip ? -1 : 1), 16, 8, -0.6, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(34, -10 + k * 10); g.lineTo(48, -10 + k * 10); g.stroke(); } g.restore();
@@ -130,6 +130,7 @@ const player = (x, y, s, pose, o = {}) => { const LK = o.look || LOOK.jordan; g.
   if (!LK.hair) { g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.ellipse(14, -50, 20, 7, -0.2, 0, 7); g.fill(); }
   if (LK.beard) { g.fillStyle = '#120a06'; g.beginPath(); g.moveTo(-34, 8); g.quadraticCurveTo(-30, 44, -4, 62); g.quadraticCurveTo(22, 70, 40, 40); g.lineTo(44, 14); g.quadraticCurveTo(38, 36, 24, 36); g.quadraticCurveTo(10, 30, 0, 34); g.quadraticCurveTo(-18, 34, -26, 8); g.closePath(); g.fill();
   g.beginPath(); g.moveTo(4, 26); g.quadraticCurveTo(24, 18, 42, 26); g.lineTo(42, 31); g.quadraticCurveTo(24, 24, 4, 31); g.closePath(); g.fill(); }
+  if (!LK.beard && LK.stache) { g.fillStyle = '#1a0d08'; g.beginPath(); g.moveTo(8, 27); g.quadraticCurveTo(24, 21, 40, 27); g.lineTo(40, 31); g.quadraticCurveTo(24, 27, 8, 31); g.closePath(); g.fill(); g.fillStyle = 'rgba(26,13,8,0.45)'; g.beginPath(); g.ellipse(14, 58, 16, 9, 0.2, 0, 7); g.fill(); }
   g.fillStyle = '#7b3f2c'; g.beginPath(); g.ellipse(26, 38, 13, 4, 0, 0, 7); g.fill();
   g.strokeStyle = '#2a170d'; g.lineWidth = 4; g.beginPath(); g.moveTo(34, -2); g.quadraticCurveTo(46, 12, 40, 18); g.stroke();
   g.fillStyle = '#0d0805'; g.beginPath(); g.moveTo(10, -22); g.quadraticCurveTo(26, -28, 42, -20); g.lineTo(42, -16); g.quadraticCurveTo(26, -22, 10, -17); g.fill(); g.beginPath(); g.moveTo(-14, -20); g.quadraticCurveTo(-4, -25, 4, -21); g.lineTo(4, -17); g.quadraticCurveTo(-4, -20, -14, -16); g.fill();
