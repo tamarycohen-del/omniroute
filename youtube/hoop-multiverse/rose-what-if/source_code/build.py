@@ -62,6 +62,7 @@ const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
   rose: { skin: '#9a6443', skinD: '#6b4129', jc: '#cf1f2f', jc2: '#8d0b20', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#111111', numo: '#ffffff', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
   roseW: { skin: '#9a6443', skinD: '#6b4129', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
+  lebron: { skin: '#7d4b30', skinD: '#4f2c1b', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#98002e', side: '#98002e', sole: '#ffffff', name: 'HEAT', num: '6', numc: '#98002e', numo: '#111111', hair: false, beard: true, band: '#ffffff', tattoo: true },
   noah: { skin: '#c99a76', skinD: '#9a6f50', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', name: 'BULLS', num: '13', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, band: null },
   def: { skin: '#6a3d24', skinD: '#44261a', jc: '#d3202f', jc2: '#9c1520', trim: '#1b3f8b', side: '#1b3f8b', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#1b3f8b', hair: false, beard: false, band: null },
 };
