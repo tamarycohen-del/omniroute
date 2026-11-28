@@ -61,7 +61,9 @@ looks = '''
 const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
   rose: { skin: '#9a6443', skinD: '#6b4129', jc: '#cf1f2f', jc2: '#8d0b20', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#111111', numo: '#ffffff', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
-  jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
+  roseW: { skin: '#9a6443', skinD: '#6b4129', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
+  noah: { skin: '#c99a76', skinD: '#9a6f50', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', name: 'BULLS', num: '13', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, band: null },
+  def: { skin: '#6a3d24', skinD: '#44261a', jc: '#d3202f', jc2: '#9c1520', trim: '#1b3f8b', side: '#1b3f8b', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#1b3f8b', hair: false, beard: false, band: null },
 };
 '''
 txt = txt.replace('// ---------- KD rig ----------', looks + '// ---------- player rig (from the QA\'d KD rig) ----------')
@@ -70,9 +72,9 @@ shots = open(os.path.join(HERE, 'shots.js')).read()
 tail_txt = '\n'.join(tail)
 tail_txt = tail_txt.replace('window.TOTAL = 67.6;', '').replace("txt(w, 0, 0, 104, key ? C.gold : C.white, { stroke: 18 })", "txt(w, 0, 0, 104, key ? C.gold : C.white, { stroke: 18, maxW: 860 })")
 tail_txt = re.sub(r"  for \(const it of \[23\.9, 51\.0, 58\.7\]\).*\n", "", tail_txt)
-tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([5, 6, 7, 9]);", tail_txt)
+tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([0, 3, 5, 6, 7, 8, 9]);", tail_txt)
 tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
-tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(ROSE|MVP|YOUNGEST|HURT|INJURED|KNEE|SEASON|HEAT|CHAMPIONSHIPS|CHAMPIONS|NEVER|BEST|PLAYER|TEAM|TWELVE|ELEVEN|TWENTY|SIXTY)')
+tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(ROSE|RING|RINGS|MVP|YOUNGEST|HURT|INJURED|KNEE|SEASON|HEAT|CHAMPIONSHIPS|CHAMPIONS|NEVER|BEST|PLAYER|TEAM|TWELVE|ELEVEN|TWENTY|SIXTY)')
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'
 thumb = '''
 window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.0, 540, 1100); arena(0.5); glow(540, 1000, 600, '255,59,74', 0.3); rose(540, mixP(P.dribA, P.dribB, 0.5), { k: 1.2 }); g.restore(); speedLines(540, 1000, 0.2, 60);

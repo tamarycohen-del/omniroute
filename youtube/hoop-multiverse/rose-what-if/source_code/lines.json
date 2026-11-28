@@ -3,72 +3,66 @@
   "emotion": "curious",
   "text": "What if Derrick Rose never got injured?",
   "s": 0.0,
-  "e": 2.19
+  "e": 2.0
  },
  {
   "emotion": "urgent",
-  "text": "In twenty eleven, he became the youngest MVP in NBA history. He was twenty two. The Bulls won sixty two games.",
-  "s": 2.64,
-  "e": 9.0
+  "text": "Because before that night, he was the youngest MVP in NBA history. Twenty two years old.",
+  "s": 6.8,
+  "e": 11.94
  },
  {
   "emotion": "urgent",
-  "text": "Twenty five points. Almost eight assists. A first step nobody could stay in front of.",
-  "s": 9.4,
-  "e": 14.48
+  "text": "The number one pick. Rookie of the Year. Sixty two wins. And the top seed in the East, two years in a row.",
+  "s": 12.34,
+  "e": 18.46
  },
  {
   "emotion": "tense",
-  "text": "April twenty eighth, twenty twelve. Game one. Up twelve, with a minute and a half left.",
-  "s": 14.93,
-  "e": 20.1
+  "text": "But instead, the Miami Heat won the next two championships. LeBron's first two rings.",
+  "s": 18.86,
+  "e": 23.81
  },
  {
-  "emotion": "dread",
-  "text": "Rose drives... jump stop... and his knee gives out.",
-  "s": 20.55,
-  "e": 24.25
- },
- {
-  "emotion": "dread",
-  "text": "Torn ACL. Season over.",
-  "s": 24.85,
-  "e": 26.98
- },
- {
-  "emotion": "calm",
-  "text": "He missed the whole next season. And he was never quite the same player again.",
-  "s": 27.68,
-  "e": 32.4
- },
- {
-  "emotion": "urgent",
-  "text": "The Miami Heat won the next two championships.",
-  "s": 32.8,
-  "e": 35.68
+  "emotion": "curious",
+  "text": "So what if Rose stays healthy?",
+  "s": 24.26,
+  "e": 26.17
  },
  {
   "emotion": "tense",
-  "text": "But picture a healthy Rose. Same age. Same Bulls. Same Heat.",
-  "s": 36.13,
-  "e": 39.74
+  "text": "Chicago gets past Philly. Then meets Miami. The Heat beat them in twenty eleven. This time... maybe not.",
+  "s": 26.62,
+  "e": 32.77
+ },
+ {
+  "emotion": "urgent",
+  "text": "If Chicago wins that series, LeBron's first ring is gone. Twenty twelve belongs to the Bulls.",
+  "s": 33.22,
+  "e": 38.9
+ },
+ {
+  "emotion": "tense",
+  "text": "Twenty thirteen? Another Rose versus Heat war. Maybe LeBron's second ring is gone too.",
+  "s": 39.35,
+  "e": 44.55
  },
  {
   "emotion": "warm",
-  "text": "Rose, Noah and Deng, against LeBron, Wade and Bosh.",
-  "s": 40.14,
-  "e": 43.22
+  "text": "Rose with a ring, maybe two. LeBron with two instead of four. And the greatest of all time debate... changes.",
+  "s": 45.0,
+  "e": 51.68
  },
  {
-  "emotion": "tense",
-  "text": "Nobody knows who wins that series. But for one year, Chicago had the best team... and the best player.",
-  "s": 43.67,
-  "e": 49.7
+  "emotion": "dread",
+  "text": "One knee. One landing. And basketball history changed.",
+  "s": 52.13,
+  "e": 56.13
  },
  {
   "emotion": "urgent",
-  "text": "So how many championships would Rose have won?",
-  "s": 50.15,
-  "e": 53.15
+  "text": "So how many rings would Rose have won?",
+  "s": 56.58,
+  "e": 59.02
  }
 ]
