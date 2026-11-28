@@ -19,7 +19,7 @@ const buildShots = () => {
   const S = [];
   // 0 hook: WHAT IF first
   S.push((u, d) => { g.save(); cam(lerp(1.0, 1.12, ease(u / d)), 540, 1250); arena(u); glow(540, 1000, 520, '255,59,74', 0.28); rose(540, mixP(P.dribA, P.dribB, Math.abs(Math.sin(T * 5))), { k: 1.05, bspeed: 7 }); g.restore(); speedLines(540, 1000, 0.12, 40);
-    const a = wt(0, /^what/, 0, 0.1), b = wt(0, /^derrick/, 0, 0.9), c = wt(0, /^never/, 0, 1.6); bigNum('WHAT IF', 540, 270, 190, C.white, u - a + 0.3); bigNum('DERRICK ROSE', 540, 440, 120, RED, u - b, { maxW: 980 }); bigNum('NEVER GOT HURT?', 540, 570, 100, GOLDL, u - c, { maxW: 980 }); flash(u, 0.0, 0.25, 0.12); });
+    const a = wt(0, /^what/, 0, 0.1), b = wt(0, /^derrick/, 0, 0.9), c = wt(0, /^never/, 0, 1.6); bigNum('WHAT IF', 540, 270, 190, C.white, u - a + 0.3); bigNum('DERRICK ROSE', 540, 440, 120, RED, u - b, { maxW: 980 }); bigNum('NEVER GOT INJURED?', 540, 570, 100, GOLDL, u - c, { maxW: 980 }); flash(u, 0.0, 0.25, 0.12); });
   // 1 2011: youngest MVP ever, 22, 62 wins
   S.push((u, d) => { const tY = wt(1, /^youngest/, 0, 1.0), tA = wt(1, /^(22|twenty)/, -1, 3.8), tW = wt(1, /^(62|sixty)/, 0, 5.4); g.save(); cam(1.0, 540, 1100); arena(u); glow(540, 900, 600, '253,185,39', 0.2); rose(540, mixP(P.stand, P.flex, ease((u - 0.4) / 0.6)), { k: 1.0 }); trophy(190, 1150 - 20 * Math.sin(T * 2), 1.1, clamp((u - tY) / 0.4)); g.restore();
     bigNum('YOUNGEST MVP EVER', 540, 230, 84, GOLDL, u - tY, { maxW: 980 }); bigNum(String(Math.round(lerp(0, 22, ease((u - tA) / 0.7)))), 540, 380, 190, GOLDL, u - tA); bigNum('YEARS OLD', 540, 470, 50, C.white, u - tA - 0.2); bigNum(String(Math.round(lerp(0, 62, ease((u - tW) / 0.8)))) + ' WINS', 540, 620, 130, RED, u - tW, { maxW: 980 }); });

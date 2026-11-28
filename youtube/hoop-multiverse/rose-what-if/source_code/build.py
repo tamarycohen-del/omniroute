@@ -72,12 +72,12 @@ tail_txt = tail_txt.replace('window.TOTAL = 67.6;', '').replace("txt(w, 0, 0, 10
 tail_txt = re.sub(r"  for \(const it of \[23\.9, 51\.0, 58\.7\]\).*\n", "", tail_txt)
 tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([5, 6, 7, 9]);", tail_txt)
 tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
-tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(ROSE|MVP|YOUNGEST|HURT|KNEE|SEASON|HEAT|CHAMPIONSHIPS|CHAMPIONS|NEVER|BEST|PLAYER|TEAM|TWELVE|ELEVEN|TWENTY|SIXTY)')
+tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(ROSE|MVP|YOUNGEST|HURT|INJURED|KNEE|SEASON|HEAT|CHAMPIONSHIPS|CHAMPIONS|NEVER|BEST|PLAYER|TEAM|TWELVE|ELEVEN|TWENTY|SIXTY)')
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'
 thumb = '''
-window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.0, 540, 1100); arena(0.5); glow(540, 1000, 600, '255,59,74', 0.3); rose(540, P.flex, { k: 1.3 }); g.restore(); speedLines(540, 1000, 0.2, 60);
+window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.0, 540, 1100); arena(0.5); glow(540, 1000, 600, '255,59,74', 0.3); rose(540, mixP(P.dribA, P.dribB, 0.5), { k: 1.2 }); g.restore(); speedLines(540, 1000, 0.2, 60);
   const vg = g.createRadialGradient(W / 2, 1000, H * 0.3, W / 2, 1000, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-  g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 70, W, 600); txt('WHAT IF', 540, 270, 190, C.white); txt('DERRICK ROSE', 540, 430, 130, RED, { maxW: 980 }); txt('NEVER GOT HURT?', 540, 580, 112, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
+  g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 70, W, 600); txt('WHAT IF', 540, 270, 190, C.white); txt('DERRICK ROSE', 540, 430, 130, RED, { maxW: 980 }); txt('NEVER GOT INJURED?', 540, 580, 112, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
 '''
 html += thumb
 html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json())]).then(([w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
