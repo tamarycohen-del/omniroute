@@ -5,3 +5,5 @@ Facts (checked): youngest MVP ever, 22 years 191 days (NBA.com, May 3 2011); 201
 Sources: cbssports.com/nba/news/bulls-g-derrick-rose-tears-acl-in-left-knee-during-game-1-vs-76ers-done-for-season, nba.com/news/history-top-moments-rose-youngest-mvp-2011.
 
 Rose look updated from the user's photo: red Bulls #1 (black wordmark/number with white outline), cropped hair + moustache/stubble, arm tattoos (forearm cross), black knee sleeves, black/white shoes, lighter brown skin.
+
+v3 (user): opens with 'What if Derrick Rose never got hurt?'; the play is recreated (drive -> jump stop -> the knee gives out -> he goes down, no contact, nothing graphic), then a text-only 'TORN ACL / SEASON OVER' card. 12 narration lines / 12 shots (index 4 = the play).

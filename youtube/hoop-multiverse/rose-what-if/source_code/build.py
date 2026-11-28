@@ -53,6 +53,9 @@ txt = txt.replace(shoe_old, "g.fillStyle = LK.shoeCol ? (back ? '#0e0e11' : LK.s
 stache_old = "g.fillStyle = '#7b3f2c'; g.beginPath(); g.ellipse(26, 38, 13, 4, 0, 0, 7); g.fill();"
 assert stache_old in txt, 'lips pattern'
 txt = txt.replace(stache_old, "if (!LK.beard && LK.stache) { g.fillStyle = '#1a0d08'; g.beginPath(); g.moveTo(8, 27); g.quadraticCurveTo(24, 21, 40, 27); g.lineTo(40, 31); g.quadraticCurveTo(24, 27, 8, 31); g.closePath(); g.fill(); g.fillStyle = 'rgba(26,13,8,0.45)'; g.beginPath(); g.ellipse(14, 58, 16, 9, 0.2, 0, 7); g.fill(); }\n  " + stache_old)
+sh_old = "g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(0, (o.jump || 0) / s, 120, 18, 0, 0, 7); g.fill();"
+assert sh_old in txt, 'shadow'
+txt = txt.replace(sh_old, 'if (!o.noShadow) { ' + sh_old + ' }')
 assert 'if (LK.hair)' in txt and 'if (LK.beard)' in txt and 'LK.band' in txt, 'gating failed'
 looks = '''
 const LOOK = {

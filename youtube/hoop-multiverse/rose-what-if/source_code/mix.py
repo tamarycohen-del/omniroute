@@ -53,8 +53,8 @@ for q in range(int(TOTAL / beat) + 1):
     for h in (0, 1):
         hi = i0 + int(h * beat / 2 * SR); nn = int(0.05 * SR)
         if hi + nn < N: hat = rng.standard_normal(nn) * np.exp(-np.arange(nn) / nn * 7); M[hi:hi + nn] += (0.07 if h == 0 else 0.12) * np.diff(np.concatenate([[0], hat]))
-tKnee = S0[5] + wt(5, r"^knee", 0, 1.0)
-energy = np.interp(t, [0, S0[2], S0[4], S0[5] - 0.3, S0[5] - 0.05, S0[6] - 0.1, S0[6] + 0.5, S0[8] - 0.2, S0[8] + 1.5, S0[10], S0[11], TOTAL], [1.0, 0.8, 0.7, 0.7, 0.0, 0.0, 0.25, 0.3, 0.9, 1.0, 1.1, 0.0])
+tKnee = S0[4] + wt(4, r"^knee", 0, 2.6)
+energy = np.interp(t, [0, S0[3], S0[4] + 0.2, tKnee - 0.3, tKnee - 0.03, S0[6] - 0.1, S0[6] + 0.5, S0[8] - 0.2, S0[8] + 1.5, S0[10], S0[11], TOTAL], [1.0, 0.8, 0.7, 0.7, 0.0, 0.0, 0.25, 0.3, 0.9, 1.0, 1.1, 0.0])
 M *= energy; M /= np.max(np.abs(M)) + 1e-9
 L = M * 0.15; R = M * 0.15
 
@@ -74,6 +74,10 @@ def heart(at, g=0.5):
         n = int(0.16 * SR); tt = np.arange(n) / SR; put(np.sin(2 * np.pi * 58 * tt) * np.exp(-tt * 18), at + o, g * (1 if o == 0 else 0.7))
 
 
+def squeak(at, g=0.14):
+    n = int(0.12 * SR); tt = np.arange(n) / SR; put(np.sin(2 * np.pi * (1800 + 900 * tt / 0.12) * tt) * np.exp(-tt * 18), at, g)
+
+
 def crowd(at, dur, g=0.4):
     n = int(dur * SR); tt = np.arange(n) / SR; x = rng.standard_normal(n); x = np.convolve(x, np.ones(40) / 40, mode='same') - np.convolve(x, np.ones(400) / 400, mode='same')
     put(x * np.minimum(1, tt / 0.25) * np.exp(-np.maximum(0, tt - dur * 0.35) * 2.2) * 2.2, at, g)
@@ -82,13 +86,18 @@ def crowd(at, dur, g=0.4):
 kit = Kit(SR)
 for s in S0[1:]: kit.place(L, R, 'whoosh-fast-soft', s, 0.30)
 for at in np.arange(0.2, S0[1] - 0.2, 0.34): bounce(at, 0.30)
-kit.place(L, R, 'impact-deep-soft', S0[0] + wt(0, r"^play", 0, 4.2), 0.6)                         # "one play"
-for r_, (rx, g_) in enumerate([(r"^what", 0.45), (r"^never", 0.45), (r"^hurt", 0.55)]): kit.place(L, R, 'impact-medium-firm', S0[1] + wt(1, rx, 0, 0.1 + 0.4 * r_), g_)
-kit.place(L, R, 'impact-light-firm', S0[2] + wt(2, r"^(22|twenty)", -1, 1.5), 0.4); kit.place(L, R, 'impact-light-firm', S0[2] + wt(2, r"^(62|sixty)", 0, 3.4), 0.45)
-kit.place(L, R, 'impact-light-firm', S0[3] + wt(3, r"^(25|twenty)", 0, 0.2), 0.4); kit.place(L, R, 'impact-light-firm', S0[3] + wt(3, r"^(eight|8)", 0, 1.6), 0.4)
-kit.place(L, R, 'riser-1s-soft', S0[4] + wt(4, r"^minute", 0, 4.4) - 0.8, 0.35); kit.place(L, R, 'impact-medium-soft', S0[4] + wt(4, r"^minute", 0, 4.4), 0.4)
-for q in range(5): heart(S0[5] + 0.2 + q * 0.75, 0.55 - 0.05 * q)                                 # the knee: music gone, only a heartbeat
-kit.place(L, R, 'impact-heavy-hard', S0[5] + wt(5, r"^knee", 0, 1.0), 0.6)
+for rx, off, g_ in ((r"^what", 0.1, 0.45), (r"^derrick", 0.9, 0.4), (r"^never", 1.6, 0.5)): kit.place(L, R, 'impact-medium-firm', S0[0] + wt(0, rx, 0, off), g_)
+kit.place(L, R, 'impact-light-firm', S0[1] + wt(1, r"^youngest", 0, 1.0), 0.4); kit.place(L, R, 'impact-light-firm', S0[1] + wt(1, r"^(22|twenty)", -1, 3.8), 0.4); kit.place(L, R, 'impact-light-firm', S0[1] + wt(1, r"^(62|sixty)", 0, 5.4), 0.45)
+kit.place(L, R, 'impact-light-firm', S0[2] + wt(2, r"^(25|twenty)", 0, 0.2), 0.4); kit.place(L, R, 'impact-light-firm', S0[2] + wt(2, r"^(eight|8)", 0, 1.6), 0.4)
+kit.place(L, R, 'riser-1s-soft', S0[3] + wt(3, r"^minute", 0, 4.4) - 0.8, 0.35); kit.place(L, R, 'impact-medium-soft', S0[3] + wt(3, r"^minute", 0, 4.4), 0.4)
+# THE PLAY: drive, jump stop, the knee, the crowd, then only a heartbeat
+tDr = S0[4] + wt(4, r"^drive", 0, 0.3); tJs = S0[4] + wt(4, r"^jump", 0, 1.4)
+kit.place(L, R, 'whoosh-fast-soft', tDr, 0.4)
+for q in range(4): bounce(tDr + 0.1 + q * 0.2, 0.3); squeak(tDr + 0.05 + q * 0.2)
+kit.place(L, R, 'impact-medium-firm', tJs + 0.1, 0.5); squeak(tJs + 0.05, 0.2)
+kit.place(L, R, 'impact-heavy-hard', tKnee, 0.65); crowd(tKnee + 0.05, 1.6, 0.5)
+for q in range(5): heart(S0[5] + 0.2 + q * 0.75, 0.55 - 0.05 * q)
+kit.place(L, R, 'impact-deep-soft', S0[5] + wt(5, r"^torn", 0, 0.1), 0.5)
 for q in range(14): bounce(S0[6] + wt(6, r"^missed", 0, 0.3) + 0.4 + q * 0.09, 0.14)             # games crossed out
 kit.place(L, R, 'faller-2s-soft', S0[6] + wt(6, r"^never", 0, 3.4) - 0.2, 0.35)
 kit.place(L, R, 'cinematic-drum-big', S0[7] + wt(7, r"^miami", 0, 0.2), 0.5)
