@@ -53,8 +53,8 @@ for q in range(int(TOTAL / beat) + 1):
     for h in (0, 1):
         hi = i0 + int(h * beat / 2 * SR); nn = int(0.05 * SR)
         if hi + nn < N: hat = rng.standard_normal(nn) * np.exp(-np.arange(nn) / nn * 7); M[hi:hi + nn] += (0.07 if h == 0 else 0.12) * np.diff(np.concatenate([[0], hat]))
-tLand = 2.8; tFall = 3.0; tClip = 2.95
-energy = np.interp(t, [0, tLand - 0.4, tLand - 0.03, S0[1] - 0.3, S0[1] + 0.6, S0[3], S0[4], S0[5], S0[8] - 0.2, S0[8] + 1.0, S0[9], S0[9] + 0.5, S0[10], TOTAL], [0.9, 0.9, 0.0, 0.0, 0.8, 0.9, 0.6, 0.9, 1.0, 1.0, 0.0, 0.6, 1.0, 0.0])
+tLand = 2.5; tClip = 2.8
+energy = np.interp(t, [0, tLand - 0.4, tLand - 0.03, S0[1] - 0.2, S0[1] + 0.6, S0[3], S0[4] - 0.1, S0[4] + 0.2, S0[7] - 0.1, S0[7] + 0.1, S0[8], TOTAL], [0.9, 0.9, 0.0, 0.0, 0.8, 0.9, 0.5, 0.9, 1.0, 0.0, 1.0, 0.0])
 M *= energy; M /= np.max(np.abs(M)) + 1e-9
 L = M * 0.15; R = M * 0.15
 
@@ -85,35 +85,35 @@ def crowd(at, dur, g=0.4):
 
 kit = Kit(SR)
 for s_ in S0[2:]: kit.place(L, R, 'whoosh-fast-soft', s_, 0.30)
-# THE PLAY (shot 0): dribbles, jump stop, jumper, the knee, the crowd gasps, then the REAL announcer
 for q in range(4): bounce(0.15 + q * 0.2, 0.30); squeak(0.2 + q * 0.2, 0.10)
 for q in range(4): bounce(1.0 + q * 0.2, 0.30)
-kit.place(L, R, 'whoosh-fast-soft', 0.95, 0.4)
-kit.place(L, R, 'impact-medium-firm', 1.95, 0.5); squeak(1.9, 0.2)
-kit.place(L, R, 'impact-heavy-hard', tLand, 0.55); crowd(tLand + 0.05, 1.8, 0.5)
+kit.place(L, R, 'whoosh-fast-soft', 0.9, 0.4); kit.place(L, R, 'impact-medium-firm', 1.72, 0.45); squeak(1.7, 0.15)
+kit.place(L, R, 'impact-medium-firm', tLand, 0.4)
 for rx, off, g_ in ((r"^what", 0.1, 0.45), (r"^derrick", 0.5, 0.4), (r"^(never|got)", 1.3, 0.5)): kit.place(L, R, 'impact-medium-firm', S0[0] + wt(0, rx, 0, off), g_)
-# the real broadcast announcer, placed right when he is on the floor (scaled to sit under nothing else: music is silent here)
-A = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(os.path.dirname(__file__), '..', 'assets', 'announcer_raw.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
-A = A[:int((S0[1] - 0.08 - tClip) * SR)]; fo_ = int(0.05 * SR); A[-fo_:] *= np.linspace(1, 0, fo_)[:, None]; A[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))[:, None]
-act = lambda x: np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)); VA = act(V[np.abs(V).max(axis=1) > 0.01]) if len(V) else 0.1
-A *= 0.9 * VA / (act(A) + 1e-9); i0 = int(tClip * SR); L[i0:i0 + len(A)] += A[:, 0]; R[i0:i0 + len(A)] += A[:, 1]
-# shot 1..10
 kit.place(L, R, 'impact-light-firm', S0[1] + wt(1, r"^youngest", 0, 1.6), 0.4); kit.place(L, R, 'impact-light-firm', S0[1] + wt(1, r"^(22|twenty)", -1, 4.0), 0.45)
-for i, rx in enumerate((r"^number", r"^rookie", r"^(62|sixty)", r"^top")): kit.place(L, R, 'impact-light-firm', S0[2] + wt(2, rx, 0, 0.1 + 1.2 * i), 0.4)
-kit.place(L, R, 'cinematic-drum-big', S0[3] + wt(3, r"^miami", 0, 0.7), 0.5)
-for j, o in enumerate((0.0, 0.4)): kit.place(L, R, 'impact-light-firm', S0[3] + wt(3, r"^(next|two)", 0, 2.0) + o, 0.4)
-kit.place(L, R, 'impact-medium-soft', S0[4] + wt(4, r"^what", 0, 0.6), 0.45)
-kit.place(L, R, 'riser-1s-soft', S0[5] + wt(5, r"^(this|time)", 0, 4.4) - 0.8, 0.35); kit.place(L, R, 'impact-medium-soft', S0[5] + wt(5, r"^(this|time)", 0, 4.4), 0.4)
-kit.place(L, R, 'impact-light-firm', S0[6] + wt(6, r"^(gone|first)", 0, 3.0), 0.5); kit.place(L, R, 'impact-medium-firm', S0[6] + wt(6, r"^(twenty|2012)", -1, 5.0), 0.5)
-kit.place(L, R, 'impact-light-firm', S0[7] + wt(7, r"^(gone|too)", 0, 4.2), 0.5); kit.place(L, R, 'riser-2s-strong', S0[7] + wt(7, r"^war", 0, 2.4) - 1.2, 0.3)
-kit.place(L, R, 'cinematic-drum-big', S0[8] + wt(8, r"^(greatest|great)", 0, 5.0), 0.5); kit.place(L, R, 'impact-light-soft', S0[8] + wt(8, r"^rose", 0, 0.1), 0.35); kit.place(L, R, 'impact-light-soft', S0[8] + wt(8, r"^lebron", 0, 2.2), 0.35)
-for q in range(4): heart(S0[9] + 0.2 + q * 0.75, 0.5 - 0.06 * q)
-kit.place(L, R, 'impact-deep-soft', S0[9] + wt(9, r"^knee", 0, 0.2), 0.5); kit.place(L, R, 'impact-medium-firm', S0[9] + wt(9, r"^history", 0, 2.2), 0.5)
-kit.place(L, R, 'impact-medium-soft', S0[10] + wt(10, r"^how", 0, 0.1), 0.4)
+for i, rx in enumerate((r"^number", r"^rookie", r"^(62|sixty)", r"^top")): kit.place(L, R, 'impact-light-firm', S0[2] + wt(2, rx, 0, 0.1 + 1.1 * i), 0.4)
+kit.place(L, R, 'impact-deep-soft', S0[3] + wt(3, r"^down", 0, 0.3), 0.5); kit.place(L, R, 'cinematic-drum-big', S0[3] + wt(3, r"^miami", 0, 1.4), 0.5)
+for o in (0.0, 0.45): kit.place(L, R, 'impact-medium-firm', S0[3] + wt(3, r"^(next|two)", 0, 2.4) + o, 0.45)
+kit.place(L, R, 'faller-2s-soft', S0[4] + wt(4, r"^rewind", 0, 0.1), 0.4); kit.place(L, R, 'impact-medium-soft', S0[4] + wt(4, r"^what", 0, 1.2), 0.45); kit.place(L, R, 'riser-1s-soft', S0[4] + wt(4, r"^chicago", 0, 3.4) - 0.8, 0.3)
+kit.place(L, R, 'impact-medium-firm', S0[5] + wt(5, r"^chicago", 0, 0.1), 0.45)
+for ix in (0, 1): kit.place(L, R, 'impact-heavy-hard', S0[5] + wt(5, r"^gone", ix, 2.6 + 3.2 * ix), 0.6); kit.place(L, R, 'whoosh-fast-soft', S0[5] + wt(5, r"^gone", ix, 2.6 + 3.2 * ix) - 0.8, 0.4)
+kit.place(L, R, 'impact-medium-firm', S0[5] + wt(5, r"^(20|2013|twenty)", -1, 3.4), 0.45)
+kit.place(L, R, 'impact-light-firm', S0[6] + wt(6, r"^lebron", 0, 0.1), 0.4); kit.place(L, R, 'impact-heavy-hard', S0[6] + wt(6, r"^lebron", 0, 0.1) + 0.5, 0.5); kit.place(L, R, 'impact-medium-firm', S0[6] + wt(6, r"^rose", 0, 2.8), 0.5)
+kit.place(L, R, 'cinematic-drum-big', S0[6] + wt(6, r"^(greatest|great)", 0, 5.6) + 0.4, 0.5)
+for q in range(4): heart(S0[7] + 0.1 + q * 0.7, 0.5 - 0.06 * q)
+kit.place(L, R, 'impact-deep-soft', S0[7] + wt(7, r"^knee", 0, 0.2), 0.5); kit.place(L, R, 'impact-medium-firm', S0[7] + wt(7, r"^history", 0, 2.0), 0.5)
+kit.place(L, R, 'impact-medium-soft', S0[8] + wt(8, r"^how", 0, 0.1), 0.4)
 
 VL = np.zeros(N); VR = np.zeros(N); n = min(N, len(V)); VL[:n] = V[:n, 0]; VR[:n] = V[:n, 1]
 env = np.convolve(np.abs(VL), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same'); duck = 1 - 0.45 * np.clip(env / (env.max() * 0.3), 0, 1)
 L = L * duck + VL; R = R * duck + VR
+# the REAL announcer: added AFTER the ducking, full 4.0 s (nothing else plays: music is off, no synthetic crowd), tiny fades, level matched to the narrator
+A = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(os.path.dirname(__file__), '..', 'assets', 'announcer_raw.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+A = A[:int((S0[1] - 0.12 - tClip) * SR)]
+act = lambda x: np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
+VA = act(V[:int(2.0 * SR)]) if len(V) else 0.1
+A *= 1.0 * VA / (act(A) + 1e-9); fi = int(0.03 * SR); fo_ = int(0.12 * SR); A[:fi] *= np.linspace(0, 1, fi)[:, None]; A[-fo_:] *= np.linspace(1, 0, fo_)[:, None]
+i0 = int(tClip * SR); L[i0:i0 + len(A)] += A[:, 0]; R[i0:i0 + len(A)] += A[:, 1]
 fo = int(0.4 * SR); L[-fo:] *= np.linspace(1, 0, fo); R[-fo:] *= np.linspace(1, 0, fo)
 X = np.stack([L, R], 1).astype(np.float32)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af',

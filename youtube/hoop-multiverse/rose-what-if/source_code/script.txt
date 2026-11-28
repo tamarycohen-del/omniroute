@@ -1,12 +1,9 @@
-# emotion | text | speed | pause_ms     (one line = one shot; 11 lines; line 0 is followed by a long pause: the real announcer clip plays there)
-curious | What if Derrick Rose never got injured? | 1.12 | 4800
-urgent | Because before that night, he was the youngest MVP in NBA history. Twenty two years old. | 1.08 | 400
-urgent | The number one pick. Rookie of the Year. Sixty two wins. And the top seed in the East, two years in a row. | 1.08 | 400
-tense | But instead, the Miami Heat won the next two championships. LeBron's first two rings. | 1.05 | 450
-curious | So what if Rose stays healthy? | 1.05 | 450
-tense | Chicago gets past Philly. Then meets Miami. The Heat beat them in twenty eleven. This time... maybe not. | 1.0 | 450
-urgent | If Chicago wins that series, LeBron's first ring is gone. Twenty twelve belongs to the Bulls. | 1.05 | 450
-tense | Twenty thirteen? Another Rose versus Heat war. Maybe LeBron's second ring is gone too. | 1.0 | 450
-warm | Rose with a ring, maybe two. LeBron with two instead of four. And the greatest of all time debate... changes. | 1.0 | 450
-dread | One knee. One landing. And basketball history changed. | 0.95 | 450
-urgent | So how many rings would Rose have won? | 1.05 | 300
+curious | What if Derrick Rose never got injured? | 1.12 | 5200
+urgent | Before that night, he was the youngest MVP in NBA history. Twenty two years old. | 1.02 | 500
+urgent | The number one pick. Rookie of the Year. Sixty two wins. And the top seed in the East. | 1.02 | 500
+tense | Then he went down. And Miami won the next two championships. LeBron's first two rings. | 1.0 | 550
+curious | Now rewind. What if Rose stays healthy, and Chicago meets Miami in twenty twelve? | 1.0 | 550
+tense | Chicago wins. LeBron's first ring? Gone. Twenty thirteen? Bulls again. His second ring? Gone. | 1.0 | 550
+warm | LeBron ends with two titles, not four. And Rose, the kid from Chicago, gets a ring in his own city. Maybe two. And the greatest of all time debate... changes. | 1.0 | 550
+dread | One knee. One landing. And history changed. | 0.95 | 500
+urgent | So how many rings would Rose have won? | 1.02 | 300
