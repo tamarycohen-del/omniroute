@@ -1,0 +1,74 @@
+[
+ {
+  "emotion": "urgent",
+  "text": "Derrick Rose was the youngest MVP in NBA history. Then one play changed everything.",
+  "s": 0.0,
+  "e": 5.07
+ },
+ {
+  "emotion": "curious",
+  "text": "What if he never got hurt?",
+  "s": 5.42,
+  "e": 7.26
+ },
+ {
+  "emotion": "calm",
+  "text": "In twenty eleven, he was twenty two years old. The Bulls won sixty two games.",
+  "s": 7.71,
+  "e": 12.31
+ },
+ {
+  "emotion": "urgent",
+  "text": "Twenty five points. Almost eight assists. A first step nobody could stay in front of.",
+  "s": 12.71,
+  "e": 17.78
+ },
+ {
+  "emotion": "tense",
+  "text": "April twenty eighth, twenty twelve. Game one. Up twelve, with a minute and a half left.",
+  "s": 18.23,
+  "e": 23.36
+ },
+ {
+  "emotion": "dread",
+  "text": "Then... his knee gave out. Season over.",
+  "s": 23.81,
+  "e": 26.73
+ },
+ {
+  "emotion": "calm",
+  "text": "He missed the whole next season. And he was never quite the same player again.",
+  "s": 27.43,
+  "e": 32.15
+ },
+ {
+  "emotion": "urgent",
+  "text": "The Miami Heat won the next two championships.",
+  "s": 32.55,
+  "e": 35.26
+ },
+ {
+  "emotion": "tense",
+  "text": "But picture a healthy Rose. Same age. Same Bulls. Same Heat.",
+  "s": 35.71,
+  "e": 39.27
+ },
+ {
+  "emotion": "warm",
+  "text": "Rose, Noah and Deng, against LeBron, Wade and Bosh.",
+  "s": 39.67,
+  "e": 42.75
+ },
+ {
+  "emotion": "tense",
+  "text": "Nobody knows who wins that series. But for one year, Chicago had the best team... and the best player.",
+  "s": 43.2,
+  "e": 49.21
+ },
+ {
+  "emotion": "urgent",
+  "text": "So how many championships would Rose have won?",
+  "s": 49.66,
+  "e": 52.64
+ }
+]

@@ -1,0 +1,13 @@
+# emotion | text | speed | pause_ms     (one line = one shot; 12 lines)
+urgent | Derrick Rose was the youngest MVP in NBA history. Then one play changed everything. | 1.08 | 350
+curious | What if he never got hurt? | 1.05 | 450
+calm | In twenty eleven, he was twenty two years old. The Bulls won sixty two games. | 1.05 | 400
+urgent | Twenty five points. Almost eight assists. A first step nobody could stay in front of. | 1.1 | 450
+tense | April twenty eighth, twenty twelve. Game one. Up twelve, with a minute and a half left. | 1.0 | 450
+dread | Then... his knee gave out. Season over. | 0.9 | 700
+calm | He missed the whole next season. And he was never quite the same player again. | 1.05 | 400
+urgent | The Miami Heat won the next two championships. | 1.1 | 450
+tense | But picture a healthy Rose. Same age. Same Bulls. Same Heat. | 1.0 | 400
+warm | Rose, Noah and Deng, against LeBron, Wade and Bosh. | 1.05 | 450
+tense | Nobody knows who wins that series. But for one year, Chicago had the best team... and the best player. | 1.0 | 450
+urgent | So how many championships would Rose have won? | 1.05 | 300
