@@ -20,7 +20,7 @@ alpha = (1 - bgm) * 255
 CHIN = 950; yy, xx = np.mgrid[0:H0, 0:W0]; cx = 490
 neck_cut = yy > CHIN - 0.0008 * (xx - cx) ** 2 * 0 + 0
 alpha[yy > CHIN] = 0
-alpha = cv2.GaussianBlur(alpha.astype(np.uint8), (5, 5), 0)
+alpha = cv2.erode(alpha.astype(np.uint8), np.ones((5, 5), np.uint8)); alpha = cv2.GaussianBlur(alpha, (5, 5), 0)
 rgba = np.dstack([q, alpha])
 x0, x1, y0, y1 = 180, 800, 16, CHIN + 4
 sp = rgba[y0:y1, x0:x1]
