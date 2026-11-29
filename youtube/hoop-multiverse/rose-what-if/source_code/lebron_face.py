@@ -70,6 +70,6 @@ import os
 OUT = sys.argv[2] if len(sys.argv) > 2 else None
 if OUT:
     ys, xs = np.where(V1[..., 3] > 10); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-    cv2.imwrite(os.path.join(OUT, 'lebron_face.png'), V1[y0:y1, x0:x1]); cv2.imwrite(os.path.join(OUT, 'lebron_face_smile.png'), VS[y0:y1, x0:x1]); ec = (P[468] + P[473]) / 2
+    cv2.imwrite(os.path.join(OUT, 'lebron_face.png'), V1[y0:y1, x0:x1]); ec = (P[468] + P[473]) / 2
     json.dump({'w': int(x1 - x0), 'h': int(y1 - y0), 'cx': float(ec[0] - x0), 'eye': float(ec[1] - y0), 'faceW': float(np.linalg.norm(P[234] - P[454]))}, open(os.path.join(OUT, 'lebron_face.json'), 'w'))
 print('ok')
