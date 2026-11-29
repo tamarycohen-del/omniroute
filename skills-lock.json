@@ -29,6 +29,13 @@
       "skillPath": "skills/image-to-svg/SKILL.md",
       "computedHash": "5b825b1c7245cb813246e7f7f53200cc1cbc27b0f65d99a2bb4ff2465b27dcaa"
     },
+    "remotion-motion-graphics": {
+      "source": "haidrrrry/claude-remotion-skill",
+      "commit": "1dcbe5e3fc6cf970bd10d3cc05f0a8a5d19d0383",
+      "sourceType": "github",
+      "skillPath": "remotion-motion-graphics/SKILL.md",
+      "computedHash": "c7799765a90eb5cb3e75b6568e8692863ef2b601625cd13058c901d04a694b4e"
+    },
     "short-form-video": {
       "source": "iart-ai/tiktok-video-skills",
       "commit": "88e7152fc2710fa16852d013959cfd988a8adc8b",

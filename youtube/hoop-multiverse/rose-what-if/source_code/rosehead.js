@@ -50,4 +50,4 @@ const roseFacePx = (LK, smile) => {
   g.fillStyle = 'rgba(26,15,9,0.7)'; g.beginPath(); g.ellipse(336, smile ? 562 : 540, 18, 7, 0, 0, 7); g.fill();
   g.strokeStyle = 'rgba(26,15,9,0.72)'; g.lineWidth = 12; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(244, 512); g.quadraticCurveTo(244, 572, 284, 612); g.quadraticCurveTo(310, 632, 334, 632); g.quadraticCurveTo(366, 630, 396, 608); g.quadraticCurveTo(428, 578, 434, 508); g.stroke();
 };
-const roseHead = (LK, o) => { const k = 0.236; g.save(); g.scale(k, k); g.translate(-318, -307 - 8 / k - 20); roseFacePx(LK, o.smile ?? LK.smile); g.restore(); };
+const roseHead = (LK, o) => { if (window.ROSEFACE) { const F = window.ROSEFACE, M = window.ROSEFACE_M, k = 104 / M.faceW; g.drawImage(F, 4 - M.cx * k, -8 - M.eye * k - 4, M.w * k, M.h * k); return; } const k = 0.236; g.save(); g.scale(k, k); g.translate(-318, -307 - 8 / k - 20); roseFacePx(LK, o.smile ?? LK.smile); g.restore(); };
