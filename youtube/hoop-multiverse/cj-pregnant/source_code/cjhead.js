@@ -1,6 +1,6 @@
 // CJ McCollum head, front-on: long narrow face, line-up hairline with short tight curls on top and faded sides,
 // slightly arched brows, relaxed almond eyes, long straight nose, thin moustache joined to a dense short chin beard + thin jaw line.
-const cjHead = (LK, o) => {
+const cjHead = (LK, o) => { g.save(); g.translate(0, -6); g.scale(1.12, 1.12);
   const sk = LK.skin, skD = LK.skinD, hairC = '#120b07', bd = '#170e09';
   const faceP = new Path2D('M -36 -20 C -38 -66 42 -66 42 -20 C 43 10 36 40 22 58 Q 4 72 -14 58 C -30 40 -37 10 -36 -20 Z');
   g.fillStyle = skD; g.beginPath(); g.ellipse(-40, 2, 8, 14, 0.12, 0, 7); g.fill(); g.beginPath(); g.ellipse(46, 2, 8, 14, -0.12, 0, 7); g.fill();
@@ -36,4 +36,5 @@ const cjHead = (LK, o) => {
   // lips
   g.fillStyle = '#5e3324'; g.beginPath(); g.moveTo(-8, 34); g.quadraticCurveTo(0, 31, 4, 32.5); g.quadraticCurveTo(8, 31, 17, 34); g.quadraticCurveTo(4, 36, -8, 34); g.fill();
   g.fillStyle = '#7a4330'; g.beginPath(); g.ellipse(4.5, 38, 11, 4.4, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,220,200,0.18)'; g.beginPath(); g.ellipse(6, 37, 5, 1.4, 0, 0, 7); g.fill();
+  g.restore();
 };
