@@ -24,7 +24,7 @@ for ln in head:
 txt = '\n'.join(out)
 # crest block -> wordmark + number sized to fit the shirt
 a = txt.index('  // crest'); b = txt.index("g.strokeText('35', 6, 8); g.fillText('35', 6, 8); g.restore();") + len("g.strokeText('35', 6, 8); g.fillText('35', 6, 8); g.restore();")
-chest = '''  if (LK.steth) { g.save(); g.strokeStyle = '#3d424d'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(-32, -302); g.quadraticCurveTo(-48, -210, -8, -176); g.moveTo(32, -302); g.quadraticCurveTo(46, -230, 12, -196); g.stroke(); g.fillStyle = '#c9ccd3'; g.strokeStyle = '#3d424d'; g.lineWidth = 4; g.beginPath(); g.arc(-8, -170, 13, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.fillRect(16, -150, 44, 26); g.fillStyle = '#2b8f9e'; g.fillRect(16, -150, 44, 7); g.restore(); }\n  if (o.belly) { const bb = o.belly; g.fillStyle = LK.jc; g.strokeStyle = LK.trim; g.lineWidth = 6; g.beginPath(); g.ellipse(14 + 84 * bb, -120, 48 + 76 * bb, 72 + 56 * bb, 0, 0, 7); g.fill(); g.stroke(); const bq = g.createRadialGradient(50 + 84 * bb, -170, 4, 14 + 84 * bb, -120, 100 + 70 * bb); bq.addColorStop(0, 'rgba(255,255,255,0.32)'); bq.addColorStop(0.6, 'rgba(255,255,255,0.06)'); bq.addColorStop(1, 'rgba(0,0,0,0.1)'); g.fillStyle = bq; g.fill(); }
+chest = '''  if (LK.pinstripe) { g.save(); g.strokeStyle = 'rgba(60,60,70,0.28)'; g.lineWidth = 2; for (let x = -46; x <= 46; x += 9) { g.beginPath(); g.moveTo(x, -290); g.lineTo(x, -4); g.stroke(); } g.fillStyle = '#121214'; g.beginPath(); g.moveTo(-40, -305); g.lineTo(-62, -230); g.lineTo(-60, -300); g.closePath(); g.fill(); g.beginPath(); g.moveTo(40, -305); g.lineTo(62, -230); g.lineTo(60, -300); g.closePath(); g.fill(); g.strokeStyle = '#d0202f'; g.lineWidth = 4; g.beginPath(); g.moveTo(-17, -303); g.lineTo(0, -262); g.lineTo(17, -303); g.stroke(); g.restore(); }\n  if (LK.zip) { g.save(); g.fillStyle = LK.jc; g.fillRect(-26, -330, 52, 34); g.strokeStyle = '#7a7d86'; g.lineWidth = 3; g.beginPath(); g.moveTo(4, -330); g.lineTo(4, -200); g.stroke(); g.restore(); }\n  if (LK.steth) { g.save(); g.strokeStyle = '#3d424d'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(-32, -302); g.quadraticCurveTo(-48, -210, -8, -176); g.moveTo(32, -302); g.quadraticCurveTo(46, -230, 12, -196); g.stroke(); g.fillStyle = '#c9ccd3'; g.strokeStyle = '#3d424d'; g.lineWidth = 4; g.beginPath(); g.arc(-8, -170, 13, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.fillRect(16, -150, 44, 26); g.fillStyle = '#2b8f9e'; g.fillRect(16, -150, 44, 7); g.restore(); }\n  if (o.belly) { const bb = o.belly; g.fillStyle = LK.jc; g.strokeStyle = LK.trim; g.lineWidth = 6; g.beginPath(); g.ellipse(14 + 84 * bb, -120, 48 + 76 * bb, 72 + 56 * bb, 0, 0, 7); g.fill(); g.stroke(); const bq = g.createRadialGradient(50 + 84 * bb, -170, 4, 14 + 84 * bb, -120, 100 + 70 * bb); bq.addColorStop(0, 'rgba(255,255,255,0.32)'); bq.addColorStop(0.6, 'rgba(255,255,255,0.06)'); bq.addColorStop(1, 'rgba(0,0,0,0.1)'); g.fillStyle = bq; g.fill(); }
   { g.save(); if (o.flip) g.scale(-1, 1); g.textAlign = 'center'; g.lineJoin = 'round'; const fit = (t, size, maxW) => { let fs = size; g.font = font(fs, 900, ''); while (g.measureText(t).width > maxW && fs > 8) { fs -= 1; g.font = font(fs, 900, ''); } return fs; };
     g.fillStyle = LK.numc; g.strokeStyle = LK.numo; g.lineWidth = 4;
     if (LK.logo) { g.lineWidth = 5; fit(LK.logo, 54, 44); g.strokeText(LK.logo, -2, -158); g.fillText(LK.logo, -2, -158); g.strokeStyle = LK.numo; g.lineWidth = 3; g.beginPath(); g.moveTo(-18, -128); g.quadraticCurveTo(0, -122, 20, -132); g.stroke(); }
@@ -81,12 +81,36 @@ txt = txt.replace(_leg_new, _leg_new + " if (LK.pants) { const pc = back ? LK.jc
 _arm_new = "bulge(sx, sy, ex, ey, 0.4, 25 * (LK.limbK || 1), sk);"
 assert _arm_new in txt
 txt = txt.replace(_arm_new, _arm_new + " if (LK.tee) bone(sx, sy, lerp(sx, ex, 0.5), lerp(sy, ey, 0.5), 58, back ? LK.jc2 : LK.jc);", 1)
+
+txt = txt.replace("if (LK.pants) { const pc = back ? LK.jc2 : LK.jc;", "if (LK.pants) { const pc = LK.pantsCol || (back ? LK.jc2 : LK.jc);", 1)
+txt = txt.replace("if (LK.tee) bone(sx, sy, lerp(sx, ex, 0.5), lerp(sy, ey, 0.5), 58, back ? LK.jc2 : LK.jc);", "if (LK.tee) bone(sx, sy, lerp(sx, ex, 0.5), lerp(sy, ey, 0.5), 58, LK.teeCol || (back ? LK.jc2 : LK.jc));", 1)
+_fa = "bone(ex, ey, hx, hy, 32 * (LK.limbK || 1), sk); bulge(ex, ey, hx, hy, 0.28, 19 * (LK.limbK || 1), sk);"
+assert _fa in txt
+txt = txt.replace(_fa, _fa + " if (LK.longSleeve) { const lc = back ? LK.jc2 : LK.jc; bone(sx, sy, ex, ey, 50, lc); bone(ex, ey, lerp(ex, hx, 0.86), lerp(ey, hy, 0.86), 42, lc); }", 1)
+txt = txt.replace("g.closePath(); g.fillStyle = LK.jc; g.fill(); const sq", "g.closePath(); g.fillStyle = LK.pantsCol || LK.jc; g.fill(); const sq", 1)
+import re as _re
+_m = _re.search(r"g\.fillStyle = '#fff'; g\.beginPath\(\); g\.ellipse\(27, -7, 10, o\.focus \? 4 : 6\.5[^\n]*", txt)
+assert _m
+_extra = (" if (LK.glasses) { g.save(); g.strokeStyle = '#0a0a0a'; g.lineWidth = 6; g.lineJoin = 'round'; g.strokeRect(13, -19, 30, 21); g.strokeRect(-15, -17, 15, 18); g.beginPath(); g.moveTo(0, -9); g.lineTo(13, -9); g.moveTo(-15, -9); g.lineTo(-32, -5); g.stroke(); g.restore(); }"
+          " if (LK.whistle && !o.whistleOff) { g.save(); g.fillStyle = '#20222a'; g.fillRect(36, 29, 20, 9); g.fillStyle = '#c9ccd3'; g.fillRect(50, 30, 6, 7); g.strokeStyle = '#20222a'; g.lineWidth = 3; g.beginPath(); g.moveTo(38, 36); g.quadraticCurveTo(10, 70, -10, 60); g.stroke(); g.restore(); }")
+txt = txt[:_m.end()] + _extra + txt[_m.end():]
+_hb = "  if (LK.band) { g.fillStyle = LK.band;"
+txt = txt.replace(_hb, "  if (LK.hairWavy) { g.save(); g.fillStyle = '#4b3527'; g.beginPath(); g.moveTo(-46, 20); g.quadraticCurveTo(-60, -40, -30, -66); g.quadraticCurveTo(0, -84, 34, -70); g.quadraticCurveTo(56, -56, 50, -24); g.quadraticCurveTo(36, -44, 14, -42); g.quadraticCurveTo(-18, -40, -30, -10); g.quadraticCurveTo(-34, 6, -46, 20); g.fill(); g.fillStyle = '#6a5040'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(-40 + i * 10, -64 + 6 * Math.sin(i * 1.3), 9, 0, 7); g.fill(); } g.fillStyle = '#4b3527'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(-36 + i * 10, -66 + 5 * Math.cos(i * 1.7), 7, 0, 7); g.fill(); } g.restore(); }\n  if (LK.stubble) { g.fillStyle = 'rgba(130,118,108,0.55)'; g.beginPath(); g.moveTo(-30, 10); g.quadraticCurveTo(-26, 48, 0, 62); g.quadraticCurveTo(24, 68, 42, 40); g.lineTo(44, 20); g.quadraticCurveTo(30, 34, 10, 32); g.quadraticCurveTo(-8, 30, -20, 6); g.closePath(); g.fill(); }\n" + _hb, 1)
+
+_delt = "g.fillStyle = sk; g.beginPath(); g.arc(sx, sy, 30, 0, 7); g.fill();"
+assert _delt in txt
+txt = txt.replace(_delt, "g.fillStyle = LK.longSleeve ? (back ? LK.jc2 : LK.jc) : LK.tee ? (LK.teeCol || (back ? LK.jc2 : LK.jc)) : sk; g.beginPath(); g.arc(sx, sy, (LK.tee || LK.longSleeve) ? 31 : 30 * (LK.limbK || 1), 0, 7); g.fill();", 1)
+
+_wv = "g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(-26, -305); g.lineTo(0, -243); g.lineTo(26, -305); g.stroke();"
+assert _wv in txt
+txt = txt.replace(_wv, "if (!LK.noV) { " + _wv + " }", 1)
 looks = '''
 const LOOK = {
+  coach: { skin: '#e8b896', skinD: '#c08f6e', jc: '#151517', jc2: '#0c0c0e', trim: '#151517', side: '#151517', sole: '#111111', shoeCol: '#111111', name: '', num: '', numc: '#ffffff', numo: '#111111', hair: false, hairWavy: true, glasses: true, stubble: true, noV: true, beard: false, band: null, pants: true, longSleeve: true, zip: true },
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
   cj: { skin: '#b07352', skinD: '#7d4f37', jc: '#151517', jc2: '#0a0a0c', trim: '#e03a3e', side: '#fdb927', sole: '#ffffff', shoeCol: '#ffffff', name: 'HAWKS', num: '3', numc: '#fdb927', numo: '#e03a3e', hair: false, hairCJ: true, beard: 'trim', faceCJ: true, limbK: 0.88, band: null },
   nurse: { skin: '#e3b18c', skinD: '#b98a68', jc: '#3fb8c9', jc2: '#2b8f9e', trim: '#2b8f9e', side: '#3fb8c9', sole: '#ffffff', shoeCol: '#ffffff', name: '', num: '', numc: '#ffffff', numo: '#2b8f9e', hair: true, beard: false, band: null, pants: true, tee: true, steth: true },
-  ref: { skin: '#c99a76', skinD: '#9a6f50', jc: '#f4f4f4', jc2: '#cfcfcf', trim: '#111111', side: '#111111', sole: '#111111', shoeCol: '#111111', name: 'REF', num: '', numc: '#111111', numo: '#ffffff', hair: false, beard: false, band: null },
+  ref: { skin: '#5a3824', skinD: '#3c2417', jc: '#dcdce1', jc2: '#bcbcc4', trim: '#1d428a', side: '#dcdce1', sole: '#111111', shoeCol: '#111111', name: '', num: '', numc: '#111111', numo: '#ffffff', hair: false, beard: false, band: null, pants: true, pantsCol: '#121214', tee: true, teeCol: '#121214', pinstripe: true, whistle: true },
   mascot: { skin: '#e0262e', skinD: '#a8161d', jc: '#151517', jc2: '#0a0a0c', trim: '#e03a3e', side: '#fdb927', sole: '#ffffff', shoeCol: '#e0262e', name: 'HAWKS', num: '1', numc: '#fdb927', numo: '#e03a3e', hair: false, beard: false, band: null, hawk: true, glove: '#f4f4f4' },
   def: { skin: '#8a5a3c', skinD: '#5e3b26', jc: '#1d428a', jc2: '#132d60', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
 };

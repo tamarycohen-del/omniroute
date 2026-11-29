@@ -2,7 +2,6 @@
 let LINES = [], SH = [], CLIPS = [];
 const GY = 1500, SCJ = 0.8 * 75 / 83;                       // CJ is 6'3" (rig is 6'11" at 0.8)
 const RED = '#ff3b4a', GOLDL = '#fdb927', PINK = '#ff6fae', TEAL = '#2bb3a3', SKY = '#7fd4ff';
-LOOK.coach = { skin: '#c99a76', skinD: '#9a6f50', jc: '#2a2a35', jc2: '#1b1b22', trim: '#ffffff', side: '#2a2a35', sole: '#111111', shoeCol: '#111111', name: 'COACH', num: '', numc: '#ffffff', numo: '#111111', hair: true, beard: false, band: null };
 const ss = (i) => (i === 0 ? 0 : LINES[i].s);
 const wt = (i, re, nth = 0, dflt = 0) => { const a = LINES[i].s - 0.05, b = LINES[i + 1] ? LINES[i + 1].s : 1e9; const ri = new RegExp(re.source, 'i'); const m = WORDS.filter((w) => w.s >= a && w.s < b && ri.test(w.w)); const x = m[nth < 0 ? m.length + nth : nth]; return x ? x.s - ss(i) : dflt; };
 const cj = (x, pose, o = {}) => player(x, GY, SCJ * (o.k || 1), pose, { look: LOOK.cj, ...o });
@@ -73,7 +72,7 @@ const buildShots = () => {
     chip(540, 230, 'GAME 7 · 0:10 LEFT', '#ffffff', '#1b1430', u - tG, 46); chip(540, 350, 'FREE THROW LINE', GOLDL, '#1b1430', u - tL, 40); chip(540, 470, 'WATER BROKE', SKY, '#1b1430', u - tW - 0.1, 56); flash(u, tW, 0.3, 0.12); });
   // 8 the arena panics, the ref drops his whistle, the mascot faints
   S.push((u, d) => { const tR = wt(8, /^ref/, 0, 1.4), tM = wt(8, /^(mascot|faints)/, 0, 2.8); const fall = ease(clamp((u - tM - 0.2) / 0.5));
-    g.save(); scene(u); who('ref', 150, POSE.panic, { k: 1.0, flip: true }); if (u > tR) { const k = clamp((u - tR) / 0.6); g.fillStyle = '#c9ccd3'; g.beginPath(); g.ellipse(250, lerp(800, GY - 12, k * k), 22, 14, 0, 0, 7); g.fill(); }
+    g.save(); scene(u); who('ref', 150, POSE.panic, { k: 1.0, flip: true, whistleOff: u > tR }); if (u > tR) { const k = clamp((u - tR) / 0.6); g.fillStyle = '#c9ccd3'; g.beginPath(); g.ellipse(250, lerp(800, GY - 12, k * k), 22, 14, 0, 0, 7); g.fill(); }
     cj(420, POSE.hold, { k: 1.1, belly: 1.0 }); g.save(); g.translate(730 - 340 * fall, GY + 10 * fall); g.rotate(fall * 1.45); g.translate(-730, -GY); who('mascot', 730, mixP(POSE.panic, { lean: 0.05, sh: [3.1, 2.95], el: [-0.05, -0.1], hip: [0.1, -0.1], kn: [-0.1, -0.1], head: 0 }, fall), { k: 1.0, noShadow: fall > 0.1 }); g.restore(); g.restore();
     for (let i = 0; i < 9; i++) face(120 + i * 105, 650 + 14 * Math.abs(Math.sin(T * 9 + i)), 34, ['#3a5bd9', '#d0202f', '#2bb3a3', '#8a4fd9'][i % 4], 1); bigNum('*PANIC*', 540, 300, 140, C.white, u - 0.1); chip(540, 450, 'WHISTLE: DROPPED', '#ffffff', '#1b1430', u - tR, 40); chip(540, 540, 'HARRY THE HAWK: DOWN', GOLDL, '#1b1430', u - tM - 0.3, 40); });
   // 9 the nurse runs on: "Push, CJ!" "I'm trying!"
