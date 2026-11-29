@@ -22,6 +22,13 @@
       "skillPath": "skills/hook-writer/SKILL.md",
       "computedHash": "8bed89a2afd944a962b28c6bd2c3480c69c56936d90d5f2ed5e7c5427a1da058"
     },
+    "image-to-svg": {
+      "source": "shhac/skills",
+      "commit": "0c9cf7516ec1c8a605ac0f8e8fbe6310f6dd325d",
+      "sourceType": "github",
+      "skillPath": "skills/image-to-svg/SKILL.md",
+      "computedHash": "5b825b1c7245cb813246e7f7f53200cc1cbc27b0f65d99a2bb4ff2465b27dcaa"
+    },
     "short-form-video": {
       "source": "iart-ai/tiktok-video-skills",
       "commit": "88e7152fc2710fa16852d013959cfd988a8adc8b",
