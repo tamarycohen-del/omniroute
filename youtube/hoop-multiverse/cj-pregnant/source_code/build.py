@@ -59,10 +59,13 @@ assert sh_old in txt, 'shadow'
 txt = txt.replace(sh_old, 'if (!o.noShadow) { ' + sh_old + ' }')
 assert 'if (LK.hair)' in txt and 'if (LK.beard)' in txt and 'LK.band' in txt, 'gating failed'
 
-txt = txt.replace("g.translate(0, -395); g.rotate(p.head);\n", "g.translate(0, -395); g.rotate(p.head);\n  if (LK.faceCJ) { cjHead(LK, o); } else {\n", 1)
+txt = txt.replace("g.translate(0, -395); g.rotate(p.head);\n", "g.translate(0, -395); g.rotate(p.head);\n  if (LK.hawk) { hawkHead(LK, o); } else if (LK.faceCJ) { cjHead(LK, o); } else {\n", 1)
 txt = txt.replace("\n  g.restore();\n  const hand = arm(1, false);", "\n  }\n  g.restore();\n  const hand = arm(1, false);", 1)
 assert 'cjHead(LK, o)' in txt and '  }\n  g.restore();\n  const hand' in txt
-txt = txt.replace('// ---------- KD rig ----------', open(os.path.join(HERE, 'cjhead.js')).read() + '\n// ---------- KD rig ----------')
+txt = txt.replace('// ---------- KD rig ----------', open(os.path.join(HERE, 'cjhead.js')).read() + '\n' + open(os.path.join(HERE, 'hawkhead.js')).read() + '\n// ---------- KD rig ----------')
+_hand = "g.save(); g.translate(hx, hy); g.rotate(a); g.fillStyle = sk;"
+assert _hand in txt
+txt = txt.replace(_hand, "g.save(); g.translate(hx, hy); g.rotate(a); g.fillStyle = LK.glove || sk;")
 
 _LK = "(LK.limbK || 1)"
 _old_arm = "bone(sx, sy, ex, ey, 40, sk); bulge(sx, sy, ex, ey, 0.4, 25, sk); bone(ex, ey, hx, hy, 32, sk); bulge(ex, ey, hx, hy, 0.28, 19, sk);"
@@ -84,7 +87,7 @@ const LOOK = {
   cj: { skin: '#b07352', skinD: '#7d4f37', jc: '#151517', jc2: '#0a0a0c', trim: '#e03a3e', side: '#fdb927', sole: '#ffffff', shoeCol: '#ffffff', name: 'HAWKS', num: '3', numc: '#fdb927', numo: '#e03a3e', hair: false, hairCJ: true, beard: 'trim', faceCJ: true, limbK: 0.88, band: null },
   nurse: { skin: '#e3b18c', skinD: '#b98a68', jc: '#3fb8c9', jc2: '#2b8f9e', trim: '#2b8f9e', side: '#3fb8c9', sole: '#ffffff', shoeCol: '#ffffff', name: '', num: '', numc: '#ffffff', numo: '#2b8f9e', hair: true, beard: false, band: null, pants: true, tee: true, steth: true },
   ref: { skin: '#c99a76', skinD: '#9a6f50', jc: '#f4f4f4', jc2: '#cfcfcf', trim: '#111111', side: '#111111', sole: '#111111', shoeCol: '#111111', name: 'REF', num: '', numc: '#111111', numo: '#ffffff', hair: false, beard: false, band: null },
-  mascot: { skin: '#f5c518', skinD: '#c99c0c', jc: '#f5c518', jc2: '#c99c0c', trim: '#d0202f', side: '#d0202f', sole: '#ffffff', name: 'MASCOT', num: '!', numc: '#d0202f', numo: '#ffffff', hair: false, beard: false, band: null },
+  mascot: { skin: '#e0262e', skinD: '#a8161d', jc: '#151517', jc2: '#0a0a0c', trim: '#e03a3e', side: '#fdb927', sole: '#ffffff', shoeCol: '#e0262e', name: 'HAWKS', num: '1', numc: '#fdb927', numo: '#e03a3e', hair: false, beard: false, band: null, hawk: true, glove: '#f4f4f4' },
   def: { skin: '#8a5a3c', skinD: '#5e3b26', jc: '#1d428a', jc2: '#132d60', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
 };
 '''
