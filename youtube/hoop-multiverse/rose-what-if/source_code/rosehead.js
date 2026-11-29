@@ -1,7 +1,7 @@
 // Derrick Rose head in the SAME flat style as the CJ McCollum head (clean flat skin, almond eyes, simple nose, filled beard,
 // dotted hair cap) — but every feature sits on his real geometry: MediaPipe face-mesh landmarks from his photo, rotated to face
 // front (rose_lm_front.json, already in head units: face width 92, eye line y -8).
-const roseHead = (LK, o) => { if (window.ROSEFACE) { const F = window.ROSEFACE, M = window.ROSEFACE_M, k = 96 / M.faceW; g.drawImage(F, 4 - M.cx * k, -8 - M.eye * k - 6, M.w * k, M.h * k); return; }
+const roseHead = (LK, o) => { if (window.ROSEFACE) { const F = (o.serious && window.ROSEFACE_SER) ? window.ROSEFACE_SER : window.ROSEFACE, M = window.ROSEFACE_M, k = 96 / M.faceW; g.drawImage(F, 4 - M.cx * k, -8 - M.eye * k - 6, M.w * k, M.h * k); return; }
   const R = window.ROSE_LM; if (!R) return; const sk = LK.skin, skL = '#c48c62', skS = 'rgba(70,36,18,', hairC = '#120b07', bd = '#170e09';
   const p = (i) => R[i], mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const smooth = (ids, closed = true, off = [0, 0]) => { const q = ids.map((i) => [R[i][0] + off[0], R[i][1] + off[1]]); const P2 = new Path2D(); const n = q.length; if (closed) { let m = mid(q[n - 1], q[0]); P2.moveTo(m[0], m[1]); for (let k = 0; k < n; k++) { const m2 = mid(q[k], q[(k + 1) % n]); P2.quadraticCurveTo(q[k][0], q[k][1], m2[0], m2[1]); } P2.closePath(); } else { P2.moveTo(q[0][0], q[0][1]); for (let k = 1; k < n - 1; k++) { const m2 = mid(q[k], q[k + 1]); P2.quadraticCurveTo(q[k][0], q[k][1], m2[0], m2[1]); } P2.lineTo(q[n - 1][0], q[n - 1][1]); } return P2; };

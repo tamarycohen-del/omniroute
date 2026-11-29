@@ -16,7 +16,7 @@ SK, SH1, SH2, HL = (0x8e, 0x5e, 0x3c), (0x74, 0x4a, 0x2e), (0x58, 0x37, 0x22), (
 s = src.copy()
 for _ in range(10): s = cv2.bilateralFilter(s, 9, 60, 60)
 L = cv2.resize(cv2.GaussianBlur(cv2.cvtColor(s, cv2.COLOR_BGR2LAB)[..., 0].astype(np.float32), (0, 0), 3), (W * U, H * U), interpolation=cv2.INTER_CUBIC)
-def render(tones, sig):
+def render(tones, sig, mouth='closed'):
     cs = np.zeros((H * U, W * U, 4), np.uint8)
     def fill(poly, col, a=255):
         m = np.zeros((H * U, W * U), np.uint8); cv2.fillPoly(m, [np.asarray(poly, np.int32)], 255, cv2.LINE_AA); al = (m.astype(np.float32) / 255 * a / 255)[..., None]
@@ -56,13 +56,20 @@ def render(tones, sig):
     t = np.clip((xx - xa) / (xc - xa), 0, 1); cheek = (1 - t) ** 2 * ya + 2 * (1 - t) * t * (yb + 10 * U) + t ** 2 * yc
     bm = ((yy > cheek) & (face > 0)).astype(np.float32); bm = cv2.GaussianBlur(bm, (0, 0), 2.5 * U) > 0.5; fm(bm, (0x16, 0x0d, 0x08), 0.72)
     fill(pts(LIPO), (0x6e, 0x40, 0x30)); fill(pts(UPPER), (0x58, 0x30, 0x24))
+    if mouth == 'smile':
+        cx = (P[61][0] + P[291][0]) / 2; ym = (P[13][1] + P[14][1]) / 2; hw = (P[291][0] - P[61][0]) * 0.62
+        fill(cv2.convexHull(pts(LIPO)), (0x16, 0x0d, 0x08), 255)
+        m = np.array([(cx - hw, ym - 9), (cx - hw * 0.5, ym - 4), (cx, ym - 3.5), (cx + hw * 0.5, ym - 4), (cx + hw, ym - 9), (cx + hw * 0.7, ym + 8), (cx, ym + 15), (cx - hw * 0.7, ym + 8)]) * U
+        fill(m.astype(np.int32), (0x10, 0x14, 0x3a)); mm = np.zeros((H * U, W * U), np.uint8); cv2.fillPoly(mm, [m.astype(np.int32)], 1); tz = np.zeros_like(mm); tz[: int((ym + 5) * U)] = 1; fm((tz > 0) & (mm > 0), (0xf4, 0xf6, 0xfa))
+        cv2.polylines(cs, [m[:5].astype(np.int32)], False, (0x2c, 0x34, 0x58, 255), int(2.4 * U), cv2.LINE_AA)
+        lb = np.array([(cx - hw * 0.7, ym + 8), (cx, ym + 15), (cx + hw * 0.7, ym + 8), (cx + hw * 0.5, ym + 17), (cx, ym + 20), (cx - hw * 0.5, ym + 17)]) * U; fill(lb.astype(np.int32), (0x7a, 0x48, 0x38))
     out = cv2.resize(cs, (W, H), interpolation=cv2.INTER_AREA); return out
-V1 = render([(110, SH1, 0.85), (80, SH2, 0.8)], 7); V2 = V1
+V1 = render([(110, SH1, 0.85), (80, SH2, 0.8)], 7); V2 = V1; VS = render([(110, SH1, 0.85), (80, SH2, 0.8)], 7, 'smile')
 for n, v in (('V1', V1), ('V2', V2)): cv2.imwrite(R + n + '.png', v)
 import os
 OUT = sys.argv[2] if len(sys.argv) > 2 else None
 if OUT:
     ys, xs = np.where(V1[..., 3] > 10); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-    cv2.imwrite(os.path.join(OUT, 'lebron_face.png'), V1[y0:y1, x0:x1]); ec = (P[468] + P[473]) / 2
+    cv2.imwrite(os.path.join(OUT, 'lebron_face.png'), V1[y0:y1, x0:x1]); cv2.imwrite(os.path.join(OUT, 'lebron_face_smile.png'), VS[y0:y1, x0:x1]); ec = (P[468] + P[473]) / 2
     json.dump({'w': int(x1 - x0), 'h': int(y1 - y0), 'cx': float(ec[0] - x0), 'eye': float(ec[1] - y0), 'faceW': float(np.linalg.norm(P[234] - P[454]))}, open(os.path.join(OUT, 'lebron_face.json'), 'w'))
 print('ok')
