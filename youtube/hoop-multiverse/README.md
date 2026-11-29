@@ -5,3 +5,6 @@ Name: Multiverse Hoops. Handle: @MultiverseHoops (free on YouTube when checked, 
 Description + keywords set via API 2026-11-27. Title, handle and profile picture must be changed by the user in YouTube Studio (API cannot).
 Profile picture: branding/profile_1024.png (also 800 px). Source: branding/logo.html.
 Existing episodes: KD time loop, Tyson time loop (boxing crossover), KD vs Galactus.
+
+
+STANDING RULE (user): every video is published at 21:45 Israel time (public directly).
