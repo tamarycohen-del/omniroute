@@ -99,6 +99,6 @@ window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save()
   g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 70, W, 580); txt('WHAT IF', 540, 250, 180, C.white); txt('CJ McCOLLUM', 540, 410, 130, RED, { maxW: 980 }); txt('WAS PREGNANT?', 540, 560, 120, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
 '''
 html += thumb
-html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), fetch('./cj_face.json').then((r) => r.json()), new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = './cj_face.png'; })]).then(([w, ln, fm, fi]) => { window.CJFACE = fi; window.CJFACE_M = fm; WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
+html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json())]).then(([w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
 open(os.path.join(HERE, 'cj.html'), 'w').write(html)
 print('built', len(html))
