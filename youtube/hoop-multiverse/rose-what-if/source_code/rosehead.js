@@ -32,7 +32,7 @@ const roseHead = (LK, o) => {
   // nose: soft bridge sides, wings, tip, nostrils (CJ style, on his landmarks)
   g.strokeStyle = skS + '0.28)'; g.lineWidth = 2; g.beginPath(); g.moveTo(p(193)[0], p(193)[1] + 4); g.quadraticCurveTo(p(114)[0], p(114)[1], p(129)[0], p(129)[1]); g.moveTo(p(417)[0], p(417)[1] + 4); g.quadraticCurveTo(p(343)[0], p(343)[1], p(358)[0], p(358)[1]); g.stroke();
   g.fillStyle = skS + '0.5)'; for (const i of [98, 327]) { g.beginPath(); g.ellipse(p(i)[0], p(i)[1] - 0.5, 5.8, 4.6, 0, 0, 7); g.fill(); }
-  g.fillStyle = skL; g.beginPath(); g.ellipse(p(4)[0], p(4)[1] + 1, 8, 6, 0, 0, 7); g.fill(); g.fillStyle = sk; g.beginPath(); g.ellipse(p(4)[0], p(4)[1] + 2.2, 7, 5, 0, 0, 7); g.fill();
+  
   g.fillStyle = '#2a140a'; for (const [a, b] of [[64, 98], [294, 327]]) { const c = mid(p(a), p(b)); g.beginPath(); g.ellipse(c[0] + (a === 64 ? 1.5 : -1.5), c[1] + 1.2, 3, 1.7, a === 64 ? 0.3 : -0.3, 0, 7); g.fill(); }
   g.strokeStyle = skS + '0.3)'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(p(98)[0] - 3, p(98)[1] + 2); g.quadraticCurveTo(p(98)[0] - 8, p(61)[1] - 6, p(61)[0] - 3, p(61)[1] + 1); g.moveTo(p(327)[0] + 3, p(327)[1] + 2); g.quadraticCurveTo(p(327)[0] + 8, p(291)[1] - 6, p(291)[0] + 3, p(291)[1] + 1); g.stroke();
   // thin moustache
