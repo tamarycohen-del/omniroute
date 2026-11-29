@@ -91,6 +91,6 @@ window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save()
   g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 70, W, 600); txt('WHAT IF', 540, 270, 190, C.white); txt('DERRICK ROSE', 540, 430, 130, RED, { maxW: 980 }); txt('NEVER GOT INJURED?', 540, 580, 112, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
 '''
 html += thumb
-html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), fetch('./rose_lm_front.json').then((r) => r.json())]).then(([w, ln, rl]) => { window.ROSE_LM = rl; WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
+html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), fetch('./rose_lm_front.json').then((r) => r.json()), fetch('./rose_face.json').then((r) => r.json()), new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = './rose_face.png'; })]).then(([w, ln, rl, fm, fi]) => { window.ROSE_LM = rl; window.ROSEFACE = fi; window.ROSEFACE_M = fm; WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
 open(os.path.join(HERE, 'rose.html'), 'w').write(html)
 print('built', len(html))

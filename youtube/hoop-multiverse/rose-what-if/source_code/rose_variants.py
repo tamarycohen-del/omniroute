@@ -48,12 +48,18 @@ def render(tones, sig):
         cv2.polylines(cs, [e[: len(EYE) // 2 + 1]], False, (0x08, 0x0e, 0x18, 255), int(U * 2.6), cv2.LINE_AA)
     for ids in ([48, 64, 98, 97, 2], [278, 294, 327, 326, 2]): fill(pts(ids), SH2, 220)
     for c in (P[[64, 98, 240]].mean(0), P[[294, 327, 460]].mean(0)): cv2.ellipse(cs, tuple((c * U).astype(int)), (int(5 * U), int(2.6 * U)), 0, 0, 360, (0x0a, 0x12, 0x28, 255), -1, cv2.LINE_AA)
-    up = pts([61,185,40,39,37,0,267,269,270,409,291]); band = np.vstack([up + np.array([0, -int(1.5 * U)]), (up + np.array([0, -int(7 * U)]))[::-1]]); fill(band, (0x1a, 0x10, 0x0a), 200)
+    up = pts([61,185,40,39,37,0,267,269,270,409,291]); band = np.vstack([up + np.array([0, -int(1.5 * U)]), (up + np.array([0, -int(7 * U)]))[::-1]]); band = np.vstack([up + np.array([0, -int(1 * U)]), (up + np.array([0, -int(8 * U)]))[::-1]]); fill(band, (0x10, 0x09, 0x05), 255)
     fill(pts(LIPO), (0x8c, 0x50, 0x3e)); fill(pts(UPPER), (0x6e, 0x3a, 0x2c))
     inn = pts(LIPI); fill(inn, (0x10, 0x14, 0x3a)); im = np.zeros((H * U, W * U), np.uint8); cv2.fillPoly(im, [inn], 1); teeth = np.zeros_like(im); y13 = int(P[13][1] * U); gap = int((P[14][1] - P[13][1]) * U); teeth[y13 - 2 * U: y13 + int(gap * 0.65)] = 1; fm((teeth > 0) & (im > 0), (0xf4, 0xf6, 0xfa))
-    lipb = pts([146,91,181,84,17,314,405,321,375]) + np.array([0, int(3 * U)]); chin = pts([150,149,176,148,152,377,400,378,379]) + np.array([0, -int(2 * U)])
-    gmask = np.zeros((H * U, W * U), np.float32); cv2.fillPoly(gmask, [np.vstack([lipb, chin[::-1]]).astype(np.int32)], 1.0, cv2.LINE_AA); gmask = cv2.GaussianBlur(gmask, (0, 0), 3 * U); fm(gmask > 0.5, (0x16, 0x0e, 0x09), 0.6)
+    lipb = pts([146,91,181,84,17,314,405,321,375]) + np.array([0, int(0.5 * U)]); chin = pts([150,149,176,148,152,377,400,378,379]) + np.array([0, -int(2 * U)])
+    gmask = np.zeros((H * U, W * U), np.float32); cv2.fillPoly(gmask, [np.vstack([lipb, chin[::-1]]).astype(np.int32)], 1.0, cv2.LINE_AA); gmask = cv2.GaussianBlur(gmask, (0, 0), 3 * U); fm(gmask > 0.5, (0x14, 0x0c, 0x08), 0.72)
     out = cv2.resize(cs, (W, H), interpolation=cv2.INTER_AREA); return out
 V1 = render([(150, SH1, 0.9), (118, SH2, 0.85)], 7); V2 = render([(138, SH1, 0.7)], 10)
 for n, v in (('V1', V1), ('V2', V2)): cv2.imwrite(R + n + '.png', v)
+import os
+OUT = sys.argv[2] if len(sys.argv) > 2 else None
+if OUT:
+    ys, xs = np.where(V2[..., 3] > 10); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    cv2.imwrite(os.path.join(OUT, 'rose_face.png'), V2[y0:y1, x0:x1]); ec = (P[468] + P[473]) / 2
+    json.dump({'w': int(x1 - x0), 'h': int(y1 - y0), 'cx': float(ec[0] - x0), 'eye': float(ec[1] - y0), 'faceW': float(np.linalg.norm(P[234] - P[454]))}, open(os.path.join(OUT, 'rose_face.json'), 'w'))
 print('ok')
