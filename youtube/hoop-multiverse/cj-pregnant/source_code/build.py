@@ -74,7 +74,7 @@ txt = txt.replace(_old_leg, "bone(hx, 0, kx, ky, 54 * (0.5 + 0.5 * %s), sk); bon
 looks = '''
 const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
-  cj: { skin: '#9e6b4c', skinD: '#6e4630', jc: '#151517', jc2: '#0a0a0c', trim: '#e03a3e', side: '#fdb927', sole: '#ffffff', shoeCol: '#ffffff', name: 'HAWKS', num: '3', numc: '#fdb927', numo: '#e03a3e', hair: false, hairCJ: true, beard: 'trim', faceCJ: true, limbK: 0.88, band: null },
+  cj: { skin: '#b07352', skinD: '#7d4f37', jc: '#151517', jc2: '#0a0a0c', trim: '#e03a3e', side: '#fdb927', sole: '#ffffff', shoeCol: '#ffffff', name: 'HAWKS', num: '3', numc: '#fdb927', numo: '#e03a3e', hair: false, hairCJ: true, beard: 'trim', faceCJ: true, limbK: 0.88, band: null },
   nurse: { skin: '#e3b18c', skinD: '#b98a68', jc: '#2bb3a3', jc2: '#1f8a7e', trim: '#2bb3a3', side: '#2bb3a3', sole: '#ffffff', shoeCol: '#ffffff', name: 'NURSE', num: 'RN', numc: '#ffffff', numo: '#1f8a7e', hair: true, beard: false, band: null },
   ref: { skin: '#c99a76', skinD: '#9a6f50', jc: '#f4f4f4', jc2: '#cfcfcf', trim: '#111111', side: '#111111', sole: '#111111', shoeCol: '#111111', name: 'REF', num: '', numc: '#111111', numo: '#ffffff', hair: false, beard: false, band: null },
   mascot: { skin: '#f5c518', skinD: '#c99c0c', jc: '#f5c518', jc2: '#c99c0c', trim: '#d0202f', side: '#d0202f', sole: '#ffffff', name: 'MASCOT', num: '!', numc: '#d0202f', numo: '#ffffff', hair: false, beard: false, band: null },
@@ -99,6 +99,6 @@ window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save()
   g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 70, W, 580); txt('WHAT IF', 540, 250, 180, C.white); txt('CJ McCOLLUM', 540, 410, 130, RED, { maxW: 980 }); txt('WAS PREGNANT?', 540, 560, 120, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
 '''
 html += thumb
-html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json())]).then(([w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
+html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), fetch('./cj_face.json').then((r) => r.json()), new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = './cj_face.png'; })]).then(([w, ln, fm, fi]) => { window.CJFACE = fi; window.CJFACE_M = fm; WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
 open(os.path.join(HERE, 'cj.html'), 'w').write(html)
 print('built', len(html))

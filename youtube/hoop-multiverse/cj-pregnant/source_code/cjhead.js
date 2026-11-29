@@ -1,7 +1,8 @@
 // CJ McCollum head, front-on, from his headshot: tall textured curly top with faded sides and a straight line-up,
 // fuller cheeks, prominent ears, thin arched brows, smiling almond eyes, broad nose, big smile,
 // thin sparse moustache, small chin goatee, light jaw stubble.
-const cjHead = (LK, o) => { g.save(); g.translate(0, -6); g.scale(1.12, 1.12);
+const cjHead = (LK, o) => { if (window.CJFACE) { const F = window.CJFACE, M = window.CJFACE_M, sc = 118 / 575; g.drawImage(F, 4 - M.cx * sc, 68 - M.chin * sc, M.w * sc, M.h * sc); return; }
+  g.save(); g.translate(0, -6); g.scale(1.12, 1.12);
   const sk = LK.skin, skD = LK.skinD, hairC = '#0f0906', bd = '#1a100a';
   const faceP = new Path2D('M -40 -22 C -42 -66 48 -66 48 -22 C 50 14 40 44 24 58 Q 4 70 -16 58 C -32 44 -42 14 -40 -22 Z');
   // ears (stick out a little)
