@@ -57,11 +57,16 @@ sh_old = "g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(0, (o.jump 
 assert sh_old in txt, 'shadow'
 txt = txt.replace(sh_old, 'if (!o.noShadow) { ' + sh_old + ' }')
 assert 'if (LK.hair)' in txt and 'if (LK.beard)' in txt and 'LK.band' in txt, 'gating failed'
+
+txt = txt.replace("g.translate(0, -395); g.rotate(p.head);\n", "g.translate(0, -395); g.rotate(p.head);\n  if (LK.faceRose) { roseHead(LK, o); } else {\n", 1)
+txt = txt.replace("\n  g.restore();\n  const hand = arm(1, false);", "\n  }\n  g.restore();\n  const hand = arm(1, false);", 1)
+assert 'roseHead(LK, o)' in txt and '  }\n  g.restore();\n  const hand' in txt
+txt = txt.replace('// ---------- KD rig ----------', open(os.path.join(HERE, 'rosehead.js')).read() + '\n// ---------- KD rig ----------')
 looks = '''
 const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
-  rose: { skin: '#9a6443', skinD: '#6b4129', jc: '#cf1f2f', jc2: '#8d0b20', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#111111', numo: '#ffffff', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
-  roseW: { skin: '#9a6443', skinD: '#6b4129', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
+  rose: { faceRose: true, skin: '#9a6443', skinD: '#6b4129', jc: '#cf1f2f', jc2: '#8d0b20', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#111111', numo: '#ffffff', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
+  roseW: { faceRose: true, skin: '#9a6443', skinD: '#6b4129', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
   lebron: { skin: '#7d4b30', skinD: '#4f2c1b', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#98002e', side: '#98002e', sole: '#ffffff', name: 'HEAT', num: '6', numc: '#98002e', numo: '#111111', hair: false, beard: true, band: '#ffffff', tattoo: true },
   noah: { skin: '#c99a76', skinD: '#9a6f50', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', name: 'BULLS', num: '13', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, band: null },
   def: { skin: '#6a3d24', skinD: '#44261a', jc: '#d3202f', jc2: '#9c1520', trim: '#1b3f8b', side: '#1b3f8b', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#1b3f8b', hair: false, beard: false, band: null },
@@ -78,6 +83,8 @@ tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
 tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(ROSE|RING|RINGS|MVP|YOUNGEST|HURT|INJURED|KNEE|SEASON|HEAT|CHAMPIONSHIPS|CHAMPIONS|NEVER|BEST|PLAYER|TEAM|TWELVE|ELEVEN|TWENTY|SIXTY)')
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'
 thumb = '''
+window.renderPortrait = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(4.4, 545, 925); arena(0.5); glow(545, 900, 200, '255,200,150', 0.12); rose(540, P.stand, { k: 1.0 }); g.restore(); return true; };
+window.renderBody = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.9, 545, 1150); arena(0.5); rose(540, P.stand, { k: 1.0 }); g.restore(); return true; };
 window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.0, 540, 1100); arena(0.5); glow(540, 1000, 600, '255,59,74', 0.3); rose(540, mixP(P.dribA, P.dribB, 0.5), { k: 1.2 }); g.restore(); speedLines(540, 1000, 0.2, 60);
   const vg = g.createRadialGradient(W / 2, 1000, H * 0.3, W / 2, 1000, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 70, W, 600); txt('WHAT IF', 540, 270, 190, C.white); txt('DERRICK ROSE', 540, 430, 130, RED, { maxW: 980 }); txt('NEVER GOT INJURED?', 540, 580, 112, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
