@@ -15,3 +15,6 @@ What if Derrick Rose never got injured? 🏀 The youngest MVP ever, a torn ACL, 
 First comment (both): How many rings would Rose have won: 0, 1 or 2?
 
 Note: the real broadcast announcer clip (4 s) may trigger a YouTube Content ID claim.
+
+
+PUBLISHED 2026-11-29 21:47 Israel: YouTube https://youtube.com/shorts/AUMkx6F0WY4 (thumbnail + comment), Instagram https://www.instagram.com/reel/DgVndxDSFGp/ (comment).
