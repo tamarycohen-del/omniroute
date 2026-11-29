@@ -1,74 +1,74 @@
 [
  {
-  "emotion": "curious",
+  "emotion": "x",
   "text": "What if CJ McCollum was pregnant?",
-  "s": 0.0,
-  "e": 1.96
+  "s": 0.03,
+  "e": 1.961
  },
  {
-  "emotion": "curious",
+  "emotion": "x",
   "text": "Month one. Nobody can tell. He's still cooking defenders with that step back jumper.",
-  "s": 2.31,
-  "e": 6.79
+  "s": 2.321,
+  "e": 6.863
  },
  {
-  "emotion": "urgent",
+  "emotion": "x",
   "text": "Just one problem. Every time he smells the arena popcorn... he sprints to the bench.",
-  "s": 7.09,
-  "e": 12.17
+  "s": 7.223,
+  "e": 11.945
  },
  {
-  "emotion": "urgent",
+  "emotion": "x",
   "text": "Month four. The cravings hit. Pickles and ice cream. During the timeout.",
-  "s": 12.47,
-  "e": 16.99
+  "s": 12.305,
+  "e": 17.218
  },
  {
-  "emotion": "curious",
+  "emotion": "x",
   "text": "The coach draws up a play. CJ draws up a snack list.",
-  "s": 17.29,
-  "e": 20.01
+  "s": 17.578,
+  "e": 20.716
  },
  {
-  "emotion": "urgent",
+  "emotion": "x",
   "text": "Month six. The baby starts kicking. Every free throw, a little kick. And somehow, he still makes them all.",
-  "s": 20.31,
-  "e": 26.74
+  "s": 21.076,
+  "e": 27.777
  },
  {
-  "emotion": "urgent",
+  "emotion": "x",
   "text": "Month eight. He can't see his own shoes. But nobody can get around him either.",
-  "s": 27.04,
-  "e": 31.79
+  "s": 28.137,
+  "e": 32.541
  },
  {
-  "emotion": "tense",
+  "emotion": "x",
   "text": "Then, game seven. Ten seconds left. CJ steps to the free throw line... and his water breaks.",
-  "s": 32.09,
-  "e": 37.49
+  "s": 32.901,
+  "e": 38.929
  },
  {
-  "emotion": "urgent",
+  "emotion": "x",
   "text": "The whole arena panics. The ref drops his whistle. The mascot faints.",
-  "s": 37.84,
-  "e": 42.08
+  "s": 39.289,
+  "e": 43.977
  },
  {
-  "emotion": "urgent",
+  "emotion": "x",
   "text": "A nurse runs onto the court. Push, CJ! I'm trying!",
-  "s": 42.38,
-  "e": 45.3
+  "s": 44.337,
+  "e": 47.97
  },
  {
-  "emotion": "warm",
+  "emotion": "x",
   "text": "Ten minutes later... It's a boy! Seven pounds, three ounces.",
-  "s": 45.65,
-  "e": 49.37
+  "s": 48.33,
+  "e": 52.27
  },
  {
-  "emotion": "curious",
+  "emotion": "x",
   "text": "And his very first word? Step back.",
-  "s": 49.72,
-  "e": 51.82
+  "s": 52.63,
+  "e": 54.931
  }
 ]
