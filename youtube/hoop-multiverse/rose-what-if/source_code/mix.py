@@ -53,8 +53,8 @@ for q in range(int(TOTAL / beat) + 1):
     for h in (0, 1):
         hi = i0 + int(h * beat / 2 * SR); nn = int(0.05 * SR)
         if hi + nn < N: hat = rng.standard_normal(nn) * np.exp(-np.arange(nn) / nn * 7); M[hi:hi + nn] += (0.07 if h == 0 else 0.12) * np.diff(np.concatenate([[0], hat]))
-tLand = 2.5; tClip = 2.8
-energy = np.interp(t, [0, tLand - 0.4, tLand - 0.03, S0[1] - 0.2, S0[1] + 0.6, S0[3], S0[4] - 0.1, S0[4] + 0.2, S0[7] - 0.1, S0[7] + 0.1, S0[8], TOTAL], [0.9, 0.9, 0.0, 0.0, 0.8, 0.9, 0.5, 0.9, 1.0, 0.0, 1.0, 0.0])
+tLand = 2.5; tClip = 2.7
+energy = np.interp(t, [0, tLand - 0.4, tLand - 0.03, S0[1] - 0.2, S0[1] + 0.6, S0[3], S0[4] - 0.1, S0[4] + 0.2, S0[7] - 0.1, S0[7] + 0.1, TOTAL], [0.9, 0.9, 0.0, 0.0, 0.8, 0.9, 0.5, 0.9, 1.0, 0.0, 0.0])
 M *= energy; M /= np.max(np.abs(M)) + 1e-9
 L = M * 0.15; R = M * 0.15
 
@@ -102,13 +102,12 @@ kit.place(L, R, 'impact-light-firm', S0[6] + wt(6, r"^lebron", 0, 0.1), 0.4); ki
 kit.place(L, R, 'cinematic-drum-big', S0[6] + wt(6, r"^(greatest|great)", 0, 5.6) + 0.4, 0.5)
 for q in range(4): heart(S0[7] + 0.1 + q * 0.7, 0.5 - 0.06 * q)
 kit.place(L, R, 'impact-deep-soft', S0[7] + wt(7, r"^knee", 0, 0.2), 0.5); kit.place(L, R, 'impact-medium-firm', S0[7] + wt(7, r"^history", 0, 2.0), 0.5)
-kit.place(L, R, 'impact-medium-soft', S0[8] + wt(8, r"^how", 0, 0.1), 0.4)
 
 VL = np.zeros(N); VR = np.zeros(N); n = min(N, len(V)); VL[:n] = V[:n, 0]; VR[:n] = V[:n, 1]
 env = np.convolve(np.abs(VL), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same'); duck = 1 - 0.45 * np.clip(env / (env.max() * 0.3), 0, 1)
 L = L * duck + VL; R = R * duck + VR
 # the REAL announcer: added AFTER the ducking, full 4.0 s (nothing else plays: music is off, no synthetic crowd), tiny fades, level matched to the narrator
-A = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(os.path.dirname(__file__), '..', 'assets', 'announcer_raw.wav'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+A = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(os.path.dirname(__file__), '..', 'assets', 'announcer_raw.mp3'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 A = A[:int((S0[1] - 0.12 - tClip) * SR)]
 act = lambda x: np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
 VA = act(V[:int(2.0 * SR)]) if len(V) else 0.1

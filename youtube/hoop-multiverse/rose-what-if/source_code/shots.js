@@ -114,9 +114,6 @@ const buildShots = () => {
     bigNum('THE GOAT DEBATE', 540, 1680, 80, C.white, u - tG, { maxW: 980 }); bigNum('CHANGES', 540, 1830, 120, GOLDL, u - tG - 0.4, { maxW: 980 }); flash(u, tG + 0.4, 0.3, 0.12); });
   // 7 one knee, one landing: the injury again in slow motion
   S.push((u, d) => { const tK = wt(7, /^knee/, 0, 0.2), tL = wt(7, /^landing/, 0, 1.0), tH = wt(7, /^history/, 0, 2.0); injury(1.9 + u * 0.5, 4.6, false); bigNum('ONE KNEE.', 540, 230, 130, RED, u - tK, { maxW: 980 }); bigNum('ONE LANDING.', 540, 390, 110, C.white, u - tL, { maxW: 980 }); bigNum('HISTORY CHANGED.', 540, 530, 90, GOLDL, u - tH, { maxW: 980 }); });
-  // 8 the question
-  S.push((u, d) => { const tQ = wt(8, /^how/, 0, 0.1); g.save(); cam(1.0, 540, 1150); arena(u); glow(540, 1000, 600, '255,59,74', 0.2); rose(540, mixP(P.drive, P.dribA, 0.3), { k: 0.95, bspeed: 8 }); g.restore(); bigNum('HOW MANY', 540, 300, 120, C.white, u - tQ, { maxW: 980 }); bigNum('RINGS?', 540, 470, 170, GOLDL, u - tQ - 0.3, { maxW: 980 });
-    ['0?', '1?', '2?'].forEach((s, i) => bigNum(s, 220 + i * 320, 650, 100, [C.white, GOLDL, RED][i], u - tQ - 1.2 - i * 0.3)); if (u > d - 0.35) { g.fillStyle = `rgba(4,3,12,${clamp((u - (d - 0.35)) / 0.3)})`; g.fillRect(0, 0, W, H); } });
   SH = S.map((fn, i) => [i === 0 ? 0 : LINES[i].s, fn]);
   SH.dur = (i) => (i + 1 < SH.length ? LINES[i + 1].s : window.TOTAL) - SH[i][0];
 };
