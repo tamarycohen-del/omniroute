@@ -66,7 +66,7 @@ txt = txt.replace('// ---------- KD rig ----------', open(os.path.join(HERE, 'cj
 looks = '''
 const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
-  cj: { skin: '#8d5a3b', skinD: '#5e3a25', jc: '#151517', jc2: '#0a0a0c', trim: '#e03a3e', side: '#fdb927', sole: '#ffffff', shoeCol: '#ffffff', name: 'HAWKS', num: '3', numc: '#fdb927', numo: '#e03a3e', hair: false, hairCJ: true, beard: 'trim', faceCJ: true, band: null },
+  cj: { skin: '#9a6446', skinD: '#6a412b', jc: '#151517', jc2: '#0a0a0c', trim: '#e03a3e', side: '#fdb927', sole: '#ffffff', shoeCol: '#ffffff', name: 'HAWKS', num: '3', numc: '#fdb927', numo: '#e03a3e', hair: false, hairCJ: true, beard: 'trim', faceCJ: true, band: null },
   nurse: { skin: '#e3b18c', skinD: '#b98a68', jc: '#2bb3a3', jc2: '#1f8a7e', trim: '#2bb3a3', side: '#2bb3a3', sole: '#ffffff', shoeCol: '#ffffff', name: 'NURSE', num: 'RN', numc: '#ffffff', numo: '#1f8a7e', hair: true, beard: false, band: null },
   ref: { skin: '#c99a76', skinD: '#9a6f50', jc: '#f4f4f4', jc2: '#cfcfcf', trim: '#111111', side: '#111111', sole: '#111111', shoeCol: '#111111', name: 'REF', num: '', numc: '#111111', numo: '#ffffff', hair: false, beard: false, band: null },
   mascot: { skin: '#f5c518', skinD: '#c99c0c', jc: '#f5c518', jc2: '#c99c0c', trim: '#d0202f', side: '#d0202f', sole: '#ffffff', name: 'MASCOT', num: '!', numc: '#d0202f', numo: '#ffffff', hair: false, beard: false, band: null },
@@ -84,6 +84,7 @@ tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
 tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(CJ|PREGNANT|PICKLES|KICK|KICKING|WATER|BREAKS|PUSH|BOY|STEP|BACK|NURSE|PANICS|MONTH|ROSE|RING|RINGS|MVP|YOUNGEST|HURT|INJURED|KNEE|SEASON|HEAT|CHAMPIONSHIPS|CHAMPIONS|NEVER|BEST|PLAYER|TEAM|TWELVE|ELEVEN|TWENTY|SIXTY)')
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'
 thumb = '''
+window.renderPortrait = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(4.4, 545, 935); arena(0.5); crowdBand(); court(540, GY + 60, 1900); glow(545, 900, 200, '255,200,150', 0.12); cj(540, P.stand, { k: 1.0 }); g.restore(); return true; };
 window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.65, 540, 770); arena(0.5); crowdBand(); court(540, GY + 60, 1900); glow(540, 1050, 650, '255,120,180', 0.35); cj(500, POSE.hold, { k: 1.4, belly: 1 }); g.restore();
   chip(540, 1760, 'MONTH 9', PINK, '#ffffff', 1, 70);
   g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 70, W, 580); txt('WHAT IF', 540, 250, 180, C.white); txt('CJ McCOLLUM', 540, 410, 130, RED, { maxW: 980 }); txt('WAS PREGNANT?', 540, 560, 120, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
