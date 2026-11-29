@@ -58,7 +58,7 @@ assert sh_old in txt, 'shadow'
 txt = txt.replace(sh_old, 'if (!o.noShadow) { ' + sh_old + ' }')
 assert 'if (LK.hair)' in txt and 'if (LK.beard)' in txt and 'LK.band' in txt, 'gating failed'
 
-txt = txt.replace("g.translate(0, -395); g.rotate(p.head);\n", "g.translate(0, -395); g.rotate(p.head);\n  if (LK.faceRose) { roseHead(LK, o); } else {\n", 1)
+txt = txt.replace("g.translate(0, -395); g.rotate(p.head);\n", "g.translate(0, -395); g.rotate(p.head);\n  if (LK.faceRose) { roseHead(LK, o); } else if (LK.spriteKey && window[LK.spriteKey]) { const F = window[LK.spriteKey], M = window[LK.spriteKey + '_M'], k = 100 / M.faceW; g.drawImage(F, 4 - M.cx * k, -8 - M.eye * k - 6, M.w * k, M.h * k); } else {\n", 1)
 txt = txt.replace("\n  g.restore();\n  const hand = arm(1, false);", "\n  }\n  g.restore();\n  const hand = arm(1, false);", 1)
 assert 'roseHead(LK, o)' in txt and '  }\n  g.restore();\n  const hand' in txt
 txt = txt.replace('// ---------- KD rig ----------', open(os.path.join(HERE, 'rosehead.js')).read() + '\n// ---------- KD rig ----------')
@@ -67,7 +67,7 @@ const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
   rose: { faceRose: true, skin: '#b07a52', skinD: '#6b4129', jc: '#cf1f2f', jc2: '#8d0b20', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#111111', numo: '#ffffff', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
   roseW: { faceRose: true, skin: '#b07a52', skinD: '#6b4129', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', shoeCol: '#17171b', name: 'BULLS', num: '1', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, stache: true, band: null, tattoo: true, kneeSleeve: '#0d0d12' },
-  lebron: { skin: '#7d4b30', skinD: '#4f2c1b', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#98002e', side: '#98002e', sole: '#ffffff', name: 'HEAT', num: '6', numc: '#98002e', numo: '#111111', hair: false, beard: true, band: '#ffffff', tattoo: true },
+  lebron: { spriteKey: 'LBFACE', skin: '#8e5e3c', skinD: '#5f3d26', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#98002e', side: '#98002e', sole: '#ffffff', name: 'HEAT', num: '6', numc: '#98002e', numo: '#111111', hair: false, beard: true, band: '#ffffff', tattoo: true },
   noah: { skin: '#c99a76', skinD: '#9a6f50', jc: '#f2f2f2', jc2: '#cfd0d6', trim: '#cf1f2f', side: '#cf1f2f', sole: '#ffffff', name: 'BULLS', num: '13', numc: '#cf1f2f', numo: '#111111', hair: true, beard: false, band: null },
   def: { skin: '#6a3d24', skinD: '#44261a', jc: '#d3202f', jc2: '#9c1520', trim: '#1b3f8b', side: '#1b3f8b', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#1b3f8b', hair: false, beard: false, band: null },
 };
@@ -91,6 +91,6 @@ window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save()
   g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 70, W, 600); txt('WHAT IF', 540, 270, 190, C.white); txt('DERRICK ROSE', 540, 430, 130, RED, { maxW: 980 }); txt('NEVER GOT INJURED?', 540, 580, 112, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
 '''
 html += thumb
-html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), fetch('./rose_lm_front.json').then((r) => r.json()), fetch('./rose_face.json').then((r) => r.json()), new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = './rose_face.png'; })]).then(([w, ln, rl, fm, fi]) => { window.ROSE_LM = rl; window.ROSEFACE = fi; window.ROSEFACE_M = fm; WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
+html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), fetch('./rose_lm_front.json').then((r) => r.json()), fetch('./rose_face.json').then((r) => r.json()), new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = './rose_face.png'; }), fetch('./lebron_face.json').then((r) => r.json()), new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = './lebron_face.png'; })]).then(([w, ln, rl, fm, fi, lfm, lfi]) => { window.ROSE_LM = rl; window.ROSEFACE = fi; window.ROSEFACE_M = fm; window.LBFACE = lfi; window.LBFACE_M = lfm; WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
 open(os.path.join(HERE, 'rose.html'), 'w').write(html)
 print('built', len(html))
