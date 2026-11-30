@@ -1,11 +1,11 @@
 curious | What if Thanos invaded Earth in twenty sixteen? | 1.1 | 250
-tense | Game seven. The NBA Finals. Cleveland against the seventy three win Warriors. Tied at eighty nine. | 1.1 | 250
+tense | Game seven. The Finals. Cleveland against the seventy three win Warriors. Tied at eighty nine. | 1.1 | 250
 dread | Then the roof cracks open. Thanos lands at center court... wearing the Infinity Gauntlet. | 1.05 | 300
 dread | He raises his hand. Half the arena disappears. | 1.05 | 300
-urgent | But one man steps up. LeBron James. Thanos says, I am inevitable. LeBron says, so was three to one. | 1.1 | 250
-curious | Thanos laughs. He uses the Power Stone. LeBron just posts him up. | 1.1 | 250
-urgent | So he tries the Time Stone. Back to game five. Where LeBron scored forty one. Bad idea. | 1.1 | 250
-tense | So Thanos goes for the snap. LeBron sprints the length of the floor... | 1.0 | 300
-urgent | The gauntlet flies into the crowd. Kyrie takes the shot. Three... two... one... Cleveland wins. | 1.0 | 250
-warm | And Thanos? He sits on the bench... and asks for an autograph. | 1.05 | 300
-curious | Cleveland waited fifty two years. Thanos was no match... for the Chosen One. | 1.05 | 250
+urgent | But one man steps up. LeBron James. Thanos says, I am inevitable. LeBron says, so is three to one. | 1.1 | 250
+curious | Thanos uses the Power Stone. LeBron just posts him up. | 1.1 | 250
+urgent | Time Stone. Back to game five, where LeBron scored forty one. Bad idea. | 1.1 | 250
+tense | Thanos goes for the snap. LeBron sprints the length of the floor... | 1.0 | 300
+urgent | The gauntlet flies into the crowd. Kyrie takes the shot. Three... two... one... | 1.0 | 1100
+curious | The gauntlet lands on a Cleveland kid. He snaps away everyone who said LeBron isn't clutch. | 1.1 | 300
+warm | Thanos just asks for an autograph. Cleveland waited fifty two years. No match... for the Chosen One. | 1.08 | 250

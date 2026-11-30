@@ -120,7 +120,7 @@ const buildShots = () => {
     shotFlash(u - tBl, 0.15, 0.7); if (u < lp) bigNum('THE SNAP', 540, 320, 120, PURP, u - tS, { maxW: 980 }); if (u > tR && u < lp) bigNum('CHASE-DOWN', 540, 460, 120, GOLDL, u - Math.max(tR + 0.4, tOh), { maxW: 980 });
     if (hit) { bigNum('BLOCKED', 540, 1180, 160, GOLDL, u - tBl, { maxW: 980, glow: GOLDL }); bigNum('BY JAMES!', 540, 1330, 120, C.white, u - tBl - 0.25, { maxW: 980 }); } });
   // 8 the gauntlet flies into the crowd; Kyrie: 3-2-1 and the shot drops at the BUZZER
-  S.push((u, d) => { const tK = wt(8, /^kyrie/, 0, 1.4), t3 = wt(8, /^(three|3)/, 0, 2.8), t1 = wt(8, /^(one|1)/, 0, 4.0), tW = wt(8, /^(cleveland|wins)/, 0, 4.8); const tBz = t1 + 0.55, tRel = tBz - 0.8; const HX = 960, rim = [HX - 240 * 0.78, GY - 1300 * 0.78];
+  S.push((u, d) => { const tK = wt(8, /^kyrie/, 0, 1.4), t3 = wt(8, /^(three|3)/, 0, 2.8), t1 = wt(8, /^(one|1)/, 0, 4.0); const tBz = t1 + 0.55, tW = tBz + 0.4, tRel = tBz - 0.8; const HX = 960, rim = [HX - 240 * 0.78, GY - 1300 * 0.78];
     if (u < tK - 0.1) { const k = clamp(u / (tK - 0.1)); g.save(); cam(1.0, 540, 1000); stage(u); thanos(300, P.stand, { shock: true, noGauntlet: true }); gauntletObj(lerp(420, 1050, k), lerp(1000, 900, k) - Math.sin(k * Math.PI) * 380, 3.0, k * 12); g.restore(); bigNum('INTO THE CROWD', 540, 330, 100, C.white, u - 0.1, { maxW: 980 }); return; }
     const bf = clamp((u - tRel) / 0.8), made = u >= tBz, pL = clamp((u - (tRel - 0.45)) / 0.4);
     g.save(); if (made && u < tBz + 0.3) shake(7); cam(0.9, 560, 1000); stage(u); g.save(); g.translate(HX, 0); hoop(0, GY, 0.78, made ? 9 - Math.min(9, (u - tBz) * 30) : 9); g.restore(); gsw(260, POSE.guard, {});
@@ -132,13 +132,21 @@ const buildShots = () => {
     else if (u < t3) bigNum('KYRIE: 3 SECONDS LEFT', 540, 420, 76, C.white, u - tK, { maxW: 980 });
     if (made) { flash(u, tBz, 0.45, 0.16); g.fillStyle = `rgba(255,30,50,${0.28 * clamp(1 - (u - tBz) / 0.6)})`; g.fillRect(0, 0, W, H); bigNum('BUZZER BEATER!', 540, 420, 112, GOLDL, u - tBz, { maxW: 980, glow: GOLDL }); }
     if (u > tW) { confetti(u - tW); bigNum('CLEVELAND WINS', 540, 560, 104, C.white, u - tW, { maxW: 980 }); } });
-  // 9 Thanos on the bench asks for an autograph
-  S.push((u, d) => { const tB = wt(9, /^bench/, 0, 1.2), tA = wt(9, /^autograph/, 0, 2.8); g.save(); cam(1.15, 540, 1080); stage(u);
-    g.fillStyle = '#3b1420'; g.fillRect(80, GY - 330, 560, 40); g.fillStyle = '#25101a'; g.fillRect(110, GY - 290, 24, 290); g.fillRect(590, GY - 290, 24, 290);
-    thanos(300, u > tA - 0.3 ? POSE_GIVE : POSE_SIT, { jump: -265, smile: u > tA, noGauntlet: true, holdBall: u > tA - 0.3 }); lbj(820, u > tA ? POSE_FWD : P.stand, { flip: true, serious: u < tA }); g.restore();
-    bigNum('THE BENCH', 540, 330, 100, C.white, u - tB, { maxW: 980 }); if (u > tA) bubble('CAN I GET AN AUTOGRAPH?', 540, 520, 54, u - tA, PURP); });
-  // 10 the Chosen One: LeBron with the trophy; Thanos with his signed ball
-  S.push((u, d) => { const tF = wt(10, /^(fifty|52)/, 0, 0.5), tM = wt(10, /^match/, 0, 2.6), tC = wt(10, /^chosen/, 0, 3.3); g.save(); cam(lerp(1.0, 1.12, u / d), 560, 1060); stage(u); glow(700, 800, 600, '253,185,39', 0.3); thanos(230, P.stand, { smile: true, noGauntlet: true, holdBall: true }); lbj(760, POSE_TROPHY, { flip: true, smile: true }); trophy(TRX, TRY, 1.1, 1); g.restore(); confetti(u);
+  // 9 the gauntlet lands on a Cleveland kid: SNAP -> everyone who said "not clutch" turns to dust
+  S.push((u, d) => { const tK = wt(9, /^(kid|cleveland)/, 0, 1.4), tS = wt(9, /^snaps/, 0, 2.6); const HT = [['"NOT CLUTCH"', 250, 650, 0.2], ['"OVERRATED"', 810, 570, 0.5], ["\"CAN'T WIN IN THE FINALS\"", 520, 790, 0.8]];
+    const raise = ease(clamp((u - (tS - 0.5)) / 0.4)); g.save(); cam(1.0, 540, 1080); stage(u, { dust: clamp((u - tS) / 1.4) * 0.7 });
+    player(540, GY, 0.42, mixP(P.stand, POSE_RAISE, raise), { look: LOOK.kid }); g.restore();
+    glow(540, 880, 200 + 300 * raise, '170,90,255', 0.35 * raise);
+    for (const [t, x, y, t0] of HT) { if (u < tS + 0.12) bubble(t, x, y, 40, u - t0, '#111111'); else sparks(x, y, (u - tS - 0.1) / 1.0, 34, '190,120,255'); }
+    if (u < tS) { bigNum('THE GAUNTLET LANDS', 540, 280, 92, C.white, u - 0.1, { maxW: 980 }); bigNum('ON A CLEVELAND KID', 540, 390, 92, GOLDL, u - tK, { maxW: 980 }); }
+    shotFlash(u - tS, 0.2, 0.7); if (u > tS) { bigNum('SNAP.', 540, 330, 190, PURP, u - tS, { maxW: 980, glow: PURP }); bigNum('NOT CLUTCH? GONE.', 540, 500, 84, RED, u - tS - 0.7, { maxW: 980 }); } });
+  // 10 Thanos asks for an autograph -> Cleveland waited 52 years -> no match for the Chosen One
+  S.push((u, d) => { const tA = wt(10, /^autograph/, 0, 1.4), tF = wt(10, /^(fifty|52)/, 0, 2.6), tM = wt(10, /^match/, 0, 5.0), tC = wt(10, /^chosen/, 0, 5.9);
+    if (u < tF - 0.15) { g.save(); cam(1.15, 540, 1080); stage(u);
+      g.fillStyle = '#3b1420'; g.fillRect(80, GY - 330, 560, 40); g.fillStyle = '#25101a'; g.fillRect(110, GY - 290, 24, 290); g.fillRect(590, GY - 290, 24, 290);
+      thanos(300, u > tA - 0.5 ? POSE_GIVE : POSE_SIT, { jump: -265, smile: u > tA, noGauntlet: true, holdBall: u > tA - 0.5 }); lbj(820, u > tA ? POSE_FWD : P.stand, { flip: true, smile: u > tA }); g.restore();
+      bigNum('THE BENCH', 540, 330, 100, C.white, u - 0.1, { maxW: 980 }); bubble('CAN I GET AN AUTOGRAPH?', 540, 520, 54, u - tA + 0.6, PURP); return; }
+    g.save(); cam(lerp(1.0, 1.12, u / d), 560, 1060); stage(u); glow(700, 800, 600, '253,185,39', 0.3); thanos(230, P.stand, { smile: true, noGauntlet: true, holdBall: true }); lbj(760, POSE_TROPHY, { flip: true, smile: true }); trophy(TRX, TRY, 1.1, 1); g.restore(); confetti(u);
     if (u < tM - 0.15) { bigNum('52 YEARS', 540, 300, 150, WINE_L, u - tF + 0.2, { maxW: 980 }); bigNum('OF WAITING', 540, 440, 100, C.white, u - tF - 0.2, { maxW: 980 }); } else { bigNum('NO MATCH', 540, 300, 140, C.white, u - tM + 0.1, { maxW: 980 }); bigNum('FOR THE CHOSEN ONE', 540, 440, 90, GOLDL, u - tC, { maxW: 980, glow: GOLDL }); } });
   SH = S.map((fn, i) => [i === 0 ? 0 : LINES[i].s, fn]);
   SH.dur = (i) => (i + 1 < SH.length ? LINES[i + 1].s : window.TOTAL) - SH[i][0];

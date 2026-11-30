@@ -99,7 +99,8 @@ for q in range(3):
     n = int(0.12 * SR); tt = np.arange(n) / SR; put(np.sin(2 * np.pi * 880 * tt) * np.exp(-tt * 14), T3 + q * (BUZ - T3) / 3, 0.3)
 n = int(0.9 * SR); tt = np.arange(n) / SR; horn = (np.sign(np.sin(2 * np.pi * 220 * tt)) * 0.6 + np.sign(np.sin(2 * np.pi * 277 * tt)) * 0.4) * np.minimum(1, tt / 0.02) * np.exp(-np.maximum(0, tt - 0.6) * 9); put(horn, BUZ, 0.32)
 kit.place(L, R, 'impact-heavy-hard', BUZ, 0.55); crowd(BUZ + 0.1, 4.0, 0.6); kit.place(L, R, 'cinematic-drum-big', BUZ + 0.3, 0.5)
-kit.place(L, R, 'impact-light-firm', S0[9] + wt(9, r"^autograph", 0, 2.8), 0.4); kit.place(L, R, 'impact-medium-firm', S0[10] + wt(10, r"^chosen", 0, 2.6), 0.5)
+SN = S0[9] + wt(9, r"^snaps", 0, 2.6); kit.place(L, R, 'riser-1s-soft', SN - 0.9, 0.4); kit.place(L, R, 'impact-heavy-hard', SN, 0.7); kit.place(L, R, 'faller-2s-soft', SN + 0.2, 0.45); hum(SN, 1.5, 60, 0.3)
+kit.place(L, R, 'impact-light-firm', S0[10] + wt(10, r"^autograph", 0, 1.4), 0.4); kit.place(L, R, 'impact-medium-firm', S0[10] + wt(10, r"^(fifty|52)", 0, 2.6), 0.4); kit.place(L, R, 'impact-medium-firm', S0[10] + wt(10, r"^match", 0, 5.0), 0.45); kit.place(L, R, 'cinematic-drum-big', S0[10] + wt(10, r"^chosen", 0, 5.9), 0.5)
 
 VL = np.zeros(N); VR = np.zeros(N); n = min(N, len(V)); VL[:n] = V[:n, 0]; VR[:n] = V[:n, 1]
 env = np.convolve(np.abs(VL), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same'); duck = 1 - 0.45 * np.clip(env / (env.max() * 0.3), 0, 1)
