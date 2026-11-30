@@ -119,19 +119,21 @@ const buildShots = () => {
     g.restore(); if (u > tR && u < lp) speedLines(540, 960, 0.45, 80);
     shotFlash(u - tBl, 0.15, 0.7); if (u < lp) bigNum('THE SNAP', 540, 320, 120, PURP, u - tS, { maxW: 980 }); if (u > tR && u < lp) bigNum('CHASE-DOWN', 540, 460, 120, GOLDL, u - Math.max(tR + 0.4, tOh), { maxW: 980 });
     if (hit) { bigNum('BLOCKED', 540, 1180, 160, GOLDL, u - tBl, { maxW: 980, glow: GOLDL }); bigNum('BY JAMES!', 540, 1330, 120, C.white, u - tBl - 0.25, { maxW: 980 }); } });
-  // 8 the gauntlet flies into the crowd; Kyrie: 3-2-1 and the shot drops at the BUZZER
-  S.push((u, d) => { const tK = wt(8, /^kyrie/, 0, 1.4), t3 = wt(8, /^(three|3)/, 0, 2.8), t1 = wt(8, /^(one|1)/, 0, 4.0); const tBz = t1 + 0.55, tW = tBz + 0.4, tRel = tBz - 0.8; const HX = 960, rim = [HX - 240 * 0.78, GY - 1300 * 0.78];
-    if (u < tK - 0.1) { const k = clamp(u / (tK - 0.1)); g.save(); cam(1.0, 540, 1000); stage(u); thanos(300, P.stand, { shock: true, noGauntlet: true }); gauntletObj(lerp(420, 1050, k), lerp(1000, 900, k) - Math.sin(k * Math.PI) * 380, 3.0, k * 12); g.restore(); bigNum('INTO THE CROWD', 540, 330, 100, C.white, u - 0.1, { maxW: 980 }); return; }
-    const bf = clamp((u - tRel) / 0.8), made = u >= tBz, pL = clamp((u - (tRel - 0.45)) / 0.4);
-    g.save(); if (made && u < tBz + 0.3) shake(7); cam(0.9, 560, 1000); stage(u); g.save(); g.translate(HX, 0); hoop(0, GY, 0.78, made ? 9 - Math.min(9, (u - tBz) * 30) : 9); g.restore(); gsw(260, POSE.guard, {});
-    kyrie(160, u < tRel ? mixP(P.stand, P.load, pL) : mixP(P.shoot, P.follow, clamp((u - tRel) / 0.5)), { jump: u < tRel - 0.1 ? 0 : 90 * Math.sin(clamp((u - tRel + 0.1) / 0.9) * Math.PI), noBall: true, smile: made });
-    if (u < tRel - 0.45) ball(230, GY - 560, 36, 0); else if (u >= tRel && !made) { const bx = lerp(230, rim[0], bf), by = lerp(GY - 900, rim[1] - 20, bf) - Math.sin(bf * Math.PI) * 520; ball(bx, by, 36, T * 8); } else if (made) ball(rim[0], Math.min(GY - 36, rim[1] + (u - tBz) * 900), 36, 0);
-    lbj(560, u > tW ? P.flex : P.stand, { flip: true, smile: u > tW }); g.restore();
-    const rem = u < t3 ? 3.0 : Math.max(0, 3.0 * (tBz - u) / (tBz - t3)); board(made ? 92 : 89, 89, `0:0${rem.toFixed(1)}`, 1, { label: made ? 'FINAL' : 'GAME 7 · 4TH', clockCol: made ? '#ff3b4a' : rem < 1.2 ? '#ff3b4a' : '#ffffff' });
-    if (u >= t3 && !made) { const n = u < t3 + (tBz - t3) / 3 ? '3' : u < t3 + 2 * (tBz - t3) / 3 ? '2' : '1'; bigNum(n, 540, 620, 300, RED, (u - t3) % ((tBz - t3) / 3) + 0.08, { maxW: 400 }); }
-    else if (u < t3) bigNum('KYRIE: 3 SECONDS LEFT', 540, 420, 76, C.white, u - tK, { maxW: 980 });
-    if (made) { flash(u, tBz, 0.45, 0.16); g.fillStyle = `rgba(255,30,50,${0.28 * clamp(1 - (u - tBz) / 0.6)})`; g.fillRect(0, 0, W, H); bigNum('BUZZER BEATER!', 540, 420, 112, GOLDL, u - tBz, { maxW: 980, glow: GOLDL }); }
-    if (u > tW) { confetti(u - tW); bigNum('CLEVELAND WINS', 540, 560, 104, C.white, u - tW, { maxW: 980 }); } });
+  // 8 the gauntlet flies into the crowd; Kyrie vs Curry: THE SHOT (real call: "Irving puts it up ... Kyrie Irving from downtown"). No dribble move.
+  S.push((u, d) => { const tK = wt(8, /^kyrie/, 0, 1.7); const kc = LINES[8].kc - LINES[8].s, tRel = kc + 0.85, tIn = kc + 1.65, tDt = kc + 3.2; const HX = 960, rim = [HX - 240 * 0.78, GY - 1300 * 0.78];
+    if (u < tK) { const k = clamp(u / tK); g.save(); cam(1.0, 540, 1000); stage(u); thanos(300, P.stand, { shock: true, noGauntlet: true }); gauntletObj(lerp(420, 1050, k), lerp(1000, 900, k) - Math.sin(k * Math.PI) * 380, 3.0, k * 12); g.restore(); bigNum('INTO THE CROWD', 540, 330, 100, C.white, u - 0.1, { maxW: 980 }); return; }
+    const made = u >= tIn, bf = clamp((u - tRel) / (tIn - tRel));
+    const kx = 200 - 60 * ease(clamp((u - (tRel - 0.75)) / 0.3)); const dribble = u < tRel - 0.5;
+    const kp = dribble ? mixP(P.dribA, P.dribB, Math.abs(Math.sin(u * 7))) : u < tRel ? mixP(P.dribB, P.load, ease((u - tRel + 0.5) / 0.5)) : mixP(P.shoot, P.follow, clamp((u - tRel) / 0.5));
+    const up = mixP(POSE.guard, { lean: 0.05, sh: [-0.4, 2.95], el: [0, 0.05], hip: [-0.1, 0.1], kn: [-0.1, -0.1], head: 0 }, ease(clamp((u - (tRel - 0.35)) / 0.3)));
+    g.save(); if (made && u < tIn + 0.25) shake(7); cam(0.9, 560, 1000); stage(u); g.save(); g.translate(HX, 0); hoop(0, GY, 0.78, made ? 9 - Math.min(9, (u - tIn) * 30) : 9); g.restore();
+    gsw2(380 + (made ? 50 * ease(clamp((u - tIn) / 0.5)) : 0), made ? mixP(up, POSE.buckle, ease(clamp((u - tIn) / 0.4))) : up, { flip: true, jump: 55 * Math.sin(clamp((u - (tRel - 0.25)) / 0.8) * Math.PI) });
+    kyrie(kx, kp, { holdBall: !dribble && u < tRel, noBall: u >= tRel, bspeed: 8, jump: u < tRel - 0.25 ? 0 : 75 * Math.sin(clamp((u - tRel + 0.25) / 0.8) * Math.PI), smile: made });
+    if (u >= tRel && !made) { const bx = lerp(kx + 70, rim[0], bf), by = lerp(GY - 820, rim[1] - 20, bf) - Math.sin(bf * Math.PI) * 300; ball(bx, by, 36, T * 8); } else if (made) ball(rim[0], Math.min(GY - 36, rim[1] + (u - tIn) * 900), 36, 0);
+    lbj(600, made ? P.flex : P.stand, { flip: true, smile: made }); g.restore();
+    board(made ? 92 : 89, 89, `0:${(53.6 - 0.5 * clamp(u - kc, 0, 2)).toFixed(1)}`, 1, { label: 'GAME 7 · 4TH' });
+    if (!made) bigNum('KYRIE vs CURRY', 540, 1700, 90, C.white, u - tK, { maxW: 980 });
+    if (made) { flash(u, tIn, 0.4, 0.14); bigNum('BANG!', 540, 330, 190, RED, u - tIn, { maxW: 980, glow: RED }); } if (u > tDt) bigNum('FROM DOWNTOWN', 540, 520, 100, GOLDL, u - tDt, { maxW: 980, glow: GOLDL }); });
   // 9 the gauntlet lands on a Cleveland kid: SNAP -> everyone who said "not clutch" turns to dust
   S.push((u, d) => { const tK = wt(9, /^(kid|cleveland)/, 0, 1.4), tS = wt(9, /^snaps/, 0, 2.6); const HT = [['"NOT CLUTCH"', 250, 650, 0.2], ['"OVERRATED"', 810, 570, 0.5], ["\"CAN'T WIN IN THE FINALS\"", 520, 790, 0.8]];
     const raise = ease(clamp((u - (tS - 0.5)) / 0.4)); g.save(); cam(1.45, 540, 1200); stage(u, { dust: clamp((u - tS) / 0.9) });

@@ -45,25 +45,26 @@
   "emotion": "tense",
   "text": "Thanos goes for the snap. LeBron sprints the length of the floor...",
   "s": 31.17,
-  "e": 37.4,
+  "e": 37.2,
   "bk": 36.33
  },
  {
   "emotion": "urgent",
-  "text": "The gauntlet flies into the crowd. Kyrie takes the shot. Three... two... one...",
-  "s": 37.7,
-  "e": 42.62
+  "text": "The gauntlet flies into the crowd. Kyrie takes it.",
+  "s": 37.45,
+  "e": 40.45,
+  "kc": 40.6
  },
  {
   "emotion": "curious",
   "text": "The gauntlet lands on a Cleveland kid. He snaps away everyone who said LeBron isn't clutch.",
-  "s": 43.72,
-  "e": 48.32
+  "s": 44.3,
+  "e": 48.82
  },
  {
   "emotion": "warm",
   "text": "Thanos just asks for an autograph. Cleveland waited fifty two years. No match... for the Chosen One.",
-  "s": 48.62,
-  "e": 54.38
+  "s": 49.07,
+  "e": 54.63
  }
 ]
