@@ -127,7 +127,7 @@ txt = txt.replace(_sk, "g.fillStyle = LK.sock ? LK.sock : (back ? '#cfd3da' : '#
 looks = '''
 const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
-  lebron: { spriteKey: 'LBFACE', skin: '#865535', skinD: '#5b3924', jc: '#6f263d', jc2: '#4e1a2b', trim: '#ffb81c', side: '#ffb81c', sole: '#ffffff', shoeCol: '#f4f4f4', name: 'CLEVELAND', num: '23', numc: '#ffb81c', numo: '#041e42', hair: false, beard: true, band: '#ffffff', tattoo: true },
+  lebron: { spriteKey: 'LBFACE', skin: '#865435', skinD: '#5b3924', jc: '#6f263d', jc2: '#4e1a2b', trim: '#ffb81c', side: '#ffb81c', sole: '#ffffff', shoeCol: '#f4f4f4', name: 'CLEVELAND', num: '23', numc: '#ffb81c', numo: '#041e42', hair: false, beard: true, band: '#ffffff', tattoo: true },
   kyrie: { spriteKey: 'KYRIE', skin: '#845433', skinD: '#593922', jc: '#6f263d', jc2: '#4e1a2b', trim: '#ffb81c', side: '#ffb81c', sole: '#ffffff', name: 'CLEVELAND', num: '2', numc: '#ffb81c', numo: '#041e42', hair: true, beard: true, band: null },
   gsw: { spriteKey: 'IGGY', skin: '#885737', skinD: '#5c3b25', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#1d428a', side: '#fdb927', sole: '#ffffff', name: 'WARRIORS', num: '9', numc: '#1d428a', numo: '#fdb927', hair: false, beard: true, band: null },
   gsw2: { spriteKey: 'CURRY', skin: '#c68258', skinD: '#86583b', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#1d428a', side: '#fdb927', sole: '#ffffff', name: 'WARRIORS', num: '30', numc: '#1d428a', numo: '#fdb927', hair: true, beard: false, band: null },

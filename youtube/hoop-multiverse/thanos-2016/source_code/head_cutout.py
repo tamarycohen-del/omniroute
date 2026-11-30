@@ -15,6 +15,12 @@ cv2.fillPoly(oval, [P[OV].astype(np.int32)], 1); k = int(fw * JG); jawk = cv2.di
 yy = np.mgrid[0:H, 0:W][0]; earZone = yy < P[2][1] + fw * 0.08
 xx = np.mgrid[0:H, 0:W][1]; cxm = P[[234, 454]].mean(0)[0]
 head = ((fgm > 0) & ((earZone) | (jawk > 0)) & (np.abs(xx - cxm) < fw * 0.6)) | (oval > 0)
+BEXT = float(sys.argv[6]) if len(sys.argv) > 6 else 0
+if BEXT:   # hanging beard: dark pixels below the chin that belong to the beard (neck skin stays out)
+    Lg = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY); lo = P[152][1] - fw * 0.15; hi = P[152][1] + fw * BEXT
+    bm = (fgm > 0) & (Lg < float(sys.argv[7]) if len(sys.argv) > 7 else 80) & (yy > lo) & (yy < hi) & (np.abs(xx - cxm) < fw * 0.5) & (src[..., 2].astype(int) >= src[..., 0].astype(int) - 2)
+    bm = cv2.morphologyEx(bm.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); bm = cv2.morphologyEx(bm, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)) > 0
+    head = head | bm
 head = cv2.erode(head.astype(np.uint8), np.ones((3, 3), np.uint8))
 head = cv2.morphologyEx(head.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 a = cv2.GaussianBlur(head.astype(np.float32), (0, 0), 1.0)
