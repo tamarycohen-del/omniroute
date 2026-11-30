@@ -28,6 +28,14 @@ while k < len(res):
             final.append({'w': rep, 's': res[k]['s'], 'e': res[k + len(seq) - 1]['e']}); k += len(seq); break
     else:
         final.append(res[k]); k += 1
+sp = []
+for w in final:
+    m = re.match(r'^(\d)(?:-(\d))+$', w['w'])
+    if m:
+        parts = w['w'].split('-'); d = (w['e'] - w['s']) / len(parts)
+        for i, p in enumerate(parts): sp.append({'w': p, 's': w['s'] + i * d, 'e': w['s'] + (i + 1) * d})
+    else: sp.append(w)
+final = sp
 for q in range(len(final) - 1):
     if norm(final[q]['w']) == 'for' and norm(final[q + 1]['w']) == 'championships': final[q]['w'] = '4'
 res = final

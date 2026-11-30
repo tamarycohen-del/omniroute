@@ -88,7 +88,7 @@ const buildShots = () => {
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(70,0,90,${0.55 * r})`); g.fillStyle = vg; g.fillRect(0, 0, W, H);
     bigNum('HALF THE ARENA', 540, 1250, 104, C.white, u - tH, { maxW: 980 }); bigNum('GONE.', 540, 1400, 140, RED, u - tH - 0.5, { maxW: 980 }); bubble("I DON'T FEEL SO GOOD...", 640, 560, 46, u - tH - 0.7, '#111111'); });
   // 4 LeBron walks up: "You want this court? Go through me."
-  S.push((u, d) => { const tN = wt(4, /^lebron/, 0, 1.6), tY = wt(4, /^inevitable/, 0, 3.4) - 0.4, tG = wt(4, /^was/, 0, 5.2) - 0.3; const wk = clamp(u / Math.max(0.5, tY - 0.2)); const lx = lerp(1100, 700, ease(wk));
+  S.push((u, d) => { const tN = wt(4, /^lebron/, 0, 1.6), tY = wt(4, /^inevitable/, 0, 3.4) - 0.4, tG = wt(4, /^(was|is)/, 0, 5.2) - 0.3; const wk = clamp(u / Math.max(0.5, tY - 0.2)); const lx = lerp(1100, 700, ease(wk));
     g.save(); cam(lerp(1.0, 1.25, ease(clamp((u - tY) / 0.8))), lerp(540, 560, clamp((u - tY) / 0.8)), 1050); stage(u); thanos(360, P.stand, { stones: 1, angry: true }); lbj(lx, wk < 1 ? mixP(P.stand, walk(u, 7), 0.35) : P.stand, { flip: true, serious: true }); g.restore();
     bigNum('LEBRON JAMES', 540, 300, 120, GOLDL, u - tN, { maxW: 980 }); bubble('I AM INEVITABLE.', 420, 470, 62, u - tY, PURP); if (u > tG) bubble('SO WAS 3-1.', 680, 650, 84, u - tG, RED); });
   // 5 Thanos laughs, Power Stone blast, LeBron posts him up

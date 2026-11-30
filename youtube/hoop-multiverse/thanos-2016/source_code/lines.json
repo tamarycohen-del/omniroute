@@ -3,67 +3,67 @@
   "emotion": "curious",
   "text": "What if Thanos invaded Earth in twenty sixteen?",
   "s": 0.0,
-  "e": 2.56
+  "e": 2.52
  },
  {
   "emotion": "tense",
-  "text": "June nineteenth. Game seven of the NBA Finals. Cleveland against the seventy three win Warriors. Tied at eighty nine.",
-  "s": 2.91,
-  "e": 9.71
+  "text": "Game seven. The NBA Finals. Cleveland against the seventy three win Warriors. Tied at eighty nine.",
+  "s": 2.77,
+  "e": 8.25
  },
  {
   "emotion": "dread",
   "text": "Then the roof cracks open. Thanos lands at center court... wearing the Infinity Gauntlet.",
-  "s": 10.06,
-  "e": 16.12
+  "s": 8.5,
+  "e": 14.3
  },
  {
   "emotion": "dread",
-  "text": "He raises his hand. Half the arena is about to disappear.",
-  "s": 16.52,
-  "e": 20.4
+  "text": "He raises his hand. Half the arena disappears.",
+  "s": 14.6,
+  "e": 17.68
  },
  {
   "emotion": "urgent",
-  "text": "But one man walks right up to him. LeBron James. You want this court? Go through me.",
-  "s": 20.8,
-  "e": 25.79
+  "text": "But one man steps up. LeBron James. Thanos says, I am inevitable. LeBron says, so was three to one.",
+  "s": 17.98,
+  "e": 23.7
  },
  {
   "emotion": "curious",
-  "text": "Thanos laughs. He uses the Power Stone. LeBron just... posts him up.",
-  "s": 26.14,
-  "e": 29.7
+  "text": "Thanos laughs. He uses the Power Stone. LeBron just posts him up.",
+  "s": 23.95,
+  "e": 27.27
  },
  {
   "emotion": "urgent",
-  "text": "He tries the Time Stone, to rewind the game. Bad idea. LeBron just came back from three to one down.",
-  "s": 30.05,
-  "e": 35.96
+  "text": "So he tries the Time Stone. Back to game five. Where LeBron scored forty one. Bad idea.",
+  "s": 27.52,
+  "e": 32.58
  },
  {
   "emotion": "tense",
-  "text": "So Thanos goes for the snap. LeBron sprints the length of the floor... [real call: \"Oh, blocked by James!\"]",
-  "s": 36.31,
-  "e": 42.62,
-  "bk": 41.47
+  "text": "So Thanos goes for the snap. LeBron sprints the length of the floor...",
+  "s": 32.83,
+  "e": 39.3,
+  "bk": 38.08
  },
  {
   "emotion": "urgent",
-  "text": "The gauntlet flies into the crowd. Kyrie hits the three. Cleveland wins.",
-  "s": 43.07,
-  "e": 47.49
+  "text": "The gauntlet flies into the crowd. Kyrie takes the shot. Three... two... one... Cleveland wins.",
+  "s": 39.6,
+  "e": 45.35
  },
  {
   "emotion": "warm",
   "text": "And Thanos? He sits on the bench... and asks for an autograph.",
-  "s": 47.84,
-  "e": 51.68
+  "s": 45.6,
+  "e": 49.24
  },
  {
   "emotion": "curious",
-  "text": "Turns out, the Infinity Stones were no match... for the Chosen One.",
-  "s": 52.08,
-  "e": 55.76
+  "text": "Cleveland waited fifty two years. Thanos was no match... for the Chosen One.",
+  "s": 49.54,
+  "e": 53.54
  }
 ]

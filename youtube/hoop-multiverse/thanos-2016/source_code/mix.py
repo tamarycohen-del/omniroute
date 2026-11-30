@@ -86,7 +86,7 @@ crowd(S0[1], 3.0, 0.25); kit.place(L, R, 'impact-light-firm', S0[1] + wt(1, r"^s
 kit.place(L, R, 'impact-deep-soft', S0[2] + wt(2, r"^cracks", 0, 0.6), 0.5); kit.place(L, R, 'riser-1s-soft', S0[2] + wt(2, r"^lands", 0, 2.2) - 1.0, 0.4)
 kit.place(L, R, 'impact-heavy-hard', S0[2] + wt(2, r"^lands", 0, 2.2), 0.7); kit.place(L, R, 'cinematic-drum-big', S0[2] + wt(2, r"^gauntlet", 0, 4.4), 0.45)
 hum(S0[3], S0[4] - S0[3], 49, 0.25); kit.place(L, R, 'impact-deep-soft', S0[3] + wt(3, r"^half", 0, 1.6), 0.45); kit.place(L, R, 'faller-2s-soft', S0[3] + wt(3, r"^half", 0, 1.6) + 0.4, 0.4)
-kit.place(L, R, 'impact-medium-firm', S0[4] + wt(4, r"^lebron", 0, 1.6), 0.45); kit.place(L, R, 'impact-light-firm', S0[4] + wt(4, r"^inevitable", 0, 3.4) - 0.3, 0.4); kit.place(L, R, 'impact-heavy-hard', S0[4] + wt(4, r"^was", 0, 5.2) - 0.2, 0.5)
+kit.place(L, R, 'impact-medium-firm', S0[4] + wt(4, r"^lebron", 0, 1.6), 0.45); kit.place(L, R, 'impact-light-firm', S0[4] + wt(4, r"^inevitable", 0, 3.4) - 0.3, 0.4); kit.place(L, R, 'impact-heavy-hard', S0[4] + wt(4, r"^(was|is)", 0, 5.2) - 0.2, 0.5)
 kit.place(L, R, 'faller-2s-soft', S0[5] + wt(5, r"^power", 0, 1.2), 0.35); hum(S0[5] + wt(5, r"^power", 0, 1.2), 1.2, 82, 0.25)
 for q in range(4): bounce(S0[5] + wt(5, r"^posts", 0, 2.9) + q * 0.28, 0.4)
 kit.place(L, R, 'impact-medium-firm', S0[5] + wt(5, r"^posts", 0, 2.9), 0.45)
