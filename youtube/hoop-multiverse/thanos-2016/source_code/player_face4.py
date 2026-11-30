@@ -119,7 +119,10 @@ if gap > fw * 0.012:
     cv2.polylines(cs, [inn], True, (0x3a, 0x20, 0x20, 255), int(U * 1.0), cv2.LINE_AA)
 else:
     cv2.polylines(cs, [pts([61, 78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308, 291])], False, (0x2a, 0x14, 0x10, 255), int(U * 1.6), cv2.LINE_AA)
-out = cv2.resize(cs, (W, H), interpolation=cv2.INTER_AREA)
+if os.environ.get('PHOTO'):
+    a_ = cv2.resize(cv2.GaussianBlur(head.astype(np.float32), (0, 0), 1.2 * U), (W, H), interpolation=cv2.INTER_AREA)
+    cs = np.dstack([src, (np.clip(a_, 0, 1) * 255).astype(np.uint8)]); U = 1
+out = cs if os.environ.get('PHOTO') else cv2.resize(cs, (W, H), interpolation=cv2.INTER_AREA)
 ys_, xs_ = np.where(out[..., 3] > 10); X0, X1, Y0, Y1 = xs_.min(), xs_.max() + 1, ys_.min(), ys_.max() + 1
 cv2.imwrite(os.path.join(OUT, NAME + '.png'), out[Y0:Y1, X0:X1]); ec = (P[468] + P[473]) / 2
 json.dump({'w': int(X1 - X0), 'h': int(Y1 - Y0), 'cx': float(ec[0] - X0), 'eye': float(ec[1] - Y0), 'faceW': float(fw), 'skin': '#%02x%02x%02x' % SK, 'skinD': '#%02x%02x%02x' % SH2}, open(os.path.join(OUT, NAME + '.json'), 'w'))
