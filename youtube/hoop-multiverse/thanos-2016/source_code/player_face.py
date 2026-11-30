@@ -74,6 +74,8 @@ if gap > fw * 0.012:
     fill(inn, (0x10, 0x14, 0x3a)); im = np.zeros((H * U, W * U), np.uint8); cv2.fillPoly(im, [inn], 1); fm(im > 0, (0xf4, 0xf6, 0xfa)); cv2.polylines(cs, [inn], True, (0x30, 0x20, 0x20, 255), int(U * 1.2), cv2.LINE_AA)
 else:
     cv2.polylines(cs, [pts([61, 78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308, 291])], False, (0x2a, 0x14, 0x10, 255), int(U * 1.6), cv2.LINE_AA)
+if os.environ.get('MASKS'):
+    np.save(os.environ['MASKS'] + '_hair.npy', hair); np.save(os.environ['MASKS'] + '_beard.npy', beard)
 out = cv2.resize(cs, (W, H), interpolation=cv2.INTER_AREA)
 ys, xs = np.where(out[..., 3] > 10); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
 cv2.imwrite(os.path.join(OUT, NAME + '.png'), out[y0:y1, x0:x1]); ec = (P[468] + P[473]) / 2
