@@ -13,7 +13,8 @@ res = []
 for k, w in enumerate(out):
     t = w['w'].strip().rstrip('.,')
     if t in fix and k > 0 and out[k - 1]['w'].lower().startswith('guards'): t = fix[t]
-    t = t.replace('LeBron,', 'LeBron')
+    t = t.replace('LeBron,', 'LeBron'); t = {'Kairi': 'Kyrie', 'Kyri': 'Kyrie'}.get(t, t)
+    if t.lower() == 'and' and k > 0 and out[k - 1]['w'].strip().rstrip('.,?') == '2016': continue
     if t.startswith('"') or t == '': continue
     res.append({'w': t, 's': w['s'], 'e': w['e']})
 # spelled-out numbers -> numerals (Whisper writes either form), so shots can key on e.g. /^30/ or /^6'9/

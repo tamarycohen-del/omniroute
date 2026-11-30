@@ -114,10 +114,10 @@ txt = txt.replace(_rm, _rm + " if (window.__noRim) return;", 1)
 
 _hs = "for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(34, -10 + k * 10); g.lineTo(48, -10 + k * 10); g.stroke(); } g.restore();"
 assert _hs in txt
-txt = txt.replace(_hs, "for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(34, -10 + k * 10); g.lineTo(48, -10 + k * 10); g.stroke(); } if (LK.gauntlet && !back) gauntletStones(o); g.restore();", 1)
+txt = txt.replace(_hs, "for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(34, -10 + k * 10); g.lineTo(48, -10 + k * 10); g.stroke(); } if (LK.gauntlet && !back && !o.noGauntlet) gauntletStones(o); g.restore();", 1)
 _wb = "g.fillStyle = back ? '#c9ccd3' : '#fff'; g.fillRect(-12, -19, 24, 38);"
 assert _wb in txt
-txt = txt.replace(_wb, "if (LK.gauntlet && !back) { g.fillStyle = '#d9a521'; g.fillRect(-70, -26, 84, 52); g.fillStyle = '#9c6f10'; g.fillRect(-70, -26, 84, 6); g.fillRect(-70, 20, 84, 6); } else if (LK.thanos) { g.fillStyle = back ? '#9c6f10' : '#d9a521'; g.fillRect(-22, -22, 34, 44); } else { " + _wb + " }", 1)
+txt = txt.replace(_wb, "if (LK.gauntlet && !back && !o.noGauntlet) { g.fillStyle = '#d9a521'; g.fillRect(-70, -26, 84, 52); g.fillStyle = '#9c6f10'; g.fillRect(-70, -26, 84, 6); g.fillRect(-70, 20, 84, 6); } else if (LK.thanos) { g.fillStyle = back ? '#9c6f10' : '#d9a521'; g.fillRect(-22, -22, 34, 44); } else { " + _wb + " }", 1)
 _nk = "  // neck + head"
 assert _nk in txt
 txt = txt.replace(_nk, "  if (LK.thanos) thanosArmor(LK);\n" + _nk, 1)
@@ -141,13 +141,15 @@ shots = open(os.path.join(HERE, 'shots.js')).read()
 tail_txt = '\n'.join(tail)
 tail_txt = tail_txt.replace('window.TOTAL = 67.6;', '').replace("txt(w, 0, 0, 104, key ? C.gold : C.white, { stroke: 18 })", "txt(w, 0, 0, 104, key ? C.gold : C.white, { stroke: 18, maxW: 860 })")
 tail_txt = re.sub(r"  for \(const it of \[23\.9, 51\.0, 58\.7\]\).*\n", "", tail_txt)
-tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([]);", tail_txt)
+tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([0]);", tail_txt)
 tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
 tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(THANOS|LEBRON|INFINITY|GAUNTLET|SNAP|BLOCKS|BLOCK|POWER|TIME|STONE|STONES|KYRIE|CLEVELAND|WINS|AUTOGRAPH|CHOSEN|HALF|DISAPPEAR|SEVEN|EIGHTY|NINE|THREE)')
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'
 thumb = '''
 window.renderPortrait = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.25, 540, 1000); arena(0.5); crowdBand(); court(540, GY + 60, 1900); glow(300, 900, 500, '170,90,255', 0.25); thanos(330, P.stand, { stones: 1 }); lbj(800, P.stand, { flip: true }); g.restore(); return true; };
-window.renderThumb = () => { T = 2.4; return true; };
+window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.05, 560, 1000); arena(0.5); crowdBand(); court(540, GY + 60, 1900); glow(330, 700, 600, '170,90,255', 0.45); thanos(330, POSE_WIND, { angry: true, stones: 1, stone: 5 }); lbj(800, P.stand, { flip: true, serious: true }); g.restore();
+  const vg = g.createRadialGradient(W / 2, 1000, H * 0.3, W / 2, 1000, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 1350, W, 520); txt('WHAT IF', 540, 1500, 150, C.white); txt('THANOS', 540, 1650, 150, PURP, { maxW: 980 }); txt('INVADED 2016?', 540, 1790, 110, GOLDL, { glow: GOLDL, maxW: 980 }); return true; };
 '''
 html += thumb
 html += "Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), fetch('./lebron_face.json').then((r) => r.json()), new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = './lebron_face.png'; }), new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = './lebron_face_smile.png'; }), fetch('./lebron_face_smile.json').then((r) => r.json())]).then(([w, ln, lfm, lfi, lsm, lsmm]) => { window.LBFACE = lfi; window.LBFACE_M = lfm; window.LBFACE_SM = lsm; window.LBFACE_SM_M = lsmm; WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 1.0; buildShots(); window.ready = true; });\n</script></body></html>\n"
