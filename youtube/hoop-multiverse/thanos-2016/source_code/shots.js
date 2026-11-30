@@ -1,7 +1,7 @@
 // ---------- What if Derrick Rose never got injured? — shots (each voice line = one shot; times come from lines.json / words.json) ----------
 let LINES = [], SH = [], CLIPS = [];
 const GY = 1500;
-const RED = '#ff3b4a', GOLDL = '#fdb927', VIO = '#9b6bff', WINE = '#6f263d', PURP = '#a64dff';
+const RED = '#ff3b4a', GOLDL = '#fdb927', VIO = '#9b6bff', WINE = '#6f263d', WINE_L = '#ff5d7e', PURP = '#a64dff';
 const ss = (i) => (i === 0 ? 0 : LINES[i].s);
 const wt = (i, re, nth = 0, dflt = 0) => { const a = LINES[i].s - 0.05, b = LINES[i + 1] ? LINES[i + 1].s : 1e9; const ri = new RegExp(re.source, 'i'); const m = WORDS.filter((w) => w.s >= a && w.s < b && ri.test(w.w)); const x = m[nth < 0 ? m.length + nth : nth]; return x ? x.s - ss(i) : dflt; };
 const lbj = (x, pose, o = {}) => player(x, GY, 0.8 * 81 / 83 * (o.k || 1), pose, { look: LOOK.lebron, ...o });
@@ -82,13 +82,15 @@ const buildShots = () => {
     g.restore(); shotFlash(u - tL, 0.12, 0.6); if (u > tL) bigNum('THANOS', 540, 300, 150, PURP, u - tL, { maxW: 980 }); if (u > tG) bigNum('INFINITY GAUNTLET', 540, 450, 84, GOLDL, u - tG, { maxW: 980 }); });
   // 3 raises his hand: half the arena is about to disappear
   S.push((u, d) => { const tR = wt(3, /^raises/, 0, 0.2), tH = wt(3, /^half/, 0, 1.6); const r = ease(clamp((u - tR) / 0.5)); g.save(); cam(lerp(0.92, 1.0, u / d), 540, 1080); stage(u, { dust: clamp((u - tH) / 2.0) * 0.6 });
-    thanos(470, mixP(P.stand, POSE_RAISE, r), { angry: true, stones: 1, stone: r > 0.9 ? 1 : undefined }); g.restore(); glow(500, 500, 600, '170,90,255', 0.25 * r);
+    thanos(380, mixP(P.stand, POSE_RAISE, r), { angry: true, stones: 1, stone: r > 0.9 ? 1 : undefined });
+    { const fd = 1 - clamp((u - tH - 0.5) / 1.0); if (fd > 0) { g.save(); g.globalAlpha = fd; gsw2(820, P.stand, { flip: true, k: 1.0 }); g.restore(); } sparks(800, 1050, (u - tH - 0.5) / 1.6, 46, '190,120,255'); }
+    g.restore(); glow(500, 500, 600, '170,90,255', 0.25 * r);
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(70,0,90,${0.55 * r})`); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-    bigNum('HALF THE ARENA', 540, 1140, 104, C.white, u - tH, { maxW: 980 }); bigNum('GONE?', 540, 1290, 140, RED, u - tH - 0.5, { maxW: 980 }); });
+    bigNum('HALF THE ARENA', 540, 1250, 104, C.white, u - tH, { maxW: 980 }); bigNum('GONE.', 540, 1400, 140, RED, u - tH - 0.5, { maxW: 980 }); bubble("I DON'T FEEL SO GOOD...", 640, 560, 46, u - tH - 0.7, '#111111'); });
   // 4 LeBron walks up: "You want this court? Go through me."
-  S.push((u, d) => { const tN = wt(4, /^lebron/, 0, 1.6), tY = wt(4, /^you/, 0, 3.0), tG = wt(4, /^go/, 0, 4.2); const wk = clamp(u / Math.max(0.5, tY - 0.2)); const lx = lerp(1100, 700, ease(wk));
+  S.push((u, d) => { const tN = wt(4, /^lebron/, 0, 1.6), tY = wt(4, /^inevitable/, 0, 3.4) - 0.4, tG = wt(4, /^was/, 0, 5.2) - 0.3; const wk = clamp(u / Math.max(0.5, tY - 0.2)); const lx = lerp(1100, 700, ease(wk));
     g.save(); cam(lerp(1.0, 1.25, ease(clamp((u - tY) / 0.8))), lerp(540, 560, clamp((u - tY) / 0.8)), 1050); stage(u); thanos(360, P.stand, { stones: 1, angry: true }); lbj(lx, wk < 1 ? mixP(P.stand, walk(u, 7), 0.35) : P.stand, { flip: true, serious: true }); g.restore();
-    bigNum('LEBRON JAMES', 540, 300, 120, GOLDL, u - tN, { maxW: 980 }); bubble('YOU WANT THIS COURT?', 600, 470, 58, u - tY); if (u > tG) bubble('GO THROUGH ME.', 640, 640, 70, u - tG, RED); });
+    bigNum('LEBRON JAMES', 540, 300, 120, GOLDL, u - tN, { maxW: 980 }); bubble('I AM INEVITABLE.', 420, 470, 62, u - tY, PURP); if (u > tG) bubble('SO WAS 3-1.', 680, 650, 84, u - tG, RED); });
   // 5 Thanos laughs, Power Stone blast, LeBron posts him up
   S.push((u, d) => { const tP = wt(5, /^power/, 0, 1.2), tPo = wt(5, /^posts/, 0, 2.9); const push = ease(clamp((u - tPo) / 0.9)); const blast = u > tP && u < tPo - 0.1;
     g.save(); if (blast) shake(6); cam(1.12, 540, 1050); stage(u); const tx = 330 - 160 * push;
@@ -96,11 +98,13 @@ const buildShots = () => {
     if (blast) { g.save(); g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 3; k++) { g.strokeStyle = `rgba(180,90,255,${0.5 - k * 0.12})`; g.lineWidth = 60 - k * 18; g.beginPath(); g.moveTo(tx + 230, 820); for (let j = 1; j <= 8; j++) g.lineTo(tx + 230 + j * 55, 820 + Math.sin(T * 40 + j * 2 + k) * 22 + j * 8); g.stroke(); } g.restore(); }
     if (u < tPo) lbj(800, blast ? POSE_CROSS : P.stand, { flip: true, serious: true }); else lbj(lerp(800, 560, push), mixP(P.dribA, P.dribB, Math.abs(Math.sin(u * 6))), { bspeed: 9 });
     g.restore(); if (u < tP) bigNum('HA HA HA', 300, 450, 90, PURP, u - 0.1); bigNum('POWER STONE', 540, 300, 110, PURP, u - tP, { maxW: 980 }); if (u > tPo) { bigNum('POSTED UP.', 540, 460, 130, GOLDL, u - tPo, { maxW: 980 }); } });
-  // 6 Time Stone rewind, "bad idea": LeBron already came back from 3-1
-  S.push((u, d) => { const tB = wt(6, /^bad/, 0, 2.2), t3 = wt(6, /^(three|3)/, 0, 4.2); const rw = u < tB; const ck = rw ? 110 + Math.floor(u * 40) : 110; const cs = `${Math.floor(ck / 60)}:${String(ck % 60).padStart(2, '0')}`;
-    g.save(); cam(1.1, 540, 1060); stage(u); thanos(360, rw ? POSE_RAISE : P.stand, { stones: 1, stone: rw ? 4 : undefined, shock: !rw }); lbj(780, rw ? P.stand : P.flex, { flip: true, smile: !rw && u > t3 }); g.restore();
-    if (rw) { rewindFX(u); txt('◀◀ REWIND', 540, 470, 96, '#3dff9a', { stroke: 14 }); } board(rw ? 89 - Math.floor(u * 6) % 10 : 89, rw ? 89 - Math.floor(u * 7) % 10 : 89, cs, 1, { clockCol: rw ? '#3dff9a' : '#ffffff' });
-    bigNum('TIME STONE', 540, 330, 100, '#3dff9a', u - 0.1, { maxW: 980 }); if (!rw) { bigNum('BAD IDEA.', 540, 470, 130, RED, u - tB, { maxW: 980 }); bigNum('DOWN 3-1?', 540, 620, 100, C.white, u - t3, { maxW: 980 }); bigNum('CAME BACK.', 540, 750, 100, GOLDL, u - t3 - 0.5, { maxW: 980 }); } });
+  // 6 Time Stone: rewind to Game 5 (LeBron scored 41 in games 5 and 6), "bad idea"
+  S.push((u, d) => { const tF = wt(6, /^five/, 0, 2.2), t41 = wt(6, /^forty/, 0, 3.4), tB = wt(6, /^bad/, 0, 5.0); const rw = u < tF + 0.2; const ck = rw ? 110 + Math.floor(u * 40) : 110; const cs = `${Math.floor(ck / 60)}:${String(ck % 60).padStart(2, '0')}`;
+    g.save(); cam(1.1, 540, 1060); stage(u); thanos(360, rw ? POSE_RAISE : P.stand, { stones: 1, stone: rw ? 4 : undefined, shock: !rw }); lbj(780, rw ? P.stand : u > t41 ? P.flex : P.stand, { flip: true, smile: u > t41 }); g.restore();
+    if (rw) { rewindFX(u); txt('◀◀ REWIND', 540, 470, 96, '#3dff9a', { stroke: 14 }); }
+    board(rw ? 89 - Math.floor(u * 6) % 10 : 89, rw ? 89 - Math.floor(u * 7) % 10 : 89, cs, 1, { clockCol: rw ? '#3dff9a' : '#ffffff', label: rw ? 'REWINDING...' : 'GAME 5 · FINALS' });
+    bigNum('TIME STONE', 540, 330, 100, '#3dff9a', u - 0.1, { maxW: 980 }); if (!rw) bigNum('GAME 5', 540, 470, 120, C.white, u - tF - 0.2, { maxW: 980 });
+    bigNum('LEBRON: 41 PTS', 540, 620, 96, GOLDL, u - t41, { maxW: 980 }); bigNum('BAD IDEA.', 540, 770, 130, RED, u - tB, { maxW: 980 }); });
   // 7 THE CHASE-DOWN BLOCK: Thanos winds up the snap facing away; LeBron sprints the length of the floor from behind and pins it (real call: "Oh, blocked by James!")
   S.push((u, d) => { const tS = wt(7, /^snap/, 0, 1.0), tR = wt(7, /^sprints/, 0, 1.8), tBl = LINES[7].bk - LINES[7].s, tOh = tBl - 0.78; const TX = 640;
     const hit = u >= tBl, lp = tBl - 0.45, up = u > lp ? Math.sin(clamp((u - lp) / 0.9) * Math.PI) : 0; const run = clamp((u - tR + 0.1) / (lp - tR + 0.1));
@@ -115,22 +119,27 @@ const buildShots = () => {
     g.restore(); if (u > tR && u < lp) speedLines(540, 960, 0.45, 80);
     shotFlash(u - tBl, 0.15, 0.7); if (u < lp) bigNum('THE SNAP', 540, 320, 120, PURP, u - tS, { maxW: 980 }); if (u > tR && u < lp) bigNum('CHASE-DOWN', 540, 460, 120, GOLDL, u - Math.max(tR + 0.4, tOh), { maxW: 980 });
     if (hit) { bigNum('BLOCKED', 540, 1180, 160, GOLDL, u - tBl, { maxW: 980, glow: GOLDL }); bigNum('BY JAMES!', 540, 1330, 120, C.white, u - tBl - 0.25, { maxW: 980 }); } });
-  // 8 the gauntlet flies into the crowd, Kyrie hits the three, Cleveland wins
-  S.push((u, d) => { const tK = wt(8, /^kyrie/, 0, 1.4), tW = wt(8, /^(cleveland|wins)/, 0, 3.2); const HX = 960, rim = [HX - 240 * 0.78, GY - 1300 * 0.78];
+  // 8 the gauntlet flies into the crowd; Kyrie: 3-2-1 and the shot drops at the BUZZER
+  S.push((u, d) => { const tK = wt(8, /^kyrie/, 0, 1.4), t3 = wt(8, /^(three|3)/, 0, 2.8), t1 = wt(8, /^(one|1)/, 0, 4.0), tW = wt(8, /^(cleveland|wins)/, 0, 4.8); const tBz = t1 + 0.55, tRel = tBz - 0.8; const HX = 960, rim = [HX - 240 * 0.78, GY - 1300 * 0.78];
     if (u < tK - 0.1) { const k = clamp(u / (tK - 0.1)); g.save(); cam(1.0, 540, 1000); stage(u); thanos(300, P.stand, { shock: true, noGauntlet: true }); gauntletObj(lerp(420, 1050, k), lerp(1000, 900, k) - Math.sin(k * Math.PI) * 380, 3.0, k * 12); g.restore(); bigNum('INTO THE CROWD', 540, 330, 100, C.white, u - 0.1, { maxW: 980 }); return; }
-    const k = u - tK; const sh = clamp(k / 0.5); const bf = clamp((k - 0.5) / 1.1);
-    g.save(); cam(0.9, 560, 1000); stage(u); g.save(); g.translate(HX, 0); hoop(0, GY, 0.78, bf >= 1 ? 9 - Math.min(9, (k - 1.6) * 30) : 9); g.restore(); gsw(260, POSE.guard, {}); kyrie(160, sh < 1 ? mixP(P.load, P.shoot, sh) : P.follow, { jump: sh < 1 ? 80 * sh : 80 * clamp(1 - (k - 0.5) / 0.4), noBall: true });
-    if (k > 0.5 && bf < 1) { const bx = lerp(230, rim[0], bf), by = lerp(GY - 900, rim[1] - 20, bf) - Math.sin(bf * Math.PI) * 520; ball(bx, by, 36, T * 8); } if (bf >= 1) ball(rim[0], Math.min(GY - 36, rim[1] + (k - 1.6) * 900), 36, 0);
+    const bf = clamp((u - tRel) / 0.8), made = u >= tBz, pL = clamp((u - (tRel - 0.45)) / 0.4);
+    g.save(); if (made && u < tBz + 0.3) shake(7); cam(0.9, 560, 1000); stage(u); g.save(); g.translate(HX, 0); hoop(0, GY, 0.78, made ? 9 - Math.min(9, (u - tBz) * 30) : 9); g.restore(); gsw(260, POSE.guard, {});
+    kyrie(160, u < tRel ? mixP(P.stand, P.load, pL) : mixP(P.shoot, P.follow, clamp((u - tRel) / 0.5)), { jump: u < tRel - 0.1 ? 0 : 90 * Math.sin(clamp((u - tRel + 0.1) / 0.9) * Math.PI), noBall: true, smile: made });
+    if (u < tRel - 0.45) ball(230, GY - 560, 36, 0); else if (u >= tRel && !made) { const bx = lerp(230, rim[0], bf), by = lerp(GY - 900, rim[1] - 20, bf) - Math.sin(bf * Math.PI) * 520; ball(bx, by, 36, T * 8); } else if (made) ball(rim[0], Math.min(GY - 36, rim[1] + (u - tBz) * 900), 36, 0);
     lbj(560, u > tW ? P.flex : P.stand, { flip: true, smile: u > tW }); g.restore();
-    board(u > tW ? 93 : bf >= 1 ? 92 : 89, 89, u > tW ? 'FINAL' : '0:53', 1, { label: 'NBA FINALS · GAME 7' }); if (u > tW) { confetti(u - tW); bigNum('CLEVELAND WINS', 540, 400, 110, GOLDL, u - tW, { maxW: 980, glow: GOLDL }); } else bigNum('KYRIE FOR THREE', 540, 400, 100, C.white, k, { maxW: 980 }); });
+    const rem = u < t3 ? 3.0 : Math.max(0, 3.0 * (tBz - u) / (tBz - t3)); board(made ? 92 : 89, 89, `0:0${rem.toFixed(1)}`, 1, { label: made ? 'FINAL' : 'GAME 7 · 4TH', clockCol: made ? '#ff3b4a' : rem < 1.2 ? '#ff3b4a' : '#ffffff' });
+    if (u >= t3 && !made) { const n = u < t3 + (tBz - t3) / 3 ? '3' : u < t3 + 2 * (tBz - t3) / 3 ? '2' : '1'; bigNum(n, 540, 620, 300, RED, (u - t3) % ((tBz - t3) / 3) + 0.08, { maxW: 400 }); }
+    else if (u < t3) bigNum('KYRIE: 3 SECONDS LEFT', 540, 420, 76, C.white, u - tK, { maxW: 980 });
+    if (made) { flash(u, tBz, 0.45, 0.16); g.fillStyle = `rgba(255,30,50,${0.28 * clamp(1 - (u - tBz) / 0.6)})`; g.fillRect(0, 0, W, H); bigNum('BUZZER BEATER!', 540, 420, 112, GOLDL, u - tBz, { maxW: 980, glow: GOLDL }); }
+    if (u > tW) { confetti(u - tW); bigNum('CLEVELAND WINS', 540, 560, 104, C.white, u - tW, { maxW: 980 }); } });
   // 9 Thanos on the bench asks for an autograph
   S.push((u, d) => { const tB = wt(9, /^bench/, 0, 1.2), tA = wt(9, /^autograph/, 0, 2.8); g.save(); cam(1.15, 540, 1080); stage(u);
     g.fillStyle = '#3b1420'; g.fillRect(80, GY - 330, 560, 40); g.fillStyle = '#25101a'; g.fillRect(110, GY - 290, 24, 290); g.fillRect(590, GY - 290, 24, 290);
     thanos(300, u > tA - 0.3 ? POSE_GIVE : POSE_SIT, { jump: -265, smile: u > tA, noGauntlet: true, holdBall: u > tA - 0.3 }); lbj(820, u > tA ? POSE_FWD : P.stand, { flip: true, serious: u < tA }); g.restore();
     bigNum('THE BENCH', 540, 330, 100, C.white, u - tB, { maxW: 980 }); if (u > tA) bubble('CAN I GET AN AUTOGRAPH?', 540, 520, 54, u - tA, PURP); });
   // 10 the Chosen One: LeBron with the trophy; Thanos with his signed ball
-  S.push((u, d) => { const tC = wt(10, /^chosen/, 0, 2.6); g.save(); cam(lerp(1.0, 1.12, u / d), 560, 1060); stage(u); glow(700, 800, 600, '253,185,39', 0.3); thanos(230, P.stand, { smile: true, noGauntlet: true, holdBall: true }); lbj(760, POSE_TROPHY, { flip: true, smile: true }); trophy(TRX, TRY, 1.1, 1); g.restore(); confetti(u);
-    bigNum('NO MATCH', 540, 300, 140, C.white, u - 0.2, { maxW: 980 }); bigNum('FOR THE CHOSEN ONE', 540, 440, 90, GOLDL, u - tC, { maxW: 980, glow: GOLDL }); });
+  S.push((u, d) => { const tF = wt(10, /^(fifty|52)/, 0, 0.5), tM = wt(10, /^match/, 0, 2.6), tC = wt(10, /^chosen/, 0, 3.3); g.save(); cam(lerp(1.0, 1.12, u / d), 560, 1060); stage(u); glow(700, 800, 600, '253,185,39', 0.3); thanos(230, P.stand, { smile: true, noGauntlet: true, holdBall: true }); lbj(760, POSE_TROPHY, { flip: true, smile: true }); trophy(TRX, TRY, 1.1, 1); g.restore(); confetti(u);
+    if (u < tM - 0.15) { bigNum('52 YEARS', 540, 300, 150, WINE_L, u - tF + 0.2, { maxW: 980 }); bigNum('OF WAITING', 540, 440, 100, C.white, u - tF - 0.2, { maxW: 980 }); } else { bigNum('NO MATCH', 540, 300, 140, C.white, u - tM + 0.1, { maxW: 980 }); bigNum('FOR THE CHOSEN ONE', 540, 440, 90, GOLDL, u - tC, { maxW: 980, glow: GOLDL }); } });
   SH = S.map((fn, i) => [i === 0 ? 0 : LINES[i].s, fn]);
   SH.dur = (i) => (i + 1 < SH.length ? LINES[i + 1].s : window.TOTAL) - SH[i][0];
 };
