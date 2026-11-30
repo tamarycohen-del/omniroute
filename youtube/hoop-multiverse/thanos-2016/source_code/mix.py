@@ -13,7 +13,7 @@ voice_p, lines_p, words_p, out_p = sys.argv[1:5]
 LINES = json.load(open(lines_p)); WORDS = json.load(open(words_p))
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', voice_p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
 V = np.frombuffer(raw, np.float32).reshape(-1, 2)
-TOTAL = LINES[-1]['e'] + 1.0
+TOTAL = LINES[-1]['e'] + 0.35
 N = int(TOTAL * SR); t = np.arange(N) / SR
 rng = np.random.default_rng(11)
 S0 = [0.0] + [l['s'] for l in LINES[1:]]           # shot starts

@@ -1,0 +1,69 @@
+[
+ {
+  "emotion": "curious",
+  "text": "What if Thanos invaded Earth in twenty sixteen?",
+  "s": 0.0,
+  "e": 2.52
+ },
+ {
+  "emotion": "tense",
+  "text": "Game seven. The Finals. Cleveland against the seventy three win Warriors. Tied at eighty nine.",
+  "s": 2.77,
+  "e": 8.05
+ },
+ {
+  "emotion": "dread",
+  "text": "Then the roof cracks open. Thanos lands at center court... wearing the Infinity Gauntlet.",
+  "s": 8.3,
+  "e": 14.1
+ },
+ {
+  "emotion": "dread",
+  "text": "He raises his hand. Half the arena disappears.",
+  "s": 14.4,
+  "e": 17.48
+ },
+ {
+  "emotion": "urgent",
+  "text": "But one man steps up. LeBron James. Thanos says, I am inevitable. LeBron says, so is three to one.",
+  "s": 17.78,
+  "e": 23.42
+ },
+ {
+  "emotion": "curious",
+  "text": "Thanos uses the Power Stone. LeBron just posts him up.",
+  "s": 23.67,
+  "e": 26.47
+ },
+ {
+  "emotion": "urgent",
+  "text": "Time Stone. Back to game five, where LeBron scored forty one. Bad idea.",
+  "s": 26.72,
+  "e": 30.92
+ },
+ {
+  "emotion": "tense",
+  "text": "Thanos goes for the snap. LeBron sprints the length of the floor...",
+  "s": 31.17,
+  "e": 37.4,
+  "bk": 36.33
+ },
+ {
+  "emotion": "urgent",
+  "text": "The gauntlet flies into the crowd. Kyrie takes the shot. Three... two... one...",
+  "s": 37.7,
+  "e": 42.62
+ },
+ {
+  "emotion": "curious",
+  "text": "The gauntlet lands on a Cleveland kid. He snaps away everyone who said LeBron isn't clutch.",
+  "s": 43.72,
+  "e": 48.32
+ },
+ {
+  "emotion": "warm",
+  "text": "Thanos just asks for an autograph. Cleveland waited fifty two years. No match... for the Chosen One.",
+  "s": 48.62,
+  "e": 54.38
+ }
+]

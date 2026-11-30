@@ -134,9 +134,9 @@ const buildShots = () => {
     if (u > tW) { confetti(u - tW); bigNum('CLEVELAND WINS', 540, 560, 104, C.white, u - tW, { maxW: 980 }); } });
   // 9 the gauntlet lands on a Cleveland kid: SNAP -> everyone who said "not clutch" turns to dust
   S.push((u, d) => { const tK = wt(9, /^(kid|cleveland)/, 0, 1.4), tS = wt(9, /^snaps/, 0, 2.6); const HT = [['"NOT CLUTCH"', 250, 650, 0.2], ['"OVERRATED"', 810, 570, 0.5], ["\"CAN'T WIN IN THE FINALS\"", 520, 790, 0.8]];
-    const raise = ease(clamp((u - (tS - 0.5)) / 0.4)); g.save(); cam(1.0, 540, 1080); stage(u, { dust: clamp((u - tS) / 1.4) * 0.7 });
-    player(540, GY, 0.42, mixP(P.stand, POSE_RAISE, raise), { look: LOOK.kid }); g.restore();
-    glow(540, 880, 200 + 300 * raise, '170,90,255', 0.35 * raise);
+    const raise = ease(clamp((u - (tS - 0.5)) / 0.4)); g.save(); cam(1.45, 540, 1200); stage(u, { dust: clamp((u - tS) / 0.9) });
+    player(540, GY, 0.6, mixP(P.stand, POSE_RAISE, raise), { look: LOOK.kid, smile: true }); g.restore();
+    glow(560, 880, 200 + 400 * raise, '170,90,255', 0.4 * raise); if (u > tS) { sparks(300, 900, (u - tS) / 1.4, 60, '190,120,255'); sparks(780, 860, (u - tS - 0.1) / 1.4, 60, '190,120,255'); }
     for (const [t, x, y, t0] of HT) { if (u < tS + 0.12) bubble(t, x, y, 40, u - t0, '#111111'); else sparks(x, y, (u - tS - 0.1) / 1.0, 34, '190,120,255'); }
     if (u < tS) { bigNum('THE GAUNTLET LANDS', 540, 280, 92, C.white, u - 0.1, { maxW: 980 }); bigNum('ON A CLEVELAND KID', 540, 390, 92, GOLDL, u - tK, { maxW: 980 }); }
     shotFlash(u - tS, 0.2, 0.7); if (u > tS) { bigNum('SNAP.', 540, 330, 190, PURP, u - tS, { maxW: 980, glow: PURP }); bigNum('NOT CLUTCH? GONE.', 540, 500, 84, RED, u - tS - 0.7, { maxW: 980 }); } });
