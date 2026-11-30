@@ -94,7 +94,7 @@ kit.place(L, R, 'faller-2s-soft', S0[6] + 0.1, 0.35); kit.place(L, R, 'impact-me
 kit.place(L, R, 'riser-1s-soft', S0[7] + wt(7, r"^snap", 0, 1.0) - 0.6, 0.35); kit.place(L, R, 'whoosh-fast-soft', S0[7] + wt(7, r"^sprints", 0, 1.8), 0.45)
 kit.place(L, R, 'impact-heavy-hard', BK, 0.55); crowd(BK + 0.6, 2.5, 0.45)
 kit.place(L, R, 'whoosh-fast-soft', S0[8] + 0.05, 0.45); kit.place(L, R, 'impact-medium-firm', S0[8] + wt(8, r"^kyrie", 0, 1.4) + 1.6, 0.45)
-KC = LINES[8]['kc']; kit.place(L, R, 'impact-medium-soft', KC + 1.65, 0.35); crowd(KC + 1.7, 3.0, 0.4)
+KC = LINES[8]['kc']; kit.place(L, R, 'impact-medium-soft', KC + 3.2, 0.35); crowd(KC + 3.25, 3.0, 0.4)
 SN = S0[9] + wt(9, r"^snaps", 0, 2.6); kit.place(L, R, 'riser-1s-soft', SN - 0.9, 0.4); kit.place(L, R, 'impact-heavy-hard', SN, 0.7); kit.place(L, R, 'faller-2s-soft', SN + 0.2, 0.45); hum(SN, 1.5, 60, 0.3)
 kit.place(L, R, 'impact-light-firm', S0[10] + wt(10, r"^autograph", 0, 1.4), 0.4); kit.place(L, R, 'impact-medium-firm', S0[10] + wt(10, r"^(fifty|52)", 0, 2.6), 0.4); kit.place(L, R, 'impact-medium-firm', S0[10] + wt(10, r"^match", 0, 5.0), 0.45); kit.place(L, R, 'cinematic-drum-big', S0[10] + wt(10, r"^chosen", 0, 5.9), 0.5)
 
@@ -104,7 +104,7 @@ A = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(os
 act = lambda x: np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))
 A *= 1.05 * act(V[:int(10 * SR)]) / (act(A) + 1e-9); fi = int(0.02 * SR); A[:fi] *= np.linspace(0, 1, fi)[:, None]; A[-fi:] *= np.linspace(1, 0, fi)[:, None]
 i0 = int((BK - 0.78) * SR); VL[i0:i0 + len(A)] += A[:, 0]; VR[i0:i0 + len(A)] += A[:, 1]
-A2 = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(os.path.dirname(__file__), '..', 'assets', 'kyrie_shot_sound.mp3'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+A2 = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(os.path.dirname(__file__), '..', 'assets', 'kyrie_shot_full.mp3'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 A2 *= 1.05 * act(V[:int(10 * SR)]) / (act(A2) + 1e-9); A2[:fi] *= np.linspace(0, 1, fi)[:, None]; A2[-fi:] *= np.linspace(1, 0, fi)[:, None]
 i2 = int(KC * SR); VL[i2:i2 + len(A2)] += A2[:, 0]; VR[i2:i2 + len(A2)] += A2[:, 1]
 env = np.convolve(np.abs(VL), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same'); duck = 1 - 0.45 * np.clip(env / (env.max() * 0.3), 0, 1)

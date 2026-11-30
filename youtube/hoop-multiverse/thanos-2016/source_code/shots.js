@@ -83,7 +83,7 @@ const buildShots = () => {
   // 3 raises his hand: half the arena is about to disappear
   S.push((u, d) => { const tR = wt(3, /^raises/, 0, 0.2), tH = wt(3, /^half/, 0, 1.6); const r = ease(clamp((u - tR) / 0.5)); g.save(); cam(lerp(0.92, 1.0, u / d), 540, 1080); stage(u, { dust: clamp((u - tH) / 2.0) * 0.6 });
     thanos(380, mixP(P.stand, POSE_RAISE, r), { angry: true, stones: 1, stone: r > 0.9 ? 1 : undefined });
-    { const fd = 1 - clamp((u - tH - 0.5) / 1.0); if (fd > 0) { g.save(); g.globalAlpha = fd; gsw2(820, P.stand, { flip: true, k: 1.0 }); g.restore(); } sparks(800, 1050, (u - tH - 0.5) / 1.6, 46, '190,120,255'); }
+    { const fd = 1 - clamp((u - tH - 0.5) / 1.0); if (fd > 0) { g.save(); g.globalAlpha = fd; gsw(820, P.stand, { flip: true, k: 1.0 }); g.restore(); } sparks(800, 1050, (u - tH - 0.5) / 1.6, 46, '190,120,255'); }
     g.restore(); glow(500, 500, 600, '170,90,255', 0.25 * r);
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(70,0,90,${0.55 * r})`); g.fillStyle = vg; g.fillRect(0, 0, W, H);
     bigNum('HALF THE ARENA', 540, 1250, 104, C.white, u - tH, { maxW: 980 }); bigNum('GONE.', 540, 1400, 140, RED, u - tH - 0.5, { maxW: 980 }); bubble("I DON'T FEEL SO GOOD...", 640, 560, 46, u - tH - 0.7, '#111111'); });
@@ -120,7 +120,7 @@ const buildShots = () => {
     shotFlash(u - tBl, 0.15, 0.7); if (u < lp) bigNum('THE SNAP', 540, 320, 120, PURP, u - tS, { maxW: 980 }); if (u > tR && u < lp) bigNum('CHASE-DOWN', 540, 460, 120, GOLDL, u - Math.max(tR + 0.4, tOh), { maxW: 980 });
     if (hit) { bigNum('BLOCKED', 540, 1180, 160, GOLDL, u - tBl, { maxW: 980, glow: GOLDL }); bigNum('BY JAMES!', 540, 1330, 120, C.white, u - tBl - 0.25, { maxW: 980 }); } });
   // 8 the gauntlet flies into the crowd; Kyrie vs Curry: THE SHOT (real call: "Irving puts it up ... Kyrie Irving from downtown"). No dribble move.
-  S.push((u, d) => { const tK = wt(8, /^kyrie/, 0, 1.7); const kc = LINES[8].kc - LINES[8].s, tRel = kc + 0.85, tIn = kc + 1.65, tDt = kc + 3.2; const HX = 960, rim = [HX - 240 * 0.78, GY - 1300 * 0.78];
+  S.push((u, d) => { const tK = 1.7; const kc = LINES[8].kc - LINES[8].s, tRel = kc + 2.35, tIn = kc + 3.2, tDt = kc + 4.8; const HX = 960, rim = [HX - 240 * 0.78, GY - 1300 * 0.78];
     if (u < tK) { const k = clamp(u / tK); g.save(); cam(1.0, 540, 1000); stage(u); thanos(300, P.stand, { shock: true, noGauntlet: true }); gauntletObj(lerp(420, 1050, k), lerp(1000, 900, k) - Math.sin(k * Math.PI) * 380, 3.0, k * 12); g.restore(); bigNum('INTO THE CROWD', 540, 330, 100, C.white, u - 0.1, { maxW: 980 }); return; }
     const made = u >= tIn, bf = clamp((u - tRel) / (tIn - tRel));
     const kx = 200 - 60 * ease(clamp((u - (tRel - 0.75)) / 0.3)); const dribble = u < tRel - 0.5;

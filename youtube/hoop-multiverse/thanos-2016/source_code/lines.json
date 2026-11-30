@@ -3,68 +3,68 @@
   "emotion": "curious",
   "text": "What if Thanos invaded Earth in twenty sixteen?",
   "s": 0.0,
-  "e": 2.52
+  "e": 2.42
  },
  {
   "emotion": "tense",
   "text": "Game seven. The Finals. Cleveland against the seventy three win Warriors. Tied at eighty nine.",
-  "s": 2.77,
-  "e": 8.05
+  "s": 2.66,
+  "e": 7.74
  },
  {
   "emotion": "dread",
   "text": "Then the roof cracks open. Thanos lands at center court... wearing the Infinity Gauntlet.",
-  "s": 8.3,
-  "e": 14.1
+  "s": 7.98,
+  "e": 13.56
  },
  {
   "emotion": "dread",
   "text": "He raises his hand. Half the arena disappears.",
-  "s": 14.4,
-  "e": 17.48
+  "s": 13.85,
+  "e": 16.81
  },
  {
   "emotion": "urgent",
   "text": "But one man steps up. LeBron James. Thanos says, I am inevitable. LeBron says, so is three to one.",
-  "s": 17.78,
-  "e": 23.42
+  "s": 17.1,
+  "e": 22.52
  },
  {
   "emotion": "curious",
   "text": "Thanos uses the Power Stone. LeBron just posts him up.",
-  "s": 23.67,
-  "e": 26.47
+  "s": 22.76,
+  "e": 25.45
  },
  {
   "emotion": "urgent",
   "text": "Time Stone. Back to game five, where LeBron scored forty one. Bad idea.",
-  "s": 26.72,
-  "e": 30.92
+  "s": 25.69,
+  "e": 29.73
  },
  {
   "emotion": "tense",
   "text": "Thanos goes for the snap. LeBron sprints the length of the floor...",
-  "s": 31.17,
-  "e": 37.2,
-  "bk": 36.33
+  "s": 29.97,
+  "e": 35.84,
+  "bk": 34.97
  },
  {
   "emotion": "urgent",
-  "text": "The gauntlet flies into the crowd. Kyrie takes it.",
-  "s": 37.45,
-  "e": 40.45,
-  "kc": 40.6
+  "text": "The gauntlet flies into the crowd.",
+  "s": 36.09,
+  "e": 37.7,
+  "kc": 37.8
  },
  {
   "emotion": "curious",
   "text": "The gauntlet lands on a Cleveland kid. He snaps away everyone who said LeBron isn't clutch.",
-  "s": 44.3,
-  "e": 48.82
+  "s": 43.05,
+  "e": 47.4
  },
  {
   "emotion": "warm",
   "text": "Thanos just asks for an autograph. Cleveland waited fifty two years. No match... for the Chosen One.",
-  "s": 49.07,
-  "e": 54.63
+  "s": 47.64,
+  "e": 52.98
  }
 ]
