@@ -59,10 +59,10 @@ assert sh_old in txt, 'shadow'
 txt = txt.replace(sh_old, 'if (!o.noShadow) { ' + sh_old + ' }')
 assert 'if (LK.hair)' in txt and 'if (LK.beard)' in txt and 'LK.band' in txt, 'gating failed'
 
-txt = txt.replace("g.translate(0, -395); g.rotate(p.head);\n", "g.translate(0, -395); g.rotate(p.head);\n  if (LK.thanos) { thanosHead(LK, o); } else if (LK.spriteKey && window[LK.spriteKey]) { const F = (o.smile && window[LK.spriteKey + '_SM']) ? window[LK.spriteKey + '_SM'] : window[LK.spriteKey], M = (o.smile && window[LK.spriteKey + '_SM']) ? window[LK.spriteKey + '_SM_M'] : window[LK.spriteKey + '_M'], k = 100 / M.faceW; g.drawImage(F, 4 - M.cx * k, -8 - M.eye * k - 6, M.w * k, M.h * k); } else {\n", 1)
+txt = txt.replace("g.translate(0, -395); g.rotate(p.head);\n", "g.translate(0, -395); g.rotate(p.head);\n  if (LK.thanos) { thanosHead(LK, o); } else if (LK.fun) { funHead(LK, o); } else if (LK.spriteKey && window[LK.spriteKey]) { const F = (o.smile && window[LK.spriteKey + '_SM']) ? window[LK.spriteKey + '_SM'] : window[LK.spriteKey], M = (o.smile && window[LK.spriteKey + '_SM']) ? window[LK.spriteKey + '_SM_M'] : window[LK.spriteKey + '_M'], k = 100 / M.faceW; g.drawImage(F, 4 - M.cx * k, -8 - M.eye * k - 6, M.w * k, M.h * k); } else {\n", 1)
 txt = txt.replace("\n  g.restore();\n  const hand = arm(1, false);", "\n  }\n  g.restore();\n  const hand = arm(1, false);", 1)
 assert 'thanosHead(LK, o)' in txt and '  }\n  g.restore();\n  const hand' in txt
-txt = txt.replace('// ---------- KD rig ----------', open(os.path.join(HERE, 'thanoshead.js')).read() + '\n// ---------- KD rig ----------')
+txt = txt.replace('// ---------- KD rig ----------', open(os.path.join(HERE, 'thanoshead.js')).read() + '\n' + open(os.path.join(HERE, 'funhead.js')).read() + '\n// ---------- KD rig ----------')
 _hand = "g.save(); g.translate(hx, hy); g.rotate(a); g.fillStyle = sk;"
 assert _hand in txt
 txt = txt.replace(_hand, "g.save(); g.translate(hx, hy); g.rotate(a); g.fillStyle = LK.glove || sk;")
@@ -127,10 +127,10 @@ txt = txt.replace(_sk, "g.fillStyle = LK.sock ? LK.sock : (back ? '#cfd3da' : '#
 looks = '''
 const LOOK = {
   jordan: { skin: '#6a3d24', skinD: '#44261a', jc: '#c8102e', jc2: '#8d0b20', trim: '#ffffff', sole: '#111111', name: 'BULLS', num: '23', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
-  lebron: { spriteKey: 'LBFACE', skin: '#8e5e3c', skinD: '#5f3d26', jc: '#6f263d', jc2: '#4e1a2b', trim: '#ffb81c', side: '#ffb81c', sole: '#ffffff', shoeCol: '#f4f4f4', name: 'CLEVELAND', num: '23', numc: '#ffb81c', numo: '#041e42', hair: false, beard: true, band: '#ffffff', tattoo: true },
-  kyrie: { spriteKey: 'KYRIE', skin: '#ab6e54', skinD: '#6d4635', jc: '#6f263d', jc2: '#4e1a2b', trim: '#ffb81c', side: '#ffb81c', sole: '#ffffff', name: 'CLEVELAND', num: '2', numc: '#ffb81c', numo: '#041e42', hair: true, beard: true, band: null },
-  gsw: { spriteKey: 'IGGY', skin: '#88563f', skinD: '#573728', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#1d428a', side: '#fdb927', sole: '#ffffff', name: 'WARRIORS', num: '9', numc: '#1d428a', numo: '#fdb927', hair: false, beard: true, band: null },
-  gsw2: { spriteKey: 'CURRY', skin: '#c99382', skinD: '#805e53', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#1d428a', side: '#fdb927', sole: '#ffffff', name: 'WARRIORS', num: '30', numc: '#1d428a', numo: '#fdb927', hair: true, beard: false, band: null },
+  lebron: { fun: { hair: 'band', beard: 'full', stache: 5 }, skin: '#8e5e3c', skinD: '#5f3d26', jc: '#6f263d', jc2: '#4e1a2b', trim: '#ffb81c', side: '#ffb81c', sole: '#ffffff', shoeCol: '#f4f4f4', name: 'CLEVELAND', num: '23', numc: '#ffb81c', numo: '#041e42', hair: false, beard: true, band: '#ffffff', tattoo: true },
+  kyrie: { fun: { hair: 'short', beard: 'full' }, skin: '#8a5a3e', skinD: '#5e3b27', jc: '#6f263d', jc2: '#4e1a2b', trim: '#ffb81c', side: '#ffb81c', sole: '#ffffff', name: 'CLEVELAND', num: '2', numc: '#ffb81c', numo: '#041e42', hair: true, beard: true, band: null },
+  gsw: { fun: { hair: 'none', beard: 'goatee', stache: 3.4 }, skin: '#7a4c34', skinD: '#523222', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#1d428a', side: '#fdb927', sole: '#ffffff', name: 'WARRIORS', num: '9', numc: '#1d428a', numo: '#fdb927', hair: false, beard: true, band: null },
+  gsw2: { fun: { hair: 'short', beard: 'goatee', stache: 2.2 }, skin: '#d9a07e', skinD: '#a8765a', jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#1d428a', side: '#fdb927', sole: '#ffffff', name: 'WARRIORS', num: '30', numc: '#1d428a', numo: '#fdb927', hair: true, beard: false, band: null },
   thanos: { thanos: true, gauntlet: true, skin: '#8a6aa8', skinD: '#5a3f78', jc: '#2c3563', jc2: '#1d2346', trim: '#d9a521', side: '#d9a521', sole: '#9c6f10', shoeCol: '#d9a521', sock: '#d9a521', name: '', num: '', numc: '#d9a521', numo: '#111111', hair: false, beard: false, band: null, pants: true, pantsCol: '#2c3563', noV: true, limbK: 1.25, wide: 1.18, noRim: true, shoeBack: '#b8891a' },
   def: { skin: '#8a5a3c', skinD: '#5e3b26', jc: '#1d428a', jc2: '#132d60', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
 };
