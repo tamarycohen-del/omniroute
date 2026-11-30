@@ -102,7 +102,7 @@ const buildShots = () => {
   S.push((u, d) => { const tF = wt(6, /^five/, 0, 2.2), t41 = wt(6, /^forty/, 0, 3.4), tB = wt(6, /^bad/, 0, 5.0); const rw = u < tF + 0.2; const ck = rw ? 110 + Math.floor(u * 40) : 110; const cs = `${Math.floor(ck / 60)}:${String(ck % 60).padStart(2, '0')}`;
     g.save(); cam(1.1, 540, 1060); stage(u); thanos(360, rw ? POSE_RAISE : P.stand, { stones: 1, stone: rw ? 4 : undefined, shock: !rw }); lbj(780, rw ? P.stand : u > t41 ? P.flex : P.stand, { flip: true, smile: u > t41 }); g.restore();
     if (rw) { rewindFX(u); txt('◀◀ REWIND', 540, 470, 96, '#3dff9a', { stroke: 14 }); }
-    board(rw ? 89 - Math.floor(u * 6) % 10 : 89, rw ? 89 - Math.floor(u * 7) % 10 : 89, cs, 1, { clockCol: rw ? '#3dff9a' : '#ffffff', label: rw ? 'REWINDING...' : 'GAME 5 · FINALS' });
+    board(rw ? 89 - Math.floor(u * 6) % 10 : 112, rw ? 89 - Math.floor(u * 7) % 10 : 97, rw ? cs : '0:00', 1, { clockCol: rw ? '#3dff9a' : '#ffffff', label: rw ? 'REWINDING...' : 'GAME 5 · FINAL' });
     bigNum('TIME STONE', 540, 330, 100, '#3dff9a', u - 0.1, { maxW: 980 }); if (!rw) bigNum('GAME 5', 540, 470, 120, C.white, u - tF - 0.2, { maxW: 980 });
     bigNum('LEBRON: 41 PTS', 540, 620, 96, GOLDL, u - t41, { maxW: 980 }); bigNum('BAD IDEA.', 540, 770, 130, RED, u - tB, { maxW: 980 }); });
   // 7 THE CHASE-DOWN BLOCK: Thanos winds up the snap facing away; LeBron sprints the length of the floor from behind and pins it (real call: "Oh, blocked by James!")
