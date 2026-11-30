@@ -1,0 +1,11 @@
+curious | What if Thanos invaded Earth in twenty sixteen? | 1.08 | 350
+tense | June nineteenth. Game seven of the NBA Finals. Cleveland against the seventy three win Warriors. Tied at eighty nine. | 1.05 | 350
+dread | Then the roof cracks open. Thanos lands at center court... wearing the Infinity Gauntlet. | 1.0 | 400
+dread | He raises his hand. Half the arena is about to disappear. | 1.0 | 400
+urgent | But one man walks right up to him. LeBron James. You want this court? Go through me. | 1.05 | 350
+curious | Thanos laughs. He uses the Power Stone. LeBron just... posts him up. | 1.05 | 350
+urgent | He tries the Time Stone, to rewind the game. Bad idea. LeBron just came back from three to one down. | 1.05 | 350
+tense | So Thanos goes for the snap. LeBron sprints the length of the floor... and blocks it. | 1.0 | 400
+urgent | The gauntlet flies into the crowd. Kyrie hits the three. Cleveland wins. | 1.08 | 350
+warm | And Thanos? He sits on the bench... and asks for an autograph. | 1.0 | 400
+curious | Turns out, the Infinity Stones were no match... for the Chosen One. | 1.0 | 300
