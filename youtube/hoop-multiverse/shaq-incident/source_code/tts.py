@@ -10,12 +10,22 @@ SEG = [
  (0, NAR, "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.", 0.12, 5.95, {}),
  (1, NAR, "Speed is loud. Case Oh is nervous. Joe is confused. Kreek is lost. Shaq is confident.", 6.1, 12.95, {}),
  (2, NAR, "A strange signal appears. The keys are approaching the ship.", 13.1, 20.9, {}),
- (3, SCR, "HELP! THE KEYS ARE CHASING ME!", 21.15, 24.6, {'pitch': '+25Hz', 'minrate': 15}),
- (3, NAR, "Everyone panics. Shaq tries to protect the crew.", 25.0, 29.9, {}),
  (4, NAR, "Recovered photographs. Classified crew casualty report. One by one, the crew disappears.", 30.1, 38.9, {}),
  (5, NAR, "Case Oh is the only confirmed survivor.", 39.15, 43.3, {}),
  (5, DEEP, "Wait... where's Shaq?", 43.6, 45.95, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
  (6, NAR, "Shaq was never supposed to be there.", 47.6, 49.9, {}),
+]
+
+import wave as _w
+SND = os.path.join(D, 'sounds')
+# (file, src_start, src_end, place_at, gain, words-file, keep words)  — original recovered-audio clips (no profanity)
+CLIPS = [
+ ('keys_voice.mp3', 0.0, 3.40, 17.30, 1.0, 'keys_voice_words.json'),
+ ('long.mp3', 0.0, 2.30, 21.15, 1.0, 'long_words.json'),
+ ('long.mp3', 5.00, 7.30, 25.30, 1.0, 'long_words.json'),
+ ('long.mp3', 11.40, 13.60, 27.70, 1.0, 'long_words.json'),
+ ('long.mp3', 19.60, 21.70, 41.35, 1.0, 'long_words.json'),
+ ('keys_voice.mp3', 0.0, 1.45, 46.05, 0.9, 'keys_voice_words.json'),
 ]
 FIX = {'keys': 'Keis', 'key': 'Kei', 'case': 'CaseOh', 'oh': None}
 async def synth(voice, text, rate, pitch):
@@ -46,6 +56,19 @@ async def main():
             if k == 'oh' and words and words[-1]['w'] == 'Case': words[-1]['w'] = 'CaseOh'; words[-1]['e'] = round(st + e0 - lead, 3); continue
             if k == 'case' and 'oh' in text.lower().replace(' ', '')[:0]: pass
             words.append({'w': {'keys': 'Keis'}.get(k, t), 's': round(st + s0 - lead, 3), 'e': round(st + e0 - lead, 3), 'shot': shot})
+    for fn, a, b, at, gain, wf in CLIPS:
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(b - a), '-i', os.path.join(SND, fn), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).reshape(-1, 2).copy(); r = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9; x *= 0.16 / r * gain
+        f_ = int(0.03 * SR); x[:f_] *= np.linspace(0, 1, f_)[:, None]; x[-f_:] *= np.linspace(1, 0, f_)[:, None]
+        i0 = int(at * SR); V[i0:i0 + len(x)] += x[:len(V) - i0]
+        for w in json.load(open(os.path.join(SND, wf))):
+            if a - 0.05 <= w['s'] < b - 0.05:
+                t = re.sub(r"^[^\w']+|[^\w']+$", '', w['w']); k = t.lower()
+                if k in ('keys', 'quiz'): t = 'Keis'
+                if k == 'algo' and words and words[-1]['w'].lower() == 'o': words[-1]['w'] = 'O ALGO'; words[-1]['e'] = round(at + (w['e'] - a), 3); continue
+                if k == 'o' : t = 'O'
+                words.append({'w': t, 's': round(at + (w['s'] - a), 3), 'e': round(at + min(w['e'], b) - a, 3), 'shot': 9})
+    words.sort(key=lambda z: z['s'])
     mx = np.abs(V).max(); V = V / mx * 0.9 if mx > 0.9 else V
     pcm16 = (V * 32767).astype(np.int16); import wave
     w = wave.open(os.path.join(D, 'voice.wav'), 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm16.tobytes()); w.close()
