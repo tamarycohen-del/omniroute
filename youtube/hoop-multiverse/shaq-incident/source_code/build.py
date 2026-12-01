@@ -154,7 +154,7 @@ shots = open(os.path.join(HERE, 'shots.js')).read()
 tail_txt = '\n'.join(tail)
 tail_txt = tail_txt.replace('window.TOTAL = 67.6;', '').replace("txt(w, 0, 0, 104, key ? C.gold : C.white, { stroke: 18 })", "txt(w, 0, 0, 104, key ? C.gold : C.white, { stroke: 18, maxW: 860 })")
 tail_txt = re.sub(r"  for \(const it of \[23\.9, 51\.0, 58\.7\]\).*\n", "", tail_txt)
-tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([4, 5, 6]);", tail_txt)
+tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([5, 6, 7]);", tail_txt)
 tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
 tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(SHAQ|KEIS|JUPITER|2011|HELP|DECEASED|CASEOH|SURVIVOR|NEVER|FOUND|DEAD|SPEED|KREEK)')
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'

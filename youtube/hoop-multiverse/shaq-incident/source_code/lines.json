@@ -7,19 +7,25 @@
  },
  {
   "emotion": "x",
-  "text": "Inside the ship, Speed is loud. CaseOh is nervous. Joe is confused. Kreek is trying to understand the mission. Shaq is completely confident.",
+  "text": "Speed is loud. Case Oh is nervous. Joe is confused. Kreek is lost. Shaq is confident.",
   "s": 6.0,
   "e": 12.9
  },
  {
   "emotion": "x",
-  "text": "A strange signal appears. The Keis are approaching the ship.",
+  "text": "They land on a moon of Jupiter. Then the signal starts.",
   "s": 13.0,
+  "e": 17.1
+ },
+ {
+  "emotion": "x",
+  "text": "Keis! O algo!",
+  "s": 17.2,
   "e": 20.9
  },
  {
   "emotion": "x",
-  "text": "HELP! THE KEIS ARE CHASING ME! Everyone panics. Shaq tries to protect the crew.",
+  "text": "Help! The keis are chasing me!",
   "s": 21.0,
   "e": 29.9
  },
@@ -31,13 +37,13 @@
  },
  {
   "emotion": "x",
-  "text": "CaseOh is the only confirmed survivor. WAIT... WHERE'S SHAQ?",
+  "text": "CaseOh is the only confirmed survivor. Wait... where's Shaq?",
   "s": 39.0,
   "e": 45.9
  },
  {
   "emotion": "x",
-  "text": "Recovered photo. SHAQ WAS NEVER SUPPOSED TO BE THERE.",
+  "text": "Recovered photo. Shaq was never supposed to be there.",
   "s": 46.0,
   "e": 49.75
  }

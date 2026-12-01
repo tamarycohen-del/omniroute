@@ -9,7 +9,7 @@ NAR, SCR, DEEP = 'en-US-GuyNeural', 'en-US-ChristopherNeural', 'en-US-GuyNeural'
 SEG = [
  (0, NAR, "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.", 0.12, 5.95, {}),
  (1, NAR, "Speed is loud. Case Oh is nervous. Joe is confused. Kreek is lost. Shaq is confident.", 6.1, 12.95, {}),
- (2, NAR, "A strange signal appears. The keys are approaching the ship.", 13.1, 20.9, {}),
+ (2, NAR, "They land on a moon of Jupiter. Then the signal starts.", 13.1, 17.1, {}),
  (4, NAR, "Recovered photographs. Classified crew casualty report. One by one, the crew disappears.", 30.1, 38.9, {}),
  (5, NAR, "Case Oh is the only confirmed survivor.", 39.15, 43.3, {}),
  (5, DEEP, "Wait... where's Shaq?", 43.6, 45.95, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
@@ -22,7 +22,7 @@ SND = os.path.join(D, 'sounds')
 CLIPS = [
  ('keys_voice.mp3', 0.0, 3.40, 17.30, 1.0, 'keys_voice_words.json'),
  ('long.mp3', 0.0, 2.30, 21.15, 1.0, 'long_words.json'),
- ('long.mp3', 5.00, 7.30, 25.30, 1.0, 'long_words.json'),
+ ('long.mp3', 5.00, 7.30, 24.00, 1.0, 'long_words.json'),
  ('long.mp3', 11.40, 13.60, 27.70, 1.0, 'long_words.json'),
  ('long.mp3', 19.60, 21.70, 41.35, 1.0, 'long_words.json'),
  ('keys_voice.mp3', 0.0, 1.45, 46.05, 0.9, 'keys_voice_words.json'),
