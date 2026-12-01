@@ -1,0 +1,44 @@
+[
+ {
+  "emotion": "x",
+  "text": "In 2011, one unexpected person joined the Jupiter mission. Shaquille O'Neal.",
+  "s": 0.03,
+  "e": 5.9
+ },
+ {
+  "emotion": "x",
+  "text": "Inside the ship, Speed is screaming. Joe is lost. Kreek is confused. CaseOh sits quietly. Shaq is calm.",
+  "s": 6.0,
+  "e": 12.9
+ },
+ {
+  "emotion": "x",
+  "text": "Then the signals start. The Keis are coming. The recording breaks up.",
+  "s": 13.0,
+  "e": 20.9
+ },
+ {
+  "emotion": "x",
+  "text": "HELP! THE KEIS ARE CHASING ME! Kreek is gone. Shaq protects the crew. CaseOh runs.",
+  "s": 21.0,
+  "e": 29.9
+ },
+ {
+  "emotion": "x",
+  "text": "Crew casualty report. Deceased. Deceased. Deceased. Deceased. And Shaq.",
+  "s": 30.0,
+  "e": 38.9
+ },
+ {
+  "emotion": "x",
+  "text": "Final recording. CaseOh is the only survivor. WHO SAID SHAQ WAS DEAD?",
+  "s": 39.0,
+  "e": 45.9
+ },
+ {
+  "emotion": "x",
+  "text": "Recovered photo. SHAQ WAS NEVER FOUND.",
+  "s": 46.0,
+  "e": 49.75
+ }
+]
