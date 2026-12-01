@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', 'to
 from sfxkit import Kit
 
 SR = 48000
-lines_p, words_p, out_p = sys.argv[1:4]
+lines_p, words_p, out_p = sys.argv[1:4]; voice_p = sys.argv[4] if len(sys.argv) > 4 else None
 LINES = json.load(open(lines_p)); WORDS = json.load(open(words_p))
 TOTAL = 50.0
 N = int(TOTAL * SR); t = np.arange(N) / SR
@@ -96,6 +96,11 @@ for i_ in range(6): kit.place(L, R, 'impact-heavy-hard' if i_ % 2 else 'impact-m
 static(S0[5], 0.8, 0.15); kit.place(L, R, 'impact-light-firm', S0[5] + 0.6, 0.4)
 kit.place(L, R, 'riser-1s-soft', tW - 1.0, 0.45); hum(tW, 2.5, 38, 0.5); kit.place(L, R, 'impact-heavy-hard', tW, 0.8); kit.place(L, R, 'faller-2s-soft', tW + 0.2, 0.5)
 tF = S0[6] + 1.6; kit.place(L, R, 'cinematic-drum-big', tF, 0.6); kit.place(L, R, 'impact-heavy-hard', tF + 0.5, 0.7); hum(S0[6], 4.0, 41, 0.3)
+if voice_p:
+    VV = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', voice_p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
+    VL = np.zeros(N); VR = np.zeros(N); n_ = min(N, len(VV)); VL[:n_] = VV[:n_, 0]; VR[:n_] = VV[:n_, 1]
+    env = np.convolve(np.abs(VL), np.ones(int(0.2 * SR)) / int(0.2 * SR), mode='same'); duck = 1 - 0.55 * np.clip(env / (env.max() * 0.25), 0, 1)
+    L = L * duck + VL * 1.0; R = R * duck + VR * 1.0
 fo = int(0.4 * SR); L[-fo:] *= np.linspace(1, 0, fo); R[-fo:] *= np.linspace(1, 0, fo)
 X = np.stack([L, R], 1).astype(np.float32)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af',
