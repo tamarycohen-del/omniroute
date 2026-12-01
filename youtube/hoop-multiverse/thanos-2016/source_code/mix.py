@@ -13,7 +13,7 @@ voice_p, lines_p, words_p, out_p = sys.argv[1:5]
 LINES = json.load(open(lines_p)); WORDS = json.load(open(words_p))
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', voice_p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
 V = np.frombuffer(raw, np.float32).reshape(-1, 2)
-TOTAL = LINES[-1]['e'] + 0.25
+TOTAL = LINES[-1]['e'] + 1.8
 N = int(TOTAL * SR); t = np.arange(N) / SR
 rng = np.random.default_rng(11)
 S0 = [0.0] + [l['s'] for l in LINES[1:]]           # shot starts
@@ -79,6 +79,8 @@ def hum(at, dur, f=55, g=0.3):
 
 
 kit = Kit(SR)
+kit.place(L, R, 'impact-heavy-hard', 0.02, 0.5)
+kit.place(L, R, 'impact-medium-firm', LINES[10]['e'] + 0.15, 0.4)
 for s_ in S0[1:]: kit.place(L, R, 'whoosh-fast-soft', s_, 0.25)
 for rx, off, g_ in ((r"^what", 0.1, 0.4), (r"^thanos", 0.5, 0.5), (r"^(invaded|earth)", 1.0, 0.4)): kit.place(L, R, 'impact-medium-firm', S0[0] + wt(0, rx, 0, off), g_)
 for q in range(8): bounce(S0[1] + 0.2 + q * 0.42, 0.25)

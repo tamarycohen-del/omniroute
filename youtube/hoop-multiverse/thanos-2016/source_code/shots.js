@@ -66,7 +66,7 @@ let TRX = 660, TRY = 520;
 const buildShots = () => {
   const S = [];
   // 0 HOOK: Thanos and LeBron face to face at center court, stones glowing
-  S.push((u, d) => { const z = lerp(1.0, 1.16, ease(u / d)); g.save(); cam(z, 540, 1080); stage(u); glow(330, 900, 520, '170,90,255', 0.3 + 0.1 * Math.sin(T * 5)); thanos(320, P.stand, { angry: true, stones: 1 }); lbj(790, P.stand, { flip: true }); g.restore();
+  S.push((u, d) => { const z = lerp(1.0, 1.16, ease(u / d)) + 0.12 * clamp(1 - u / 0.5); g.save(); if (u < 0.35) shake(12); cam(z, 540, 1080); stage(u); glow(330, 900, 520, '170,90,255', 0.3 + 0.1 * Math.sin(T * 5)); thanos(320, P.stand, { angry: true, stones: 1 }); lbj(790, P.stand, { flip: true }); g.restore();
     const a = wt(0, /^what/, 0, 0.05), b = wt(0, /^thanos/, 0, 0.5), c = wt(0, /^(invaded|earth)/, 0, 1.0), e = wt(0, /^(twenty|2016)/, 0, 1.8);
     g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 1330, W, 480); bigNum('WHAT IF', 540, 1450, 140, C.white, u - a + 0.2); bigNum('THANOS', 540, 1600, 140, PURP, u - b, { maxW: 980 }); bigNum('INVADED 2016?', 540, 1730, 100, GOLDL, u - c, { maxW: 980 }); shotFlash(u - e, 0.12, 0.3); });
   // 1 Game 7, 73-9 Warriors, tied 89-89
@@ -149,7 +149,13 @@ const buildShots = () => {
       thanos(300, u > tA - 0.5 ? POSE_GIVE : POSE_SIT, { jump: -265, smile: u > tA, noGauntlet: true, holdBall: u > tA - 0.5 }); lbj(820, u > tA ? POSE_FWD : P.stand, { flip: true, smile: u > tA }); g.restore();
       bigNum('THE BENCH', 540, 330, 100, C.white, u - 0.1, { maxW: 980 }); bubble('CAN I GET AN AUTOGRAPH?', 540, 520, 54, u - tA + 0.6, PURP); return; }
     g.save(); cam(lerp(1.0, 1.12, u / d), 560, 1060); stage(u); glow(700, 800, 600, '253,185,39', 0.3); thanos(230, P.stand, { smile: true, noGauntlet: true, holdBall: true }); lbj(760, POSE_TROPHY, { flip: true, smile: true }); trophy(TRX, TRY, 1.1, 1); g.restore(); confetti(u);
-    if (u < tM - 0.15) { bigNum('52 YEARS', 540, 300, 150, WINE_L, u - tF + 0.2, { maxW: 980 }); bigNum('OF WAITING', 540, 440, 100, C.white, u - tF - 0.2, { maxW: 980 }); } else { bigNum('NO MATCH', 540, 300, 140, C.white, u - tM + 0.1, { maxW: 980 }); bigNum('FOR THE CHOSEN ONE', 540, 440, 90, GOLDL, u - tC, { maxW: 980, glow: GOLDL }); } });
+    const tE = (LINES[10].e - LINES[10].s) + 0.1;
+    if (u > tE) { const k = ease(clamp((u - tE) / 0.45)); g.fillStyle = `rgba(10,6,24,${k})`; g.fillRect(0, 0, W, H); g.save(); g.globalAlpha = k; cam(1.16, 540, 1080); stage(u); glow(330, 900, 520, '170,90,255', 0.35); thanos(320, P.stand, { angry: true, stones: 1 }); lbj(790, P.stand, { flip: true, serious: true }); g.restore();
+      g.fillStyle = `rgba(0,0,0,${0.38 * k})`; g.fillRect(0, 150, W, 560); bigNum('WHO WINS THE REMATCH?', 540, 290, 84, C.white, u - tE - 0.1, { maxW: 980 }); bigNum('LEBRON', 540, 440, 130, GOLDL, u - tE - 0.35, { maxW: 980, glow: GOLDL }); bigNum('OR THANOS?', 540, 580, 110, PURP, u - tE - 0.55, { maxW: 980, glow: PURP });
+      bigNum('COMMENT BELOW', 540, 730, 78, RED, u - tE - 0.9, { maxW: 980 }); bigNum('FOLLOW FOR A NEW WHAT-IF DAILY', 540, 1690, 54, C.white, u - tE - 0.7, { maxW: 980 }); return; }
+    if (u < tM - 0.15) { bigNum('52 YEARS', 540, 300, 150, WINE_L, u - tF + 0.2, { maxW: 980 }); bigNum('OF WAITING', 540, 440, 100, C.white, u - tF - 0.2, { maxW: 980 }); } else { bigNum('NO MATCH', 540, 300, 140, C.white, u - tM + 0.1, { maxW: 980 }); bigNum('FOR THE CHOSEN ONE', 540, 440, 90, GOLDL, u - tC, { maxW: 980, glow: GOLDL });
+      g.save(); const sk = ease(clamp((u - tM - 0.5) / 0.4)); g.globalAlpha = sk; g.fillStyle = 'rgba(8,6,20,0.82)'; rrect(120, 1240, 840, 250, 26); g.fill(); g.strokeStyle = GOLDL; g.lineWidth = 5; rrect(120, 1240, 840, 250, 26); g.stroke(); g.restore();
+      bigNum('GAME 7 · FINALS MVP', 540, 1320, 52, GOLDL, u - tM - 0.5, { maxW: 780 }); bigNum('27 PTS · 11 REB · 11 AST', 540, 1430, 66, C.white, u - tM - 0.6, { maxW: 780 }); } });
   SH = S.map((fn, i) => [i === 0 ? 0 : LINES[i].s, fn]);
   SH.dur = (i) => (i + 1 < SH.length ? LINES[i + 1].s : window.TOTAL) - SH[i][0];
 };
