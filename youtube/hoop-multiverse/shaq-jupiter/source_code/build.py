@@ -153,6 +153,7 @@ tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
 tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(SHAQ|KEYS|KEY|JUPITER|2011|ODYSSEY|BLOCKS|DUNKS|ORLANDO|NASA|SANDWICH|ALARM|TAPE|SILENCE)')
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'
 thumb = '''
+window.renderCrew = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#e9edf5'; g.fillRect(0, 0, W, H); const xs = [120, 300, 480, 660]; xs.forEach((x, i) => { crew(x, P.stand, { c: i, noShadow: true, k: 1.15 }); txt(['CREW 1', 'CREW 2', 'CAPTAIN', 'CREW 4'][i], x, 1650, 40, '#111111', { stroke: 0 }); }); shaq(930, P.stand, { flip: true, noShadow: true, k: 1.0 }); txt('SHAQ', 930, 1650, 44, '#111111', { stroke: 0 }); keyC(540, 400, 1.4, { ph: 1 }); txt('KEY (creature)', 540, 520, 40, '#111111', { stroke: 0 }); return true; };
 window.renderThumb = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); cam(1.08, 560, 1000); shipBG(2, { alarm: true, jz: 1.2 }); [90, 230, 370].forEach((x, i) => crew(x, POSE_PANIC_A, { c: i })); shaq(800, POSE_EAT, { flip: true, holdBall: true, item: sandwich }); keyC(940, 300, 0.9, { ph: 2 }); g.restore();
   g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 1350, W, 520); txt('WHAT IF', 540, 1500, 150, C.white); txt('SHAQ WAS ON', 540, 1640, 130, GOLDL, { maxW: 980 }); txt('JUPITER 2011?', 540, 1790, 130, RED, { glow: RED, maxW: 980 }); return true; };
 '''
