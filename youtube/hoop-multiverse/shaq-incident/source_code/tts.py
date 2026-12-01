@@ -7,25 +7,25 @@ if os.path.exists('/root/.ccr/ca-bundle.crt'): ec._SSL_CTX.load_verify_locations
 NAR, SCR, DEEP = 'en-US-GuyNeural', 'en-US-ChristopherNeural', 'en-US-GuyNeural'
 # (shot, voice, text, start, window_end, opts)
 SEG = [
- (0, NAR, "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.", 0.12, 5.95, {}),
- (1, NAR, "Speed is loud. Case Oh is nervous. Joe is confused. Kreek is lost. Shaq is confident.", 6.1, 12.95, {}),
- (2, NAR, "They land on a moon of Jupiter. Then the signal starts.", 13.1, 17.1, {}),
- (4, NAR, "Recovered photographs. Classified crew casualty report. One by one, the crew disappears.", 30.1, 38.9, {}),
- (5, NAR, "Case Oh is the only confirmed survivor.", 39.15, 43.3, {}),
- (5, DEEP, "Wait... where's Shaq?", 43.6, 45.95, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
- (6, NAR, "Shaq was never supposed to be there.", 47.6, 49.9, {}),
+ (0, NAR, "In 2011, one extra person joined the Jupiter mission.", 2.75, 5.95, {}),
+ (1, NAR, "Shaquille O'Neal.", 6.15, 8.2, {}),
+ (2, NAR, "They land on a moon of Jupiter. Then the signal starts.", 9.6, 13.9, {}),
+ (5, NAR, "Recovered photographs. Classified crew casualty report. One by one, the crew disappears.", 29.6, 36.95, {}),
+ (6, NAR, "Case Oh is the only confirmed survivor.", 37.15, 39.35, {}),
+ (6, DEEP, "Wait... where's Shaq?", 41.8, 43.9, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
+ (7, NAR, "Shaq was never supposed to be there.", 45.6, 47.9, {}),
 ]
 
 import wave as _w
 SND = os.path.join(D, 'sounds')
 # (file, src_start, src_end, place_at, gain, words-file, keep words)  — original recovered-audio clips (no profanity)
 CLIPS = [
- ('keys_voice.mp3', 0.0, 3.40, 17.30, 1.0, 'keys_voice_words.json'),
- ('long.mp3', 0.0, 2.30, 21.15, 1.0, 'long_words.json'),
- ('long.mp3', 5.00, 7.30, 24.00, 1.0, 'long_words.json'),
- ('long.mp3', 11.40, 13.60, 27.70, 1.0, 'long_words.json'),
- ('long.mp3', 19.60, 21.70, 41.35, 1.0, 'long_words.json'),
- ('keys_voice.mp3', 0.0, 1.45, 46.05, 0.9, 'keys_voice_words.json'),
+ ('long.mp3', 0.0, 2.30, 0.15, 1.0, 'long_words.json'),
+ ('keys_voice.mp3', 0.0, 3.40, 14.00, 1.0, 'keys_voice_words.json'),
+ ('long.mp3', 5.00, 7.30, 18.00, 1.0, 'long_words.json'),
+ ('long.mp3', 11.40, 13.60, 24.50, 1.0, 'long_words.json'),
+ ('long.mp3', 19.60, 21.70, 39.45, 1.0, 'long_words.json'),
+ ('keys_voice.mp3', 0.0, 1.45, 44.05, 0.9, 'keys_voice_words.json'),
 ]
 FIX = {'keys': 'Keis', 'key': 'Kei', 'case': 'CaseOh', 'oh': None}
 async def synth(voice, text, rate, pitch):

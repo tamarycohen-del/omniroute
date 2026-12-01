@@ -1,50 +1,50 @@
 [
  {
   "emotion": "x",
-  "text": "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.",
+  "text": "Help! In 2011, one extra person joined the Jupiter mission.",
   "s": 0.03,
   "e": 5.9
  },
  {
   "emotion": "x",
-  "text": "Speed is loud. Case Oh is nervous. Joe is confused. Kreek is lost. Shaq is confident.",
+  "text": "Shaquille O'Neal.",
   "s": 6.0,
-  "e": 12.9
+  "e": 9.4
  },
  {
   "emotion": "x",
   "text": "They land on a moon of Jupiter. Then the signal starts.",
-  "s": 13.0,
-  "e": 17.1
+  "s": 9.5,
+  "e": 13.9
  },
  {
   "emotion": "x",
   "text": "Keis! O algo!",
-  "s": 17.2,
-  "e": 20.9
+  "s": 14.0,
+  "e": 17.4
  },
  {
   "emotion": "x",
-  "text": "Help! The keis are chasing me!",
-  "s": 21.0,
-  "e": 29.9
+  "text": "Oh, I'll go! He can't see me.",
+  "s": 17.5,
+  "e": 29.4
  },
  {
   "emotion": "x",
   "text": "Recovered photographs. Classified crew casualty report. One by one, the crew disappears.",
-  "s": 30.0,
-  "e": 38.9
+  "s": 29.5,
+  "e": 36.9
  },
  {
   "emotion": "x",
   "text": "CaseOh is the only confirmed survivor. Wait... where's Shaq?",
-  "s": 39.0,
-  "e": 45.9
+  "s": 37.0,
+  "e": 43.9
  },
  {
   "emotion": "x",
   "text": "Recovered photo. Shaq was never supposed to be there.",
-  "s": 46.0,
+  "s": 44.0,
   "e": 49.75
  }
 ]
