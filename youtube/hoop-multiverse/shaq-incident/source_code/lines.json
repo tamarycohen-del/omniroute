@@ -1,43 +1,43 @@
 [
  {
   "emotion": "x",
-  "text": "In 2011, one unexpected person joined the Jupiter mission. Shaquille O'Neal.",
+  "text": "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.",
   "s": 0.03,
   "e": 5.9
  },
  {
   "emotion": "x",
-  "text": "Inside the ship, Speed is screaming. Joe is lost. Kreek is confused. CaseOh sits quietly. Shaq is calm.",
+  "text": "Inside the ship, Speed is loud. CaseOh is nervous. Joe is confused. Kreek is trying to understand the mission. Shaq is completely confident.",
   "s": 6.0,
   "e": 12.9
  },
  {
   "emotion": "x",
-  "text": "Then the signals start. The Keis are coming. The recording breaks up.",
+  "text": "A strange signal appears. The Keis are approaching the ship.",
   "s": 13.0,
   "e": 20.9
  },
  {
   "emotion": "x",
-  "text": "HELP! THE KEIS ARE CHASING ME! Kreek is gone. Shaq protects the crew. CaseOh runs.",
+  "text": "HELP! THE KEIS ARE CHASING ME! Everyone panics. Shaq tries to protect the crew.",
   "s": 21.0,
   "e": 29.9
  },
  {
   "emotion": "x",
-  "text": "Crew casualty report. Deceased. Deceased. Deceased. Deceased. And Shaq.",
+  "text": "Recovered photographs. Classified crew casualty report. One by one, the crew disappears.",
   "s": 30.0,
   "e": 38.9
  },
  {
   "emotion": "x",
-  "text": "Final recording. CaseOh is the only survivor. WHO SAID SHAQ WAS DEAD?",
+  "text": "CaseOh is the only confirmed survivor. WAIT... WHERE'S SHAQ?",
   "s": 39.0,
   "e": 45.9
  },
  {
   "emotion": "x",
-  "text": "Recovered photo. SHAQ WAS NEVER FOUND.",
+  "text": "Recovered photo. SHAQ WAS NEVER SUPPOSED TO BE THERE.",
   "s": 46.0,
   "e": 49.75
  }
