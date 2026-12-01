@@ -27,24 +27,24 @@
   "emotion": "x",
   "text": "Oh, I'll go! He can't see me.",
   "s": 17.5,
-  "e": 29.4
+  "e": 29.9
  },
  {
   "emotion": "x",
   "text": "Recovered photographs. Classified crew casualty report. One by one, the crew disappears.",
-  "s": 29.5,
-  "e": 36.9
+  "s": 30.0,
+  "e": 37.9
  },
  {
   "emotion": "x",
   "text": "CaseOh is the only confirmed survivor. Wait... where's Shaq?",
-  "s": 37.0,
-  "e": 43.9
+  "s": 38.0,
+  "e": 45.4
  },
  {
   "emotion": "x",
   "text": "Recovered photo. Shaq was never supposed to be there.",
-  "s": 44.0,
+  "s": 45.5,
   "e": 49.75
  }
 ]

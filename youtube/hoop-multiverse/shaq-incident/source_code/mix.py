@@ -93,7 +93,7 @@ kit.place(L, R, 'impact-medium-firm', S0[4] + 0.15, 0.5); static(S0[4], 0.6, 0.1
 for i_ in range(6): kit.place(L, R, 'impact-heavy-hard' if i_ % 2 else 'impact-medium-firm', S0[5] + 0.8 + i_ * 1.0, 0.6)
 static(S0[6], 0.8, 0.15); kit.place(L, R, 'impact-light-firm', S0[6] + 0.6, 0.4)
 kit.place(L, R, 'riser-1s-soft', tW - 1.0, 0.45); hum(tW, 2.5, 38, 0.5); kit.place(L, R, 'impact-heavy-hard', tW, 0.8); kit.place(L, R, 'faller-2s-soft', tW + 0.2, 0.5)
-tF = S0[7] + 1.4; kit.place(L, R, 'cinematic-drum-big', tF, 0.6); kit.place(L, R, 'impact-heavy-hard', tF + 0.5, 0.7); hum(S0[7], 4.0, 41, 0.3)
+tF = S0[7] + 1.0; kit.place(L, R, 'cinematic-drum-big', tF, 0.6); kit.place(L, R, 'impact-heavy-hard', tF + 0.5, 0.7); hum(S0[7], 4.0, 41, 0.3)
 if voice_p:
     VV = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', voice_p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
     VL = np.zeros(N); VR = np.zeros(N); n_ = min(N, len(VV)); VL[:n_] = VV[:n_, 0]; VR[:n_] = VV[:n_, 1]
