@@ -16,7 +16,13 @@ for w in W:
 # a few more slur-bearing stretches not caught as separate words (safety): cut 28.9-29.6 and 33.8-34.5
 for a_, b_ in ((28.95, 29.45), (33.85, 34.45)):
     a = int(a_ * SR); b = int(b_ * SR); seg = np.arange(b - a) / SR; O[a:b, :] = (0.2 * np.sin(2 * np.pi * 1000 * seg))[:, None]
-L = np.zeros(N); R = np.zeros(N); n = min(N, len(O)); L[:n] = O[:n, 0] * 0.9; R[:n] = O[:n, 1] * 0.9
+I_ = 5.2; XF = int(0.025 * SR)
+def seg(a, b, at):
+    x = O[int(a * SR):int(b * SR)].copy(); x[:XF] *= np.linspace(0, 1, XF)[:, None]; x[-XF:] *= np.linspace(1, 0, XF)[:, None]; return x, int(at * SR)
+OT = np.zeros((N, 2), np.float32)
+for a, b, at in ((0.0, 8.3, I_), (11.2, 14.3, I_ + 8.3), (16.0, 45.0, 16.6)):
+    x, i0 = seg(a, b, at); e = min(N, i0 + len(x)); OT[i0:e] += x[:e - i0]
+O = OT; L = np.zeros(N); R = np.zeros(N); n = N; L[:n] = O[:n, 0] * 0.9; R[:n] = O[:n, 1] * 0.9
 kit = Kit(SR); rng = np.random.default_rng(3)
 def put(x, at, g=1.0):
     i0 = int(at * SR)
@@ -24,13 +30,13 @@ def put(x, at, g=1.0):
     b = min(N, i0 + len(x)); L[i0:b] += x[:b - i0] * g; R[i0:b] += x[:b - i0] * g
 def hum(at, dur, f=55, g=0.3):
     n_ = int(dur * SR); t_ = np.arange(n_) / SR; put((np.sin(2 * np.pi * f * t_) + 0.5 * np.sin(2 * np.pi * f * 1.5 * t_)) * np.minimum(1, t_ / 0.3) * np.minimum(1, (dur - t_) / 0.3), at, g)
-for at, nm, g_ in ((3.2, 'impact-heavy-hard', 0.8), (3.3, 'faller-2s-soft', 0.4), (12.0, 'whoosh-fast-soft', 0.4), (33.4, 'impact-heavy-hard', 0.8), (44.9, 'riser-1s-soft', 0.4), (45.2, 'impact-heavy-hard', 0.8), (46.9, 'cinematic-drum-big', 0.6)): kit.place(L, R, nm, at, g_)
-hum(44.0, 3.0, 38, 0.45)
+for at, nm, g_ in ((3.9, 'riser-1s-soft', 0.4), (4.3, 'impact-heavy-hard', 0.75), (8.4, 'impact-heavy-hard', 0.8), (8.5, 'faller-2s-soft', 0.4), (14.3, 'whoosh-fast-soft', 0.4), (34.0, 'impact-heavy-hard', 0.8), (44.4, 'riser-1s-soft', 0.4), (45.3, 'impact-heavy-hard', 0.8), (47.4, 'cinematic-drum-big', 0.6)): kit.place(L, R, nm, at, g_)
+hum(44.2, 3.0, 38, 0.45)
 # duck the original under our narration, then add it
 VL = np.zeros(N); VR = np.zeros(N); n2 = min(N, len(V)); VL[:n2] = V[:n2, 0]; VR[:n2] = V[:n2, 1]
 env = np.convolve(np.abs(VL), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same'); duck = 1 - 0.7 * np.clip(env / (env.max() * 0.2 + 1e-9), 0, 1)
 # stop the original's tail: fade it out after 45.0 so the twist lands
-fade = np.ones(N); a = int(44.6 * SR); fade[a:] = np.linspace(1, 0.12, N - a); duck = duck * fade
+fade = np.ones(N); a = int(44.3 * SR); fade[a:] = np.linspace(1, 0.1, N - a); duck = duck * fade
 Lm = L.copy(); Rm = R.copy(); kitpart_L = Lm - np.pad(O[:n, 0] * 0.9, (0, N - n)); kitpart_R = Rm - np.pad(O[:n, 1] * 0.9, (0, N - n))
 Lo = np.pad(O[:n, 0] * 0.9, (0, N - n)); Ro = np.pad(O[:n, 1] * 0.9, (0, N - n))
 L = Lo * duck + kitpart_L + VL * 1.4; R = Ro * duck + kitpart_R + VR * 1.4

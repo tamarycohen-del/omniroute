@@ -7,15 +7,16 @@ if os.path.exists('/root/.ccr/ca-bundle.crt'): ec._SSL_CTX.load_verify_locations
 NAR, SCR, DEEP = 'en-US-GuyNeural', 'en-US-ChristopherNeural', 'en-US-GuyNeural'
 # (shot, voice, text, start, window_end, opts)
 SEG = [
- (11, DEEP, "Wait... where's Shaq?", 45.2, 46.9, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
- (12, NAR, "Shaq was never supposed to be there.", 47.6, 50.0, {}),
+ (0, NAR, "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.", 0.12, 5.15, {}),
+ (11, DEEP, "Wait... where's Shaq?", 45.3, 46.9, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
+ (12, NAR, "Shaq was never supposed to be there.", 47.4, 49.6, {}),
 ]
 
 import wave as _w
 SND = os.path.join(D, 'sounds')
 # (file, src_start, src_end, place_at, gain, words-file, keep words)  — original recovered-audio clips (no profanity)
 CLIPS = [
- ('keys_voice.mp3', 0.0, 1.45, 46.05, 0.9, 'keys_voice_words.json'),
+ ('keys_voice.mp3', 0.0, 1.45, 46.3, 0.9, 'keys_voice_words.json'),
 ]
 FIX = {'keys': 'Keis', 'key': 'Kei', 'case': 'CaseOh', 'oh': None}
 async def synth(voice, text, rate, pitch):
@@ -60,7 +61,18 @@ async def main():
                 words.append({'w': t, 's': round(at + (w['s'] - a), 3), 'e': round(at + min(w['e'], b) - a, 3), 'shot': 9})
     words.sort(key=lambda z: z['s'])
     ow = json.load(open(os.path.join(SND, 'long_words.json')))
+    def mp(o):
+        I_ = 5.2
+        if o < 8.3: return o + I_
+        if o < 11.2: return None
+        if o < 14.3: return o - 11.2 + I_ + 8.3
+        if o < 16.0: return None
+        return o - 16.0 + 16.6
     for w in ow:
+        if w['s'] > 44.0: continue
+        ms = mp(w['s']); me = mp(w['e'])
+        if ms is None or me is None: continue
+        w = dict(w, s=ms, e=me)
         tkn = re.sub(r"^[^\w']+|[^\w']+$", '', w['w']); kk = tkn.lower()
         if kk in ('nigga', 'fuck'): tkn = 'BEEP'
         if kk == 'keys': tkn = 'Keis'
