@@ -8,6 +8,11 @@ NAR, SCR, DEEP = 'en-US-GuyNeural', 'en-US-ChristopherNeural', 'en-US-GuyNeural'
 # (shot, voice, text, start, window_end, opts)
 SEG = [
  (0, NAR, "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.", 0.12, 5.15, {}),
+ (1, NAR, "The Keis attack. Shaq blocks the first one.", 8.0, 10.6, {}),
+ (2, NAR, "Kreek hides. It does not help.", 16.6, 19.0, {}),
+ (3, NAR, "Jynxzi calls out. Something answers.", 23.4, 25.6, {}),
+ (4, NAR, "Speed is caught.", 32.7, 34.2, {}),
+ (5, NAR, "Only CaseOh is left.", 39.2, 41.2, {}),
  (11, DEEP, "Wait... where's Shaq?", 45.3, 46.9, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
  (12, NAR, "Shaq was never supposed to be there.", 47.4, 49.6, {}),
 ]
@@ -60,23 +65,6 @@ async def main():
                 if k == 'o' : t = 'O'
                 words.append({'w': t, 's': round(at + (w['s'] - a), 3), 'e': round(at + min(w['e'], b) - a, 3), 'shot': 9})
     words.sort(key=lambda z: z['s'])
-    ow = json.load(open(os.path.join(SND, 'long_words.json')))
-    def mp(o):
-        I_ = 5.2
-        if o < 8.3: return o + I_
-        if o < 11.2: return None
-        if o < 14.3: return o - 11.2 + I_ + 8.3
-        if o < 16.0: return None
-        return o - 16.0 + 16.6
-    for w in ow:
-        if w['s'] > 44.0: continue
-        ms = mp(w['s']); me = mp(w['e'])
-        if ms is None or me is None: continue
-        w = dict(w, s=ms, e=me)
-        tkn = re.sub(r"^[^\w']+|[^\w']+$", '', w['w']); kk = tkn.lower()
-        if kk in ('nigga', 'fuck'): tkn = 'BEEP'
-        if kk == 'keys': tkn = 'Keis'
-        if tkn: words.append({'w': tkn, 's': w['s'], 'e': w['e'], 'shot': 0})
     words.sort(key=lambda z: z['s'])
     mx = np.abs(V).max(); V = V / mx * 0.9 if mx > 0.9 else V
     pcm16 = (V * 32767).astype(np.int16); import wave

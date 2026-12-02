@@ -101,7 +101,7 @@ const STATUS = {
   algo: [[0.4, 3.6, 'HELP THE KEIS ARE CHASING ME'], [7.0, 8.2, 'AHHHH'], [8.3, 99, 'Presumed dead']],
   jynxzi: [[8.3, 10.5, 'Alarm blares'], [19.6, 22.8, 'Hello 3X'], [22.9, 24.2, 'Keis sees him and slimes him'], [24.3, 99, 'Presumed dead']],
   kreek: [[8.4, 10.6, 'NOOO'], [11.0, 13.0, 'Runs and hides'], [13.1, 15.8, "He can't see me 3X"], [16.3, 18.0, 'NOOOOO'], [18.1, 99, 'Presumed dead']],
-  speed: [[25.0, 27.8, 'W*F WAS THAT'], [27.9, 30.2, 'Describes what he sees'], [30.3, 32.8, 'Gets caught but he runs'], [32.9, 34.5, 'Gets caught'], [34.6, 99, 'Presumed dead']],
+  speed: [[25.0, 27.8, 'WHAT WAS THAT'], [27.9, 30.2, 'Describes what he sees'], [30.3, 32.8, 'Gets caught but he runs'], [32.9, 34.5, 'Gets caught'], [34.6, 99, 'Presumed dead']],
   caseoh: [[36.4, 39.0, "I'VE GOT A GUN"], [39.8, 43.5, 'AHHHHHH'], [43.6, 45.5, 'RELOADING']],
 };
 const DEATH = { algo: 8.1, joe: 12.1, kreek: 17.6, jynxzi: 23.4, speed: 34.5 };
@@ -140,13 +140,13 @@ const SCENE = (t) => {
   if (t < 35.2) P6('caseoh', t < 19 ? 860 - Math.min(t, 8) * 8 : 880, t < 19 || (t > 28) ? run(0, 5) : P.stand, { flip: fl }); else if (t < 38.3) P6('caseoh', 560, P.shoot, { holdBall: true, serious: true }); else if (t < 43.4) P6('caseoh', 540 + Math.sin(T * 9) * 20, mixP(POSE_PANIC_A, POSE_SWAT, 0.5 + 0.5 * Math.sin(T * 7)), { sad: t > 39.5 }); else P6('caseoh', 540, P.stand, { sad: true });
   // Shaq: blocks, tries to protect, vanishes before the twist
   const shaqOn = t < 43.6;
-  if (shaqOn) { const blk = (t > 3.2 && t < 4.4) || (t > 33.4 && t < 34.4); shaq(t < 3 ? 900 : 760 - (t > 30 ? 60 : 0), blk ? POSE_SWAT : mixP(P.wing, POSE_SWAT, 0.5 + 0.5 * Math.sin(T * 5)), { flip: !blk && t < 19 ? true : false }); if (t > 3.2 && t < 4.2) sparks(840, GY - 520, clamp((t - 3.3) / 0.8), 20); if (t > 33.4 && t < 34.3) sparks(840, GY - 520, clamp((t - 33.5) / 0.8), 20); glow(780, 1000, 340, '255,200,80', 0.15); }
+  if (shaqOn) { const blk = (t > 3.9 && t < 5.1) || (t > 33.4 && t < 34.4); shaq(t < 3 ? 900 : 760 - (t > 30 ? 60 : 0), blk ? POSE_SWAT : mixP(P.wing, POSE_SWAT, 0.5 + 0.5 * Math.sin(T * 5)), { flip: !blk && t < 19 ? true : false }); if (t > 3.9 && t < 4.9) sparks(840, GY - 520, clamp((t - 4.0) / 0.8), 20); if (t > 33.4 && t < 34.3) sparks(840, GY - 520, clamp((t - 33.5) / 0.8), 20); glow(780, 1000, 340, '255,200,80', 0.15); }
   // keys swarm closing in over the whole video
-  const nk = t < 5 ? 5 : t < 35 ? 6 : 10; for (let i = 0; i < nk; i++) { const base = 1260 + i * 90 - (t * 70) % 520 * (t < 43 ? 1 : 0.3); if (t > 3.2 && t < 3.9 && i === 0) continue; keyC(Math.max(base, 880 + i * 70 - (t > 40 ? 120 : 0)), GY - 30 + (i % 3) * 18, 0.72, { ph: i, flip: true }); }
+  const nk = t < 5 ? 5 : t < 35 ? 6 : 10; for (let i = 0; i < nk; i++) { const base = 1260 + i * 90 - (t * 70) % 520 * (t < 43 ? 1 : 0.3); if (t > 3.9 && t < 4.6 && i === 0) continue; keyC(Math.max(base, 880 + i * 70 - (t > 40 ? 120 : 0)), GY - 30 + (i % 3) * 18, 0.72, { ph: i, flip: true }); }
   g.restore();
   bbBar(t, 'BLACK BOX · RECOVERED AUDIO · ODYSSEY 9 · 2011');
   statusPanel(t);
-  if (t > 3.2 && t < 4.6) { shotFlash(t - 3.2, 0.15, 0.55); bigNum('BLOCKED', 540, 860, 130, GOLDL, t - 3.2, { maxW: 980, glow: GOLDL }); bigNum('BY SHAQ', 540, 990, 80, C.white, t - 3.4, { maxW: 980 }); }
+  if (t > 3.9 && t < 5.3) { shotFlash(t - 3.9, 0.15, 0.55); bigNum('BLOCKED', 540, 860, 130, GOLDL, t - 3.9, { maxW: 980, glow: GOLDL }); bigNum('BY SHAQ', 540, 990, 80, C.white, t - 4.1, { maxW: 980 }); }
   if (t > 12.0 && t < 13.2) bigNum('JOE?', 540, 880, 100, '#ffd84a', t - 12.0, { maxW: 700 });
   if (t > 33.4 && t < 34.6) { shotFlash(t - 33.4, 0.15, 0.4); bigNum('TOO LATE', 540, 880, 110, RED, t - 33.4, { maxW: 980, glow: RED }); }
 };

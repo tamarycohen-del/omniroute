@@ -30,7 +30,7 @@ def put(x, at, g=1.0):
     b = min(N, i0 + len(x)); L[i0:b] += x[:b - i0] * g; R[i0:b] += x[:b - i0] * g
 def hum(at, dur, f=55, g=0.3):
     n_ = int(dur * SR); t_ = np.arange(n_) / SR; put((np.sin(2 * np.pi * f * t_) + 0.5 * np.sin(2 * np.pi * f * 1.5 * t_)) * np.minimum(1, t_ / 0.3) * np.minimum(1, (dur - t_) / 0.3), at, g)
-for at, nm, g_ in ((3.9, 'riser-1s-soft', 0.4), (4.3, 'impact-heavy-hard', 0.75), (8.4, 'impact-heavy-hard', 0.8), (8.5, 'faller-2s-soft', 0.4), (14.3, 'whoosh-fast-soft', 0.4), (34.0, 'impact-heavy-hard', 0.8), (44.4, 'riser-1s-soft', 0.4), (45.3, 'impact-heavy-hard', 0.8), (47.4, 'cinematic-drum-big', 0.6)): kit.place(L, R, nm, at, g_)
+for at, nm, g_ in ((3.9, 'riser-1s-soft', 0.4), (4.3, 'impact-heavy-hard', 0.75), (9.1, 'impact-heavy-hard', 0.8), (9.2, 'faller-2s-soft', 0.4), (14.3, 'whoosh-fast-soft', 0.4), (34.0, 'impact-heavy-hard', 0.8), (44.4, 'riser-1s-soft', 0.4), (45.3, 'impact-heavy-hard', 0.8), (47.4, 'cinematic-drum-big', 0.6)): kit.place(L, R, nm, at, g_)
 hum(44.2, 3.0, 38, 0.45)
 # duck the original under our narration, then add it
 VL = np.zeros(N); VR = np.zeros(N); n2 = min(N, len(V)); VL[:n2] = V[:n2, 0]; VR[:n2] = V[:n2, 1]
