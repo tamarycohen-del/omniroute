@@ -7,25 +7,15 @@ if os.path.exists('/root/.ccr/ca-bundle.crt'): ec._SSL_CTX.load_verify_locations
 NAR, SCR, DEEP = 'en-US-GuyNeural', 'en-US-ChristopherNeural', 'en-US-GuyNeural'
 # (shot, voice, text, start, window_end, opts)
 SEG = [
- (0, NAR, "In 2011, one extra person joined the Jupiter mission.", 2.75, 5.95, {}),
- (1, NAR, "Shaquille O'Neal.", 6.15, 8.2, {}),
- (2, NAR, "They land on a moon of Jupiter. Then the signal starts.", 9.6, 13.9, {}),
- (5, NAR, "Recovered photographs. Classified crew casualty report. One by one, the crew disappears.", 30.1, 37.9, {}),
- (6, NAR, "Case Oh is the only confirmed survivor.", 38.15, 40.3, {}),
- (6, DEEP, "Wait... where's Shaq?", 43.0, 44.9, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
- (7, NAR, "Shaq was never supposed to be there.", 46.7, 49.0, {}),
+ (11, DEEP, "Wait... where's Shaq?", 45.2, 46.9, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
+ (12, NAR, "Shaq was never supposed to be there.", 47.6, 50.0, {}),
 ]
 
 import wave as _w
 SND = os.path.join(D, 'sounds')
 # (file, src_start, src_end, place_at, gain, words-file, keep words)  — original recovered-audio clips (no profanity)
 CLIPS = [
- ('long.mp3', 0.0, 2.30, 0.15, 1.0, 'long_words.json'),
- ('keys_voice.mp3', 0.0, 3.40, 14.00, 1.0, 'keys_voice_words.json'),
- ('long.mp3', 5.00, 7.30, 18.00, 1.0, 'long_words.json'),
- ('long.mp3', 11.40, 13.60, 24.50, 1.0, 'long_words.json'),
- ('long.mp3', 19.60, 21.70, 40.50, 1.0, 'long_words.json'),
- ('keys_voice.mp3', 0.0, 1.45, 45.55, 0.9, 'keys_voice_words.json'),
+ ('keys_voice.mp3', 0.0, 1.45, 46.05, 0.9, 'keys_voice_words.json'),
 ]
 FIX = {'keys': 'Keis', 'key': 'Kei', 'case': 'CaseOh', 'oh': None}
 async def synth(voice, text, rate, pitch):
@@ -68,6 +58,13 @@ async def main():
                 if k == 'algo' and words and words[-1]['w'].lower() == 'o': words[-1]['w'] = 'O ALGO'; words[-1]['e'] = round(at + (w['e'] - a), 3); continue
                 if k == 'o' : t = 'O'
                 words.append({'w': t, 's': round(at + (w['s'] - a), 3), 'e': round(at + min(w['e'], b) - a, 3), 'shot': 9})
+    words.sort(key=lambda z: z['s'])
+    ow = json.load(open(os.path.join(SND, 'long_words.json')))
+    for w in ow:
+        tkn = re.sub(r"^[^\w']+|[^\w']+$", '', w['w']); kk = tkn.lower()
+        if kk in ('nigga', 'fuck'): tkn = 'BEEP'
+        if kk == 'keys': tkn = 'Keis'
+        if tkn: words.append({'w': tkn, 's': w['s'], 'e': w['e'], 'shot': 0})
     words.sort(key=lambda z: z['s'])
     mx = np.abs(V).max(); V = V / mx * 0.9 if mx > 0.9 else V
     pcm16 = (V * 32767).astype(np.int16); import wave
