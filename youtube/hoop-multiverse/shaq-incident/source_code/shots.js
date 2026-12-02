@@ -139,7 +139,7 @@ const SCENE = (t) => {
   // CaseOh: tags along, then the "ball" moment, then last stand
   if (t < 35.2) P6('caseoh', t < 19 ? 860 - Math.min(t, 8) * 8 : 880, t < 19 || (t > 28) ? run(0, 5) : P.stand, { flip: fl }); else if (t < 38.3) P6('caseoh', 560, P.shoot, { holdBall: true, serious: true }); else if (t < 43.4) P6('caseoh', 540 + Math.sin(T * 9) * 20, mixP(POSE_PANIC_A, POSE_SWAT, 0.5 + 0.5 * Math.sin(T * 7)), { sad: t > 39.5 }); else P6('caseoh', 540, P.stand, { sad: true });
   // Shaq: blocks, tries to protect, vanishes before the twist
-  const shaqOn = t < 43.6;
+  const shaqOn = t < 42.4; swarm(760, 41.5, t); if (t > 42.3 && t < 42.7) shotFlash(t - 42.3, 0.35, 0.55);
   if (shaqOn) { const blk = (t > 3.9 && t < 5.1) || (t > 33.4 && t < 34.4); shaq(t < 3 ? 900 : 760 - (t > 30 ? 60 : 0), blk ? POSE_SWAT : mixP(P.wing, POSE_SWAT, 0.5 + 0.5 * Math.sin(T * 5)), { flip: !blk && t < 19 ? true : false }); if (t > 3.9 && t < 4.9) sparks(840, GY - 520, clamp((t - 4.0) / 0.8), 20); if (t > 33.4 && t < 34.3) sparks(840, GY - 520, clamp((t - 33.5) / 0.8), 20); glow(780, 1000, 340, '255,200,80', 0.15); }
   // keys swarm closing in over the whole video
   const nk = t < 5 ? 5 : t < 35 ? 6 : 10; for (let i = 0; i < nk; i++) { const base = 1260 + i * 90 - (t * 70) % 520 * (t < 43 ? 1 : 0.3); if (t > 3.9 && t < 4.6 && i === 0) continue; keyC(Math.max(base, 880 + i * 70 - (t > 40 ? 120 : 0)), GY - 30 + (i % 3) * 18, 0.72, { ph: i, flip: true }); }

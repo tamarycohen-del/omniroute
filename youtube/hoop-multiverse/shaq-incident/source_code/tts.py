@@ -7,15 +7,16 @@ if os.path.exists('/root/.ccr/ca-bundle.crt'): ec._SSL_CTX.load_verify_locations
 NAR, SCR, DEEP = 'en-US-GuyNeural', 'en-US-ChristopherNeural', 'en-US-GuyNeural'
 # (shot, voice, text, start, window_end, opts)
 SEG = [
- (0, NAR, "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.", 0.12, 5.15, {}),
- (1, NAR, "The Keis attack. Shaq blocks the first one.", 8.0, 10.6, {}),
- (2, NAR, "Kreek hides. It does not help.", 16.6, 19.0, {}),
- (3, NAR, "Jynxzi calls out. Something answers.", 23.4, 25.6, {}),
- (4, NAR, "Speed is caught.", 32.7, 34.2, {}),
- (5, NAR, "Only CaseOh is left.", 39.2, 41.2, {}),
  (11, DEEP, "Wait... where's Shaq?", 45.3, 46.9, {'rate': '-18%', 'pitch': '-45Hz', 'fx': 'aecho=0.8:0.6:70:0.35,lowpass=f=3800'}),
- (12, NAR, "Shaq was never supposed to be there.", 47.4, 49.6, {}),
 ]
+# ElevenLabs narration (Clancy, eleven_v4): file, text, start
+EL = [('n0.mp3', "In 2011, the Jupiter mission had one extra crew member. Shaquille O'Neal.", 0.05),
+      ('n1.mp3', "The Keis attack. Shaq blocks the first one.", 7.60),
+      ('n2.mp3', "Kreek hides. It does not help.", 16.60),
+      ('n3.mp3', "Jynxzi calls out. Something answers.", 23.00),
+      ('n4.mp3', "Speed is caught.", 32.70),
+      ('n5.mp3', "Only CaseOh is left.", 39.20),
+      ('n6.mp3', "Shaq was never supposed to be there.", 47.30)]
 
 import wave as _w
 SND = os.path.join(D, 'sounds')
@@ -66,6 +67,16 @@ async def main():
                 words.append({'w': t, 's': round(at + (w['s'] - a), 3), 'e': round(at + min(w['e'], b) - a, 3), 'shot': 9})
     words.sort(key=lambda z: z['s'])
     words.sort(key=lambda z: z['s'])
+    ELD = os.path.join(D, 'el2')
+    for fn, text, at in EL:
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ELD, fn), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).reshape(-1, 2).copy(); r = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9; x *= 0.17 / r
+        i0 = int(at * SR); V[i0:i0 + len(x)] += x[:len(V) - i0]
+        wj = json.load(open(os.path.join(ELD, fn.replace('.mp3', '_words.json')))); toks = text.split()
+        if len(wj) == len(toks) + 1 and fn == 'n0.mp3': wj = wj[:-2] + [dict(wj[-2], e=wj[-1]['e'])]
+        for k_, tk in enumerate(toks):
+            if k_ < len(wj): words.append({'w': re.sub(r"^[^\w']+|[^\w']+$", '', tk), 's': round(at + wj[k_]['s'], 3), 'e': round(at + wj[k_]['e'], 3), 'shot': 0})
+    words = [w for w in words if not (w['w'] == 'Keis' and w['s'] > 45.5)]; words.sort(key=lambda z: z['s'])
     mx = np.abs(V).max(); V = V / mx * 0.9 if mx > 0.9 else V
     pcm16 = (V * 32767).astype(np.int16); import wave
     w = wave.open(os.path.join(D, 'voice.wav'), 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm16.tobytes()); w.close()
