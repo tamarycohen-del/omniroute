@@ -43,7 +43,7 @@ const confetti = (u, n = 90) => { for (let i = 0; i < n; i++) { const x = hash(i
 let TRX = 660, TRY = 520;
 
 const SHK_K = 1;
-const ch = (key, x, pose, o = {}) => player(x, o.y || GY, 0.8 * (o.h || 72) / 83 * (o.k || 0.86), pose, { look: LOOK[key], ...o });
+const ch = (key, x, pose, o = {}) => player(x, o.y || GY, 0.8 * (o.h || 72) / 83 * (o.k || 0.86), pose, { look: LOOK[key], jump: (pose && pose.bounce) || 0, ...o });
 const shaq = (x, pose, o = {}) => ch('shaq', x, pose, { h: 85, ...o });
 const jupiter = (x, y, r) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); const q = g.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r); q.addColorStop(0, '#f1d3a4'); q.addColorStop(1, '#8a4a22'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2);
   const bands = ['#c97a3d', '#f0d8b0', '#a85a2a', '#e7bd86', '#b9683a', '#f3dcb8', '#9a4f26']; for (let i = 0; i < bands.length; i++) { g.fillStyle = bands[i]; g.globalAlpha = 0.65; g.beginPath(); g.ellipse(x + Math.sin(T * 0.3 + i) * 4, y - r + (i + 0.5) * (2 * r / bands.length), r * 1.05, r * 0.09, 0, 0, 7); g.fill(); }
@@ -111,12 +111,13 @@ const statusPanel = (t) => { g.save(); g.fillStyle = 'rgba(0,0,0,0.62)'; rrect(3
 const keyset = (n, t, sc, x0 = 1250, sp = 95, v = 100) => { for (let i = 0; i < n; i++) keyC(x0 + i * sp - (t % 40) * v * 0, GY - 30 + (i % 3) * 18, sc, { ph: i, flip: true }); };
 const swarm = (x, t0, t) => { const k = clamp((t - t0) / 0.5); if (k <= 0 || t - t0 > 1.0) return; for (let i = 0; i < 6; i++) keyC(x + (i - 2.5) * 45, GY - 20 - (i % 2) * 50 - 80 * k, 0.75, { ph: i }); };
 const IN_ = 5.2; const OTIME = (t) => (t < IN_ ? -1 : t < IN_ + 8.3 ? t - IN_ : t < IN_ + 11.4 ? t - (IN_ + 8.3) + 11.2 : t - (IN_ + 11.4) + 16.0);
+const RUNP = (ph) => { const sn = Math.sin(ph); return { lean: 0.3, sh: [-1.0 * sn + 0.3, 1.0 * sn + 0.3], el: [-1.3, -1.3], hip: [0.95 * sn, -0.95 * sn], kn: [-(0.25 + 1.2 * Math.max(0, -sn)), -(0.25 + 1.2 * Math.max(0, sn))], head: 0.08, bounce: 22 * Math.abs(Math.cos(ph)) }; };
 const SCENE = (t) => {
   // camera script
   let z = 1.0, fx = 540, fy = 1080; const sh = (a) => shake(a);
   if (t < 2.4) { z = lerp(1.9, 1.5, t / 2.4); fx = 300; fy = 1060; sh(7); } else if (t < 2.9) { z = lerp(1.5, 1.0, (t - 2.4) / 0.5); fx = lerp(300, 540, (t - 2.4) / 0.5); } else if (t > 5 && t < 8.2) { z = 1.4; fx = 420; fy = 1060; if (t > 7) sh(8); } else if (t > 11.3 && t < 16) { z = 1.6; fx = 560; fy = 1060; } else if (t > 19.4 && t < 23.6) { z = 1.5; fx = 420; fy = 1060; if (t > 22.4) sh(8); } else if (t > 24.8 && t < 28) { z = 1.45; fx = 560; fy = 1060; if (t > 25.2 && t < 26.8) sh(5); } else if (t > 35.5 && t < 38.5) { z = 1.5; fx = 560; fy = 1060; } else if (t > 38.8 && t < 43.2) { z = 1.3; fx = 540; fy = 1080; sh(6); }
-  g.save(); cam(z, fx, fy); moonBG(t, { jr: 430, scroll: t < 11 || (t > 16 && t < 19) || (t > 28 && t < 35) ? T * 420 : T * 60 });
-  const run = (x, i) => walk(T + i * 0.3, 15);
+  g.save(); cam(z, fx, fy); const fleeing = t < 11 || (t > 16 && t < 19) || (t > 28 && t < 35); moonBG(t, { jr: 430, scroll: fleeing ? T * 760 : T * 60 }); if (fleeing) { g.save(); g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 4; g.lineCap = 'round'; for (let i = 0; i < 16; i++) { const y = 1000 + hash(i * 7) * 520, x = (((hash(i * 3) * 1700 + T * 1500 * (0.7 + hash(i) * 0.6)) % 1700) + 1700) % 1700 - 300, l = 110 + hash(i + 4) * 120; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y); g.stroke(); } g.restore(); }
+  const run = (x, i) => RUNP(T * 12 + i * 1.3);
   const mask = (k, t0) => !(DEATH[k] && t >= DEATH[k]);
   // Jynxzi / Speed / CaseOh / Joe / Kreek / Algo / Shaq choreography
   const fl = t < 19 || (t > 28 && t < 35.2); // fleeing phases (face left)
@@ -134,7 +135,7 @@ const SCENE = (t) => {
   if (mask('jynxzi')) { if (t < 18.8) P6('jynxzi', 640 - Math.min(t, 8) * 10, run(0, 3), { flip: true }); else P6('jynxzi', 420, t < 22.6 ? POSE_FWD : POSE_PANIC_A, { smile: false, sad: true }); }
   if (t > 22.5 && t < 23.8) { const p = clamp((t - 22.5) / 0.8); g.fillStyle = `rgba(120,255,90,${0.8 * (1 - p * 0.6)})`; for (let i = 0; i < 12; i++) { g.beginPath(); g.arc(420 + (hash(i) - 0.5) * 200 * p, GY - 300 * hash(i + 3) * p, 14 + 14 * hash(i + 5), 0, 7); g.fill(); } }
   // Speed: shaken, describes, runs, caught
-  if (mask('speed')) { if (t < 24.6) P6('speed', 760 - Math.min(t, 8) * 10, run(0, 4), { flip: t < 19 }); else if (t < 28) P6('speed', 520, mixP(POSE_PANIC_A, POSE_PANIC_B, 0.5 + 0.5 * Math.sin(T * 12)), { jump: 24 * Math.abs(Math.sin(T * 8)) }); else if (t < 31) P6('speed', 520, POSE_FWD, { serious: true }); else P6('speed', 520 - (t - 31) * 40 * (t < 33.6 ? 1 : 0.2), walk(T, 18), { flip: true }); }
+  if (mask('speed')) { if (t < 24.6) P6('speed', 760 - Math.min(t, 8) * 10, run(0, 4), { flip: t < 19 }); else if (t < 28) P6('speed', 520, mixP(POSE_PANIC_A, POSE_PANIC_B, 0.5 + 0.5 * Math.sin(T * 12)), { jump: 24 * Math.abs(Math.sin(T * 8)) }); else if (t < 31) P6('speed', 520, POSE_FWD, { serious: true }); else P6('speed', 520 - (t - 31) * 60 * (t < 33.6 ? 1 : 0.2), RUNP(T * 14), { flip: true }); }
   swarm(380, 34.0, t);
   // CaseOh: tags along, then the "ball" moment, then last stand
   if (t < 35.2) P6('caseoh', t < 19 ? 860 - Math.min(t, 8) * 8 : 880, t < 19 || (t > 28) ? run(0, 5) : P.stand, { flip: fl }); else if (t < 38.3) P6('caseoh', 560, P.shoot, { holdBall: true, serious: true }); else if (t < 43.4) P6('caseoh', 540 + Math.sin(T * 9) * 20, mixP(POSE_PANIC_A, POSE_SWAT, 0.5 + 0.5 * Math.sin(T * 7)), { sad: t > 39.5 }); else P6('caseoh', 540, P.stand, { sad: true });
