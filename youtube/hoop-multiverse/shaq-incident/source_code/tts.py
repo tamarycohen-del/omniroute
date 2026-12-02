@@ -15,7 +15,7 @@ EL = [('n0.mp3', "In 2011, the Jupiter mission had one extra crew member. Shaqui
       ('n2.mp3', "Kreek hides. It does not help.", 16.60),
       ('n3.mp3', "Jynxzi calls out. Something answers.", 23.00),
       ('n4.mp3', "Speed is caught.", 32.70),
-      ('n5.mp3', "Only CaseOh is left.", 39.20),
+      ('n7.mp3', "CaseOh is the only confirmed survivor.", 41.90),
       ('n6.mp3', "Shaq was never supposed to be there.", 47.30)]
 
 import wave as _w
