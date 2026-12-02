@@ -102,7 +102,7 @@ const STATUS = {
   jynxzi: [[8.3, 10.5, 'Alarm blares'], [19.6, 22.8, 'Hello 3X'], [22.9, 24.2, 'Keis sees him and slimes him'], [24.3, 99, 'Presumed dead']],
   kreek: [[8.4, 10.6, 'NOOO'], [11.0, 13.0, 'Runs and hides'], [13.1, 15.8, "He can't see me 3X"], [16.3, 18.0, 'NOOOOO'], [18.1, 99, 'Presumed dead']],
   speed: [[25.0, 27.8, 'W*F WAS THAT'], [27.9, 30.2, 'Describes what he sees'], [30.3, 32.8, 'Gets caught but he runs'], [32.9, 34.5, 'Gets caught'], [34.6, 99, 'Presumed dead']],
-  caseoh: [[36.4, 39.0, 'I HAVE A BALL'], [39.8, 43.5, 'AHHHHHH'], [43.6, 45.5, 'RELOADING']],
+  caseoh: [[36.4, 39.0, "I'VE GOT A GUN"], [39.8, 43.5, 'AHHHHHH'], [43.6, 45.5, 'RELOADING']],
 };
 const DEATH = { algo: 8.1, joe: 12.1, kreek: 17.6, jynxzi: 23.4, speed: 34.5 };
 const PANEL = ['algo', 'jynxzi', 'kreek', 'speed', 'caseoh'];
@@ -144,6 +144,7 @@ const SCENE = (t) => {
   const nk = t < 5 ? 5 : t < 35 ? 6 : 10; for (let i = 0; i < nk; i++) { const base = 1260 + i * 90 - (t * 70) % 520 * (t < 43 ? 1 : 0.3); if (t > 3.2 && t < 3.9 && i === 0) continue; keyC(Math.max(base, 880 + i * 70 - (t > 40 ? 120 : 0)), GY - 30 + (i % 3) * 18, 0.72, { ph: i, flip: true }); }
   g.restore();
   bbBar(t, 'WHAT IF SHAQ JOINED THE 2011 JUPITER INCIDENT?');
+  if (t < 2.5) { g.fillStyle = `rgba(0,0,0,${0.55 * (t < 2.0 ? 1 : 1 - (t - 2.0) / 0.5)})`; g.fillRect(0, 760, W, 420); const fo_ = t < 2.0 ? 1 : 1 - (t - 2.0) / 0.5; g.save(); g.globalAlpha = fo_; bigNum('WHAT IF', 540, 880, 150, C.white, t + 0.05, { maxW: 980 }); bigNum('SHAQ JOINED THE', 540, 1010, 90, GOLDL, t - 0.15, { maxW: 980 }); bigNum('2011 JUPITER INCIDENT?', 540, 1110, 80, RED, t - 0.3, { maxW: 980, glow: RED }); g.restore(); }
   statusPanel(t);
   if (t > 3.2 && t < 4.6) { shotFlash(t - 3.2, 0.15, 0.55); bigNum('BLOCKED', 540, 860, 130, GOLDL, t - 3.2, { maxW: 980, glow: GOLDL }); bigNum('BY SHAQ', 540, 990, 80, C.white, t - 3.4, { maxW: 980 }); }
   if (t > 12.0 && t < 13.2) bigNum('JOE?', 540, 880, 100, '#ffd84a', t - 12.0, { maxW: 700 });
