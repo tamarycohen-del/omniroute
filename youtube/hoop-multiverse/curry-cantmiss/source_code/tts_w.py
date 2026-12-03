@@ -32,9 +32,14 @@ async def main():
             segs.append((t, seg)); lines.append({'emotion': 'x', 'text': 'CLIP', 's': round(t, 3), 'e': round(t + dur, 3)})
             for w_, s_ in CLIP_WORDS: words.append({'w': w_, 's': round(t + s_, 3), 'e': round(t + s_ + 0.3, 3)})
             t += dur + post; continue
-        audio, wb = await synth(text)
-        pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], input=audio, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
-        nz = np.where(np.abs(pcm[:, 0]) > 0.01)[0]; a0, a1 = nz[0], nz[-1] + 1; seg = pcm[a0:a1]; lead = a0 / SR; dur = len(seg) / SR
+        li = len(lines); elp = os.path.join(D, 'el', f'c{li}.mp3')
+        pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', elp, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+        pcm *= 0.17 / (np.sqrt(np.mean(pcm[np.abs(pcm) > 0.01] ** 2)) + 1e-9)
+        wj = json.load(open(elp.replace('.mp3', '_words.json'))); toks = text.split()
+        if len(wj) == len(toks): wj = [dict(w, w=tk) for w, tk in zip(wj, toks)]
+        FIXW = {'50': 'Fifty', '53': 'Fifty-three', '000': 'thousand', 'Lebron\'s': "LeBron's"}
+        wb = [(FIXW.get(w['w'], w['w']), w['s'], w['e']) for w in wj]
+        nz = np.where(np.abs(pcm[:, 0]) > 0.02)[0]; a0, a1 = nz[0], nz[-1] + 1; seg = pcm[a0:a1]; lead = a0 / SR; dur = len(seg) / SR
         segs.append((t, seg)); lines.append({'emotion': 'x', 'text': text, 's': round(t, 3), 'e': round(t + dur, 3)})
         for w, s0, e0 in wb:
             tk = re.sub(r"^[^\w']+|[^\w']+$", '', w)
