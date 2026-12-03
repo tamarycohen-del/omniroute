@@ -114,24 +114,26 @@ const vign = (a = 0.6) => { const vg = g.createRadialGradient(W / 2, H / 2, H * 
 const tear = (x, y, u, ph = 0) => { const k = ((u * 0.9 + ph) % 1); g.fillStyle = `rgba(170,215,255,${0.9 * (1 - k)})`; g.beginPath(); g.ellipse(x, y + k * 60, 5, 8, 0, 0, 7); g.fill(); };
 const caption2 = (s, y, u, col = '#ffffff', size = 54) => { if (u <= 0) return; g.save(); g.globalAlpha = clamp(u / 0.4); g.font = font(size, 700); g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(s, 540, y); g.fillStyle = col; g.fillText(s, 540, y); g.restore(); };
 
-const huddle = (bx, by, k, lift = 0) => { g.save(); g.translate(bx, by); g.scale(k, k); g.lineCap = 'round'; g.lineJoin = 'round'; const breathe = Math.sin(T * 1.6) * 3;
+const huddle = (bx, by, k, lift = 0) => { g.save(); g.translate(bx, by); g.scale(k, k); g.lineCap = 'round'; g.lineJoin = 'round'; const br = Math.sin(T * 1.6) * 3;
   const seg = (x1, y1, x2, y2, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
-  const skin = '#7b4a2c', skd = '#55321d';
-  // far leg
-  seg(0, 0, -150, -200, 74, '#141416'); seg(-150, -200, -205, 20, 60, '#141416'); g.fillStyle = '#121214'; rrect(-265, 5, 120, 40, 18); g.fill(); g.strokeStyle = '#e8e8e8'; g.lineWidth = 4; g.beginPath(); g.moveTo(-245, 28); g.quadraticCurveTo(-210, 34, -170, 18); g.stroke();
-  // torso (jersey) leaning on the wall
-  g.save(); g.translate(0, breathe); g.fillStyle = '#2f8fdc'; g.beginPath(); g.moveTo(-70, 10); g.lineTo(80, 20); g.lineTo(95, -330); g.lineTo(-55, -345); g.closePath(); g.fill(); g.fillStyle = '#ffffff'; for (let i = 0; i < 3; i++) g.fillRect(-60, -60 - i * 22, 150, 9);
-  g.fillStyle = '#ffffff'; g.font = font(60, 900); g.textAlign = 'center'; g.fillText('4', 20, -170);
-  // shorts
-  const q = g.createLinearGradient(0, -40, 0, 70); q.addColorStop(0, '#2f8fdc'); q.addColorStop(1, '#e9f2fa'); g.fillStyle = q; g.beginPath(); g.moveTo(-80, -40); g.lineTo(90, -30); g.lineTo(60, 40); g.lineTo(-140, -110); g.closePath(); g.fill();
+  const skin = '#7b4a2c', skd = '#5e3820', shoe = (x, y) => { g.fillStyle = '#141416'; rrect(x - 75, y - 30, 130, 46, 20); g.fill(); g.strokeStyle = '#e8e8e8'; g.lineWidth = 5; g.beginPath(); g.moveTo(x - 55, y - 2); g.quadraticCurveTo(x - 15, y + 6, x + 25, y - 14); g.stroke(); };
+  // far leg (knee up, foot on the floor)
+  seg(10, -20, -200, -250, 78, '#121214'); seg(-200, -250, -215, -5, 62, '#121214'); shoe(-225, 10);
+  // torso against the wall
+  g.save(); g.translate(0, br); g.fillStyle = '#3a8fd2'; g.beginPath(); g.moveTo(-60, -10); g.lineTo(80, 0); g.lineTo(70, -330); g.lineTo(-60, -335); g.closePath(); g.fill();
+  g.fillStyle = '#ffffff'; for (let i = 0; i < 3; i++) g.fillRect(-55, -75 - i * 22, 130, 9); g.restore();
+  const q = g.createLinearGradient(-200, 0, 80, 0); q.addColorStop(0, '#e9f2fa'); q.addColorStop(1, '#3a8fd2'); g.fillStyle = q; g.beginPath(); g.moveTo(70, -40); g.lineTo(80, 20); g.lineTo(-40, 20); g.lineTo(-150, -150); g.lineTo(-60, -200); g.closePath(); g.fill();
   // near leg
-  seg(-20, -10, -175, -230, 80, '#18181a'); seg(-175, -230, -235, 30, 64, '#18181a'); g.fillStyle = '#121214'; rrect(-300, 20, 130, 44, 20); g.fill(); g.strokeStyle = '#e8e8e8'; g.lineWidth = 4; g.beginPath(); g.moveTo(-280, 44); g.quadraticCurveTo(-240, 50, -195, 34); g.stroke();
-  // head, buried, tilted down onto the knees
-  const SP = window.ITC; g.save(); g.translate(-60, -360 + lift); g.rotate(-0.75 + lift * 0.004); if (SP) { const w = 190, h = w * SP.height / SP.width; g.drawImage(SP, -w / 2, -h / 2, w, h); } g.restore();
-  // arms folded over the head and knees
-  seg(70, -320, -120, -330, 52, skin); seg(-120, -330, -170, -240, 46, skin); seg(40, -300, -60, -430, 50, skd); seg(-60, -430, -170, -360, 44, skd);
-  g.fillStyle = '#ffffff'; g.save(); g.translate(-160, -262); g.rotate(1.2); rrect(-22, -12, 44, 24, 8); g.fill(); g.restore();
-  g.restore(); g.restore(); };
+  seg(20, -5, -175, -275, 84, '#18181a'); seg(-175, -275, -165, 0, 66, '#18181a'); shoe(-170, 22);
+  // head bowed onto the knees, towel over it; the face still shows under the towel
+  const SP = window.ITC; g.save(); g.translate(-115, -395 + lift); g.rotate(-0.42 + lift * 0.004); if (SP) { const w = 180, h = w * SP.height / SP.width; g.drawImage(SP, -w / 2, -h / 2, w, h);
+    g.fillStyle = '#232428'; g.beginPath(); g.moveTo(-100, -h * 0.16); g.quadraticCurveTo(-115, -h * 0.62, 10, -h * 0.64); g.quadraticCurveTo(140, -h * 0.58, 145, 0); g.quadraticCurveTo(190, 150, 230, 270); g.lineTo(115, 220); g.quadraticCurveTo(92, 80, 80, -h * 0.12); g.quadraticCurveTo(0, -h * 0.36, -80, -h * 0.2); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 6; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-70 + i * 45, -h * 0.5); g.quadraticCurveTo(-50 + i * 50, -40, 20 + i * 60, 80); g.stroke(); } }
+  g.restore();
+  // arms crossed over the knees / head
+  seg(30, -310, 15, -445, 46, skd); seg(15, -445, -80, -505, 40, skd); seg(40, -280, -215, -255, 50, skin); seg(-215, -255, -110, -275, 44, skin);
+  g.fillStyle = '#ffffff'; g.save(); g.translate(-150, -268); g.rotate(0.1); rrect(-22, -12, 44, 24, 8); g.fill(); g.restore();
+  g.restore(); };
 const buildShots = () => {
   const S = [];
   // 0 recreated source shot: on the floor against the wall, head buried in his arms
