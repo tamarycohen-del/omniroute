@@ -52,7 +52,7 @@ for q in range(int(TOTAL / beat) + 1):
         hi = i0 + int(h * beat / 2 * SR); nn = int(0.05 * SR)
         if hi + nn < N: hat = rng.standard_normal(nn) * np.exp(-np.arange(nn) / nn * 7); M[hi:hi + nn] += (0.07 if h == 0 else 0.12) * np.diff(np.concatenate([[0], hat]))
 kit = Kit(SR)
-energy = np.interp(t, [0, S0[3] - 0.2, S0[3] + 0.2, S0[4] - 0.1, S0[4] + 0.2, S0[6] + 3.5, S0[6] + 3.7, S0[7] - 0.1, S0[7] + 0.2, S0[8], TOTAL], [0.45, 0.45, 0.95, 0.95, 0.25, 0.3, 1.0, 0.8, 0.2, 0.9, 0.9])
+energy = np.interp(t, [0, S0[1] - 0.1, S0[1] + 0.2, S0[2] - 0.1, S0[2], S0[3] - 0.1, S0[3] + 0.2, S0[4] - 0.1, S0[4] + 0.2, S0[5] + 3.5, S0[5] + 3.7, S0[6] - 0.1, S0[6] + 0.2, S0[7], TOTAL], [0.45, 0.45, 0.7, 0.7, 0.05, 0.05, 0.6, 0.6, 0.25, 0.3, 1.0, 0.8, 0.2, 0.9, 0.9])
 M *= energy; M /= np.max(np.abs(M)) + 1e-9
 L = M * 0.15; R = M * 0.15
 def put(x, at, g=1.0):
@@ -82,20 +82,15 @@ def static(at, dur, g=0.2, fade=0.2):
 def hum2(at, dur, f0=180, f1=90, g=0.25):
     n = int(dur * SR); tt = np.arange(n) / SR; f = np.linspace(f0, f1, n); ph = 2 * np.pi * np.cumsum(f) / SR
     put(np.sin(ph) * (0.6 + 0.4 * np.sin(2 * np.pi * 6 * tt)) * np.minimum(1, tt / 0.2) * np.minimum(1, (dur - tt) / 0.3), at, g)
-swish = lambda at, g=0.5: (kit.place(L, R, 'whoosh-fast-soft', at - 0.15, g * 0.6), crowd(at, 0.6, g * 0.5))
 for s_ in S0[1:]: kit.place(L, R, 'whoosh-fast-soft', s_, 0.22)
 kit.place(L, R, 'impact-medium-firm', S0[0] + 1.95, 0.5); kit.place(L, R, 'impact-heavy-hard', S0[0] + wt(0, r"^miss", 0, 2.0), 0.55)
-for rx, d_ in ((r"^grapes", 0.9), (r"^toast", 0.9), (r"^keys", 0.9)): kit.place(L, R, 'impact-light-firm', S0[1] + wt(1, rx, 0, 1.0) + 0.3, 0.5)
-kit.place(L, R, 'impact-medium-firm', S0[1] + wt(1, r"^everything", 0, 4.7), 0.5)
-tW = S0[2] + wt(2, r"^window", 0, 6.3); kit.place(L, R, 'whoosh-fast-soft', S0[2] + wt(2, r"^parking", 0, 3.9), 0.45); kit.place(L, R, 'impact-light-firm', tW, 0.6); kit.place(L, R, 'impact-heavy-hard', S0[2] + wt(2, r"^swish", 0, 7.7), 0.6); crowd(S0[2] + wt(2, r"^swish", 0, 7.7), 1.5, 0.4)
-crowd(S0[3], S0[4] - S0[3], 0.35)
-for k_ in range(int((S0[4] - S0[3]) / 0.55)): kit.place(L, R, 'impact-light-firm', S0[3] + 0.55 * (k_ + 1) - 0.05, 0.22)
-kit.place(L, R, 'cinematic-drum-big', S0[3] + wt(3, r"^twenty", 0, 2.2), 0.5); kit.place(L, R, 'impact-heavy-hard', S0[3] + wt(3, r"^tunnel", 0, 5.7), 0.55)
-hum(S0[4], S0[6] - S0[4], 52, 0.18); kit.place(L, R, 'impact-deep-soft', S0[4] + 0.2, 0.5); kit.place(L, R, 'impact-medium-firm', S0[4] + wt(4, r"^free", 0, 5.1), 0.45)
-kit.place(L, R, 'impact-medium-firm', S0[5] + wt(5, r"^lose", 0, 1.2), 0.4); kit.place(L, R, 'impact-light-firm', S0[5] + wt(5, r"^purpose", 0, 3.4), 0.4); kit.place(L, R, 'riser-1s-soft', S0[5] + wt(5, r"^needs", 0, 6.8) - 0.6, 0.45); kit.place(L, R, 'impact-heavy-hard', S0[5] + wt(5, r"^needs", 0, 6.8), 0.6)
-kit.place(L, R, 'whoosh-fast-soft', S0[6] + wt(6, r"^backwards", 0, 0.6), 0.5); kit.place(L, R, 'riser-1s-soft', S0[6] + wt(6, r"^turns", 0, 2.4) - 0.3, 0.5); tG = S0[6] + wt(6, r"^in$", 0, 3.6); kit.place(L, R, 'impact-heavy-hard', tG, 0.8); crowd(tG + 0.1, 2.5, 0.6); beep(tG + 0.05, 440, 0.8, 0.25)
-kit.place(L, R, 'faller-2s-soft', S0[7] + 0.2, 0.4); kit.place(L, R, 'riser-1s-soft', S0[7] + wt(7, r"^curse", 0, 0.9), 0.45); kit.place(L, R, 'impact-medium-firm', S0[7] + wt(7, r"^worst", 0, 2.9), 0.45)
-kit.place(L, R, 'impact-light-firm', S0[8] + 0.9, 0.5); tT = S0[8] + wt(8, r"^ten", 0, 1.3); kit.place(L, R, 'impact-heavy-hard', tT, 0.8); kit.place(L, R, 'cinematic-drum-big', tT + 0.02, 0.6); crowd(tT, 1.2, 0.6)
+crowd(S0[1], S0[2] - S0[1], 0.3); kit.place(L, R, 'impact-medium-firm', S0[1] + wt(1, r"^tied", 0, 2.6), 0.45); kit.place(L, R, 'riser-1s-soft', S0[2] - 1.0, 0.4)
+kit.place(L, R, 'impact-heavy-hard', S0[2] + 3.82, 0.6)
+kit.place(L, R, 'impact-medium-firm', S0[3] + wt(3, r"^fifty", 0, 2.7), 0.5); kit.place(L, R, 'impact-medium-firm', S0[3] + wt(3, r"^fifty", 1, 5.0), 0.5); kit.place(L, R, 'impact-light-firm', S0[3] + wt(3, r"^fifty", 1, 5.0) + 0.6, 0.4); kit.place(L, R, 'cinematic-drum-big', S0[3] + wt(3, r"^lebron", 0, 8.0), 0.55)
+hum(S0[4], S0[5] + 3.5 - S0[4], 52, 0.18); kit.place(L, R, 'impact-deep-soft', S0[4] + 0.2, 0.5); kit.place(L, R, 'impact-medium-firm', S0[4] + wt(4, r"^free", 0, 3.6), 0.45); kit.place(L, R, 'impact-light-firm', S0[4] + wt(4, r"^lose", 0, 5.0), 0.4); tM = S0[4] + wt(4, r"^miss", 0, 6.6); kit.place(L, R, 'riser-1s-soft', tM - 0.7, 0.45); kit.place(L, R, 'impact-heavy-hard', tM, 0.6)
+kit.place(L, R, 'whoosh-fast-soft', S0[5] + wt(5, r"^backwards", 0, 0.6), 0.5); kit.place(L, R, 'riser-1s-soft', S0[5] + wt(5, r"^turns", 0, 2.4) - 0.3, 0.5); tG = S0[5] + wt(5, r"^in$", 0, 3.6); kit.place(L, R, 'impact-heavy-hard', tG, 0.8); crowd(tG + 0.1, 2.5, 0.6); beep(tG + 0.05, 440, 0.8, 0.25)
+kit.place(L, R, 'faller-2s-soft', S0[6] + 0.2, 0.4); kit.place(L, R, 'riser-1s-soft', S0[6] + wt(6, r"^curse", 0, 0.9), 0.45); kit.place(L, R, 'impact-medium-firm', S0[6] + wt(6, r"^worst", 0, 2.9), 0.45)
+kit.place(L, R, 'impact-light-firm', S0[7] + 0.9, 0.5); tT = S0[7] + wt(7, r"^ten", 0, 1.3); kit.place(L, R, 'impact-heavy-hard', tT, 0.8); kit.place(L, R, 'cinematic-drum-big', tT + 0.02, 0.6); crowd(tT, 1.2, 0.6)
 VV = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', voice_p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
 VL = np.zeros(N); VR = np.zeros(N); n_ = min(N, len(VV)); VL[:n_] = VV[:n_, 0]; VR[:n_] = VV[:n_, 1]
 env = np.convolve(np.abs(VL), np.ones(int(0.2 * SR)) / int(0.2 * SR), mode='same'); duck = 1 - 0.5 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)

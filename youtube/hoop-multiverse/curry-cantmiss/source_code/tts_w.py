@@ -7,15 +7,16 @@ if os.path.exists('/root/.ccr/ca-bundle.crt'): ec._SSL_CTX.load_verify_locations
 VOICE = 'en-US-GuyNeural'
 LINES = [
  ("Steph Curry woke up today... and he cannot miss. Not one shot.", 0.3),
- ("Grapes. Toast. His car keys. Everything goes in.", 0.35),
- ("So he tests it. Blindfolded. From the parking lot. Through the arena window. Swish.", 0.45),
- ("Game night against LeBron. Twenty threes in one half. One of them from the tunnel.", 0.4),
- ("Then... one second left. Warriors down two. Curry gets one free throw.", 0.3),
- ("If he makes it, they still lose. He has to miss on purpose. For the first time in his life, Steph Curry needs to miss.", 0.35),
+ ("That night in Oklahoma City. Tied game. Three seconds left.", 0.15),
+ ("CLIP", 0.2),
+ ("And if he had never missed in his whole career? Fifty points a game. Over fifty three thousand points. Way more than LeBron's all time record.", 0.35),
+ ("But never missing has one problem. One second left, down two, one free throw. If he makes it, they lose. He has to miss.", 0.3),
  ("He shoots it backwards. The ball turns around... and goes in. Warriors lose by one.", 0.6),
  ("At midnight, the curse moves on. To the worst free throw shooter in history.", 0.4),
  ("Shaq. Ten for ten.", 0.0),
 ]
+CLIP = os.path.join(D, 'ref', 'curry_clip.mov')
+CLIP_WORDS = [('They', 0.0), ('do', 0.54), ('have', 0.74), ('a', 0.92), ('timeout', 1.04), ('Curry', 2.68), ('way', 3.08), ('downtown', 3.38), ('BANG!', 3.82), ('BANG!', 4.56), ('Oh', 5.72), ('what', 6.24), ('a', 6.42), ('shot', 6.58), ('from', 6.88), ('Curry!', 7.18)]
 async def synth(text):
     c = edge_tts.Communicate(text, VOICE, rate='+4%', boundary='WordBoundary'); audio = bytearray(); wb = []
     async for ch in c.stream():
@@ -25,6 +26,12 @@ async def synth(text):
 async def main():
     segs = []; words = []; lines = []; t = 0.05
     for text, post in LINES:
+        if text == 'CLIP':
+            seg = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', CLIP, '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+            r_ = np.sqrt(np.mean(seg[np.abs(seg) > 0.01] ** 2)) + 1e-9; seg *= 0.16 / r_; dur = len(seg) / SR
+            segs.append((t, seg)); lines.append({'emotion': 'x', 'text': 'CLIP', 's': round(t, 3), 'e': round(t + dur, 3)})
+            for w_, s_ in CLIP_WORDS: words.append({'w': w_, 's': round(t + s_, 3), 'e': round(t + s_ + 0.3, 3)})
+            t += dur + post; continue
         audio, wb = await synth(text)
         pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], input=audio, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
         nz = np.where(np.abs(pcm[:, 0]) > 0.01)[0]; a0, a1 = nz[0], nz[-1] + 1; seg = pcm[a0:a1]; lead = a0 / SR; dur = len(seg) / SR
