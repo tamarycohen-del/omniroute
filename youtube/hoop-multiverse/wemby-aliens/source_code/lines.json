@@ -1,0 +1,50 @@
+[
+ {
+  "emotion": "x",
+  "text": "Game night in San Antonio. Wemby goes up for a dunk... and a UFO pulls him into the sky.",
+  "s": 0.05,
+  "e": 5.747
+ },
+ {
+  "emotion": "x",
+  "text": "The aliens land at center court. They want one thing. Give us back our player.",
+  "s": 6.097,
+  "e": 11.807
+ },
+ {
+  "emotion": "x",
+  "text": "Wemby is confused. He is from France. But the aliens point at his arms. Eight foot wingspan. Nobody on Earth is built like that.",
+  "s": 12.107,
+  "e": 22.561
+ },
+ {
+  "emotion": "x",
+  "text": "One game to eleven. If Wemby loses, he goes home. Their champion is thirty feet tall.",
+  "s": 22.911,
+  "e": 29.274
+ },
+ {
+  "emotion": "x",
+  "text": "The giant goes up for a dunk. Wemby jumps.",
+  "s": 29.674,
+  "e": 33.054
+ },
+ {
+  "emotion": "x",
+  "text": "Blocked. The ball flies out of the arena... and lands on Mars.",
+  "s": 34.754,
+  "e": 38.778
+ },
+ {
+  "emotion": "x",
+  "text": "The aliens give up. Earth can keep him.",
+  "s": 39.278,
+  "e": 42.198
+ },
+ {
+  "emotion": "x",
+  "text": "But security just found his real passport. Place of birth... Jupiter.",
+  "s": 42.798,
+  "e": 48.508
+ }
+]
