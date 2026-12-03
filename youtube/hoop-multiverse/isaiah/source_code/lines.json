@@ -1,0 +1,62 @@
+[
+ {
+  "emotion": "x",
+  "text": "INTRO",
+  "s": 0.0,
+  "e": 6.3
+ },
+ {
+  "emotion": "x",
+  "text": "Five foot nine. The very last pick in the 2011 draft. Number sixty.",
+  "s": 6.6,
+  "e": 11.695
+ },
+ {
+  "emotion": "x",
+  "text": "Six years later, in Boston, he was one of the best scorers on the planet. Almost twenty nine points a game. They called him the King in the Fourth.",
+  "s": 12.145,
+  "e": 20.896
+ },
+ {
+  "emotion": "x",
+  "text": "Then, the night before the playoffs, his phone rang. His little sister Chyna had died in a car crash. She was twenty two.",
+  "s": 21.346,
+  "e": 28.928
+ },
+ {
+  "emotion": "x",
+  "text": "He played the next day. He cried during the anthem.",
+  "s": 29.828,
+  "e": 32.888
+ },
+ {
+  "emotion": "x",
+  "text": "Two weeks later, on what would have been her twenty third birthday... he scored fifty three.",
+  "s": 33.588,
+  "e": 38.629
+ },
+ {
+  "emotion": "x",
+  "text": "But he was playing on a hurt hip. He never stopped for Boston. That summer, Boston traded him for Kyrie Irving.",
+  "s": 39.529,
+  "e": 46.222
+ },
+ {
+  "emotion": "x",
+  "text": "The hip never healed. Team after team. The big contract never came.",
+  "s": 46.722,
+  "e": 52.072
+ },
+ {
+  "emotion": "x",
+  "text": "Everyone gave up on him. He never gave up on himself.",
+  "s": 52.672,
+  "e": 55.971
+ },
+ {
+  "emotion": "x",
+  "text": "OUTRO",
+  "s": 56.321,
+  "e": 58.921
+ }
+]
