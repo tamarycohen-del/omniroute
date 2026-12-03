@@ -126,18 +126,18 @@ const huddle = (bx, by, k, lift = 0) => { g.save(); g.translate(bx, by); g.scale
   // near leg
   seg(20, -5, -175, -275, 84, '#18181a'); seg(-175, -275, -165, 0, 66, '#18181a'); shoe(-170, 22);
   // head bowed onto the knees, towel over it; the face still shows under the towel
-  const SP = window.ITC; g.save(); g.translate(-115, -395 + lift); g.rotate(-0.42 + lift * 0.004); if (SP) { const w = 180, h = w * SP.height / SP.width; g.drawImage(SP, -w / 2, -h / 2, w, h);
-    g.fillStyle = '#232428'; g.beginPath(); g.moveTo(-100, -h * 0.16); g.quadraticCurveTo(-115, -h * 0.62, 10, -h * 0.64); g.quadraticCurveTo(140, -h * 0.58, 145, 0); g.quadraticCurveTo(190, 150, 230, 270); g.lineTo(115, 220); g.quadraticCurveTo(92, 80, 80, -h * 0.12); g.quadraticCurveTo(0, -h * 0.36, -80, -h * 0.2); g.closePath(); g.fill();
+  const SP = window.ITC; g.save(); g.translate(-115, -360 + lift); g.rotate(-0.95 + lift * 0.004); if (SP) { const w = 180, h = w * SP.height / SP.width; g.fillStyle = '#5e3820'; g.beginPath(); g.ellipse(0, 0, 85, 100, 0, 0, 7); g.fill();
+    g.fillStyle = '#232428'; g.beginPath(); g.moveTo(-120, 60); g.quadraticCurveTo(-135, -h * 0.62, 10, -h * 0.64); g.quadraticCurveTo(150, -h * 0.58, 155, 40); g.quadraticCurveTo(200, 160, 235, 270); g.lineTo(110, 230); g.quadraticCurveTo(60, 150, -20, 120); g.quadraticCurveTo(-90, 110, -120, 60); g.closePath(); g.fill();
     g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 6; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-70 + i * 45, -h * 0.5); g.quadraticCurveTo(-50 + i * 50, -40, 20 + i * 60, 80); g.stroke(); } }
   g.restore();
   // arms crossed over the knees / head
-  seg(30, -310, 15, -445, 46, skd); seg(15, -445, -80, -505, 40, skd); seg(40, -280, -215, -255, 50, skin); seg(-215, -255, -110, -275, 44, skin);
-  g.fillStyle = '#ffffff'; g.save(); g.translate(-150, -268); g.rotate(0.1); rrect(-22, -12, 44, 24, 8); g.fill(); g.restore();
+  seg(30, -310, -165, -315, 46, skd); seg(-165, -315, -70, -440, 40, skd); seg(40, -290, -210, -270, 50, skin); seg(-210, -270, -120, -410, 44, skin);
+  g.fillStyle = '#ffffff'; g.save(); g.translate(-200, -276); g.rotate(-0.9); rrect(-22, -12, 44, 24, 8); g.fill(); g.restore();
   g.restore(); };
 const buildShots = () => {
   const S = [];
   // 0 recreated source shot: on the floor against the wall, head buried in his arms
-  S.push((u, d) => { g.save(); cam(lerp(1.0, 1.08, u / d), 560, 1080); locker(0.4); huddle(720, GY + 30, 1.25); g.restore(); vign(0.65); caption2('they all gave up on me', 1640, u - 0.5, '#ffffff', 48); });
+  S.push((u, d) => { g.save(); cam(lerp(1.0, 1.08, u / d), 560, 1080); locker(0.4); huddle(720, GY + 30, 1.25); g.restore(); vign(0.65); caption2('these n***as gave up on me', 1640, u - 0.5, '#ffffff', 48); });
   // 1 the last pick: 5'9", pick 60
   S.push((u, d) => { const tS = wt(1, /^sixty/, 0, 4.8); g.fillStyle = '#0c0f1c'; g.fillRect(0, 0, W, H); glow(540, 700, 700, '70,110,200', 0.25);
     txt('2011 NBA DRAFT', 540, 210, 62, C.white, { stroke: 8 }); const picks = [[1, 'K. IRVING'], [2, 'D. WILLIAMS'], [3, 'E. KANTER'], [58, '...'], [59, 'A. GOUDELOCK'], [60, 'ISAIAH THOMAS']]; const sc = clamp(u / Math.max(0.1, tS - 0.3));
