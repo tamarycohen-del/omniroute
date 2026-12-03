@@ -127,13 +127,13 @@ const buildShots = () => {
   // 1 that night in OKC: tied, three seconds left
   S.push((u, d) => { const tT = wt(1, /^tied/, 0, 2.6), tS = wt(1, /^three/, 0, 4.2); g.save(); cam(lerp(1.0, 1.08, u / d), 520, 1060); stage(u); crowdBand(); hoop(HX, GY, 0.78, 9); curry(220 + u * 30, mixP(P.dribA, P.dribB, Math.abs(Math.sin(u * 5))), { bspeed: 8, serious: true }); okc(470 + u * 20, POSE.guard, { flip: true }); g.restore(); board3(118, 118, u > tS ? '0:03' : '0:09');
     if (u > 0.2) bigNum('OKC · 2016', 540, 330, 90, '#7fb0ff', u - 0.2, { maxW: 980 }); if (u > tT) bigNum('TIED', 540, 450, 110, C.white, u - tT, { maxW: 980 }); });
-  // 2 the real moment: pull-up from way downtown (original call audio)
-  S.push((u, d) => { const tR = 3.0, tB = 3.82; g.save(); const z = u < tR ? lerp(1.0, 0.85, u / tR) : 0.85; cam(z, 560, 1000); stage(u); crowdBand(); const made = u > tB; hoop(HX, GY, 0.78, made ? (u - tB) * 3 : 9);
-    const cx = u < 2.4 ? lerp(120, 330, u / 2.4) : 330; let pose = u < 2.4 ? mixP(P.dribA, P.dribB, Math.abs(Math.sin(u * 6))) : u < tR ? P.load : u < tR + 0.6 ? P.shoot : P.follow;
+  // 2 the real moment: pull-up from almost half court, Andre Roberson (#21) guarding (original call audio)
+  S.push((u, d) => { const tR = 3.0, tB = 3.82; g.save(); const z = u < tR ? lerp(0.62, 0.5, u / tR) : 0.5; cam(z, 380, 1000); stage(u, { cx: -230, floorW: 3600 }); crowdBand(); const made = u > tB; hoop(HX, GY, 0.78, made ? (u - tB) * 3 : 9);
+    const cx = u < 2.4 ? lerp(-620, -300, u / 2.4) : -300; let pose = u < 2.4 ? mixP(P.dribA, P.dribB, Math.abs(Math.sin(u * 6))) : u < tR ? P.load : u < tR + 0.6 ? P.shoot : P.follow;
     if (made) { pose = u < tB + 1.2 ? POSE_TROPHY : walk(u, 10); }
-    curry(made ? cx - (u - tB) * 60 : cx, pose, { bspeed: 9, noBall: u > tR - 0.05 && u < 2.4, smile: made, flip: made && u > tB + 1.2 }); okc(cx + 210 - (u > 2.4 ? 60 : 0), u > tR - 0.3 && u < tR + 0.6 ? POSE_LEAP : POSE.guard, { flip: true, sad: made });
-    if (u >= tR && u < tB + 0.3) { const p = clamp((u - tR) / (tB - tR)); const [x, y] = arcP(p, cx + 40, GY - 700, RIM[0], RIM[1] - 30, 820); ball(x, y, 30, T * 10); if (p < 1) comet([[x - 40, y + 30], [x - 20, y + 15], [x, y]], 10); }
-    g.restore(); board3(made ? 121 : 118, 118, made ? '0:00.6' : u < 1.5 ? '0:03' : '0:01'); if (u > tR) bigNum('38 FEET', 540, 340, 120, C.white, u - tR, { maxW: 980 });
+    curry(made ? cx - (u - tB) * 60 : cx, pose, { bspeed: 9, smile: made, flip: made && u > tB + 1.2 }); okc(cx + 230 - (u > 2.4 ? 70 : 0), u > tR - 0.3 && u < tR + 0.6 ? POSE_LEAP : POSE.guard, { flip: true, sad: made });
+    if (u >= tR && u < tB + 0.3) { const p = clamp((u - tR) / (tB - tR)); const [x, y] = arcP(p, cx + 40, GY - 700, RIM[0], RIM[1] - 30, 1100); ball(x, y, 30, T * 10); if (p < 1) comet([[x - 40, y + 30], [x - 20, y + 15], [x, y]], 10); }
+    g.restore(); board3(made ? 121 : 118, 118, made ? '0:00.6' : u < 1.5 ? '0:03' : '0:01'); if (u > tR) bigNum('ALMOST HALF COURT', 540, 340, 90, C.white, u - tR, { maxW: 980 }); if (u > 0.4 && u < tR) bigNum('ROBERSON ON HIM', 540, 340, 70, '#7fb0ff', u - 0.4, { maxW: 980 });
     if (made) { shotFlash(u - tB, 0.15, 0.6); bigNum('BANG!', 540, 520, 160, GOLDL, u - tB, { maxW: 980, glow: GOLDL }); if (u > 4.56) bigNum('BANG!', 540, 680, 160, GOLDL, u - 4.56, { maxW: 980, glow: GOLDL }); confetti(u - tB, 50); } });
   // 3 if he had never missed in his whole career: the stats
   S.push((u, d) => { const tF = wt(3, /^fifty/, 0, 2.7), tT = wt(3, /^fifty/, 1, 5.0), tL = wt(3, /^lebron/, 0, 8.0); g.fillStyle = '#070912'; g.fillRect(0, 0, W, H); glow(540, 900, 800, '29,66,138', 0.35); glow(540, 900, 500, '253,185,39', 0.12);
