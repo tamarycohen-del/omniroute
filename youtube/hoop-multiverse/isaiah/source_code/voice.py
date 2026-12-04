@@ -14,6 +14,7 @@ W = {  # ElevenLabs word timings (start,end) per line
  'n8': [("Everyone",0,.48),("gave",.52,.64),("up",.72,.88),("on",.96,1.04),("him.",1.16,1.76),("He",1.88,2),("never",2.08,2.32),("gave",2.4,2.56),("up",2.64,2.72),("on",2.76,2.8),("himself.",2.88,3.76)],
 }
 INTRO, OUTRO_SRC, OUTRO_LEN = 0.1, 5.0, 2.6
+CRY_SRC, CRY_LEN = 1.0, 5.6
 POST = {'n0': .5, 'n1': .45, 'n2': .45, 'n3': .9, 'n4': .7, 'n5': .9, 'n6': .5, 'n7': .6, 'n8': 0}
 dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 song = dec(os.path.join(A, 'ref', 'src.mov'))
@@ -26,15 +27,19 @@ for k in ['n0', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8']:
         tk = re.sub(r"^[^\w']+|[^\w']+$", '', w)
         if tk: words.append({'w': tk, 's': round(t + s - lead, 3), 'e': round(t + e - lead, 3)})
     t += dur + POST[k]
+    if k == 'n0':
+        CRY0 = t; lines.append({'emotion': 'x', 'text': 'CRY', 's': round(t, 3), 'e': round(t + CRY_LEN - 0.3, 3)}); words.append({'w': 'THEY', 's': round(t + 0.6, 3), 'e': round(t + 1.4, 3)}); t += CRY_LEN
 TOTAL = lines[-1]['e'] + 0.6
 N = int(TOTAL * SR); V = np.zeros((N, 2), np.float32); S_ = np.zeros((N, 2), np.float32)
 for st, x in segs: i0 = int(st * SR); V[i0:i0 + len(x)] += x[:N - i0]
 # song: full intro, then a quiet loop of the rest under the narration, then the "stay warm for me" outro at full level
 r = np.sqrt(np.mean(song[np.abs(song) > 0.01] ** 2)) + 1e-9; song *= 0.16 / r
-n0 = int(INTRO * SR)
-pos = n0; src = n0
-while pos < int(t * SR):
-    seg = song[src:min(len(song), src + int(t * SR) - pos)]; S_[pos:pos + len(seg)] += seg * 0.18; pos += len(seg); src = int(1.0 * SR) if src + len(seg) >= len(song) else src + len(seg)
+bed = np.zeros((N, 2), np.float32); pos = int(INTRO * SR); src = int(6.6 * SR)
+while pos < N:
+    seg = song[src:min(len(song), src + N - pos)]; bed[pos:pos + len(seg)] = seg * 0.18; pos += len(seg); src = int(6.6 * SR) if src + len(seg) >= len(song) else src + len(seg)
+c0, c1 = int(CRY0 * SR), int((CRY0 + CRY_LEN) * SR); f = int(0.4 * SR)
+duck = np.ones(N, np.float32); duck[c0 - f:c0] = np.linspace(1, 0, f); duck[c0:c1] = 0; duck[c1:c1 + f] = np.linspace(0, 1, f)
+S_ = bed * duck[:, None]; cs = song[int(CRY_SRC * SR):int(CRY_SRC * SR) + (c1 - c0)].copy(); g_ = np.ones(len(cs), np.float32); g_[:f] = np.linspace(0, 1, f); g_[-f:] = np.linspace(1, 0, f); S_[c0:c0 + len(cs)] += cs * g_[:, None]
 
 def wr(p, X):
     w_ = wave.open(p, 'wb'); w_.setnchannels(2); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((np.clip(X, -1, 1) * 32767).astype(np.int16).tobytes()); w_.close()

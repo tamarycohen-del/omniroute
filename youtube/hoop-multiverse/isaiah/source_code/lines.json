@@ -7,50 +7,56 @@
  },
  {
   "emotion": "x",
-  "text": "Five foot nine. The very last pick in the 2011 draft. Number sixty.",
+  "text": "CRY",
   "s": 15.5,
-  "e": 20.595
+  "e": 20.8
+ },
+ {
+  "emotion": "x",
+  "text": "Five foot nine. The very last pick in the 2011 draft. Number sixty.",
+  "s": 21.1,
+  "e": 26.195
  },
  {
   "emotion": "x",
   "text": "Six years later, in Boston, he was one of the best scorers on the planet. Almost twenty nine points a game. They called him the King in the Fourth.",
-  "s": 21.045,
-  "e": 29.796
+  "s": 26.645,
+  "e": 35.396
  },
  {
   "emotion": "x",
   "text": "Then, the night before the playoffs, his phone rang. His little sister Chyna had died in a car crash. She was twenty two.",
-  "s": 30.246,
-  "e": 37.828
+  "s": 35.846,
+  "e": 43.428
  },
  {
   "emotion": "x",
   "text": "He played the next day. He cried during the anthem.",
-  "s": 38.728,
-  "e": 41.787
+  "s": 44.328,
+  "e": 47.387
  },
  {
   "emotion": "x",
   "text": "Two weeks later, on what would have been her twenty third birthday... he scored fifty three.",
-  "s": 42.487,
-  "e": 47.529
+  "s": 48.087,
+  "e": 53.129
  },
  {
   "emotion": "x",
   "text": "But he was playing on a hurt hip. He never stopped for Boston. That summer, Boston traded him for Kyrie Irving.",
-  "s": 48.429,
-  "e": 55.122
+  "s": 54.029,
+  "e": 60.722
  },
  {
   "emotion": "x",
   "text": "The hip never healed. Team after team. The big contract never came.",
-  "s": 55.622,
-  "e": 60.971
+  "s": 61.222,
+  "e": 66.571
  },
  {
   "emotion": "x",
   "text": "Everyone gave up on him. He never gave up on himself.",
-  "s": 61.571,
-  "e": 64.871
+  "s": 67.171,
+  "e": 70.471
  }
 ]
