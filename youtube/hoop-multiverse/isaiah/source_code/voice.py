@@ -13,7 +13,7 @@ W = {  # ElevenLabs word timings (start,end) per line
  'n8': [("Everyone",0,.48),("gave",.52,.64),("up",.72,.88),("on",.96,1.04),("him.",1.16,1.76),("He",1.88,2),("never",2.08,2.32),("gave",2.4,2.56),("up",2.64,2.72),("on",2.76,2.8),("himself.",2.88,3.76)],
 }
 INTRO, OUTRO_SRC, OUTRO_LEN = 6.6, 5.0, 2.6
-POST = {'n1': .45, 'n2': .45, 'n3': .9, 'n4': .7, 'n5': .9, 'n6': .5, 'n7': .6, 'n8': .35}
+POST = {'n1': .45, 'n2': .45, 'n3': .9, 'n4': .7, 'n5': .9, 'n6': .5, 'n7': .6, 'n8': 0}
 dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 song = dec(os.path.join(A, 'ref', 'src.mov'))
 lines = [{'emotion': 'x', 'text': 'INTRO', 's': 0.0, 'e': INTRO - 0.3}]; words = [{'w': 'THEY', 's': 0.6, 'e': 1.4}]; segs = []; t = INTRO
@@ -25,7 +25,7 @@ for k in ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8']:
         tk = re.sub(r"^[^\w']+|[^\w']+$", '', w)
         if tk: words.append({'w': tk, 's': round(t + s - lead, 3), 'e': round(t + e - lead, 3)})
     t += dur + POST[k]
-lines.append({'emotion': 'x', 'text': 'OUTRO', 's': round(t, 3), 'e': round(t + OUTRO_LEN, 3)}); TOTAL = t + OUTRO_LEN + 0.3
+TOTAL = lines[-1]['e'] + 0.6
 N = int(TOTAL * SR); V = np.zeros((N, 2), np.float32); S_ = np.zeros((N, 2), np.float32)
 for st, x in segs: i0 = int(st * SR); V[i0:i0 + len(x)] += x[:N - i0]
 # song: full intro, then a quiet loop of the rest under the narration, then the "stay warm for me" outro at full level
@@ -34,7 +34,7 @@ n0 = int(INTRO * SR); S_[:n0] = song[:n0]; f = int(0.6 * SR); S_[n0 - f:n0] *= n
 pos = n0; src = n0
 while pos < int(t * SR):
     seg = song[src:min(len(song), src + int(t * SR) - pos)]; S_[pos:pos + len(seg)] += seg * 0.18; pos += len(seg); src = int(1.0 * SR) if src + len(seg) >= len(song) else src + len(seg)
-o = song[int(OUTRO_SRC * SR):int((OUTRO_SRC + OUTRO_LEN + 0.3) * SR)].copy(); fo = int(0.4 * SR); o[:fo] *= np.linspace(0.2, 1, fo)[:, None]; o[-fo:] *= np.linspace(1, 0, fo)[:, None]; i0 = int(t * SR); S_[i0:i0 + len(o)] += o[:N - i0]
+
 def wr(p, X):
     w_ = wave.open(p, 'wb'); w_.setnchannels(2); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((np.clip(X, -1, 1) * 32767).astype(np.int16).tobytes()); w_.close()
 wr(os.path.join(A, 'voice.wav'), V); wr(os.path.join(A, 'song.wav'), S_)

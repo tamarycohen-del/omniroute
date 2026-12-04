@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', 'to
 from sfxkit import Kit
 SR = 48000; HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HERE, '..', 'assets')
 LINES = json.load(open(os.path.join(HERE, 'lines.json'))); WORDS = json.load(open(os.path.join(HERE, 'words.json'))); out_p = sys.argv[1]
-TOTAL = LINES[-1]['e'] + 0.3; N = int(TOTAL * SR); t = np.arange(N) / SR
+TOTAL = LINES[-1]['e'] + 0.6; N = int(TOTAL * SR); t = np.arange(N) / SR
 dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
 V = np.zeros((N, 2)); x = dec(os.path.join(A, 'voice.wav')); V[:min(N, len(x))] = x[:N]
 S = np.zeros((N, 2)); x = dec(os.path.join(A, 'song.wav')); S[:min(N, len(x))] = x[:N]
@@ -20,7 +20,7 @@ for k in range(int(TOTAL / bar) + 1):
         a0 = int((k * bar + j * 0.4) * SR); n = int(2.2 * SR)
         if a0 + n < N: xx = np.arange(n) / SR; M[a0:a0 + n] += 0.12 * np.sin(2 * np.pi * f * xx) * np.exp(-xx * 1.6)
 S0 = [l['s'] for l in LINES]
-pad_env = np.interp(t, [0, S0[1] - 0.5, S0[1] + 0.5, S0[-1] - 0.5, S0[-1], TOTAL], [0, 0, 1, 1, 0, 0])
+pad_env = np.interp(t, [0, S0[1] - 0.5, S0[1] + 0.5, TOTAL - 0.6, TOTAL], [0, 0, 1, 1, 0])
 M = M / (np.abs(M).max() + 1e-9) * 0.05 * pad_env
 L = S[:, 0] + M; R = S[:, 1] + M
 kit = Kit(SR)
@@ -35,7 +35,7 @@ kit.place(L, R, 'impact-deep-soft', wt(5, r'^fifty', 4.4), 0.55)
 kit.place(L, R, 'impact-light-firm', wt(6, r'^traded', 5.3), 0.4)
 env = np.convolve(np.abs(V[:, 0]), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same'); duck = 1 - 0.35 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)
 L = L * duck + V[:, 0] * 1.2; R = R * duck + V[:, 1] * 1.2
-fo = int(0.5 * SR); L[-fo:] *= np.linspace(1, 0, fo); R[-fo:] *= np.linspace(1, 0, fo)
+fo = int(0.35 * SR); L[-fo:] *= np.linspace(1, 0, fo); R[-fo:] *= np.linspace(1, 0, fo)
 X = np.stack([L, R], 1).astype(np.float32)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'acompressor=threshold=-20dB:ratio=2.5:attack=15:release=250,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.7:level=false', '-ar', str(SR), out_p], input=X.tobytes(), check=True)
 print('mix', out_p, round(TOTAL, 2))
