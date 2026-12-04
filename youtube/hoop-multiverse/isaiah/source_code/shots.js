@@ -136,8 +136,16 @@ const huddle = (bx, by, k, lift = 0) => { g.save(); g.translate(bx, by); g.scale
   g.restore(); };
 const buildShots = () => {
   const S = [];
-  // 0 recreated source shot: on the floor against the wall, head buried in his arms
-  S.push((u, d) => { g.save(); cam(lerp(1.0, 1.08, u / d), 560, 1080); locker(0.4); huddle(720, GY + 30, 1.25); g.restore(); vign(0.65); caption2('these n***as gave up on me', 1640, u - 0.5, '#ffffff', 48); });
+  // 0 Did you know? the lost bet (1989 Finals), the name, the Bible spelling
+  S.push((u, d) => { const t89 = wt(0, /^1989/, 0, 3.7), tL = wt(0, /^lost$/, 1, 7.9), tS = wt(0, /^so$/, 0, 8.5), tM = wt(0, /^mom/, 0, 12.5), tB = wt(0, /^bible/, 0, 14.6);
+    if (u < t89 - 0.2) { g.save(); cam(lerp(1.0, 1.06, u / t89), 560, 1080); locker(0.4); huddle(720, GY + 30, 1.25); g.restore(); vign(0.6); if (u > 0.05) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 250, W, 300); bigNum('DID YOU KNOW?', 540, 360, 110, GOLDL, u - 0.05, { glow: GOLDL }); if (u > 1.5) bigNum('HIS NAME = A LOST BET', 540, 480, 64, C.white, u - 1.5, {}); } return; }
+    if (u < tS - 0.1) { g.fillStyle = '#0d0f1a'; g.fillRect(0, 0, W, H); glow(540, 800, 700, '120,90,200', 0.25); txt('1989 NBA FINALS', 540, 380, 72, C.white, { stroke: 8 });
+      g.save(); g.fillStyle = 'rgba(6,6,14,0.9)'; rrect(140, 470, 800, 220, 26); g.fill(); g.fillStyle = '#552583'; rrect(160, 490, 340, 180, 18); g.fill(); g.fillStyle = '#1d42ba'; rrect(580, 490, 340, 180, 18); g.fill(); txt('LAKERS', 330, 560, 54, '#fdb927', { stroke: 8 }); txt('PISTONS', 750, 560, 54, '#ffffff', { stroke: 8 }); txt('0', 330, 650, 80, '#ffffff', { stroke: 8 }); txt(u > tL - 0.4 ? '4' : '3', 750, 650, 80, '#ffffff', { stroke: 8 }); g.restore();
+      g.save(); cam(1.0, 540, 1150); ch('dad', 540, u > tL ? POSE_HEADDOWN : POSE_FWD, { h: 72, sad: u > tL, smile: u < tL }); g.restore(); if (u < tL) bubble('LAKERS WIN, EASY.', 540, 820, 46, u - t89 - 0.8, '#552583'); if (u > tL) { shotFlash(u - tL, 0.12, 0.4); bigNum('HE LOST THE BET', 540, 820, 90, RED, u - tL, { glow: RED }); } vign(0.4); return; }
+    g.fillStyle = '#100d0a'; g.fillRect(0, 0, W, H); glow(540, 900, 700, '255,210,150', 0.2);
+    if (u < tM - 0.1) { g.save(); g.translate(540, 820); g.fillStyle = '#f1e6cf'; rrect(-330, -220, 660, 440, 22); g.fill(); g.fillStyle = '#8a6a3c'; g.font = font(40, 700); g.textAlign = 'center'; g.fillText('BIRTH CERTIFICATE', 0, -140); g.fillStyle = '#2a2018'; g.font = font(30, 700); g.fillText('NAME:', 0, -50); g.restore(); bigNum('ISIAH THOMAS', 540, 860, 90, '#c8102e', u - tS, {}); txt('named after the Pistons star', 540, 1120, 40, '#e8dcc6', { stroke: 6 }); return; }
+    g.save(); g.translate(540, 820); g.fillStyle = '#5a1f1a'; rrect(-300, -260, 600, 520, 18); g.fill(); g.strokeStyle = '#d9b45a'; g.lineWidth = 8; rrect(-270, -230, 540, 460, 12); g.stroke(); g.fillStyle = '#d9b45a'; g.fillRect(-12, -150, 24, 120); g.fillRect(-60, -110, 120, 22); g.font = font(50, 900); g.textAlign = 'center'; g.fillText('HOLY BIBLE', 0, 90); g.restore();
+    const k = clamp((u - tB + 0.4) / 0.6); bigNum(k < 0.5 ? 'ISIAH' : 'ISAIAH', 540, 1250, 110, k < 0.5 ? '#c8102e' : GOLDL, u - tM + 0.1, { glow: k < 0.5 ? null : GOLDL }); txt("mom's rule: the Bible spelling", 540, 1370, 40, '#e8dcc6', { stroke: 6 }); if (u > tB) shotFlash(u - tB, 0.12, 0.3); });
   // 1 the last pick: 5'9", pick 60
   S.push((u, d) => { const tS = wt(1, /^sixty/, 0, 4.8); g.fillStyle = '#0c0f1c'; g.fillRect(0, 0, W, H); glow(540, 700, 700, '70,110,200', 0.25);
     txt('2011 NBA DRAFT', 540, 210, 62, C.white, { stroke: 8 }); const picks = [[1, 'K. IRVING'], [2, 'D. WILLIAMS'], [3, 'E. KANTER'], [58, 'A. MAJOK'], [59, 'A. HANGA'], [60, 'ISAIAH THOMAS']]; const sc = clamp(u / Math.max(0.1, tS - 0.3));

@@ -174,6 +174,7 @@ const LOOK = {
   rkkl: { spriteKey: 'RKKL', skin: '#c68a62', skinD: '#8f6043', name: '', num: '', numc: '#2a2c31', numo: '#2a2c31', jc: '#2a2c31', jc2: '#1f2125', trim: '#2a2c31', side: '#2a2c31', sole: '#111111', shoeCol: '#141416', shoeBack: '#0c0c0e', dsuit: true, shirt: '#bfd6ea', tie: '#2a4f8c', longSleeve: true, pants: true, pantsCol: '#2a2c31', noV: true, beard: false, band: null, hair: false, sock: '#2a2c31', noRim: true, headK: 0.8 },
   rkbu: { spriteKey: 'RKBU', skin: '#6e4127', skinD: '#4a2b19', name: '', num: '', numc: '#c8986a', numo: '#c8986a', jc: '#c8986a', jc2: '#a87b52', trim: '#c8986a', side: '#c8986a', sole: '#111111', shoeCol: '#141416', shoeBack: '#0c0c0e', dsuit: true, shirt: '#cfe0f5', tie: '#7a1f2b', longSleeve: true, pants: true, pantsCol: '#1d2440', noV: true, beard: false, band: null, hair: false, check: true, lapel: '#b08356', sock: '#1d2440', noRim: true, headK: 0.8 },
   rkka: { spriteKey: 'RKKA', skin: '#7a4a2d', skinD: '#52311e', name: '', num: '', numc: '#141417', numo: '#141417', jc: '#141417', jc2: '#0c0c0e', trim: '#141417', side: '#141417', sole: '#111111', shoeCol: '#141416', shoeBack: '#0c0c0e', dsuit: true, shirt: '#ffffff', tie: '#0e0e10', longSleeve: true, pants: true, pantsCol: '#141417', noV: true, beard: false, band: null, hair: false, piping: true, square: true, sock: '#141417', noRim: true, headK: 0.8 },
+  dad: { skin: '#7b4a2c', skinD: '#55321d', jc: '#552583', jc2: '#3e1b60', trim: '#fdb927', side: '#fdb927', sole: '#ffffff', name: 'LAKERS', num: '32', numc: '#fdb927', numo: '#2a0f45', hair: true, beard: true, band: null, tee: true, teeCol: '#552583', pants: true, pantsCol: '#2b3a55' },
   def: { skin: '#8a5a3c', skinD: '#5e3b26', jc: '#1d428a', jc2: '#132d60', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
 };
 '''
@@ -184,7 +185,7 @@ shots = open(os.path.join(HERE, 'shots.js')).read()
 tail_txt = '\n'.join(tail)
 tail_txt = tail_txt.replace('window.TOTAL = 67.6;', '').replace("txt(w, 0, 0, 104, key ? C.gold : C.white, { stroke: 18 })", "txt(w, 0, 0, 104, key ? C.gold : C.white, { stroke: 18, maxW: 860 })")
 tail_txt = re.sub(r"  for \(const it of \[23\.9, 51\.0, 58\.7\]\).*\n", "", tail_txt)
-tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([0, 1]);", tail_txt)
+tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([1]);", tail_txt)
 tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
 tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '(SIXTY|BOSTON|KING|FOURTH|CHYNA|ANTHEM|FIFTY|THREE|KYRIE|HIP|NEVER|HIMSELF|TWENTY)')
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'
