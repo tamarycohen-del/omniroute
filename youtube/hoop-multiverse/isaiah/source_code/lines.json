@@ -1,62 +1,62 @@
 [
  {
   "emotion": "x",
-  "text": "Did you know Isaiah Thomas got his name from a lost bet? In 1989, his dad bet the Lakers would beat the Pistons. They lost. So he named his son after the Pistons' star, Isiah Thomas.",
+  "text": "Did you know Isaiah Thomas got his name... because his father LOST a bet?! In 1989, his dad bet the Lakers would beat the Pistons. They lost. So he named his son after the Pistons' star, Isiah Thomas.",
   "s": 0.1,
-  "e": 11.919
+  "e": 13.327
  },
  {
   "emotion": "x",
   "text": "CRY",
-  "s": 12.419,
-  "e": 17.719
+  "s": 13.827,
+  "e": 19.127
  },
  {
   "emotion": "x",
   "text": "Five foot nine. The very last pick in the 2011 draft. Number sixty.",
-  "s": 18.019,
-  "e": 23.114
+  "s": 19.427,
+  "e": 24.522
  },
  {
   "emotion": "x",
   "text": "Six years later, in Boston, he was one of the best scorers on the planet. Almost twenty nine points a game. They called him the King in the Fourth.",
-  "s": 23.564,
-  "e": 32.315
+  "s": 24.972,
+  "e": 33.723
  },
  {
   "emotion": "x",
   "text": "Then, the night before the playoffs, his phone rang. His little sister Chyna had died in a car crash. She was twenty two.",
-  "s": 32.765,
-  "e": 40.347
+  "s": 34.173,
+  "e": 41.755
  },
  {
   "emotion": "x",
   "text": "He played the next day. He cried during the anthem.",
-  "s": 41.247,
-  "e": 44.307
+  "s": 42.655,
+  "e": 45.714
  },
  {
   "emotion": "x",
   "text": "Two weeks later, on what would have been her twenty third birthday... he scored fifty three.",
-  "s": 45.007,
-  "e": 50.048
+  "s": 46.414,
+  "e": 51.456
  },
  {
   "emotion": "x",
   "text": "But he was playing on a hurt hip. He never stopped for Boston. That summer, Boston traded him for Kyrie Irving.",
-  "s": 50.948,
-  "e": 57.641
+  "s": 52.356,
+  "e": 59.049
  },
  {
   "emotion": "x",
   "text": "The hip never healed. Team after team. The big contract never came.",
-  "s": 58.141,
-  "e": 63.491
+  "s": 59.549,
+  "e": 64.898
  },
  {
   "emotion": "x",
   "text": "Everyone gave up on him. He never gave up on himself.",
-  "s": 64.091,
-  "e": 67.39
+  "s": 65.498,
+  "e": 68.798
  }
 ]
