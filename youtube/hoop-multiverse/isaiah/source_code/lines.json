@@ -1,62 +1,62 @@
 [
  {
   "emotion": "x",
-  "text": "Did you know Isaiah Thomas got his name from a lost bet? In 1989, his dad bet the Lakers would beat the Pistons. They lost. So he named his son after the Pistons' star, Isiah Thomas. His mom only agreed if it was spelled from the Bible.",
+  "text": "Did you know Isaiah Thomas got his name from a lost bet? In 1989, his dad bet the Lakers would beat the Pistons. They lost. So he named his son after the Pistons' star, Isiah Thomas.",
   "s": 0.1,
-  "e": 15.0
+  "e": 11.919
  },
  {
   "emotion": "x",
   "text": "CRY",
-  "s": 15.5,
-  "e": 20.8
+  "s": 12.419,
+  "e": 17.719
  },
  {
   "emotion": "x",
   "text": "Five foot nine. The very last pick in the 2011 draft. Number sixty.",
-  "s": 21.1,
-  "e": 26.195
+  "s": 18.019,
+  "e": 23.114
  },
  {
   "emotion": "x",
   "text": "Six years later, in Boston, he was one of the best scorers on the planet. Almost twenty nine points a game. They called him the King in the Fourth.",
-  "s": 26.645,
-  "e": 35.396
+  "s": 23.564,
+  "e": 32.315
  },
  {
   "emotion": "x",
   "text": "Then, the night before the playoffs, his phone rang. His little sister Chyna had died in a car crash. She was twenty two.",
-  "s": 35.846,
-  "e": 43.428
+  "s": 32.765,
+  "e": 40.347
  },
  {
   "emotion": "x",
   "text": "He played the next day. He cried during the anthem.",
-  "s": 44.328,
-  "e": 47.387
+  "s": 41.247,
+  "e": 44.307
  },
  {
   "emotion": "x",
   "text": "Two weeks later, on what would have been her twenty third birthday... he scored fifty three.",
-  "s": 48.087,
-  "e": 53.129
+  "s": 45.007,
+  "e": 50.048
  },
  {
   "emotion": "x",
   "text": "But he was playing on a hurt hip. He never stopped for Boston. That summer, Boston traded him for Kyrie Irving.",
-  "s": 54.029,
-  "e": 60.722
+  "s": 50.948,
+  "e": 57.641
  },
  {
   "emotion": "x",
   "text": "The hip never healed. Team after team. The big contract never came.",
-  "s": 61.222,
-  "e": 66.571
+  "s": 58.141,
+  "e": 63.491
  },
  {
   "emotion": "x",
   "text": "Everyone gave up on him. He never gave up on himself.",
-  "s": 67.171,
-  "e": 70.471
+  "s": 64.091,
+  "e": 67.39
  }
 ]

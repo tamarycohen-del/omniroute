@@ -15,12 +15,15 @@ W = {  # ElevenLabs word timings (start,end) per line
 }
 INTRO, OUTRO_SRC, OUTRO_LEN = 0.1, 5.0, 2.6
 CRY_SRC, CRY_LEN = 1.0, 5.6
+CUT = {'n0': 12.3}
 POST = {'n0': .5, 'n1': .45, 'n2': .45, 'n3': .9, 'n4': .7, 'n5': .9, 'n6': .5, 'n7': .6, 'n8': 0}
 dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
 song = dec(os.path.join(A, 'ref', 'src.mov'))
 lines = []; words = []; segs = []; t = INTRO
 for k in ['n0', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8']:
-    x = dec(os.path.join(A, 'el', k + '.mp3')); nz = np.where(np.abs(x[:, 0]) > 0.02)[0]; lead = nz[0] / SR; x = x[nz[0]:nz[-1] + 1]
+    x = dec(os.path.join(A, 'el', k + '.mp3'))
+    if k in CUT: x = x[:int(CUT[k] * SR)]; x[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))[:, None]; W[k] = [w for w in W[k] if w[1] < CUT[k]]
+    nz = np.where(np.abs(x[:, 0]) > 0.02)[0]; lead = nz[0] / SR; x = x[nz[0]:nz[-1] + 1]
     x *= 0.17 / (np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9); segs.append((t, x)); dur = len(x) / SR
     lines.append({'emotion': 'x', 'text': ' '.join(w for w, _, _ in W[k]), 's': round(t, 3), 'e': round(t + dur, 3)})
     for w, s, e in W[k]:
