@@ -392,12 +392,12 @@ const buildShots = () => {
     g.save();
     cam(lerp(0.9, 1.0, clamp(u / 2)), 540, 1150);
     g.fillStyle = "#c9d3e6";
-    rrect(300, GY - 900, 480, 90, 12);
+    rrect(300, GY - 860, 480, 90, 12);
     g.fill();
     g.restore();
     g.save();
     cam(lerp(0.9, 1.0, clamp(u / 2)), 540, 1150);
-    txt("#1 PICK", 540, GY - 838, 64, "#0d1530", { stroke: 0 });
+    txt("#1 PICK", 540, GY - 798, 64, "#0d1530", { stroke: 0 });
     briefcase(820, GY - 120, 0.9, u > 0.3 ? 1 : 0);
     const walk0 = u > tB - 0.3;
     const wx = walk0 ? 440 - (u - tB + 0.3) * 260 : 440;
@@ -409,9 +409,9 @@ const buildShots = () => {
     g.restore();
     if (u > tN && u < tB - 0.2) {
       const sh = Math.sin(u * 30) * 6;
-      bigNum("NO.", 540 + sh, 520, 190, RED, u - tN, { glow: RED });
+      bigNum("NO.", 540 + sh, 380, 190, RED, u - tN, { glow: RED });
     }
-    if (u > tT && u < tB - 0.2) bigNum("TWICE", 540, 720, 120, C.white, u - tT, {});
+    if (u > tT && u < tB - 0.2) bigNum("TWICE", 540, 540, 110, C.white, u - tT, {});
     shotFlash(u - tN, 0.12, 0.35);
     shotFlash(u - tT, 0.12, 0.35);
     if (u < 1.0) {
@@ -612,13 +612,13 @@ const buildShots = () => {
     glow(540, 700, 700, "120,120,170", 0.15);
     calendar(540, 600, clamp((u - tA) / 0.8));
     g.save();
-    g.translate(540, 1250);
+    g.translate(540, 1150);
     g.scale(1.6, 1.6);
     cake(0, 0, 0);
     g.restore();
     if (u > tB - 0.6) {
-      txt("14", 540, 1215, 56, "#c0336a", { stroke: 0 });
-      bigNum("1 DAY BEFORE HIS 14TH BIRTHDAY", 540, 1450, 52, C.white, u - tB + 0.6, {});
+      txt("14", 540, 1115, 56, "#c0336a", { stroke: 0 });
+      bigNum("1 DAY BEFORE", 540, 1330, 60, C.white, u - tB + 0.6, {}); bigNum("HIS 14TH BIRTHDAY", 540, 1420, 60, PINK, u - tB + 0.4, { glow: PINK });
     }
     g.fillStyle = "rgba(0,0,10,0.2)";
     g.fillRect(0, 0, W, H);
