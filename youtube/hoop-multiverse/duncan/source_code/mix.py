@@ -1,4 +1,4 @@
-"""Isaiah Thomas mix: narration + source song (intro/bed/outro) + soft piano pad + a few CC0 hits."""
+"""Tim Duncan mix: narration + (silent) song + soft piano pad + a few CC0 hits."""
 import json, os, re, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', 'tools'))
@@ -28,11 +28,12 @@ def wt(i, rx, d):
     a = LINES[i]['s'] - 0.05; b = LINES[i + 1]['s'] if i + 1 < len(LINES) else 1e9
     m = [w for w in WORDS if a <= w['s'] < b and re.match(rx, w['w'], re.I)]
     return m[0]['s'] if m else LINES[i]['s'] + d
-kit.place(L, R, 'impact-medium-firm', wt(1, r'^sixty', 4.8), 0.45)
-kit.place(L, R, 'impact-light-firm', wt(2, r'^king', 8.0), 0.4)
-kit.place(L, R, 'faller-2s-soft', wt(3, r'^rang', 3.0) - 0.2, 0.25)
-kit.place(L, R, 'impact-deep-soft', wt(5, r'^fifty', 4.4), 0.55)
-kit.place(L, R, 'impact-light-firm', wt(6, r'^traded', 5.3), 0.4)
+kit.place(L, R, 'impact-medium-firm', wt(0, r'^no$', 1.1), 0.45)
+kit.place(L, R, 'impact-light-firm', wt(0, r'^twice', 3.9), 0.4)
+kit.place(L, R, 'impact-deep-soft', wt(3, r'^destroyed', 3.7), 0.5)
+kit.place(L, R, 'impact-light-firm', wt(8, r'^no$', 6.4), 0.4)
+kit.place(L, R, 'impact-medium-firm', wt(9, r'^no$', 2.6), 0.45)
+kit.place(L, R, 'impact-light-firm', wt(10, r'^spurs', 4.0), 0.4)
 env = np.convolve(np.abs(V[:, 0]), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same'); duck = 1 - 0.35 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)
 L = L * duck + V[:, 0] * 1.2; R = R * duck + V[:, 1] * 1.2
 fo = int(0.35 * SR); L[-fo:] *= np.linspace(1, 0, fo); R[-fo:] *= np.linspace(1, 0, fo)
