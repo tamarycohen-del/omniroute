@@ -40,3 +40,7 @@ NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:
 - Duncan Instagram (~16 h): 17.2K views, 11.5K reach, 925 likes (5.4% of views; other reels ~3%), 61 shares, 68 saves, avg watch 41.8 s of 79 s.
 - Older IG reels for comparison: Isaiah 1.7K/88 likes, Curry 3.0K/78, Shaq Jupiter 2.7K/67, Thanos 2.5K/86, CJ 5.5K/130.
 - Lesson: true emotional story = 6x views, 10x likes. Keep true stories; shorter (45-55 s) to lift the stayed-to-watch % toward 85.
+
+## Stats Dec 6, 21:50 Israel
+- Duncan IG (~26 h): 35,943 views, 24,420 reach, 2,019 likes, 111 shares, 124 saves. GOAL (1,000+ likes) REACHED.
+- Isaiah IG: 90 likes.

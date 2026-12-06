@@ -15,3 +15,7 @@ First comment (both): Is Kawhi's Game 7 shot the greatest shot ever? 👇
 ## Status (Dec 6)
 - Final kawhi_leonard.mp4 (51.3 s): owner's "fun guy" + laugh clips, his father's face, rookie face (rk_face from isaiah/), sister line (Kimesha Williams, life without parole, April 2023: CBS Sports, ABC7). Note: Kawhi did NOT witness the murder (he was told by phone, in his mom's car: ESPN), so the video does not say he saw it. Uploaded PRIVATE Dec 6 08:16 UTC: YouTube videoId `_e3q7gLjUzY` (https://youtube.com/shorts/_e3q7gLjUzY), thumbnail set. 21:45 tonight: make public + first comment + Instagram Reel (video_file s3key session_scope/ok_h8KhkP3IfFEA/pr_zAFgkJ6Gx8at/trs_u2gJaugRWNZ9/files/puis3mn0mf5y, re-upload from git if expired).
 - Dec 6 after 10:00 Israel (quota reset): upload kawhi_leonard.mp4 to YouTube PRIVATE + thumbnail, then publish at 21:45 + Instagram.
+
+## Published (Dec 6, 21:47 Israel)
+- Instagram: LIVE https://www.instagram.com/reel/Dgno1y3hdgK/ (media 18115734125221312), first comment posted.
+- YouTube: NOT public yet. YOUTUBE_UPDATE_VIDEO failed with quotaExceeded (today's quota used by the uploads). Make `_e3q7gLjUzY` public + first comment after the quota resets (Dec 7, 10:00 Israel), unless the owner does it in YouTube Studio first.
