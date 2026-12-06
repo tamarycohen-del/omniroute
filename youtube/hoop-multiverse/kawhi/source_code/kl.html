@@ -211,7 +211,7 @@ const LOOK = {
   klk: { spriteKey: 'KL', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, jc: '#f2f2f2', jc2: '#d6d6d6', trim: '#6a1b9a', side: '#6a1b9a', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#6a1b9a', name: 'KING', num: '2', numc: '#6a1b9a', numo: '#ffffff', sock: '#ffffff' },
   kla: { spriteKey: 'KL', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, jc: '#a6192e', jc2: '#7f1322', trim: '#111111', side: '#111111', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#a6192e', name: 'AZTECS', num: '15', numc: '#ffffff', numo: '#111111', sock: '#ffffff' },
   klt: { spriteKey: 'KL', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, name: '', num: '', numc: '#3a4a7a', numo: '#3a4a7a', jc: '#2c3a66', jc2: '#222d50', trim: '#2c3a66', side: '#2c3a66', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#d9dce2', longSleeve: true, pants: true, pantsCol: '#2a2f3d', noV: true, sock: '#ffffff' },
-  dad: { skin: '#6e4127', skinD: '#4a2b19', name: '', num: '', numc: '#c9d3e6', numo: '#c9d3e6', jc: '#3c6fb0', jc2: '#2f5a90', trim: '#3c6fb0', side: '#3c6fb0', sole: '#111111', shoeCol: '#2a2a2a', shoeBack: '#1a1a1a', pants: true, pantsCol: '#2a3448', noV: true, hair: true, beard: true, band: null, sock: '#2a2a2a' },
+  dad: { spriteKey: 'DA', skin: '#7a4a2e', skinD: '#52311e', name: '', num: '', numc: '#c9d3e6', numo: '#c9d3e6', jc: '#3c6fb0', jc2: '#2f5a90', trim: '#3c6fb0', side: '#3c6fb0', sole: '#111111', shoeCol: '#2a2a2a', shoeBack: '#1a1a1a', pants: true, pantsCol: '#2a3448', noV: true, hair: false, beard: false, band: null, sock: '#2a2a2a' },
   boy: { skin: '#f0c4a0', skinD: '#c0957a', jc: '#3f7f3a', jc2: '#2f622c', trim: '#3f7f3a', side: '#3f7f3a', sole: '#ffffff', shoeCol: '#f2f2f2', shoeBack: '#3f7f3a', name: '', num: '', numc: '#ffffff', numo: '#ffffff', hair: true, beard: false, band: null, tee: true, teeCol: '#3f7f3a', noV: true, sock: '#ffffff' },
   def: { skin: '#8a5a3c', skinD: '#5e3b26', jc: '#1d428a', jc2: '#132d60', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
 };
@@ -800,7 +800,17 @@ const buildShots = () => {
     darkGym(u);
     ch("klk", 540, POSE_UP, { h: 70, serious: true });
     ball(610, GY - 30, 22, 0);
-    if (u > tD) bigNum("FOR DAD", 540, 420, 150, GOLDL, u - tD, { glow: GOLDL });
+    // dad's face, faint, smiling down from above
+    if (window.DA && window.DA_M) {
+      const m = window.DA_M,
+        sc = 1.25;
+      g.save();
+      g.globalAlpha = 0.4 * clamp(u / 0.8);
+      g.drawImage(window.DA, 540 - m.cx * sc, 560 - m.eye * sc + 6 * Math.sin(T * 1.5), m.w * sc, m.h * sc);
+      g.restore();
+      glow(540, 560, 380, "255,230,180", 0.15 * clamp(u / 0.8));
+    }
+    if (u > tD) bigNum("FOR DAD", 540, 300, 150, GOLDL, u - tD, { glow: GOLDL });
     vign(0.55);
   });
   SH = S.map((fn, i) => [i === 0 ? 0 : LINES[i].s, fn]);
@@ -827,5 +837,5 @@ window.renderFrame = (f) => { const t = f / 30; T = t; SHK = 0; g.setTransform(1
 
 const SIZES = { caseoh: 68, joe: 68, kreek: 69, algo: 62, jynxzi: 70, speed: 66, shaq: 85 };
 window.renderCrew = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#2a1a5e'; g.fillRect(0, 0, W, H); const ks = ['caseoh', 'joe', 'kreek', 'algo', 'jynxzi', 'speed', 'shaq']; const xs = [110, 260, 410, 560, 710, 850, 990]; ks.forEach((k, i) => { P6(k, xs[i], P.stand, { y: 1400, h: SIZES[k], noShadow: true, k: 0.95, smile: i % 2 === 0 }); txt(k.toUpperCase(), xs[i], 1470, 30, '#ffffff', { stroke: 0, maxW: 140 }); }); g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(0, 1400, W, 2); return true; };
-const SPR = [['KL', 'kl_face']]; const img = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }); Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), ...SPR.map(([k, f]) => Promise.all([img('./' + f + '.png'), fetch('./' + f + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([im, m]) => { if (im && m) { window[k] = im; window[k + '_M'] = m; } }))]).then(([w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 0.6; buildShots(); window.ready = true; });
+const SPR = [['KL', 'kl_face'], ['DA', 'da_face']]; const img = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }); Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), ...SPR.map(([k, f]) => Promise.all([img('./' + f + '.png'), fetch('./' + f + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([im, m]) => { if (im && m) { window[k] = im; window[k + '_M'] = m; } }))]).then(([w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 0.6; buildShots(); window.ready = true; });
 </script></body></html>

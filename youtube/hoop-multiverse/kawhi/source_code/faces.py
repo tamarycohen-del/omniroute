@@ -3,11 +3,14 @@ The image is already flat cartoon, so only the head is cut out (GrabCut + jaw ov
 Writes <name>.png/json (w, h, cx, eye, chin, faceW) for the rig."""
 import cv2, numpy as np, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', 'assets', 'ref', 'faces.png')
+import sys
+SRC = os.path.join(HERE, '..', 'assets', 'ref', sys.argv[1] if len(sys.argv) > 1 else 'faces.png')
 src = cv2.imread(SRC); H0, W0 = src.shape[:2]
 # name: (head rect x0,y0,x1,y1, centre x, eye y, chin y, jaw oval centre y, rx, ry)
 HEADS = {
     'kl_face': (595, 55, 880, 460, 735, 258, 448, 262, 128, 185),
+} if 'dad' not in SRC else {
+    'da_face': (595, 60, 880, 460, 733, 258, 450, 262, 120, 188),
 }
 yy, xx = np.mgrid[0:H0, 0:W0]
 for name, (x0, y0, x1, y1, cx, eye, chin, jcy, rx, ry) in HEADS.items():

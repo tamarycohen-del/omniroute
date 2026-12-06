@@ -333,7 +333,17 @@ const buildShots = () => {
     darkGym(u);
     ch("klk", 540, POSE_UP, { h: 70, serious: true });
     ball(610, GY - 30, 22, 0);
-    if (u > tD) bigNum("FOR DAD", 540, 420, 150, GOLDL, u - tD, { glow: GOLDL });
+    // dad's face, faint, smiling down from above
+    if (window.DA && window.DA_M) {
+      const m = window.DA_M,
+        sc = 1.25;
+      g.save();
+      g.globalAlpha = 0.4 * clamp(u / 0.8);
+      g.drawImage(window.DA, 540 - m.cx * sc, 560 - m.eye * sc + 6 * Math.sin(T * 1.5), m.w * sc, m.h * sc);
+      g.restore();
+      glow(540, 560, 380, "255,230,180", 0.15 * clamp(u / 0.8));
+    }
+    if (u > tD) bigNum("FOR DAD", 540, 300, 150, GOLDL, u - tD, { glow: GOLDL });
     vign(0.55);
   });
   SH = S.map((fn, i) => [i === 0 ? 0 : LINES[i].s, fn]);
