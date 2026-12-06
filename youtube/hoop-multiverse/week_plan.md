@@ -34,3 +34,9 @@ Duncan (true story) hit 740 likes / 13.8k views on Instagram, the best of the pa
 Each day: check stats of the previous days first, and change the plan toward what works.
 
 NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:02 Israel. First ElevenLabs use: Nov 12, 2026. Owner will sort out the voice for Dec 8+.
+
+## Stats Dec 6, ~11:30 Israel
+- Duncan YouTube (13 h): 1.2K engaged views, 76.2% stayed (owner: 85%+ is good for Shorts), avg 0:55 of 1:19 (+0:10 vs channel), 20.5 h watch time.
+- Duncan Instagram (~16 h): 17.2K views, 11.5K reach, 925 likes (5.4% of views; other reels ~3%), 61 shares, 68 saves, avg watch 41.8 s of 79 s.
+- Older IG reels for comparison: Isaiah 1.7K/88 likes, Curry 3.0K/78, Shaq Jupiter 2.7K/67, Thanos 2.5K/86, CJ 5.5K/130.
+- Lesson: true emotional story = 6x views, 10x likes. Keep true stories; shorter (45-55 s) to lift the stayed-to-watch % toward 85.
