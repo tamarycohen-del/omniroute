@@ -19,3 +19,4 @@ First comment (both): Is Kawhi's Game 7 shot the greatest shot ever? 👇
 ## Published (Dec 6, 21:47 Israel)
 - Instagram: LIVE https://www.instagram.com/reel/Dgno1y3hdgK/ (media 18115734125221312), first comment posted.
 - YouTube: NOT public yet. YOUTUBE_UPDATE_VIDEO failed with quotaExceeded (today's quota used by the uploads). Make `_e3q7gLjUzY` public + first comment after the quota resets (Dec 7, 10:00 Israel), unless the owner does it in YouTube Studio first.
+- UPDATE Dec 7 00:48 Israel: owner deleted the private `_e3q7gLjUzY`. Re-uploaded PUBLIC as `OpxraU7c48k` (https://youtube.com/shorts/OpxraU7c48k). First comment failed (quotaExceeded); a reminder posts it Dec 7 10:20 Israel. Thumbnail not set (auto).
