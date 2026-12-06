@@ -20,12 +20,15 @@ Still in force: no gore, no end card, hook starts with action, facts researched,
 ## Plan
 | Day | Idea | Why |
 |---|---|---|
-| Sat Dec 6 | What if Wembanyama played in the 1990s vs the Bad Boys Pistons? | "What if" + current superstar + era debate |
+| Sat Dec 6 | TRUE STORY: Dennis Rodman, 5'11" janitor -> 5 rings (replaces Wemby 90s, kept for later) | Duncan true story = best IG result |
 | Sun Dec 7 | Prime Shaq vs Wemby 1-on-1: who wins? | versus format (Jordan vs LeBron was #3) |
 | Mon Dec 8 | What if Steph Curry played on the Moon? | sequel to the #1 video (Curry) |
 | Tue Dec 9 | A true underdog story (researched that day) | emotional story for shares |
 | Wed Dec 10 | What if LeBron played in 1960 (no 3-point line, old sneakers)? | era debate |
 | Thu Dec 11 | Repeat the format of the week's best video | double down on the winner |
 | Fri Dec 12 | Part 2 of the week's winner | double down |
+
+## Update Dec 6
+Duncan (true story) hit 740 likes / 13.8k views on Instagram, the best of the page. Lean on short true underdog stories (35-55 s), keep one "What if" for variety.
 
 Each day: check stats of the previous days first, and change the plan toward what works.

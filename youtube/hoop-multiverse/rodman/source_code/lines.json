@@ -1,0 +1,62 @@
+[
+ {
+  "emotion": "x",
+  "text": "He was five foot eleven... cleaning airport floors at night... and he became a five-time NBA champion.",
+  "s": 0.1,
+  "e": 6.39
+ },
+ {
+  "emotion": "x",
+  "text": "Dennis Rodman grew up in one of the poorest parts of Dallas. His dad left when he was three.",
+  "s": 6.89,
+  "e": 12.49
+ },
+ {
+  "emotion": "x",
+  "text": "In high school, he couldn't even hit a layup. Benched. Cut.",
+  "s": 12.394,
+  "e": 16.597
+ },
+ {
+  "emotion": "x",
+  "text": "After school, he worked the night shift as a janitor at the Dallas airport.",
+  "s": 16.527,
+  "e": 20.557
+ },
+ {
+  "emotion": "x",
+  "text": "Then, out of nowhere... he grew. Five eleven... to six seven.",
+  "s": 20.447,
+  "e": 25.477
+ },
+ {
+  "emotion": "x",
+  "text": "He tried basketball again, at a tiny college in Oklahoma. At a summer camp, he helped a shy thirteen-year-old smile again. That boy's family took Dennis in like their own son.",
+  "s": 25.407,
+  "e": 35.584
+ },
+ {
+  "emotion": "x",
+  "text": "In 1986, the Bad Boys Pistons drafted him. Pick number twenty seven.",
+  "s": 35.46,
+  "e": 40.367
+ },
+ {
+  "emotion": "x",
+  "text": "Everybody wanted to score. Dennis wanted the ball nobody wanted. Rebounds.",
+  "s": 40.287,
+  "e": 45.237
+ },
+ {
+  "emotion": "x",
+  "text": "Seven rebounding titles in a row. Five championships. Hall of Fame.",
+  "s": 45.247,
+  "e": 49.968
+ },
+ {
+  "emotion": "x",
+  "text": "Not bad... for a janitor who was five foot eleven.",
+  "s": 49.887,
+  "e": 52.518
+ }
+]
