@@ -1,4 +1,4 @@
-# Dennis Rodman — publish pack (~53 s)
+# Dennis Rodman — publish pack (~53 s) — PUBLISH DEC 7, 21:45 (moved: owner chose Kawhi first)
 
 YouTube title: He was a 5'11" janitor… then won 5 NBA rings 🏀😳
 YouTube description:

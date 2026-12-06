@@ -20,8 +20,8 @@ Still in force: no gore, no end card, hook starts with action, facts researched,
 ## Plan
 | Day | Idea | Why |
 |---|---|---|
-| Sat Dec 6 | TRUE STORY: Dennis Rodman, 5'11" janitor -> 5 rings (replaces Wemby 90s, kept for later) | Duncan true story = best IG result |
-| Sun Dec 7 | TRUE STORY: Kawhi Leonard, "The Next Night" (owner's idea; Shaq vs Wemby moves to Thu) | true story format |
+| Sun Dec 6 | TRUE STORY: Kawhi Leonard "The Next Night" (kawhi/) — owner chose Kawhi first | Duncan true story = best IG result |
+| Mon Dec 7 | TRUE STORY: Dennis Rodman "The Janitor" (rodman/, already uploaded PRIVATE to YouTube, videoId 7-AQ3_7R5M8) | true story format |
 | Mon Dec 8 | What if Steph Curry played on the Moon? | sequel to the #1 video (Curry) |
 | Tue Dec 9 | A true underdog story (researched that day) | emotional story for shares |
 | Wed Dec 10 | What if LeBron played in 1960 (no 3-point line, old sneakers)? | era debate |
@@ -33,4 +33,4 @@ Duncan (true story) hit 740 likes / 13.8k views on Instagram, the best of the pa
 
 Each day: check stats of the previous days first, and change the plan toward what works.
 
-NOTE Dec 6: ElevenLabs credits are used up (~120 left of 10,000/month). Next videos need another voice solution: ask the owner.
+NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:02 Israel. First ElevenLabs use: Nov 12, 2026. Owner will sort out the voice for Dec 8+.
