@@ -12,5 +12,5 @@ First comment (both): Is Dennis Rodman the best rebounder ever? 👇
 
 ## Upload status (Dec 6, 07:10 UTC)
 - YouTube: uploaded PRIVATE, videoId `7-AQ3_7R5M8` (https://youtube.com/shorts/7-AQ3_7R5M8). At 21:45: YOUTUBE_UPDATE_VIDEO public + first comment.
-- Thumbnail NOT set yet (YouTube quota exceeded): at 21:45 run YOUTUBE_UPDATE_THUMBNAIL thumbnailUrl https://backend.composio.dev/api/v3/sl/Eglfi8zAnA (or re-upload thumbnail.jpg).
+- Thumbnail SET (Dec 6 08:16 UTC).
 - Instagram video_file s3key: session_scope/ok_h8KhkP3IfFEA/pr_zAFgkJ6Gx8at/trs_u2gJaugRWNZ9/files/4yc3dlqy9ssp (re-upload dennis_rodman.mp4 from git blob c70995b9 if expired).
