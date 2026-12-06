@@ -1,6 +1,6 @@
-# Kawhi Leonard — publish pack (~42 s) — PUBLISH DEC 7, 21:45
+# Kawhi Leonard — publish pack (~46 s) — PUBLISH DEC 7, 21:45
 
-Owner will add an iconic Kawhi sound himself before upload: wait for his edited file; if none by 21:00, publish kawhi_leonard.mp4 as is.
+Includes the owner's clips (audio only): "I'm a fun guy" + laugh, after "Two Finals MVPs."
 
 YouTube title: The night after his dad was killed… he played 💔🏀
 YouTube description:
@@ -13,6 +13,5 @@ The night after his dad was killed… a 16-year-old Kawhi Leonard walked onto th
 First comment (both): Is Kawhi's Game 7 shot the greatest shot ever? 👇
 
 ## Status (Dec 6)
-- Rendered kawhi_leonard.mp4 (42.2 s), sent to owner. NOT uploaded yet: owner is adding an iconic Kawhi sound, and YouTube quota was exhausted on Dec 6.
-- Dec 7: upload owner's edited file (or this one) to YouTube PRIVATE + thumbnail, then publish at 21:45 + Instagram.
-- Pre-uploaded to Composio (may expire): video s3key session_scope/ok_h8KhkP3IfFEA/pr_zAFgkJ6Gx8at/trs_u2gJaugRWNZ9/files/b7l1esjtcgfp, thumbnail https://backend.composio.dev/api/v3/sl/F1m9Wcgm5s
+- Final kawhi_leonard.mp4 (46.1 s) with the owner's "fun guy" + laugh clips. NOT uploaded yet (YouTube quota exhausted on Dec 6).
+- Dec 7: upload kawhi_leonard.mp4 to YouTube PRIVATE + thumbnail, then publish at 21:45 + Instagram.

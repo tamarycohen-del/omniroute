@@ -308,13 +308,23 @@ const buildShots = () => {
     stage(u);
     g.save();
     cam(1, 540, 1100);
-    ch("klr", 540, POSE_TROPHY, { h: 76, smile: true });
+    ch("klr", 540, u > 39.86 - LINES[8].s ? P.stand : POSE_TROPHY, { h: 76, smile: true });
     trophy(300, GY - 300, 0.8);
     trophy(780, GY - 300, 0.8);
     g.restore();
     confetti(u, 60);
     bigNum("2 TITLES", 540, 340, 140, GOLDL, u, { glow: GOLDL });
     if (u > tM) bigNum("2x FINALS MVP", 540, 500, 110, C.white, u - tM, {});
+    // owner's clips (clips.json): "I'm a fun guy" at 39.86 s, laugh at 41.65 s (shot starts at LINES[8].s)
+    const tFun = 39.86 - LINES[8].s,
+      tLau = 41.65 - LINES[8].s;
+    if (u > tFun) {
+      g.fillStyle = "rgba(0,0,0,0.55)";
+      rrect(120, 1130, 840, 300, 40);
+      g.fill();
+      bigNum('"I\'M A FUN GUY."', 540, 1240, 84, C.white, u - tFun, {});
+    }
+    if (u > tLau) bigNum("HA. HA. HA.", 540, 1370, 90, GOLDL, u - tLau, { glow: GOLDL });
     vign(0.4);
   });
   // 9 for the dad who never got to see it (loops back to the dark gym)
