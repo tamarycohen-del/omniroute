@@ -207,10 +207,10 @@ const LOOK = {
   rkka: { spriteKey: 'RKKA', skin: '#7a4a2d', skinD: '#52311e', name: '', num: '', numc: '#141417', numo: '#141417', jc: '#141417', jc2: '#0c0c0e', trim: '#141417', side: '#141417', sole: '#111111', shoeCol: '#141416', shoeBack: '#0c0c0e', dsuit: true, shirt: '#ffffff', tie: '#0e0e10', longSleeve: true, pants: true, pantsCol: '#141417', noV: true, beard: false, band: null, hair: false, piping: true, square: true, sock: '#141417', noRim: true, headK: 0.8 },
   dad: { spriteKey: 'DAD', skin: '#7b4a2c', skinD: '#55321d', jc: '#a3a5aa', jc2: '#8c8e93', trim: '#a3a5aa', side: '#1f2d55', sole: '#e9eef2', shoeCol: '#1a1b1f', shoeBack: '#2ec4c0', name: 'USA', num: '', numc: '#1f2d55', numo: '#1f2d55', hair: false, beard: false, band: null, tee: true, teeCol: '#a3a5aa', noV: true, pants: true, pantsCol: '#1f2d55', sock: '#f2f2f2', tattoo: true },
   klr: { spriteKey: 'KL', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, jc: '#ce1141', jc2: '#a50d34', trim: '#111111', side: '#111111', sole: '#2a6fdb', shoeCol: '#111111', shoeBack: '#0c0c0e', name: 'RAPTORS', num: '2', numc: '#ffffff', numo: '#111111', sock: '#111111', sleeve: '#111111' },
-  kls: { spriteKey: 'KL', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, jc: '#c4ced4', jc2: '#9aa5ab', trim: '#111111', side: '#111111', sole: '#ffffff', shoeCol: '#111111', shoeBack: '#0c0c0e', name: 'SPURS', num: '2', numc: '#111111', numo: '#ffffff', sock: '#ffffff' },
-  klk: { spriteKey: 'KL', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, jc: '#f2f2f2', jc2: '#d6d6d6', trim: '#6a1b9a', side: '#6a1b9a', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#6a1b9a', name: 'KING', num: '2', numc: '#6a1b9a', numo: '#ffffff', sock: '#ffffff' },
+  kls: { spriteKey: 'RK', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, jc: '#c4ced4', jc2: '#9aa5ab', trim: '#111111', side: '#111111', sole: '#ffffff', shoeCol: '#111111', shoeBack: '#0c0c0e', name: 'SPURS', num: '2', numc: '#111111', numo: '#ffffff', sock: '#ffffff' },
+  klk: { spriteKey: 'RK', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, jc: '#f2f2f2', jc2: '#d6d6d6', trim: '#6a1b9a', side: '#6a1b9a', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#6a1b9a', name: 'KING', num: '2', numc: '#6a1b9a', numo: '#ffffff', sock: '#ffffff' },
   kla: { spriteKey: 'KL', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, jc: '#a6192e', jc2: '#7f1322', trim: '#111111', side: '#111111', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#a6192e', name: 'AZTECS', num: '15', numc: '#ffffff', numo: '#111111', sock: '#ffffff' },
-  klt: { spriteKey: 'KL', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, name: '', num: '', numc: '#3a4a7a', numo: '#3a4a7a', jc: '#2c3a66', jc2: '#222d50', trim: '#2c3a66', side: '#2c3a66', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#d9dce2', longSleeve: true, pants: true, pantsCol: '#2a2f3d', noV: true, sock: '#ffffff' },
+  klt: { spriteKey: 'RK', skin: '#7a4a2e', skinD: '#52311e', hair: false, beard: false, band: null, name: '', num: '', numc: '#3a4a7a', numo: '#3a4a7a', jc: '#2c3a66', jc2: '#222d50', trim: '#2c3a66', side: '#2c3a66', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#d9dce2', longSleeve: true, pants: true, pantsCol: '#2a2f3d', noV: true, sock: '#ffffff' },
   dad: { spriteKey: 'DA', skin: '#7a4a2e', skinD: '#52311e', name: '', num: '', numc: '#c9d3e6', numo: '#c9d3e6', jc: '#3c6fb0', jc2: '#2f5a90', trim: '#3c6fb0', side: '#3c6fb0', sole: '#111111', shoeCol: '#2a2a2a', shoeBack: '#1a1a1a', pants: true, pantsCol: '#2a3448', noV: true, hair: false, beard: false, band: null, sock: '#2a2a2a' },
   boy: { skin: '#f0c4a0', skinD: '#c0957a', jc: '#3f7f3a', jc2: '#2f622c', trim: '#3f7f3a', side: '#3f7f3a', sole: '#ffffff', shoeCol: '#f2f2f2', shoeBack: '#3f7f3a', name: '', num: '', numc: '#ffffff', numo: '#ffffff', hair: true, beard: false, band: null, tee: true, teeCol: '#3f7f3a', noV: true, sock: '#ffffff' },
   def: { skin: '#8a5a3c', skinD: '#5e3b26', jc: '#1d428a', jc2: '#132d60', trim: '#ffffff', side: '#ffffff', sole: '#ffffff', name: '', num: '00', numc: '#ffffff', numo: '#111111', hair: false, beard: false, band: null },
@@ -794,9 +794,38 @@ const buildShots = () => {
     if (u > tLau) bigNum("HA. HA. HA.", 540, 1370, 90, GOLDL, u - tLau, { glow: GOLDL });
     vign(0.4);
   });
+  // 9 years later his own sister got life in prison (2023); he kept going
+  S.push((u, d) => {
+    const tL = wt(9, /^life/, 0, 2.3),
+      tK = wt(9, /^kept/, 0, 3.8);
+    if (u < tK - 0.1) {
+      g.fillStyle = "#07070f";
+      g.fillRect(0, 0, W, H);
+      glow(540, 900, 600, "120,130,170", 0.25);
+      const k = ease(clamp((u - tL + 0.4) / 0.6));
+      g.fillStyle = "#4a4f5e";
+      for (let i = 0; i < 9; i++) {
+        const x = lerp(i < 5 ? -80 - i * 60 : W + 80 + (8 - i) * 60, 100 + i * 110, k);
+        g.fillRect(x - 14, 600, 28, 1000);
+      }
+      g.fillRect(lerp(-W, 60, k), 600, 960, 30);
+      g.fillRect(lerp(-W, 60, k), 1570, 960, 30);
+      bigNum("2023", 540, 300, 90, C.white, u, {});
+      bigNum("HIS SISTER", 540, 430, 120, C.white, u - 0.3, {});
+      if (u > tL) bigNum("LIFE IN PRISON", 540, 1100, 110, RED, u - tL, { glow: RED });
+      shotFlash(u - tL, 0.1, 0.3);
+      vign(0.6);
+      return;
+    }
+    darkGym(u, lerp(300, 620, clamp((u - tK) / 1.2)));
+    const x = lerp(300, 620, clamp((u - tK) / 1.2));
+    ch("klr", x, walk(u, 7), { h: 76, serious: true });
+    bigNum("HE KEPT GOING", 540, 380, 120, GOLDL, u - tK, { glow: GOLDL });
+    vign(0.55);
+  });
   // 9 for the dad who never got to see it (loops back to the dark gym)
   S.push((u, d) => {
-    const tD = wt(9, /^dad/, 0, 0.3);
+    const tD = wt(10, /^dad/, 0, 0.3);
     darkGym(u);
     ch("klk", 540, POSE_UP, { h: 70, serious: true });
     ball(610, GY - 30, 22, 0);
@@ -837,5 +866,5 @@ window.renderFrame = (f) => { const t = f / 30; T = t; SHK = 0; g.setTransform(1
 
 const SIZES = { caseoh: 68, joe: 68, kreek: 69, algo: 62, jynxzi: 70, speed: 66, shaq: 85 };
 window.renderCrew = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#2a1a5e'; g.fillRect(0, 0, W, H); const ks = ['caseoh', 'joe', 'kreek', 'algo', 'jynxzi', 'speed', 'shaq']; const xs = [110, 260, 410, 560, 710, 850, 990]; ks.forEach((k, i) => { P6(k, xs[i], P.stand, { y: 1400, h: SIZES[k], noShadow: true, k: 0.95, smile: i % 2 === 0 }); txt(k.toUpperCase(), xs[i], 1470, 30, '#ffffff', { stroke: 0, maxW: 140 }); }); g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(0, 1400, W, 2); return true; };
-const SPR = [['KL', 'kl_face'], ['DA', 'da_face']]; const img = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }); Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), ...SPR.map(([k, f]) => Promise.all([img('./' + f + '.png'), fetch('./' + f + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([im, m]) => { if (im && m) { window[k] = im; window[k + '_M'] = m; } }))]).then(([w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 0.6; buildShots(); window.ready = true; });
+const SPR = [['KL', 'kl_face'], ['DA', 'da_face'], ['RK', 'rk_face']]; const img = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }); Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), ...SPR.map(([k, f]) => Promise.all([img('./' + f + '.png'), fetch('./' + f + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([im, m]) => { if (im && m) { window[k] = im; window[k + '_M'] = m; } }))]).then(([w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 0.6; buildShots(); window.ready = true; });
 </script></body></html>

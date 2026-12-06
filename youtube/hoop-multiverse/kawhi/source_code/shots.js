@@ -327,9 +327,38 @@ const buildShots = () => {
     if (u > tLau) bigNum("HA. HA. HA.", 540, 1370, 90, GOLDL, u - tLau, { glow: GOLDL });
     vign(0.4);
   });
+  // 9 years later his own sister got life in prison (2023); he kept going
+  S.push((u, d) => {
+    const tL = wt(9, /^life/, 0, 2.3),
+      tK = wt(9, /^kept/, 0, 3.8);
+    if (u < tK - 0.1) {
+      g.fillStyle = "#07070f";
+      g.fillRect(0, 0, W, H);
+      glow(540, 900, 600, "120,130,170", 0.25);
+      const k = ease(clamp((u - tL + 0.4) / 0.6));
+      g.fillStyle = "#4a4f5e";
+      for (let i = 0; i < 9; i++) {
+        const x = lerp(i < 5 ? -80 - i * 60 : W + 80 + (8 - i) * 60, 100 + i * 110, k);
+        g.fillRect(x - 14, 600, 28, 1000);
+      }
+      g.fillRect(lerp(-W, 60, k), 600, 960, 30);
+      g.fillRect(lerp(-W, 60, k), 1570, 960, 30);
+      bigNum("2023", 540, 300, 90, C.white, u, {});
+      bigNum("HIS SISTER", 540, 430, 120, C.white, u - 0.3, {});
+      if (u > tL) bigNum("LIFE IN PRISON", 540, 1100, 110, RED, u - tL, { glow: RED });
+      shotFlash(u - tL, 0.1, 0.3);
+      vign(0.6);
+      return;
+    }
+    darkGym(u, lerp(300, 620, clamp((u - tK) / 1.2)));
+    const x = lerp(300, 620, clamp((u - tK) / 1.2));
+    ch("klr", x, walk(u, 7), { h: 76, serious: true });
+    bigNum("HE KEPT GOING", 540, 380, 120, GOLDL, u - tK, { glow: GOLDL });
+    vign(0.55);
+  });
   // 9 for the dad who never got to see it (loops back to the dark gym)
   S.push((u, d) => {
-    const tD = wt(9, /^dad/, 0, 0.3);
+    const tD = wt(10, /^dad/, 0, 0.3);
     darkGym(u);
     ch("klk", 540, POSE_UP, { h: 70, serious: true });
     ball(610, GY - 30, 22, 0);

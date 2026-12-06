@@ -55,8 +55,14 @@
  },
  {
   "emotion": "x",
+  "text": "Years later, his own sister got life in prison. He kept going...",
+  "s": 43.822,
+  "e": 48.067
+ },
+ {
+  "emotion": "x",
   "text": "For the dad who never got to see it.",
-  "s": 43.78,
-  "e": 45.491
+  "s": 48.98,
+  "e": 50.691
  }
 ]
