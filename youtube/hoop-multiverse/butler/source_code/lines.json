@@ -31,26 +31,26 @@
  },
  {
   "emotion": "x",
-  "text": "2011 NBA draft. Pick number thirty. The last pick of the first round.",
+  "text": "With the 30th pick in the 2011 draft, the Chicago Bulls select Jimmy Butler The last pick of the first round.",
   "s": 32.725,
-  "e": 37.727
+  "e": 45.012
  },
  {
   "emotion": "x",
   "text": "As a rookie, he barely played. So he worked. Every single night.",
-  "s": 38.027,
-  "e": 42.839
+  "s": 45.312,
+  "e": 50.124
  },
  {
   "emotion": "x",
   "text": "Most Improved Player. Six-time All-Star. Two NBA Finals with Miami... one of them as an eighth seed.",
-  "s": 43.139,
-  "e": 49.861
+  "s": 50.424,
+  "e": 57.146
  },
  {
   "emotion": "x",
   "text": "The kid who heard: you gotta go... found a family that said: you can stay.",
-  "s": 50.161,
-  "e": 55.77
+  "s": 57.446,
+  "e": 63.055
  }
 ]

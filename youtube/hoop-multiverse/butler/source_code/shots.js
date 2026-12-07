@@ -330,16 +330,19 @@ const buildShots = () => {
   });
   // 5 2011 draft: pick 30, last pick of the first round
   S.push((u, d) => {
-    const tT = wt(5, /^thirty/, 0, 1.7),
-      tL = wt(5, /^last/, 0, 2.6);
+    const tT = wt(5, /^(thirty|30th)/, 0, 1.7),
+      tB = wt(5, /^butler/, 0, 8.8),
+      tL = wt(5, /^last/, 0, 10);
     draftStage("2011");
     cam(lerp(0.92, 1.0, clamp(u / 2)), 540, 1150);
-    ch("jbs", 540, u > tT ? POSE_THUMB : P.stand, { h: 76, smile: u > tT });
+    ch("jbs", 540, u > tB ? POSE_THUMB : P.stand, { h: 76, smile: u > tB });
+    if (u > tB) shotFlash(u - tB, 0.12, 0.4);
+    if (u > tB) bigNum("JIMMY BUTLER", 540, 780, 100, C.white, u - tB, {});
     if (u > tT) {
       bigNum("PICK #30", 540, 620, 150, GOLDL, u - tT, { glow: GOLDL });
       shotFlash(u - tT, 0.12, 0.4);
     }
-    if (u > tL) txt("LAST PICK OF ROUND 1", 540, 770, 60, C.white, { stroke: 8 });
+    if (u > tL) txt("LAST PICK OF ROUND 1", 540, 900, 60, C.white, { stroke: 8 });
     vign(0.4);
   });
   // 6 rookie: barely played (bench) -> worked every night (empty gym)

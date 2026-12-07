@@ -8,6 +8,12 @@ LINES = json.load(open(os.path.join(HERE, 'lines.json'))); WORDS = json.load(ope
 TOTAL = LINES[-1]['e'] + 0.6; N = int(TOTAL * SR); t = np.arange(N) / SR
 dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
 V = np.zeros((N, 2)); x = dec(os.path.join(A, 'voice.wav')); V[:min(N, len(x))] = x[:N]
+# owner's clip: real 2011 draft call (1.1-10.65 s of owner_clip.wav), placed at clips.json['draft']
+CL = json.load(open(os.path.join(HERE, 'clips.json')))
+if 'draft' in CL:
+    c = dec(os.path.join(A, 'sfx', 'owner_clip.wav'))[int(1.1 * SR):int(10.65 * SR)] * 0.9
+    f = int(0.15 * SR); c[:f] *= np.linspace(0, 1, f)[:, None]; c[-f:] *= np.linspace(1, 0, f)[:, None]
+    i0 = int(CL['draft'] * SR); V[i0:i0 + len(c)] += c[:N - i0]
 S = np.zeros((N, 2)); x = dec(os.path.join(A, 'song.wav')); S[:min(N, len(x))] = x[:N]
 # soft pad: Am - F - C - G, slow, under the narration only
 M = np.zeros(N); bar = 3.2; ch = [(110.0, [220.0, 261.6, 329.6]), (87.3, [174.6, 220.0, 261.6]), (130.8, [196.0, 261.6, 329.6]), (98.0, [196.0, 246.9, 293.7])]
@@ -31,7 +37,7 @@ def wt(i, rx, d):
 kit.place(L, R, 'impact-deep-soft', wt(0, r'^go$', 5.2), 0.45)
 kit.place(L, R, 'impact-light-firm', wt(3, r'^move', 3.4), 0.3)
 kit.place(L, R, 'impact-light-firm', wt(4, r'^marquette', 5.6), 0.35)
-kit.place(L, R, 'impact-medium-firm', wt(5, r'^thirty', 1.7), 0.4)
+kit.place(L, R, 'impact-medium-firm', wt(5, r'^butler', 8.8), 0.4)
 kit.place(L, R, 'impact-light-firm', wt(7, r'^all-star', 1.6), 0.3)
 kit.place(L, R, 'impact-medium-firm', wt(7, r'^eighth', 5.2), 0.35)
 kit.place(L, R, 'impact-light-firm', wt(8, r'^stay', 4.6), 0.4)

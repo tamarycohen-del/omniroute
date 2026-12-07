@@ -4,7 +4,12 @@
  "Then, in high school, he made a best friend: Jordan Leslie.",
  "Jordan's mom already had six kids. She let Jimmy move in anyway.",
  "Big colleges didn't want him. So he went to a small junior college. One great year... and Marquette called.",
- "2011 NBA draft. Pick number thirty. The last pick of the first round.",
+ {
+  "clip": "owner_clip.wav",
+  "from": 1.1,
+  "to": 10.65,
+  "text": "The last pick of the first round."
+ },
  "As a rookie, he barely played. So he worked. Every single night.",
  "Most Improved Player. Six-time All-Star. Two NBA Finals with Miami... one of them as an eighth seed.",
  "The kid who heard: you gotta go... found a family that said: you can stay."
