@@ -2,7 +2,7 @@
 
 YouTube title: His mom said "You gotta go"… he was 13 💔🏀
 YouTube description:
-At 13, Jimmy Butler's mom told him "I don't like the look of you. You gotta go." He slept on friends' couches in Tomball, Texas, until his best friend's mom, who already had six kids, let him move in. Junior college, Marquette, the last pick of the first round in 2011, then Most Improved Player, All-Star, and two NBA Finals with Miami. 💔
+At 13, Jimmy Butler's mom told him "I don't like the look of you. You gotta go." His father had left when he was a baby. He slept on friends' couches until his friend Jordan Leslie's mom, who already had six kids, let him stay. Junior college, Marquette, the last pick of the first round in 2011, then a six-time All-Star and two NBA Finals with Miami. 💔
 #shorts #nba #jimmybutler #heat #bulls #basketball #nbastory #motivation
 
 Instagram caption:
@@ -12,3 +12,6 @@ First comment (both): Whose story hit harder: Jimmy Butler or Tim Duncan? 👇
 
 ## Status
 - Dec 7: silent preview built (no narration). Faces from the owner: heat.png (jb_face, headband), bulls.png (bl_face, bl_sad). Waiting for: ElevenLabs voice.
+- Dec 7 21:38 Israel: final (script v2, owner said "make everything"): b0 + new take b3 (512 credits) + draft clip + b2 ending, 58.4 s.
+  YouTube uploaded PRIVATE: videoId `mQ588uMzk6Q` (https://youtube.com/shorts/mQ588uMzk6Q). At 21:45: make public + first comment.
+  Instagram video_file s3key: session_scope/ok_h8KhkP3IfFEA/pr_zAFgkJ6Gx8at/trs_YJc3yitEWtg-/files/1v6tnt2fph6x
