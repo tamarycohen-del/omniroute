@@ -22,7 +22,7 @@ Still in force: no gore, no end card, hook starts with action, facts researched,
 |---|---|---|
 | Sun Dec 6 | TRUE STORY: Kawhi Leonard "The Next Night" (kawhi/) — owner chose Kawhi first | Duncan true story = best IG result |
 | Mon Dec 7 | TRUE STORY: Dennis Rodman "The Janitor" (rodman/, already uploaded PRIVATE to YouTube, videoId 7-AQ3_7R5M8) | true story format |
-| Mon Dec 8 | What if Steph Curry played on the Moon? | sequel to the #1 video (Curry) |
+| Tue Dec 8 | TRUE STORY: Jimmy Butler "I don't like the look of you" (kicked out at 13, pick #30, 2 Finals) | true stories win; hook = a shocking decision + open question (Duncan pattern) |
 | Tue Dec 9 | A true underdog story (researched that day) | emotional story for shares |
 | Wed Dec 10 | What if LeBron played in 1960 (no 3-point line, old sneakers)? | era debate |
 | Thu Dec 11 | Prime Shaq vs Wemby 1-on-1 (or repeat the week's best format) | versus / double down |
@@ -44,3 +44,10 @@ NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:
 ## Stats Dec 6, 21:50 Israel
 - Duncan IG (~26 h): 35,943 views, 24,420 reach, 2,019 likes, 111 shares, 124 saves. GOAL (1,000+ likes) REACHED.
 - Isaiah IG: 90 likes.
+
+## Stats Dec 7, 09:15 Israel
+- Kawhi IG (~11.5 h): 2,230 views, 1,686 reach, 98 likes, 7 shares, 8 saves, avg watch 18.5 s of 51 s (36%). Duncan at ~12 h: 13,850 views / 740 likes, avg 42 s of 79 s (53%).
+- Duncan IG (~37 h): 42,634 views, 28,638 reach, 2,497 likes, 150 shares, 163 saves, 18 comments. Still growing.
+- Lesson: the hook decides. Duncan opened on a surprising DECISION with an open question ("said NO to the #1 pick... twice. Because of a promise to his mom") and paid it off at the end. Kawhi opened on the tragedy itself (answer given in second 1, dark still image) and people left early. Next hooks: a surprising act + "why?" that only the ending answers; motion on screen from frame 1.
+- Length: Duncan was 79 s and held 53%, so the story matters more than shortness. Don't cut good beats just to be short.
+- Kawhi YouTube: owner deleted the private upload; re-uploaded PUBLIC Dec 7 00:48 as OpxraU7c48k.
