@@ -1,4 +1,4 @@
-# Jimmy Butler — publish pack — PUBLISH DEC 8, 21:45
+# Jimmy Butler — publish pack — PUBLISH DEC 7, 21:45 (owner swapped with Rodman)
 
 YouTube title: His mom said "You gotta go"… he was 13 💔🏀
 YouTube description:

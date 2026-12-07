@@ -9,15 +9,15 @@ GAP, INTRO = 0.25, 0.1
 # timing at 3 words/s); 'CLIP' = owner's real 2011 draft call. Script v2 (owner, Dec 7): opening like his reference video.
 ROWS = [
     [('b0', 0.0, 9.09)],
-    ["His father left when he was a baby. Now Jimmy was homeless... broke... and alone."],
-    ["He slept on friends' couches. A few days here... a few weeks there."],
-    ["Until one friend, Jordan Leslie, brought him home."],
-    ["His mom already had six kids... but she let Jimmy stay."],
-    ["No big college wanted him. One year at a junior college... and Marquette called."],
-    ['CLIP', "The very last pick of the first round."],
-    ["As a rookie, he barely played. So he worked. Every single night."],
-    ["Six-time All-Star. Two NBA Finals with Miami... one as an eighth seed."],
-    [('b2', 14.6, 19.68)],
+    [('b3', 0.0, 6.2)],     # His father left ... alone.
+    [('b3', 6.2, 10.7)],    # He slept on friends' couches ...
+    [('b3', 10.7, 13.8)],   # Until one friend, Jordan Leslie, brought him home.
+    [('b3', 13.8, 18.0)],   # His mom already had six kids... but she let Jimmy stay.
+    [('b3', 18.0, 23.0)],   # No big college ... Marquette called.
+    ['CLIP', ('b3', 23.0, 25.7)],  # draft call + The very last pick of the first round.
+    [('b3', 25.7, 30.75)],  # As a rookie ... Every single night.
+    [('b3', 30.75, 36.3)],  # Six-time All-Star ... eighth seed.
+    [('b2', 14.6, 19.68)],  # The kid who heard ... you can stay.
 ]
 CLIP = {'clip': 'owner_clip.wav', 'from': 1.1, 'to': 10.65}
 FIX = {'tombaugh': 'tomball'}
@@ -36,7 +36,7 @@ def words_of(name):
     return out
 
 
-TAKES = {n: dec(os.path.join(A, 'el', n + '.mp3')) for n in ('b0', 'b1', 'b2')}
+TAKES = {n: dec(os.path.join(A, 'el', n + '.mp3')) for n in ('b0', 'b2', 'b3')}
 TW = {n: words_of(n) for n in TAKES}
 for n in TAKES:  # same loudness for the three takes
     x = TAKES[n]; TAKES[n] = x * (0.17 / (np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9))
