@@ -336,10 +336,10 @@ const buildShots = () => {
     cam(lerp(0.92, 1.0, clamp(u / 2)), 540, 1150);
     ch("jbs", 540, u > tT ? POSE_THUMB : P.stand, { h: 76, smile: u > tT });
     if (u > tT) {
-      bigNum("PICK #30", 540, 430, 150, GOLDL, u - tT, { glow: GOLDL });
+      bigNum("PICK #30", 540, 620, 150, GOLDL, u - tT, { glow: GOLDL });
       shotFlash(u - tT, 0.12, 0.4);
     }
-    if (u > tL) txt("LAST PICK OF ROUND 1", 540, 580, 60, C.white, { stroke: 8 });
+    if (u > tL) txt("LAST PICK OF ROUND 1", 540, 770, 60, C.white, { stroke: 8 });
     vign(0.4);
   });
   // 6 rookie: barely played (bench) -> worked every night (empty gym)
@@ -384,9 +384,9 @@ const buildShots = () => {
     confetti(u, 50);
     bigNum("MOST IMPROVED", 540, 260, 96, C.white, u, {});
     if (u > tA) bigNum("6x ALL-STAR", 540, 390, 110, GOLDL, u - tA, { glow: GOLDL });
-    if (u > tF) bigNum("2 NBA FINALS", 540, 520, 110, C.white, u - tF, {});
+    if (u > tF) bigNum("2 NBA FINALS", 540, 1690, 110, C.white, u - tF, {});
     if (u > tE) {
-      bigNum("AS AN 8th SEED", 540, 1720, 96, "#ff5d7e", u - tE, { glow: "#ff5d7e" });
+      bigNum("AS AN 8th SEED", 540, 1820, 80, "#ff5d7e", u - tE, { glow: "#ff5d7e" });
       shotFlash(u - tE, 0.1, 0.3);
     }
     vign(0.4);
