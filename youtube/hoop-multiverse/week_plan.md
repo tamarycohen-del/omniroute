@@ -2,7 +2,8 @@
 
 Goal set by the owner: at least one video with 1,000+ likes this week.
 Publish every day 21:45 Israel on YouTube (youtube_hoist-rumble) + Instagram (instagram_cathy-sattle).
-Approved for the week: ElevenLabs Clancy narration (no need to ask), any sounds needed.
+RULE (owner, Dec 7): NEVER record ElevenLabs narration without the owner's explicit approval of the exact text first. Show the script, wait for "approved", then record. This replaces the earlier week-long pre-approval.
+Approved for the week: any sounds needed.
 Still in force: no gore, no end card, hook starts with action, facts researched, no Google Drive.
 
 ## What the data says (YouTube, Dec 5)
