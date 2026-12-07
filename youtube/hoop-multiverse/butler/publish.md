@@ -15,3 +15,5 @@ First comment (both): Whose story hit harder: Jimmy Butler or Tim Duncan? 👇
 - Dec 7 21:38 Israel: final (script v2, owner said "make everything"): b0 + new take b3 (512 credits) + draft clip + b2 ending, 58.4 s.
   YouTube uploaded PRIVATE: videoId `mQ588uMzk6Q` (https://youtube.com/shorts/mQ588uMzk6Q). At 21:45: make public + first comment.
   Instagram video_file s3key: session_scope/ok_h8KhkP3IfFEA/pr_zAFgkJ6Gx8at/trs_YJc3yitEWtg-/files/1v6tnt2fph6x
+- Dec 7 21:46 Israel: Instagram LIVE https://www.instagram.com/reel/DgqNkXiuDX1/ (media 18028650632926822), first comment posted.
+- YouTube: make-public failed (quotaExceeded, the upload used today's quota). Reminder set Dec 8 10:20 Israel to make mQ588uMzk6Q public + first comment, unless the owner flips it in Studio first.
