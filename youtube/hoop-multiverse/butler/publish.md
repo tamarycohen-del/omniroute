@@ -11,4 +11,4 @@ At 13 his mom told him "You gotta go"… 💔 Jimmy Butler slept on friends' cou
 First comment (both): Whose story hit harder: Jimmy Butler or Tim Duncan? 👇
 
 ## Status
-- Dec 7: silent preview built (no narration). Waiting for: vet face (owner, Gemini) + ElevenLabs voice.
+- Dec 7: silent preview built (no narration). Faces from the owner: heat.png (jb_face, headband), bulls.png (bl_face, bl_sad). Waiting for: ElevenLabs voice.

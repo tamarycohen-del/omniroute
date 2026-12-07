@@ -354,7 +354,7 @@ const buildShots = () => {
       g.fillRect(230, GY - 170, 24, 170);
       g.fillRect(826, GY - 170, 24, 170);
       g.fill();
-      ch("jbb", 540, POSE_SIT, { h: 72, serious: true });
+      ch("jbbs", 540, POSE_SIT, { h: 72, serious: true });
       bigNum("ROOKIE", 540, 300, 120, C.white, u, {});
       bigNum("BARELY PLAYED", 540, 450, 100, RED, u - 0.6, { glow: RED });
       vign(0.4);
