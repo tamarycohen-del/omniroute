@@ -14,3 +14,6 @@ First comment (both): Is Dennis Rodman the best rebounder ever? 👇
 - YouTube: uploaded PRIVATE, videoId `7-AQ3_7R5M8` (https://youtube.com/shorts/7-AQ3_7R5M8). At 21:45: YOUTUBE_UPDATE_VIDEO public + first comment.
 - Thumbnail SET (Dec 6 08:16 UTC).
 - Instagram video_file s3key: session_scope/ok_h8KhkP3IfFEA/pr_zAFgkJ6Gx8at/trs_u2gJaugRWNZ9/files/4yc3dlqy9ssp (re-upload dennis_rodman.mp4 from git blob c70995b9 if expired).
+## Dec 7 23:00 Israel: v2 (owner moved Rodman to Dec 8, 21:45)
+- Added from the owner's reference video: punch-in cut every 2 s, on-screen question "BEST REBOUNDER EVER? / COMMENT ↓" in the last shot. Same narration.
+- The private upload 7-AQ3_7R5M8 is the OLD version: do NOT make it public. At 21:45 upload this new dennis_rodman.mp4 PUBLIC (owner rule: no private uploads), then first comment + Instagram.

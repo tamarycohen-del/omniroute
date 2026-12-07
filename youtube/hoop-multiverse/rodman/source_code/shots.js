@@ -489,5 +489,18 @@ const buildShots = () => {
 const shotAt = (t) => {
   let i = 0;
   while (i + 1 < SH.length && t >= SH[i + 1][0]) i++;
-  return [(u) => SH[i][1](u, SH.dur(i)), t - SH[i][0], i];
+  // reference-video rule: a new picture every ~2 s -> punch-in / punch-out cut every 2 s inside long shots;
+  // last shot: the debate question on screen (no end card)
+  const draw = (u) => {
+    const seg = Math.floor(u / 2), k = clamp((u - seg * 2) / 0.12);
+    const z = seg === 0 ? 1 : seg % 2 ? lerp(1, 1.07, k) : lerp(1.07, 1, k);
+    g.translate(W / 2, H * 0.55); g.scale(z, z); g.translate(-W / 2, -H * 0.55);
+    SH[i][1](u, SH.dur(i));
+    if (i === SH.length - 1 && u > 0.3) {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      bigNum("BEST REBOUNDER EVER?", 540, 1770, 80, GOLDL, u - 0.3, { glow: GOLDL });
+      txt("COMMENT \u2193", 540, 1860, 52, C.white, { stroke: 7 });
+    }
+  };
+  return [draw, t - SH[i][0], i];
 };
