@@ -1,56 +1,56 @@
 [
  {
   "emotion": "x",
-  "text": "At thirteen, his mom looked at him and said: I don't like the look of you. You gotta go.",
-  "s": 0.15,
-  "e": 6.956
+  "text": "I don't like the look of you. You gotta go.\" Those were the last words Jimmy Butler heard from his mother before she kicked him out. He was 13.",
+  "s": 0.1,
+  "e": 8.918
  },
  {
   "emotion": "x",
-  "text": "Jimmy Butler had no home. He slept on friends' couches in Tomball, Texas. A few days here... a few weeks there.",
-  "s": 7.256,
-  "e": 15.232
+  "text": "He had no home. He slept on friends' couches in Tombaugh, Texas. A few days here, a few weeks there.",
+  "s": 9.268,
+  "e": 15.639
  },
  {
   "emotion": "x",
-  "text": "Then, in high school, he made a best friend: Jordan Leslie.",
-  "s": 15.532,
-  "e": 20.005
+  "text": "Then, in high school, he made a best friend, Jordan Leslie.",
+  "s": 15.989,
+  "e": 19.626
  },
  {
   "emotion": "x",
   "text": "Jordan's mom already had six kids. She let Jimmy move in anyway.",
-  "s": 20.305,
-  "e": 24.788
+  "s": 19.976,
+  "e": 23.91
  },
  {
   "emotion": "x",
-  "text": "Big colleges didn't want him. So he went to a small junior college. One great year... and Marquette called.",
-  "s": 25.088,
-  "e": 32.425
+  "text": "Big colleges didn't want him, so he went to a small junior college. One great year, and Marquette called.",
+  "s": 24.26,
+  "e": 30.508
  },
  {
   "emotion": "x",
-  "text": "With the 30th pick in the 2011 draft, the Chicago Bulls select Jimmy Butler The last pick of the first round.",
-  "s": 32.725,
-  "e": 45.012
+  "text": "The last pick of the first round.",
+  "s": 30.858,
+  "e": 42.426
  },
  {
   "emotion": "x",
   "text": "As a rookie, he barely played. So he worked. Every single night.",
-  "s": 45.312,
-  "e": 50.124
+  "s": 42.776,
+  "e": 47.466
  },
  {
   "emotion": "x",
-  "text": "Most Improved Player. Six-time All-Star. Two NBA Finals with Miami... one of them as an eighth seed.",
-  "s": 50.424,
-  "e": 57.146
+  "text": "Most improved player. Six-time All-Star. Two NBA Finals with Miami. One of them as an eighth seed.",
+  "s": 47.816,
+  "e": 54.451
  },
  {
   "emotion": "x",
-  "text": "The kid who heard: you gotta go... found a family that said: you can stay.",
-  "s": 57.446,
-  "e": 63.055
+  "text": "The kid who heard, you gotta go, found a family that said, you can stay.",
+  "s": 54.801,
+  "e": 59.361
  }
 ]

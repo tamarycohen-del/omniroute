@@ -1,0 +1,65 @@
+"""Jimmy Butler: three existing ElevenLabs takes (Clancy; b0 = owner-approved hook, b1/b2 = story) + the owner's
+real draft-call clip -> ../assets/voice.wav, song.wav (silent), lines.json, words.json, clips.json.
+Word timings: faster-whisper (assets/el/bN_words.json). No new recording."""
+import json, os, re, subprocess, wave
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HERE, '..', 'assets'); SR = 48000
+GAP, INTRO = 0.35, 0.1
+# one row per shot: (take, from s, to s); row 5 starts with the draft clip
+ROWS = [('b0', 0.0, 9.09), ('b1', 0.0, 6.9), ('b1', 6.9, 10.9), ('b1', 10.9, 15.4), ('b1', 15.4, 22.08),
+        ('b2', 0.0, 2.2), ('b2', 2.2, 7.6), ('b2', 7.6, 14.6), ('b2', 14.6, 19.68)]
+CLIP = {'clip': 'owner_clip.wav', 'from': 1.1, 'to': 10.65}
+FIX = {'tombaugh': 'tomball'}
+dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'],
+                                             capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+tok = lambda w: re.sub(r"^[^\w']+|[^\w'\-]+$", '', w).lower()
+
+
+def words_of(name):
+    out = []
+    for w, s, e in json.load(open(os.path.join(A, 'el', name + '_words.json'))):
+        if w.startswith('-') and out:  # "All -Star" -> "all-star"
+            out[-1] = [out[-1][0] + w, out[-1][1], e]
+        else:
+            out.append([w, s, e])
+    return out
+
+
+TAKES = {n: dec(os.path.join(A, 'el', n + '.mp3')) for n in ('b0', 'b1', 'b2')}
+TW = {n: words_of(n) for n in TAKES}
+for n in TAKES:  # same loudness for the three takes
+    x = TAKES[n]; TAKES[n] = x * (0.17 / (np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9))
+parts, lines, words, clips = [], [], [], {}
+t = INTRO
+for i, (n, a, b) in enumerate(ROWS):
+    s = t
+    if i == 5:  # owner's real 2011 draft call first
+        CW = json.load(open(os.path.join(A, 'sfx', 'owner_clip_words.json')))
+        for w, ca, cb in CW:
+            if ca < CLIP['to']:
+                words.append({'w': tok(w), 's': round(t + ca - CLIP['from'], 3), 'e': round(t + min(cb, CLIP['to']) - CLIP['from'], 3)})
+        clips['draft'] = round(t, 3); t += CLIP['to'] - CLIP['from'] + 0.25
+    seg = TAKES[n][int(a * SR):int(b * SR)]
+    nz = np.where(np.abs(seg[:, 0]) > 0.01)[0]
+    lead = nz[0] / SR
+    seg = seg[nz[0]:nz[-1] + 1]
+    parts.append((t, seg))
+    ws = [w for w in TW[n] if a - 0.01 <= w[1] < b - 0.01]
+    for w, ws_, we in ws:
+        k = FIX.get(tok(w), tok(w))
+        if k: words.append({'w': k, 's': round(t + ws_ - a - lead, 3), 'e': round(t + we - a - lead, 3)})
+    t += len(seg) / SR
+    lines.append({'emotion': 'x', 'text': ' '.join(w[0] for w in ws), 's': round(s, 3), 'e': round(t, 3)})
+    t += GAP
+TOTAL = lines[-1]['e'] + 0.6; N = int(TOTAL * SR)
+V = np.zeros((N, 2), np.float32)
+for st, seg in parts:
+    i0 = int(st * SR); V[i0:i0 + len(seg)] += seg[:N - i0]
+for f, data in (('voice.wav', V), ('song.wav', np.zeros_like(V))):
+    w_ = wave.open(os.path.join(A, f), 'wb'); w_.setnchannels(2); w_.setsampwidth(2); w_.setframerate(SR)
+    w_.writeframes((np.clip(data, -1, 1) * 32767).astype(np.int16).tobytes()); w_.close()
+json.dump(clips, open(os.path.join(HERE, 'clips.json'), 'w'))
+json.dump(lines, open(os.path.join(HERE, 'lines.json'), 'w'), indent=1)
+json.dump(words, open(os.path.join(HERE, 'words.json'), 'w'))
+for i, l in enumerate(lines): print(i, l['s'], l['e'], l['text'][:60])
+print('total', round(TOTAL, 2))

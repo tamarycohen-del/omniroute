@@ -226,8 +226,11 @@ const buildShots = () => {
   const S = [];
   // 0 HOOK: night, door open, 13-year-old walks out; mom (silhouette, no face) in the doorway; door slams on "go"
   S.push((u, d) => {
-    const tS = wt(0, /^said/, 0, 2.2),
-      tG = wt(0, /^go$/, -1, 5.2);
+    const tS = wt(0, /^i$/, 0, 0.05),
+      tG = wt(0, /^go$/, 0, 2.1),
+      tW = wt(0, /^those$/, 0, 3.2),
+      tK = wt(0, /^kicked$/, 0, 6.6),
+      t13 = wt(0, /^13$/, 0, 8.1);
     const k = u < tG ? 1 : 1 - clamp((u - tG) / 0.25);
     house(true, k);
     if (u < tG + 0.1) {
@@ -239,11 +242,16 @@ const buildShots = () => {
     const x = lerp(640, 900, ease(clamp(u / Math.max(1, tG + 0.8))));
     ch("jbk", x, u < tS ? P.stand : walk(u, 6), { h: 56, serious: true, flip: true });
     backpack(x - 40, GY - 260);
-    bigNum("AGE 13", 540, 300, 140, GOLDL, u, { glow: GOLDL });
-    if (u > tS && u < tG + 1.5) bubble("I DON'T LIKE THE LOOK OF YOU.", 540, 520, 56, u - tS);
+    if (u > tS && u < tW) bubble("I DON'T LIKE THE LOOK OF YOU.", 540, 520, 56, u - tS);
     if (u > tG) {
       bigNum("YOU GOTTA GO.", 540, 700, 120, RED, u - tG, { glow: RED });
       shotFlash(u - tG, 0.15, 0.35);
+    }
+    if (u > tW && u < t13) bigNum("HIS MOM'S LAST WORDS", 540, 520, 62, C.white, u - tW, {});
+    if (u > tK && u < t13) bigNum("KICKED OUT", 540, 900, 96, RED, u - tK, {});
+    if (u > t13) {
+      bigNum("AGE 13", 540, 400, 170, GOLDL, u - t13, { glow: GOLDL });
+      shotFlash(u - t13, 0.15, 0.35);
     }
     vign(0.5);
   });
@@ -383,13 +391,13 @@ const buildShots = () => {
     stage(u);
     cam(1, 540, 1100);
     ch("jbx", 540, u > tF ? POSE_TROPHY : POSE_RAISE, { h: 78, serious: u < tF, smile: u > tF });
-    if (u > tF) trophy(540, GY - 1020, 1.0);
+    if (u > tF) trophy(540, GY - 820, 1.0);
     confetti(u, 50);
-    bigNum("MOST IMPROVED", 540, 260, 96, C.white, u, {});
-    if (u > tA) bigNum("6x ALL-STAR", 540, 390, 110, GOLDL, u - tA, { glow: GOLDL });
-    if (u > tF) bigNum("2 NBA FINALS", 540, 1690, 110, C.white, u - tF, {});
+    if (u < tF) bigNum("MOST IMPROVED", 540, 260, 96, C.white, u, {});
+    if (u > tA && u < tF) bigNum("6x ALL-STAR", 540, 390, 110, GOLDL, u - tA, { glow: GOLDL });
+    if (u > tF) bigNum("2 NBA FINALS", 540, 260, 110, C.white, u - tF, {});
     if (u > tE) {
-      bigNum("AS AN 8th SEED", 540, 1820, 80, "#ff5d7e", u - tE, { glow: "#ff5d7e" });
+      bigNum("AS AN 8th SEED", 540, 400, 90, "#ff5d7e", u - tE, { glow: "#ff5d7e" });
       shotFlash(u - tE, 0.1, 0.3);
     }
     vign(0.4);
