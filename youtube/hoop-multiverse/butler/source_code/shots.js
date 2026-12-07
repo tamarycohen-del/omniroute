@@ -167,7 +167,8 @@ const house = (night, k = 1, warm = 1) => {
     glow(860, 420, 260, "255,230,160", 0.5);
   }
   g.fillStyle = night ? "#151a2e" : "#c4664a";
-  for (let i = 0; i < 6; i++) g.fillRect(i * 190 - 40, 900 - hash(i) * 200, 170, 400 + hash(i) * 200);
+  for (let i = 0; i < 6; i++)
+    g.fillRect(i * 190 - 40, 900 - hash(i) * 200, 170, 400 + hash(i) * 200);
   g.fillStyle = night ? "#4a3b33" : "#e8d6b8";
   g.fillRect(200, 980, 680, 520);
   g.fillStyle = night ? "#2e241f" : "#8a4a3a";
@@ -239,16 +240,16 @@ const buildShots = () => {
       ch("mom", 555, P.stand, { h: 64, serious: true });
       g.restore();
     }
-    const x = lerp(640, 900, ease(clamp(u / Math.max(1, tG + 0.8))));
-    ch("jbk", x, u < tS ? P.stand : walk(u, 6), { h: 56, serious: true, flip: true });
-    backpack(x - 40, GY - 260);
+    const x = lerp(720, 800, ease(clamp(u / Math.max(1, tG + 0.8))));
+    const still = u < tS || u > tW;
+    ch("jbk", x, still ? P.stand : walk(u, 6), { h: 92, serious: true, flip: !still || u < tS });
     if (u > tS && u < tW) bubble("I DON'T LIKE THE LOOK OF YOU.", 540, 520, 56, u - tS);
     if (u > tG) {
       bigNum("YOU GOTTA GO.", 540, 700, 120, RED, u - tG, { glow: RED });
       shotFlash(u - tG, 0.15, 0.35);
     }
     if (u > tW && u < t13) bigNum("HIS MOM'S LAST WORDS", 540, 520, 62, C.white, u - tW, {});
-    if (u > tK && u < t13) bigNum("KICKED OUT", 540, 900, 96, RED, u - tK, {});
+    if (u > tK && u < t13) bigNum("KICKED OUT", 540, 1740, 110, RED, u - tK, {});
     if (u > t13) {
       bigNum("AGE 13", 540, 400, 170, GOLDL, u - t13, { glow: GOLDL });
       shotFlash(u - t13, 0.15, 0.35);
@@ -271,7 +272,16 @@ const buildShots = () => {
     backpack(800, GY - 30);
     bigNum("NO HOME", 540, 300, 140, C.white, u, {});
     if (u > tT) bigNum("TOMBALL, TEXAS", 540, 450, 90, GOLDL, u - tT, { glow: GOLDL });
-    if (u > tD) bigNum(u < tW ? "A FEW DAYS..." : "A FEW WEEKS...", 540, 1700, 90, C.white, u - (u < tW ? tD : tW), {});
+    if (u > tD)
+      bigNum(
+        u < tW ? "A FEW DAYS..." : "A FEW WEEKS...",
+        540,
+        1700,
+        90,
+        C.white,
+        u - (u < tW ? tD : tW),
+        {}
+      );
     vign(0.5);
   });
   // 2 best friend: Jordan Leslie
@@ -380,7 +390,9 @@ const buildShots = () => {
       ball(lerp(440, RIMX, q), lerp(GY - 900, RIMY, q) - 260 * Math.sin(Math.PI * q), 22, T * 6);
     }
     bigNum("EVERY NIGHT.", 540, 360, 120, GOLDL, u - tW, { glow: GOLDL });
-    txt(String(1 + Math.floor((u - tW) * 6) % 12) + ":00 AM", 540, 520, 64, C.white, { stroke: 8 });
+    txt(String(1 + (Math.floor((u - tW) * 6) % 12)) + ":00 AM", 540, 520, 64, C.white, {
+      stroke: 8,
+    });
     vign(0.55);
   });
   // 7 Most Improved, 6x All-Star, 2 NBA Finals with Miami, one as an 8th seed
@@ -408,9 +420,15 @@ const buildShots = () => {
       tF = wt(8, /^found/, 0, 2.4);
     house(u > tF ? false : true, 1, 0.95);
     const x = lerp(950, 620, ease(clamp(u / 3)));
-    ch(u > tF ? "jbx" : "jbk", x, u < 3 ? walk(u, 6) : POSE_RAISE, { h: u > tF ? 70 : 56, smile: u > tF, flip: true });
+    ch(u > tF ? "jbx" : "jbk", x, u < 3 ? walk(u, 6) : POSE_RAISE, {
+      h: u > tF ? 70 : 56,
+      smile: u > tF,
+      flip: true,
+    });
     const cols = ["#e05a5a", "#5a9ae0", "#e0c05a", "#7ac05a", "#b05ae0", "#e08a3a"];
-    if (u > tF) for (let i = 0; i < 6; i++) person(150 + i * 60, GY, 0.85 * back(clamp((u - tF - i * 0.08) / 0.3)), cols[i]);
+    if (u > tF)
+      for (let i = 0; i < 6; i++)
+        person(150 + i * 60, GY, 0.85 * back(clamp((u - tF - i * 0.08) / 0.3)), cols[i]);
     bigNum("YOU GOTTA GO.", 540, 320, 110, u > tF ? "rgba(255,59,74,0.45)" : RED, u, {});
     if (u > tF) {
       g.strokeStyle = C.white;
