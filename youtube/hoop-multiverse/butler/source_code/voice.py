@@ -4,10 +4,21 @@ Word timings: faster-whisper (assets/el/bN_words.json). No new recording."""
 import json, os, re, subprocess, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HERE, '..', 'assets'); SR = 48000
-GAP, INTRO = 0.35, 0.1
-# one row per shot: (take, from s, to s); row 5 starts with the draft clip
-ROWS = [('b0', 0.0, 9.09), ('b1', 0.0, 6.9), ('b1', 6.9, 10.9), ('b1', 10.9, 15.4), ('b1', 15.4, 22.08),
-        ('b2', 0.0, 2.2), ('b2', 2.2, 7.6), ('b2', 7.6, 14.6), ('b2', 14.6, 19.68)]
+GAP, INTRO = 0.25, 0.1
+# one row per shot. Parts: ('b0', from, to) = existing take; str = new line, not recorded yet (silent, estimated
+# timing at 3 words/s); 'CLIP' = owner's real 2011 draft call. Script v2 (owner, Dec 7): opening like his reference video.
+ROWS = [
+    [('b0', 0.0, 9.09)],
+    ["His father left when he was a baby. Now Jimmy was homeless... broke... and alone."],
+    ["He slept on friends' couches. A few days here... a few weeks there."],
+    ["Until one friend, Jordan Leslie, brought him home."],
+    ["His mom already had six kids... but she let Jimmy stay."],
+    ["No big college wanted him. One year at a junior college... and Marquette called."],
+    ['CLIP', "The very last pick of the first round."],
+    ["As a rookie, he barely played. So he worked. Every single night."],
+    ["Six-time All-Star. Two NBA Finals with Miami... one as an eighth seed."],
+    [('b2', 14.6, 19.68)],
+]
 CLIP = {'clip': 'owner_clip.wav', 'from': 1.1, 'to': 10.65}
 FIX = {'tombaugh': 'tomball'}
 dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'],
@@ -30,26 +41,42 @@ TW = {n: words_of(n) for n in TAKES}
 for n in TAKES:  # same loudness for the three takes
     x = TAKES[n]; TAKES[n] = x * (0.17 / (np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9))
 parts, lines, words, clips = [], [], [], {}
+
+
+def say(text, t):
+    """Silent placeholder for a line not recorded yet: estimated word times."""
+    for w in text.split():
+        d = (0.18 + 0.06 * len(re.sub(r'\W', '', w))) * 0.52 + 0.12 + (0.22 if w[-1] in '.,!?' else 0)
+        if tok(w): words.append({'w': tok(w), 's': round(t, 3), 'e': round(t + d - 0.04, 3)})
+        t += d
+    return t
+
+
 t = INTRO
-for i, (n, a, b) in enumerate(ROWS):
-    s = t
-    if i == 5:  # owner's real 2011 draft call first
-        CW = json.load(open(os.path.join(A, 'sfx', 'owner_clip_words.json')))
-        for w, ca, cb in CW:
-            if ca < CLIP['to']:
-                words.append({'w': tok(w), 's': round(t + ca - CLIP['from'], 3), 'e': round(t + min(cb, CLIP['to']) - CLIP['from'], 3)})
-        clips['draft'] = round(t, 3); t += CLIP['to'] - CLIP['from'] + 0.25
-    seg = TAKES[n][int(a * SR):int(b * SR)]
-    nz = np.where(np.abs(seg[:, 0]) > 0.01)[0]
-    lead = nz[0] / SR
-    seg = seg[nz[0]:nz[-1] + 1]
-    parts.append((t, seg))
-    ws = [w for w in TW[n] if a - 0.01 <= w[1] < b - 0.01]
-    for w, ws_, we in ws:
-        k = FIX.get(tok(w), tok(w))
-        if k: words.append({'w': k, 's': round(t + ws_ - a - lead, 3), 'e': round(t + we - a - lead, 3)})
-    t += len(seg) / SR
-    lines.append({'emotion': 'x', 'text': ' '.join(w[0] for w in ws), 's': round(s, 3), 'e': round(t, 3)})
+for row in ROWS:
+    s, texts = t, []
+    for part in row:
+        if part == 'CLIP':
+            CW = json.load(open(os.path.join(A, 'sfx', 'owner_clip_words.json')))
+            for w, ca, cb in CW:
+                if ca < CLIP['to']:
+                    words.append({'w': tok(w), 's': round(t + ca - CLIP['from'], 3), 'e': round(t + min(cb, CLIP['to']) - CLIP['from'], 3)})
+            clips['draft'] = round(t, 3); t += CLIP['to'] - CLIP['from'] + 0.25
+        elif isinstance(part, str):
+            t = say(part, t) + 0.15; texts.append(part)
+        else:
+            n, a, b = part
+            seg = TAKES[n][int(a * SR):int(b * SR)]
+            nz = np.where(np.abs(seg[:, 0]) > 0.01)[0]
+            lead = nz[0] / SR
+            seg = seg[nz[0]:nz[-1] + 1]
+            parts.append((t, seg))
+            ws = [w for w in TW[n] if a - 0.01 <= w[1] < b - 0.01]
+            for w, ws_, we in ws:
+                k = FIX.get(tok(w), tok(w))
+                if k: words.append({'w': k, 's': round(t + ws_ - a - lead, 3), 'e': round(t + we - a - lead, 3)})
+            t += len(seg) / SR; texts.append(' '.join(w[0] for w in ws))
+    lines.append({'emotion': 'x', 'text': ' '.join(texts), 's': round(s, 3), 'e': round(t, 3)})
     t += GAP
 TOTAL = lines[-1]['e'] + 0.6; N = int(TOTAL * SR)
 V = np.zeros((N, 2), np.float32)

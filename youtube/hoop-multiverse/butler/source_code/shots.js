@@ -274,11 +274,42 @@ const buildShots = () => {
     }
     vign(0.5);
   });
+  // 1 (new) dad left when he was a baby; now homeless, broke and alone (dad = faceless silhouette walking away)
+  S.push((u, d) => {
+    const tF = wt(1, /^father/, 0, 0.4),
+      tH = wt(1, /^homeless/, 0, 2.6),
+      tB = wt(1, /^broke/, 0, 3.4),
+      tA = wt(1, /^alone/, 0, 4.2);
+    sky("#0b1028", "#2b2440");
+    stars(70);
+    g.fillStyle = "#3a3030";
+    g.fillRect(0, GY, W, H - GY);
+    g.fillStyle = "#555";
+    g.fillRect(180, GY - 900, 18, 900);
+    glow(190, GY - 900, 420, "255,210,140", 0.35);
+    if (u < tH + 0.5) {
+      const k = clamp((u - tF) / 2.2);
+      g.save();
+      g.globalAlpha = 1 - k;
+      g.filter = "brightness(0.12)";
+      ch("mom", lerp(330, 60, k), walk(u, 4), { h: 70, serious: true, flip: false });
+      g.restore();
+      if (u > tF) bigNum("DAD LEFT", 540, 380, 110, C.white, u - tF, {});
+    }
+    ch("jbk", 640, P.stand, { h: 92, serious: true });
+    if (u > tH) bigNum("HOMELESS", 540, 360, 130, RED, u - tH, { glow: RED });
+    if (u > tB) bigNum("BROKE", 540, 520, 130, RED, u - tB, { glow: RED });
+    if (u > tA) {
+      bigNum("ALONE.", 540, 680, 150, C.white, u - tA, {});
+      shotFlash(u - tA, 0.15, 0.35);
+    }
+    vign(0.55);
+  });
   // 1 no home: a different couch every few seconds
   S.push((u, d) => {
-    const tT = wt(1, /^tomball/, 0, 3.6),
-      tD = wt(1, /^days/, 0, 5.4),
-      tW = wt(1, /^weeks/, 0, 6.6);
+    const tT = wt(2, /^tomball/, 0, 3.6),
+      tD = wt(2, /^days/, 0, 5.4),
+      tW = wt(2, /^weeks/, 0, 6.6);
     const cols = ["#7a4b3a", "#3f6a8a", "#6a7a3f", "#8a3f6a"],
       idx = Math.min(3, Math.floor(u / 1.9));
     sky("#141a30", "#2c2848");
@@ -287,8 +318,7 @@ const buildShots = () => {
     glow(540, 1100, 500, "255,200,140", 0.18);
     couch(540, GY - 125, cols[idx]);
     ch("jbk", 540, POSE_SIT, { h: 56, serious: true });
-    backpack(800, GY - 30);
-    bigNum("NO HOME", 540, 300, 140, C.white, u, {});
+    bigNum("COUCH TO COUCH", 540, 300, 110, C.white, u, {});
     if (u > tT) bigNum("TOMBALL, TEXAS", 540, 450, 90, GOLDL, u - tT, { glow: GOLDL });
     if (u > tD)
       bigNum(
@@ -304,7 +334,7 @@ const buildShots = () => {
   });
   // 2 best friend: Jordan Leslie
   S.push((u, d) => {
-    const tJ = wt(2, /^jordan/, 0, 3.4);
+    const tJ = wt(3, /^jordan/, 0, 3.4);
     stage(u);
     cam(1, 540, 1100);
     hoop(900, GY, 0.62, 9);
@@ -324,8 +354,8 @@ const buildShots = () => {
   });
   // 3 Jordan's mom had six kids; she let Jimmy move in anyway (family shown faceless)
   S.push((u, d) => {
-    const tSx = wt(3, /^six/, 0, 1.2),
-      tM = wt(3, /^move/, 0, 3.4);
+    const tSx = wt(4, /^six/, 0, 1.2),
+      tM = wt(4, /^(move|stay)/, 0, 3.4);
     house(false, 1, 0.9);
     const cols = ["#e05a5a", "#5a9ae0", "#e0c05a", "#7ac05a", "#b05ae0", "#e08a3a"];
     for (let i = 0; i < 6; i++) {
@@ -343,8 +373,8 @@ const buildShots = () => {
   });
   // 4 no big colleges -> junior college -> Marquette called
   S.push((u, d) => {
-    const tJ = wt(4, /^junior/, 0, 2.6),
-      tM = wt(4, /^marquette/, 0, 5.6);
+    const tJ = wt(5, /^junior/, 0, 2.6),
+      tM = wt(5, /^marquette/, 0, 5.6);
     if (u < tM) {
       stage(u);
       cam(1, 540, 1100);
@@ -366,9 +396,9 @@ const buildShots = () => {
   });
   // 5 2011 draft: pick 30, last pick of the first round
   S.push((u, d) => {
-    const tT = wt(5, /^(thirty|30th)/, 0, 1.7),
-      tB = wt(5, /^butler/, 0, 8.8),
-      tL = wt(5, /^last/, 0, 10);
+    const tT = wt(6, /^(thirty|30th)/, 0, 1.7),
+      tB = wt(6, /^butler/, 0, 8.8),
+      tL = wt(6, /^last/, 0, 10);
     draftStage("2011");
     cam(lerp(0.92, 1.0, clamp(u / 2)), 540, 1150);
     ch("jbs", 540, u > tB ? POSE_THUMB : P.stand, { h: 76, smile: u > tB });
@@ -383,7 +413,7 @@ const buildShots = () => {
   });
   // 6 rookie: barely played (bench) -> worked every night (empty gym)
   S.push((u, d) => {
-    const tW = wt(6, /^worked/, 0, 2.4);
+    const tW = wt(7, /^worked/, 0, 2.4);
     if (u < tW) {
       stage(u);
       cam(1, 540, 1100);
@@ -416,9 +446,9 @@ const buildShots = () => {
   // 7 Most Improved, 6x All-Star (he shoots and scores), reached 2 NBA Finals with Miami (won the East twice:
   // Bob Cousy Trophy = silver ball on three posts, black/gold base; he famously would not hold it in 2023, so it stands beside him)
   S.push((u, d) => {
-    const tA = wt(7, /^all-star/, 0, 1.6),
-      tF = wt(7, /^finals/, 0, 3.0),
-      tE = wt(7, /^eighth/, 0, 5.2);
+    const tA = wt(8, /^all-star/, 0, 1.6),
+      tF = wt(8, /^finals/, 0, 3.0),
+      tE = wt(8, /^eighth/, 0, 5.2);
     stage(u);
     cam(1, 540, 1100);
     if (u < tF) {
@@ -448,8 +478,8 @@ const buildShots = () => {
   });
   // 8 "you gotta go" -> "you can stay" (loops back to the door)
   S.push((u, d) => {
-    const tS = wt(8, /^stay/, 0, 4.6),
-      tF = wt(8, /^found/, 0, 2.4);
+    const tS = wt(9, /^stay/, 0, 4.6),
+      tF = wt(9, /^found/, 0, 2.4);
     house(u > tF ? false : true, 1, 0.95);
     const x = lerp(950, 620, ease(clamp(u / 3)));
     ch(u > tF ? "jbx" : "jbk", x, u < 3 ? walk(u, 6) : POSE_RAISE, {

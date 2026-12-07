@@ -7,50 +7,56 @@
  },
  {
   "emotion": "x",
-  "text": "He had no home. He slept on friends' couches in Tombaugh, Texas. A few days here, a few weeks there.",
-  "s": 9.268,
-  "e": 15.639
+  "text": "His father left when he was a baby. Now Jimmy was homeless... broke... and alone.",
+  "s": 9.168,
+  "e": 15.243
  },
  {
   "emotion": "x",
-  "text": "Then, in high school, he made a best friend, Jordan Leslie.",
-  "s": 15.989,
-  "e": 19.626
+  "text": "He slept on friends' couches. A few days here... a few weeks there.",
+  "s": 15.493,
+  "e": 20.608
  },
  {
   "emotion": "x",
-  "text": "Jordan's mom already had six kids. She let Jimmy move in anyway.",
-  "s": 19.976,
-  "e": 23.91
+  "text": "Until one friend, Jordan Leslie, brought him home.",
+  "s": 20.858,
+  "e": 24.625
  },
  {
   "emotion": "x",
-  "text": "Big colleges didn't want him, so he went to a small junior college. One great year, and Marquette called.",
-  "s": 24.26,
-  "e": 30.508
+  "text": "His mom already had six kids... but she let Jimmy stay.",
+  "s": 24.875,
+  "e": 29.094
  },
  {
   "emotion": "x",
-  "text": "The last pick of the first round.",
-  "s": 30.858,
-  "e": 42.426
+  "text": "No big college wanted him. One year at a junior college... and Marquette called.",
+  "s": 29.344,
+  "e": 35.079
+ },
+ {
+  "emotion": "x",
+  "text": "The very last pick of the first round.",
+  "s": 35.329,
+  "e": 48.143
  },
  {
   "emotion": "x",
   "text": "As a rookie, he barely played. So he worked. Every single night.",
-  "s": 42.776,
-  "e": 47.466
+  "s": 48.393,
+  "e": 53.515
  },
  {
   "emotion": "x",
-  "text": "Most improved player. Six-time All-Star. Two NBA Finals with Miami. One of them as an eighth seed.",
-  "s": 47.816,
-  "e": 54.451
+  "text": "Six-time All-Star. Two NBA Finals with Miami... one as an eighth seed.",
+  "s": 53.765,
+  "e": 58.761
  },
  {
   "emotion": "x",
   "text": "The kid who heard, you gotta go, found a family that said, you can stay.",
-  "s": 54.801,
-  "e": 59.361
+  "s": 59.011,
+  "e": 63.572
  }
 ]
