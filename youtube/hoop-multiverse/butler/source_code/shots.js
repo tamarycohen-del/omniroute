@@ -223,6 +223,24 @@ const backpack = (x, y) => {
   g.fill();
 };
 
+// Bob Cousy Trophy (East champions): sterling-silver ball with 4 quarter seams on three posts, black base with gold band
+const cousy = (x, y, s, u) => {
+  if (u <= 0) return;
+  g.save(); g.translate(x, y); g.scale(s * back(clamp(u / 0.35)), s * back(clamp(u / 0.35)));
+  g.lineWidth = 5; g.strokeStyle = "#2a2a30";
+  g.fillStyle = "#111"; g.beginPath(); g.rect(-70, 120, 140, 70); g.fill(); g.stroke();
+  g.fillStyle = "#d4a52a"; g.fillRect(-70, 140, 140, 14);
+  g.fillStyle = "#c9ccd6";
+  for (const px of [-40, 0, 40]) { g.beginPath(); g.rect(px - 7, 10, 14, 112); g.fill(); g.stroke(); }
+  const gr = g.createRadialGradient(-25, -60, 10, 0, -40, 80);
+  gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.5, "#cfd3dc"); gr.addColorStop(1, "#8a8f9c");
+  g.fillStyle = gr; g.beginPath(); g.arc(0, -40, 66, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.strokeStyle = "#6c717d"; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(-66, -40); g.lineTo(66, -40); g.stroke();
+  g.beginPath(); g.moveTo(0, -106); g.lineTo(0, 26); g.stroke();
+  g.beginPath(); g.ellipse(0, -40, 30, 66, 0, 0, Math.PI * 2); g.stroke();
+  g.restore();
+};
 const buildShots = () => {
   const S = [];
   // 0 HOOK: night, door open, 13-year-old walks out; mom (silhouette, no face) in the doorway; door slams on "go"
@@ -395,22 +413,36 @@ const buildShots = () => {
     });
     vign(0.55);
   });
-  // 7 Most Improved, 6x All-Star, 2 NBA Finals with Miami, one as an 8th seed
+  // 7 Most Improved, 6x All-Star (he shoots and scores), reached 2 NBA Finals with Miami (won the East twice:
+  // Bob Cousy Trophy = silver ball on three posts, black/gold base; he famously would not hold it in 2023, so it stands beside him)
   S.push((u, d) => {
     const tA = wt(7, /^all-star/, 0, 1.6),
       tF = wt(7, /^finals/, 0, 3.0),
       tE = wt(7, /^eighth/, 0, 5.2);
     stage(u);
     cam(1, 540, 1100);
-    ch("jbx", 540, u > tF ? POSE_TROPHY : POSE_RAISE, { h: 78, serious: u < tF, smile: u > tF });
-    if (u > tF) trophy(540, GY - 820, 1.0);
-    confetti(u, 50);
-    if (u < tF) bigNum("MOST IMPROVED", 540, 260, 96, C.white, u, {});
-    if (u > tA && u < tF) bigNum("6x ALL-STAR", 540, 390, 110, GOLDL, u - tA, { glow: GOLDL });
-    if (u > tF) bigNum("2 NBA FINALS", 540, 260, 110, C.white, u - tF, {});
-    if (u > tE) {
-      bigNum("AS AN 8th SEED", 540, 400, 90, "#ff5d7e", u - tE, { glow: "#ff5d7e" });
-      shotFlash(u - tE, 0.1, 0.3);
+    if (u < tF) {
+      const P_ = 1.3, ph = (u % P_) / P_;
+      const sw = ph > 0.72 ? clamp((ph - 0.72) / 0.12) : 0;
+      hoop(900, GY, 0.62, sw > 0 && sw < 1 ? sw * 9 : 9);
+      ch("jbx", 380, ph < 0.3 ? POSE_WIND : POSE_FWD, { h: 74, serious: ph < 0.72, smile: ph >= 0.72 });
+      if (ph > 0.3 && ph <= 0.72) {
+        const q = (ph - 0.3) / 0.42;
+        ball(lerp(420, RIMX + 52, q), lerp(GY - 880, RIMY - 30, q) - 170 * Math.sin(Math.PI * q), 22, T * 6);
+      } else if (ph > 0.72) ball(RIMX + 52, RIMY - 30 + 220 * clamp((ph - 0.72) / 0.2), 22, T * 3);
+      if (ph > 0.74 && ph < 0.9) txt("SWISH!", RIMX, RIMY - 150, 64, GOLDL, { stroke: 8 });
+      bigNum("MOST IMPROVED", 540, 260, 96, C.white, u, {});
+      if (u > tA) bigNum("6x ALL-STAR", 540, 390, 110, GOLDL, u - tA, { glow: GOLDL });
+    } else {
+      confetti(u, 50);
+      ch("jbx", 380, POSE_RAISE, { h: 78, smile: true });
+      cousy(770, GY - 380, 2.0, u - tF);
+      txt("EAST CHAMPS", 770, GY + 60, 50, C.white, { stroke: 7 });
+      bigNum("REACHED 2 NBA FINALS", 540, 260, 92, C.white, u - tF, {});
+      if (u > tE) {
+        bigNum("ONE AS AN 8th SEED", 540, 390, 86, "#ff5d7e", u - tE, { glow: "#ff5d7e" });
+        shotFlash(u - tE, 0.1, 0.3);
+      }
     }
     vign(0.4);
   });
