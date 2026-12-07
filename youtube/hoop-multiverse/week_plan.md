@@ -3,6 +3,8 @@
 Goal set by the owner: at least one video with 1,000+ likes this week.
 Publish every day 21:45 Israel on YouTube (youtube_hoist-rumble) + Instagram (instagram_cathy-sattle).
 RULE (owner, Dec 7): NEVER record ElevenLabs narration without the owner's explicit approval of the exact text first. Show the script, wait for "approved", then record. This replaces the earlier week-long pre-approval.
+RULE (owner, Dec 7): NO private YouTube uploads. The 21:45 task uploads the video PUBLIC (or makes an already-uploaded one public).
+STRUCTURE (from the owner's reference video, Dec 7): 1 hook (action, first line stops the scroll) · 2 promise in seconds 3-5 (pays off at the end) · 3 a new picture every ~2 s · 4 one proof number (counter) · 5 twist · 6 short on-screen question in the last 2 s (no end card) · 7 loop: last line runs into the first. Captions: 2-3 big lines with one colored keyword.
 Approved for the week: any sounds needed.
 Still in force: no gore, no end card, hook starts with action, facts researched, no Google Drive.
 
