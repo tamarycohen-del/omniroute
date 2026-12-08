@@ -26,7 +26,7 @@ Still in force: no gore, no end card, hook starts with action, facts researched,
 | Sun Dec 6 | TRUE STORY: Kawhi Leonard "The Next Night" (kawhi/) — owner chose Kawhi first | Duncan true story = best IG result |
 | Mon Dec 7 | TRUE STORY: Jimmy Butler "I don't like the look of you" (butler/; owner swapped: Butler tonight) | true stories win; opening modeled on the owner's reference video |
 | Tue Dec 8 | TRUE STORY: Dennis Rodman "The Janitor" (rodman/, already uploaded PRIVATE to YouTube, videoId 7-AQ3_7R5M8; moved from Dec 7 by the owner) | true story format |
-| Tue Dec 9 | A true underdog story (researched that day) | emotional story for shares |
+| Wed Dec 9 | TRUE STORY: Larry Bird "24 days" (bird/, script waiting for owner approval) | Duncan-style hook: surprising decision + why |
 | Wed Dec 10 | What if LeBron played in 1960 (no 3-point line, old sneakers)? | era debate |
 | Thu Dec 11 | Prime Shaq vs Wemby 1-on-1 (or repeat the week's best format) | versus / double down |
 | Fri Dec 12 | Part 2 of the week's winner | double down |
@@ -54,3 +54,9 @@ NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:
 - Lesson: the hook decides. Duncan opened on a surprising DECISION with an open question ("said NO to the #1 pick... twice. Because of a promise to his mom") and paid it off at the end. Kawhi opened on the tragedy itself (answer given in second 1, dark still image) and people left early. Next hooks: a surprising act + "why?" that only the ending answers; motion on screen from frame 1.
 - Length: Duncan was 79 s and held 53%, so the story matters more than shortness. Don't cut good beats just to be short.
 - Kawhi YouTube: owner deleted the private upload; re-uploaded PUBLIC Dec 7 00:48 as OpxraU7c48k.
+
+## Stats Dec 8, 09:15 Israel (Instagram; YouTube quota out until ~10:00)
+- Butler IG (~11.5 h): 1,524 views, 1,147 reach, 52 likes, 3 shares, 1 save, avg watch 22.4 s of 58 s (39%).
+- Kawhi IG (~35 h): 2,752 views, 119 likes, 11 shares, 10 saves, avg 18.6 s.
+- Duncan IG (~60 h): 46,168 views, 31,364 reach, 2,752 likes, 177 shares, 182 saves, 21 comments.
+- Lesson: Butler/Kawhi opened on pain (kicked out / dad killed) = people leave. Duncan opened on a strange CHOICE ("said NO... twice") that only the ending explains. Dec 9 = Larry Bird: quit college after 24 days to drive a garbage truck, then said "not yet" to the Celtics.
