@@ -385,7 +385,8 @@ const buildShots = () => {
       ch("gi", 540, POSE_DUNK, { h: 84, bounce: jump, serious: true });
       ball(640, GY - 860 - jump, 30, T * 8);
     } else ch("gi", 540, POSE_TROPHY, { h: 84, smile: true });
-    if (u > tF) bigNum(String(counter(u, tF, 0.9, 50)), 540, 470, 230, GOLDL, u - tF, { glow: GOLDL });
+    if (u > tF)
+      bigNum(String(counter(u, tF, 0.9, 50)), 540, 470, 230, GOLDL, u - tF, { glow: GOLDL });
     if (u > tF + 0.9) txt("POINTS", 540, 590, 70, C.white, { stroke: 8 });
     if (u > tA) {
       trophy(830, 760, 1.2, clamp((u - tA) / 0.3));
@@ -421,7 +422,7 @@ const buildShots = () => {
     streetDay();
     const cols = ["#3f6a8a", "#8a3f6a", "#6a7a3f", "#7a4b3a", "#4a4a8a"];
     for (let i = 0; i < 5; i++) {
-      const x = ((i * 300 + u * 160 * (i % 2 ? 1 : -1)) % 1500 + 1500) % 1500 - 200;
+      const x = ((((i * 300 + u * 160 * (i % 2 ? 1 : -1)) % 1500) + 1500) % 1500) - 200;
       person(x, 1260, 1.6, cols[i]);
     }
     blanket(540, GY - 10);
@@ -504,7 +505,12 @@ const buildShots = () => {
     for (let i = 0; i < 10; i++) bill(260, 900, 555, 1330, (u - tC - i * 0.22) / 1.3, i);
     if (u > tF)
       for (let i = 0; i < 4; i++)
-        person(700 + i * 90, GY, 0.95 * back(clamp((u - tF - i * 0.08) / 0.3)), ["#5a9ae0", "#e05a5a", "#e0c05a", "#7ac05a"][i]);
+        person(
+          700 + i * 90,
+          GY,
+          0.95 * back(clamp((u - tF - i * 0.08) / 0.3)),
+          ["#5a9ae0", "#e05a5a", "#e0c05a", "#7ac05a"][i]
+        );
     if (u > tC) bigNum("1ST CONTRACT", 540, 330, 100, GOLDL, u - tC, { glow: GOLDL });
     if (u > tH) {
       bigNum("SENT HOME", 540, 490, 120, C.white, u - tH, {});
@@ -536,7 +542,8 @@ const buildShots = () => {
     } else ch("gi", 540, POSE_TROPHY, { h: 84, smile: true });
     txt("2021 FINALS", 540, 230, 70, C.white, { stroke: 8 });
     if (u > tG && u < tC) bigNum("GAME 6", 540, 360, 110, C.white, u - tG, {});
-    if (u > tF && u < tC) bigNum(String(counter(u, tF, 0.7, 50)), 540, 560, 220, GOLDL, u - tF, { glow: GOLDL });
+    if (u > tF && u < tC)
+      bigNum(String(counter(u, tF, 0.7, 50)), 540, 560, 220, GOLDL, u - tF, { glow: GOLDL });
     if (u > tC) txt("50 POINTS", 540, 560, 90, C.white, { stroke: 10 });
     if (u > tC) {
       trophy(830, 760, 1.2, clamp((u - tC) / 0.3));
@@ -552,7 +559,12 @@ const buildShots = () => {
       tL = wt(10, /^leave/, 0, 2.6);
     airport(u, { open: u > tK, ph: 0.4 });
     if (u < tK) ch("gik", 330, P.stand, { h: 64 });
-    else ch("gi", lerp(330, 720, ease(clamp((u - tK) / 1.6))), walk(u, 6), { h: 84, smile: true, flip: true });
+    else
+      ch("gi", lerp(330, 720, ease(clamp((u - tK) / 1.6))), walk(u, 6), {
+        h: 84,
+        smile: true,
+        flip: true,
+      });
     bigNum("NOT BAD...", 540, 400, 140, C.white, u, {});
     if (u > tK) bigNum("FOR THE KID WHO", 540, 560, 80, C.white, u - tK, {});
     if (u > tL) bigNum("COULDN'T LEAVE GREECE", 540, 680, 72, GOLDL, u - tL, { glow: GOLDL });
