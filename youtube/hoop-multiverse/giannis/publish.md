@@ -16,3 +16,5 @@ First comment (both): Greatest NBA story ever: Giannis, Jimmy Butler or Tim Dunc
   Thanasis has no face yet: shown as a dark shadow figure with a name tag.
 - Dec 9 ~10:30 Israel: owner said "תקליט עם אילבן". Recorded ONE ElevenLabs take (Clancy FLpz0UhC9a7CIfUSBo6S, eleven_v4, 651 credits, 44.4 s) of the exact approved text -> assets/el/g0.mp3 + g0_words.json; voice.py; re-rendered giannis.mp4 (45.2 s).
 - Plan row for Dec 9 still Larry Bird: waiting for the owner's OK to switch the 21:45 publish to Giannis.
+- PUBLISHED Dec 9, 21:47 Israel: YouTube PUBLIC https://youtube.com/shorts/mLthb6CkFNg ; Instagram https://www.instagram.com/reel/DgvXUvcoA-q/ (first comment posted).
+  YouTube first comment failed (quota exceeded) -> scheduled for Dec 10, 10:05 Israel (trig_01NTYBRzkT6TUpvuJhEsbj2v).
