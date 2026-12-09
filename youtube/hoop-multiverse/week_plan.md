@@ -60,5 +60,6 @@ NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:
 - Kawhi IG (~35 h): 2,752 views, 119 likes, 11 shares, 10 saves, avg 18.6 s.
 - Duncan IG (~60 h): 46,168 views, 31,364 reach, 2,752 likes, 177 shares, 182 saves, 21 comments.
 - Lesson: Butler/Kawhi opened on pain (kicked out / dad killed) = people leave. Duncan opened on a strange CHOICE ("said NO... twice") that only the ending explains. Dec 9 = Larry Bird: quit college after 24 days to drive a garbage truck, then said "not yet" to the Celtics.
+- Stats Dec 9, 09:15 (IG): Rodman 1,361 views / 50 likes, avg 24.4 s; Butler 1,579; Isaiah 1,787 / 92; Duncan reach 32,114 / 2,848 likes, avg 42.2 s. YouTube: quota exceeded at 09:15, check after 10:00. Lesson holds: only the Duncan "strange choice" hook broke out. Giannis (built silent Dec 8, script approved) opens on a strange fact ("couldn't leave Greece for 18 years"), close to the Duncan type.
 - YouTube Dec 8 10:20: Butler (xHnvHAeVuXo, ~11 h) 1,140 views / 21 likes; Kawhi (OpxraU7c48k, ~33 h) 1,132 views / 10 likes.
 - Butler at ~26 h: IG 1,569 views / 58 likes; YouTube 1,208 views / 22 likes.
