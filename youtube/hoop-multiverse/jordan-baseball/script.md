@@ -1,10 +1,10 @@
 # Michael Jordan — "He quit for baseball" (DRAFT, waiting for the owner's approval; nothing recorded)
 
-Owner notes (Dec 9): say "baseball" (not "minor league"); call him "the second-best player in the world" on purpose
+Owner notes (Dec 9): say "baseball" (not "minor league"); call him "the second-best player in history" on purpose
 (GOAT debate -> comments). The ending pays it off as a joke + the on-screen question turns it into the debate.
 
 ## Narration (Clancy, one take) — ~120 words, ~45 s
-1. The second-best basketball player in the world... quit. To play baseball.
+1. The second-best basketball player in history... quit. To play baseball.
 2. And the real reason... nobody saw coming.
 3. Michael Jordan had just won three titles in a row. Three Finals MVPs.
 4. Then, in October 1993, he walked away.
@@ -15,7 +15,7 @@ Owner notes (Dec 9): say "baseball" (not "minor league"); call him "the second-b
 9. So he played it. For his dad.
 10. Then, in March 1995, he sent a fax. Two words: I'm back.
 11. Three more titles in a row.
-12. Not bad... for the second-best player in the world.   (loops into line 1)
+12. Not bad... for the second-best player in history.   (loops into line 1)
 
 On screen last 2 s: "WHO'S #1: MJ OR LEBRON?" / "COMMENT ↓"
 
