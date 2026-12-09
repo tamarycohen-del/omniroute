@@ -14,4 +14,5 @@ First comment (both): Greatest NBA story ever: Giannis, Jimmy Butler or Tim Dunc
 - Dec 8: owner approved the script text (script.md). SILENT preview built (no narration, owner said not to record yet).
   Faces from the owner's sheet assets/ref/giannis_sheet.png: gi_face, gi_happy, gi_sad (faces.py).
   Thanasis has no face yet: shown as a dark shadow figure with a name tag.
-- Waiting for: owner OK to record ElevenLabs narration (exact approved text), then voice.py + re-render.
+- Dec 9 ~10:30 Israel: owner said "תקליט עם אילבן". Recorded ONE ElevenLabs take (Clancy FLpz0UhC9a7CIfUSBo6S, eleven_v4, 651 credits, 44.4 s) of the exact approved text -> assets/el/g0.mp3 + g0_words.json; voice.py; re-rendered giannis.mp4 (45.2 s).
+- Plan row for Dec 9 still Larry Bird: waiting for the owner's OK to switch the 21:45 publish to Giannis.
