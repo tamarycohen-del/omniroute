@@ -1,4 +1,4 @@
-# Giannis — publish pack — planned WED DEC 9, 21:45 (instead of Larry Bird, if the owner confirms)
+# Giannis — publish pack — PUBLISH WED DEC 9, 21:45 (owner confirmed Dec 9, replaces Larry Bird)
 
 YouTube title: For 18 years he couldn't leave Greece… 🇬🇷🏀
 YouTube description:

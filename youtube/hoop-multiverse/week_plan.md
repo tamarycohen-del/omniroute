@@ -26,10 +26,10 @@ Still in force: no gore, no end card, hook starts with action, facts researched,
 | Sun Dec 6 | TRUE STORY: Kawhi Leonard "The Next Night" (kawhi/) — owner chose Kawhi first | Duncan true story = best IG result |
 | Mon Dec 7 | TRUE STORY: Jimmy Butler "I don't like the look of you" (butler/; owner swapped: Butler tonight) | true stories win; opening modeled on the owner's reference video |
 | Tue Dec 8 | TRUE STORY: Dennis Rodman "The Janitor" (rodman/, already uploaded PRIVATE to YouTube, videoId 7-AQ3_7R5M8; moved from Dec 7 by the owner) | true story format |
-| Wed Dec 9 | TRUE STORY: Larry Bird "24 days" (bird/, script waiting for owner approval) | Duncan-style hook: surprising decision + why |
-| Wed Dec 10 | What if LeBron played in 1960 (no 3-point line, old sneakers)? | era debate |
-| Thu Dec 11 | Prime Shaq vs Wemby 1-on-1 (or repeat the week's best format) | versus / double down |
-| Fri Dec 12 | Part 2 of the week's winner | double down |
+| Wed Dec 9 | TRUE STORY: Giannis "couldn't leave Greece" (giannis/giannis.mp4 + giannis/publish.md, narrated, owner approved Dec 9) | strange-fact hook like Duncan |
+| Thu Dec 10 | What if LeBron played in 1960 (no 3-point line, old sneakers)? | era debate |
+| Fri Dec 11 | Prime Shaq vs Wemby 1-on-1 (or repeat the week's best format) | versus / double down |
+| Sat Dec 12 | Part 2 of the week's winner | double down |
 
 ## Update Dec 6
 Duncan (true story) hit 740 likes / 13.8k views on Instagram, the best of the page. Lean on short true underdog stories (35-55 s), keep one "What if" for variety.
