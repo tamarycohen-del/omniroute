@@ -1,0 +1,62 @@
+[
+ {
+  "emotion": "x",
+  "text": "I don't like the look of you. You gotta go.\" Those were the last words Jimmy Butler heard from his mother before she kicked him out. He was 13.",
+  "s": 0.1,
+  "e": 8.918
+ },
+ {
+  "emotion": "x",
+  "text": "His father left when he was a baby. Now Jimmy was homeless... broke... and alone.",
+  "s": 9.168,
+  "e": 14.947
+ },
+ {
+  "emotion": "x",
+  "text": "He slept on friends' couches. A few days here... a few weeks there.",
+  "s": 15.197,
+  "e": 19.392
+ },
+ {
+  "emotion": "x",
+  "text": "Until one friend, Jordan Leslie, brought him home.",
+  "s": 19.642,
+  "e": 22.297
+ },
+ {
+  "emotion": "x",
+  "text": "His mom already had six kids... but she let Jimmy stay.",
+  "s": 22.547,
+  "e": 26.168
+ },
+ {
+  "emotion": "x",
+  "text": "No big college wanted him. One year at a junior college... and Marquette called.",
+  "s": 26.418,
+  "e": 30.92
+ },
+ {
+  "emotion": "x",
+  "text": "The very last pick of the first round.",
+  "s": 31.17,
+  "e": 43.166
+ },
+ {
+  "emotion": "x",
+  "text": "As a rookie, he barely played. So he worked. Every single night.",
+  "s": 43.416,
+  "e": 47.78
+ },
+ {
+  "emotion": "x",
+  "text": "Six-time All-Star. Two NBA Finals with Miami... one as an eighth seed.",
+  "s": 48.03,
+  "e": 53.038
+ },
+ {
+  "emotion": "x",
+  "text": "The kid who heard, you gotta go, found a family that said, you can stay.",
+  "s": 53.288,
+  "e": 57.848
+ }
+]

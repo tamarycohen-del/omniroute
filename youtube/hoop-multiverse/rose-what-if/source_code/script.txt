@@ -1,0 +1,9 @@
+curious | What if Derrick Rose never got injured? | 1.12 | 5200
+urgent | Before that night, he was the youngest MVP in NBA history. Twenty two years old. | 1.02 | 500
+urgent | The number one pick. Rookie of the Year. Sixty two wins. And the top seed in the East. | 1.02 | 500
+tense | Then he went down. And Miami won the next two championships. LeBron's first two rings. | 1.0 | 550
+curious | Now rewind. What if Rose stays healthy, and Chicago meets Miami in twenty twelve? | 1.0 | 550
+tense | Chicago wins. LeBron's first ring? Gone. Twenty thirteen? Bulls again. His second ring? Gone. | 1.0 | 550
+warm | LeBron ends with two titles, not four. And Rose, the kid from Chicago, gets a ring in his own city. Maybe two. And the greatest of all time debate... changes. | 1.0 | 550
+dread | One knee. One landing. And history changed. | 0.95 | 500
+urgent | So how many rings would Rose have won? | 1.02 | 300

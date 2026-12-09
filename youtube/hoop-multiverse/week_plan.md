@@ -1,0 +1,65 @@
+# Multiverse Hoops — autopilot week (Dec 6–12, 2026)
+
+Goal set by the owner: at least one video with 1,000+ likes this week.
+Publish every day 21:45 Israel on YouTube (youtube_hoist-rumble) + Instagram (instagram_cathy-sattle).
+RULE (owner, Dec 7): NEVER record ElevenLabs narration without the owner's explicit approval of the exact text first. Show the script, wait for "approved", then record. This replaces the earlier week-long pre-approval.
+RULE (owner, Dec 7): NO private YouTube uploads. The 21:45 task uploads the video PUBLIC (or makes an already-uploaded one public).
+STRUCTURE (from the owner's reference video, Dec 7): 1 hook (action, first line stops the scroll) · 2 promise in seconds 3-5 (pays off at the end) · 3 a new picture every ~2 s · 4 one proof number (counter) · 5 twist · 6 short on-screen question in the last 2 s (no end card) · 7 loop: last line runs into the first. Captions: 2-3 big lines with one colored keyword.
+Approved for the week: any sounds needed.
+Still in force: no gore, no end card, hook starts with action, facts researched, no Google Drive.
+
+## What the data says (YouTube, Dec 5)
+- Best: absurd "What if" crossovers — Curry never missed 4.6k, Shaq Jupiter 4.6k, Jordan vs LeBron 3.2k.
+- Real stories do OK (Isaiah 2.4k in 1 day), horror series dropped.
+- Likes are ~1% of views, so 1,000 likes needs ~70–100k views: we need a much stronger hook + loop + a debate in the comments.
+
+## Rules for every video this week
+1. Title = a question people want to argue about ("Who wins?", "What if...").
+2. First 1 s: the most absurd image + a number or "NO." on screen. No intro.
+3. 35–55 s (shorter than Duncan) so the replay rate is high; the last line loops into the first.
+4. End on a debate question, pinned comment asks to pick a side (A or B).
+5. Topical: tie to this week's NBA news when possible.
+
+## Plan
+| Day | Idea | Why |
+|---|---|---|
+| Sun Dec 6 | TRUE STORY: Kawhi Leonard "The Next Night" (kawhi/) — owner chose Kawhi first | Duncan true story = best IG result |
+| Mon Dec 7 | TRUE STORY: Jimmy Butler "I don't like the look of you" (butler/; owner swapped: Butler tonight) | true stories win; opening modeled on the owner's reference video |
+| Tue Dec 8 | TRUE STORY: Dennis Rodman "The Janitor" (rodman/, already uploaded PRIVATE to YouTube, videoId 7-AQ3_7R5M8; moved from Dec 7 by the owner) | true story format |
+| Wed Dec 9 | TRUE STORY: Giannis "couldn't leave Greece" (giannis/giannis.mp4 + giannis/publish.md, narrated, owner approved Dec 9) | strange-fact hook like Duncan |
+| Thu Dec 10 | What if LeBron played in 1960 (no 3-point line, old sneakers)? | era debate |
+| Fri Dec 11 | Prime Shaq vs Wemby 1-on-1 (or repeat the week's best format) | versus / double down |
+| Sat Dec 12 | Part 2 of the week's winner | double down |
+
+## Update Dec 6
+Duncan (true story) hit 740 likes / 13.8k views on Instagram, the best of the page. Lean on short true underdog stories (35-55 s), keep one "What if" for variety.
+
+Each day: check stats of the previous days first, and change the plan toward what works.
+
+NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:02 Israel. First ElevenLabs use: Nov 12, 2026. Owner will sort out the voice for Dec 8+.
+
+## Stats Dec 6, ~11:30 Israel
+- Duncan YouTube (13 h): 1.2K engaged views, 76.2% stayed (owner: 85%+ is good for Shorts), avg 0:55 of 1:19 (+0:10 vs channel), 20.5 h watch time.
+- Duncan Instagram (~16 h): 17.2K views, 11.5K reach, 925 likes (5.4% of views; other reels ~3%), 61 shares, 68 saves, avg watch 41.8 s of 79 s.
+- Older IG reels for comparison: Isaiah 1.7K/88 likes, Curry 3.0K/78, Shaq Jupiter 2.7K/67, Thanos 2.5K/86, CJ 5.5K/130.
+- Lesson: true emotional story = 6x views, 10x likes. Keep true stories; shorter (45-55 s) to lift the stayed-to-watch % toward 85.
+
+## Stats Dec 6, 21:50 Israel
+- Duncan IG (~26 h): 35,943 views, 24,420 reach, 2,019 likes, 111 shares, 124 saves. GOAL (1,000+ likes) REACHED.
+- Isaiah IG: 90 likes.
+
+## Stats Dec 7, 09:15 Israel
+- Kawhi IG (~11.5 h): 2,230 views, 1,686 reach, 98 likes, 7 shares, 8 saves, avg watch 18.5 s of 51 s (36%). Duncan at ~12 h: 13,850 views / 740 likes, avg 42 s of 79 s (53%).
+- Duncan IG (~37 h): 42,634 views, 28,638 reach, 2,497 likes, 150 shares, 163 saves, 18 comments. Still growing.
+- Lesson: the hook decides. Duncan opened on a surprising DECISION with an open question ("said NO to the #1 pick... twice. Because of a promise to his mom") and paid it off at the end. Kawhi opened on the tragedy itself (answer given in second 1, dark still image) and people left early. Next hooks: a surprising act + "why?" that only the ending answers; motion on screen from frame 1.
+- Length: Duncan was 79 s and held 53%, so the story matters more than shortness. Don't cut good beats just to be short.
+- Kawhi YouTube: owner deleted the private upload; re-uploaded PUBLIC Dec 7 00:48 as OpxraU7c48k.
+
+## Stats Dec 8, 09:15 Israel (Instagram; YouTube quota out until ~10:00)
+- Butler IG (~11.5 h): 1,524 views, 1,147 reach, 52 likes, 3 shares, 1 save, avg watch 22.4 s of 58 s (39%).
+- Kawhi IG (~35 h): 2,752 views, 119 likes, 11 shares, 10 saves, avg 18.6 s.
+- Duncan IG (~60 h): 46,168 views, 31,364 reach, 2,752 likes, 177 shares, 182 saves, 21 comments.
+- Lesson: Butler/Kawhi opened on pain (kicked out / dad killed) = people leave. Duncan opened on a strange CHOICE ("said NO... twice") that only the ending explains. Dec 9 = Larry Bird: quit college after 24 days to drive a garbage truck, then said "not yet" to the Celtics.
+- Stats Dec 9, 09:15 (IG): Rodman 1,361 views / 50 likes, avg 24.4 s; Butler 1,579; Isaiah 1,787 / 92; Duncan reach 32,114 / 2,848 likes, avg 42.2 s. YouTube: quota exceeded at 09:15, check after 10:00. Lesson holds: only the Duncan "strange choice" hook broke out. Giannis (built silent Dec 8, script approved) opens on a strange fact ("couldn't leave Greece for 18 years"), close to the Duncan type.
+- YouTube Dec 8 10:20: Butler (xHnvHAeVuXo, ~11 h) 1,140 views / 21 likes; Kawhi (OpxraU7c48k, ~33 h) 1,132 views / 10 likes.
+- Butler at ~26 h: IG 1,569 views / 58 likes; YouTube 1,208 views / 22 likes.
