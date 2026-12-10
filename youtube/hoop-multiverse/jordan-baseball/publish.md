@@ -1,0 +1,16 @@
+# Jordan baseball — publish pack — PUBLISH THU DEC 10, 21:45 (owner asked for this video Dec 9, "forget the old plan"; replaces LeBron 1960)
+
+Video: jordan-baseball/jordan.mp4 (51.7 s, SILENT version: no narration, music + SFX + captions, owner's request Dec 9)
+
+YouTube title: The 2nd-best player in history quit… to play baseball ⚾🏀
+YouTube description:
+In October 1993, right after three straight titles and three Finals MVPs, Michael Jordan walked away from basketball. He picked up a bat and hit just .202. People laughed. But that summer he had lost his dad, James, who always dreamed of seeing Michael play baseball. So he played it, for his dad. In March 1995 he sent two words: "I'm back." Then three more titles in a row. 🏆
+Who's #1 all-time: MJ or LeBron? 👇
+#shorts #nba #michaeljordan #bulls #basketball #baseball #nbastory #goat
+
+Instagram caption:
+The 2nd-best player in history quit… to play baseball ⚾ He hit .202 and people laughed. The real reason: his dad's dream. Then two words: "I'm back." 3 more titles. 🏆 Who's #1: MJ or LeBron? 👇 #nba #michaeljordan #bulls #basketball #baseball #nbastory #goat
+
+First comment (both): Who's the real #1 all-time: Michael Jordan or LeBron James? 👇
+
+Facts (checked): retired Oct 6, 1993 after 1991-93 titles + 3 Finals MVPs; hit .202 in 1994 (baseball-reference / milb.com); father James Jordan died July 1993 and had wanted Michael to play baseball; "I'm back." statement March 18, 1995; titles again 1996-98.

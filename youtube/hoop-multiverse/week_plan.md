@@ -27,7 +27,7 @@ Still in force: no gore, no end card, hook starts with action, facts researched,
 | Mon Dec 7 | TRUE STORY: Jimmy Butler "I don't like the look of you" (butler/; owner swapped: Butler tonight) | true stories win; opening modeled on the owner's reference video |
 | Tue Dec 8 | TRUE STORY: Dennis Rodman "The Janitor" (rodman/, already uploaded PRIVATE to YouTube, videoId 7-AQ3_7R5M8; moved from Dec 7 by the owner) | true story format |
 | Wed Dec 9 | TRUE STORY: Giannis "couldn't leave Greece" (giannis/giannis.mp4 + giannis/publish.md, narrated, owner approved Dec 9) | strange-fact hook like Duncan |
-| Thu Dec 10 | What if LeBron played in 1960 (no 3-point line, old sneakers)? | era debate |
+| Thu Dec 10 | TRUE STORY: Jordan quit to play baseball (jordan-baseball/jordan.mp4 + jordan-baseball/publish.md, SILENT version, owner asked Dec 9; replaces LeBron 1960) | GOAT-debate hook |
 | Fri Dec 11 | Prime Shaq vs Wemby 1-on-1 (or repeat the week's best format) | versus / double down |
 | Sat Dec 12 | Part 2 of the week's winner | double down |
 
@@ -64,3 +64,4 @@ NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:
 - YouTube Dec 8 10:20: Butler (xHnvHAeVuXo, ~11 h) 1,140 views / 21 likes; Kawhi (OpxraU7c48k, ~33 h) 1,132 views / 10 likes.
 - Butler at ~26 h: IG 1,569 views / 58 likes; YouTube 1,208 views / 22 likes.
 - Stats Dec 9, 21:48 (IG): Rodman 1,417 views / 53 likes (day 1); Butler 1,584 / 58; Kawhi 2,801 / 119. Giannis published 21:47 (YT mLthb6CkFNg, IG DgvXUvcoA-q).
+- Stats Dec 10, 09:15 (IG): Giannis 1,714 views / 49 likes / 3 shares overnight; Rodman 1,422 / 53; Butler 1,586 / 58. YouTube quota resets ~10:00.
