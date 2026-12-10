@@ -2,14 +2,14 @@
 
 Video: jordan-baseball/jordan.mp4 (46.1 s, NARRATED: owner saw the silent cut + exact text and said "תקליט" Dec 10; one Clancy take, 646 credits, assets/el/j0.mp3; Dec 10 owner asked for a Duncan-style excited hook: lines 1-2 re-recorded with [excited]...[dramatic pause], 140 credits, assets/el/h0.mp3)
 
-YouTube title: The 2nd-best player in history quit… to play baseball ⚾🏀
+YouTube title: The #2 player in NBA history QUIT… to play baseball ⚾
 YouTube description:
 In October 1993, right after three straight titles and three Finals MVPs, Michael Jordan walked away from basketball. He picked up a bat and hit just .202. People laughed. But that summer he had lost his dad, James, who always dreamed of seeing Michael play baseball. So he played it, for his dad. In March 1995 he sent two words: "I'm back." Then three more titles in a row. 🏆
 Who's #1 all-time: MJ or LeBron? 👇
 #shorts #nba #michaeljordan #bulls #basketball #baseball #nbastory #goat
 
 Instagram caption:
-The 2nd-best player in history quit… to play baseball ⚾ He hit .202 and people laughed. The real reason: his dad's dream. Then two words: "I'm back." 3 more titles. 🏆 Who's #1: MJ or LeBron? 👇 #nba #michaeljordan #bulls #basketball #baseball #nbastory #goat
+The #2 player in NBA history QUIT… to play baseball ⚾ He hit .202 and people laughed. The real reason: his dad's dream. Then two words: "I'm back." 3 more titles. 🏆 Who's #1: MJ or LeBron? 👇 #nba #michaeljordan #bulls #basketball #baseball #nbastory #goat
 
 First comment (both): Who's the real #1 all-time: Michael Jordan or LeBron James? 👇
 
