@@ -32,7 +32,14 @@ const hahas = (u, y0 = 640) => {
   const W8 = ["HA HA", "LOL", "HA!", "HAHA", "NBA?!", "HA HA"];
   for (let i = 0; i < 6; i++) {
     const t0 = i * 0.25;
-    if (u > t0) bubble(W8[i], 160 + (i % 3) * 380, y0 + Math.floor(i / 3) * 190 + Math.sin(T * 5 + i) * 10, 46, u - t0);
+    if (u > t0)
+      bubble(
+        W8[i],
+        160 + (i % 3) * 380,
+        y0 + Math.floor(i / 3) * 190 + Math.sin(T * 5 + i) * 10,
+        46,
+        u - t0
+      );
   }
 };
 // classroom: wall, chalkboard, floor, small desks
@@ -278,10 +285,42 @@ const tears = (x, y, u) => {
 };
 // no basketball in anyone's hands in this story
 const C2 = (k, x, p, o = {}) => ch(k, x, p, { item: () => {}, ...o });
-const POSE_WRITE = { lean: 0.12, sh: [0.9, 1.1], el: [-1.2, -1.4], hip: [1.5, 1.4], kn: [-1.5, -1.5], head: 0.25, ball: 0 };
-const POSE_POINT = { lean: -0.02, sh: [-0.2, 1.75], el: [0.1, 0.0], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.0, ball: 0 };
-const POSE_HUG = { lean: 0.12, sh: [1.3, 1.35], el: [-1.4, -1.5], hip: [-0.1, 0.1], kn: [-0.2, -0.1], head: 0.15, ball: 0 };
-const POSE_SHRUG = { lean: 0, sh: [0.6, 0.6], el: [-2.2, -2.2], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.12, ball: 0 };
+const POSE_WRITE = {
+  lean: 0.12,
+  sh: [0.9, 1.1],
+  el: [-1.2, -1.4],
+  hip: [1.5, 1.4],
+  kn: [-1.5, -1.5],
+  head: 0.25,
+  ball: 0,
+};
+const POSE_POINT = {
+  lean: -0.02,
+  sh: [-0.2, 1.75],
+  el: [0.1, 0.0],
+  hip: [-0.1, 0.1],
+  kn: [-0.06, -0.04],
+  head: 0.0,
+  ball: 0,
+};
+const POSE_HUG = {
+  lean: 0.12,
+  sh: [1.3, 1.35],
+  el: [-1.4, -1.5],
+  hip: [-0.1, 0.1],
+  kn: [-0.2, -0.1],
+  head: 0.15,
+  ball: 0,
+};
+const POSE_SHRUG = {
+  lean: 0,
+  sh: [0.6, 0.6],
+  el: [-2.2, -2.2],
+  hip: [-0.1, 0.1],
+  kn: [-0.06, -0.04],
+  head: 0.12,
+  ball: 0,
+};
 
 const buildShots = () => {
   const S = [];
@@ -306,12 +345,12 @@ const buildShots = () => {
       shotFlash(u - tB, 0.12, 0.5);
     }
     if (u < tB) {
-    g.save();
-    g.translate(540, 250);
-    g.rotate(-0.05);
-    txt("HIS TEACHER SAID", 0, -40, 110, C.white, { stroke: 14 });
-    txt("NOT REALISTIC", 0, 110, 160, GOLDL, { stroke: 16 });
-    g.restore();
+      g.save();
+      g.translate(540, 250);
+      g.rotate(-0.05);
+      txt("HIS TEACHER SAID", 0, -40, 110, C.white, { stroke: 14 });
+      txt("NOT REALISTIC", 0, 110, 160, GOLDL, { stroke: 16 });
+      g.restore();
     }
     vign(0.4);
   });
@@ -327,7 +366,12 @@ const buildShots = () => {
     bigNum("HE PROVED HER WRONG", 540, 300, 88, C.white, u, {});
     if (u > tT) {
       const drop = ease(clamp((u - tT) / 0.35));
-      necktie(540, lerp(-400, 420, drop), 1.4, Math.sin((u - tT) * 5) * 0.25 * Math.exp(-(u - tT) * 1.2));
+      necktie(
+        540,
+        lerp(-400, 420, drop),
+        1.4,
+        Math.sin((u - tT) * 5) * 0.25 * Math.exp(-(u - tT) * 1.2)
+      );
       bigNum("WITH A TIE?!", 540, 1500, 130, GOLDL, u - tT, { glow: GOLDL });
       shotFlash(u - tT, 0.1, 0.4);
     }
@@ -509,7 +553,15 @@ const buildShots = () => {
     C2("jts", 540, POSE_RAISE, { h: 86, smile: true });
     bills(u);
     txt("CONTRACT", 540, 260, 80, C.white, { stroke: 10 });
-    bigNum("$" + counter(u, 0.2, Math.max(0.6, tM - 0.2), 314000000).toLocaleString("en-US"), 540, 420, 118, MONEY, u, { glow: MONEY });
+    bigNum(
+      "$" + counter(u, 0.2, Math.max(0.6, tM - 0.2), 314000000).toLocaleString("en-US"),
+      540,
+      420,
+      118,
+      MONEY,
+      u,
+      { glow: MONEY }
+    );
     if (u > tM) {
       stamp("$314 MILLION", 540, 640, u - tM, GOLDL, { size: 110, rot: -0.08 });
       shotFlash(u - tM, 0.12, 0.45);
@@ -523,7 +575,8 @@ const buildShots = () => {
     C2("jts", 540, POSE_SHRUG, { h: 86, smile: true });
     if (u > tK) necktie(548, GY - 520, 0.4, 0.3, clamp((u - tK) / 0.5) * 0.8, CELT);
     bigNum("PRETTY REALISTIC...", 540, 290, 110, C.white, u, {});
-    if (u > tK) bigNum("FOR A KID WHO CAN'T TIE A TIE", 540, 440, 72, GOLDL, u - tK, { glow: GOLDL });
+    if (u > tK)
+      bigNum("FOR A KID WHO CAN'T TIE A TIE", 540, 440, 72, GOLDL, u - tK, { glow: GOLDL });
     vign(0.4);
   });
   SH = S.map((fn, i) => [i === 0 ? 0 : LINES[i].s, fn]);
