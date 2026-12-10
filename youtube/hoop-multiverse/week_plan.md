@@ -65,3 +65,4 @@ NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:
 - Butler at ~26 h: IG 1,569 views / 58 likes; YouTube 1,208 views / 22 likes.
 - Stats Dec 9, 21:48 (IG): Rodman 1,417 views / 53 likes (day 1); Butler 1,584 / 58; Kawhi 2,801 / 119. Giannis published 21:47 (YT mLthb6CkFNg, IG DgvXUvcoA-q).
 - Stats Dec 10, 09:15 (IG): Giannis 1,714 views / 49 likes / 3 shares overnight; Rodman 1,422 / 53; Butler 1,586 / 58. YouTube quota resets ~10:00.
+- YouTube Dec 10, 10:08: Giannis (mLthb6CkFNg, ~12 h) 1,394 views / 21 likes; Rodman (2P3qJEhpnW8) 1,720 / 30; Butler 1,293 / 23; Kawhi 1,138 / 10. Giannis YT first comment posted.
