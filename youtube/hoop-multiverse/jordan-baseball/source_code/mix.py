@@ -1,4 +1,4 @@
-"""Jordan mix (silent version, no narration): music pad + light beat + CC0 hits."""
+"""Jordan mix: Clancy narration + music pad + light beat + CC0 hits."""
 import json, os, re, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', 'tools'))
@@ -36,8 +36,8 @@ for k in range(int(TOTAL / beat)):
     h0 = int((k + 0.5) * beat * SR); hn = int(0.04 * SR)
     if h0 + hn < N: KB[h0:h0 + hn] += np.random.RandomState(k).randn(hn) * np.exp(-np.arange(hn) / SR * 90) * 0.12
 quiet = (t > LINES[6]['s']) & (t < LINES[9]['s'])
-KB = KB / (np.abs(KB).max() + 1e-9) * 0.10 * np.where(quiet, 0.0, 1.0)
-M = M / (np.abs(M).max() + 1e-9) * 0.16 * pad_env
+KB = KB / (np.abs(KB).max() + 1e-9) * 0.05 * np.where(quiet, 0.0, 1.0)
+M = M / (np.abs(M).max() + 1e-9) * 0.07 * pad_env
 L = S[:, 0] + M + KB; R = S[:, 1] + M + KB
 kit = Kit(SR)
 def wt(i, rx, d):
