@@ -208,6 +208,11 @@ tail_txt = re.sub(r"  for \(const it of \[23\.9, 51\.0, 58\.7\]\).*\n", "", tail
 tail_txt = re.sub(r"const NOCAP = new Set\(\[[^\]]*\]\);", "const NOCAP = new Set([]);", tail_txt)
 tail_txt = re.sub(r"  if \(i === 0\) \{ slam\('HESI PULL-UP'.*\n", "", tail_txt)
 tail_txt = tail_txt.replace('(KD|DURANT|GALACTUS|HESI|IMPOSSIBLE|TIMING|SLOW|PHYSICS|LATE|SWISH|PROBLEM|PLANET|ONCE|NEXT|38|28|FOUR|WORLDS)', '^(SECOND-BEST|HISTORY|QUIT|BASEBALL|REASON|THREE|MVPS|1993|WALKED|AWAY|BAT|STRUGGLED|.202|LAUGHED|KING|STRANGE|DAD|DREAMED|FAX|BACK|1995)$')
+# STYLE 1 (owner, Dec 10): Anton poster font + drop shadow for all on-screen text
+txt = txt.replace("const font = (s, w = 900, it = 'italic ') => `${it}${w} ${s}px \"DejaVu Sans\", sans-serif`;", "const font = (s, w = 900, it = '') => `${s}px \"Anton\", \"DejaVu Sans\", sans-serif`;")
+assert '"Anton"' in txt
+txt = txt.replace("g.strokeStyle = '#000'; g.strokeText(s, x, y); g.shadowBlur = 0;", "g.strokeStyle = '#000'; if (!o.glow) { g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowOffsetX = fs * 0.05; g.shadowOffsetY = fs * 0.07; g.shadowBlur = fs * 0.05; } g.strokeText(s, x, y); g.shadowBlur = 0; g.shadowOffsetX = 0; g.shadowOffsetY = 0; g.shadowColor = 'transparent';")
+assert 'fs * 0.07' in txt
 html = txt + '\n' + measure + '\n' + shots + '\n' + tail_txt + '\n'
 thumb = '''
 const SIZES = { caseoh: 68, joe: 68, kreek: 69, algo: 62, jynxzi: 70, speed: 66, shaq: 85 };
@@ -215,6 +220,6 @@ window.renderCrew = () => { T = 2.4; g.setTransform(1, 0, 0, 1, 0, 0); g.fillSty
 '''
 html += thumb
 html += "const JBX_FILE = '" + ('jb_face' if os.path.exists(os.path.join(HERE, 'jb_face.png')) else 'rk_face') + "'; "
-html += "const SPR = [['MJ', 'mj_face'], ['MJ_SM', 'mj_happy'], ['MJ_SD', 'mj_sad'], ['MJY', 'mjy_face'], ['MJY_SM', 'mjy_happy'], ['MJY_SD', 'mjy_sad']]; const img = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }); Promise.all([fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), ...SPR.map(([k, f]) => Promise.all([img('./' + f + '.png'), fetch('./' + f + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([im, m]) => { if (im && m) { window[k] = im; window[k + '_M'] = m; } }))]).then(([w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 0.6; buildShots(); window.ready = true; });\n</script></body></html>\n"
+html += "const SPR = [['MJ', 'mj_face'], ['MJ_SM', 'mj_happy'], ['MJ_SD', 'mj_sad'], ['MJY', 'mjy_face'], ['MJY_SM', 'mjy_happy'], ['MJY_SD', 'mjy_sad']]; const img = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }); Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), ...SPR.map(([k, f]) => Promise.all([img('./' + f + '.png'), fetch('./' + f + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([im, m]) => { if (im && m) { window[k] = im; window[k + '_M'] = m; } }))]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 0.6; buildShots(); window.ready = true; });\n</script></body></html>\n"
 open(os.path.join(HERE, 'mj.html'), 'w').write(html)
 print('built', len(html))

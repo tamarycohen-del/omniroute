@@ -352,8 +352,10 @@ const buildShots = () => {
     const tQ = wt(0, /^quit/, 0, 2.6),
       tB = wt(0, /^baseball/, 0, 3.8);
     stage(u);
-    txt("THE 2ND-BEST PLAYER", 540, 260, 78, C.white, { stroke: 10 });
-    txt("IN HISTORY", 540, 360, 78, GOLDL, { stroke: 10 });
+    g.save(); g.translate(540, 290); g.rotate(-0.05);
+    txt("THE 2ND-BEST PLAYER", 0, -40, 120, C.white, { stroke: 14 });
+    txt("IN HISTORY", 0, 120, 170, GOLDL, { stroke: 16 });
+    g.restore();
     if (u < tB) {
       const jump = u < tQ ? Math.max(0, Math.sin(Math.min(Math.PI, u * 1.6 + 0.6))) * 150 : 60;
       ch("mj", 540, POSE_DUNK, { h: 84, bounce: jump, serious: u < tQ, sad: u >= tQ });
