@@ -14,3 +14,5 @@ The #2 player in NBA history QUIT… to play baseball ⚾ He hit .202 and people
 First comment (both): Who's the real #1 all-time: Michael Jordan or LeBron James? 👇
 
 Facts (checked): retired Oct 6, 1993 after 1991-93 titles + 3 Finals MVPs; hit .202 in 1994 (baseball-reference / milb.com); father James Jordan died July 1993 and had wanted Michael to play baseball; "I'm back." statement March 18, 1995; titles again 1996-98.
+
+PUBLISHED Dec 10, 22:31 Israel (owner approved style 1 + upload): YT https://youtube.com/shorts/0hbz6Z2WuE4 , IG https://www.instagram.com/reel/DgyBIkIthbA/ . First comments posted on both.
