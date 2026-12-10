@@ -1,6 +1,6 @@
 # Jordan baseball — publish pack — PUBLISH THU DEC 10, 21:45 (owner asked for this video Dec 9, "forget the old plan"; replaces LeBron 1960)
 
-Video: jordan-baseball/jordan.mp4 (46.1 s, NARRATED: owner saw the silent cut + exact text and said "תקליט" Dec 10; one Clancy take, 646 credits, assets/el/j0.mp3)
+Video: jordan-baseball/jordan.mp4 (46.1 s, NARRATED: owner saw the silent cut + exact text and said "תקליט" Dec 10; one Clancy take, 646 credits, assets/el/j0.mp3; Dec 10 owner asked for a Duncan-style excited hook: lines 1-2 re-recorded with [excited]...[dramatic pause], 140 credits, assets/el/h0.mp3)
 
 YouTube title: The 2nd-best player in history quit… to play baseball ⚾🏀
 YouTube description:

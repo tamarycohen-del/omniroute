@@ -5,9 +5,16 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HERE, '..', 'assets'); SR = 48000
 INTRO = 0.1
 tok = lambda w: re.sub(r"^[^\w']+|[^\w'\-]+$", '', w).lower()
-x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(A, 'el', 'j0.mp3'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'],
+dec = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(A, 'el', f), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'],
                                  capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
-W = json.load(open(os.path.join(A, 'el', 'j0_words.json')))
+# Dec 10: owner asked for an excited Duncan-style hook -> h0.mp3 ([excited] ... [dramatic pause], same words) replaces j0's first two lines
+CUT_H, CUT_J = 8.0, 8.2   # end of the hook in h0 / start of "Michael" line in j0
+h, j = dec('h0.mp3'), dec('j0.mp3')
+rms = lambda a: np.sqrt(np.mean(a[np.abs(a) > 0.01] ** 2))
+h = h[:int(CUT_H * SR)] * (rms(j) / rms(h[:int(CUT_H * SR)]))
+fo = int(0.03 * SR); h[-fo:] *= np.linspace(1, 0, fo)[:, None]
+x = np.concatenate([h, j[int(CUT_J * SR):]])
+W = json.load(open(os.path.join(A, 'el', 'h0_words.json'))) + [[w, s - CUT_J + CUT_H, e - CUT_J + CUT_H] for w, s, e in json.load(open(os.path.join(A, 'el', 'j0_words.json'))) if s >= CUT_J]
 TEXT = json.load(open(os.path.join(HERE, 'script_lines.json')))
 words = [{'w': '.202' if tok(w) == 'two-oh-two' else tok(w), 'br': w[-1] in '.,!?:', 's': round(s + INTRO, 3), 'e': round(e + INTRO, 3)} for w, s, e in W]
 lines, k = [], 0
