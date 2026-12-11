@@ -28,7 +28,7 @@ Still in force: no gore, no end card, hook starts with action, facts researched,
 | Tue Dec 8 | TRUE STORY: Dennis Rodman "The Janitor" (rodman/, already uploaded PRIVATE to YouTube, videoId 7-AQ3_7R5M8; moved from Dec 7 by the owner) | true story format |
 | Wed Dec 9 | TRUE STORY: Giannis "couldn't leave Greece" (giannis/giannis.mp4 + giannis/publish.md, narrated, owner approved Dec 9) | strange-fact hook like Duncan |
 | Thu Dec 10 | TRUE STORY: Jordan quit to play baseball (jordan-baseball/jordan.mp4 + jordan-baseball/publish.md, SILENT version, owner asked Dec 9; replaces LeBron 1960) | GOAT-debate hook |
-| Fri Dec 11 | Tatum: teacher said NBA was "not realistic" + his "TIE A TIE" video (owner's idea, Dec 10; folder tatum-teacher/) | strange fact + funny twist |
+| Fri Dec 11 | Tatum: teacher said NBA was "not realistic" + his "TIE A TIE" video (owner's idea, Dec 10; folder tatum-teacher/) — APPROVED + narrated Dec 11 ("תקליט ותתזמן"), publish 21:45 | strange fact + funny twist |
 | Sat Dec 12 | Part 2 of the week's winner | double down |
 
 ## Update Dec 6
