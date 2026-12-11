@@ -272,13 +272,14 @@ const bills = (u) => {
     g.restore();
   }
 };
-const tears = (x, y, u) => {
+// tears run from the eyes down the cheeks (x, y = between the eyes)
+const tears = (x, y, u, gap = 17, fall = 40) => {
   for (let i = 0; i < 3; i++) {
-    const q = (u + i * 0.33) % 1;
-    g.fillStyle = `rgba(120,190,255,${0.9 - q * 0.6})`;
-    for (const sx of [-26, 26]) {
+    const q = (u * 0.8 + i * 0.33) % 1;
+    g.fillStyle = `rgba(120,190,255,${0.95 - q * 0.7})`;
+    for (const sx of [-gap, gap]) {
       g.beginPath();
-      g.ellipse(x + sx, y + q * 90, 7, 11, 0, 0, 7);
+      g.ellipse(x + sx + q * 3 * Math.sign(sx), y + (sx > 0 ? 4 : 0) + q * fall, 3.5 + q * 1.5, 5 + q * 2, 0, 0, 7);
       g.fill();
     }
   }
@@ -439,7 +440,7 @@ const buildShots = () => {
       g.save();
       cam(lerp(1.25, 1.4, u / tM), 540, 1100);
       C2("jtk", 540, POSE_HEADDOWN, { h: 56, sad: true });
-      tears(548, GY - 560, u);
+      tears(560, GY - 393, u, 12);
       g.restore();
       bigNum("HE WENT HOME CRYING", 540, 300, 92, C.white, u, {});
     } else {
