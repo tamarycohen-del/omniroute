@@ -29,3 +29,16 @@ Sources: vidiq.com/blog/post/youtube-shorts-algorithm, opus.pro/blog/youtube-sho
 Top NBA Shorts found: NBA Memes "This Is Way Too Wholesome" 98M · RmaagzHoopz "LaMelo Ball on why his Stepback wasn't a TRAVEL" 3.5M, "When Steph Curry made 105 3s in a row" 2.0M, "Is Steph Curry BETTER than LeBron" 1.6M, "When Tyrese Haliburton Knew He Was NBA Ready" 1.5M, "Why Tim Duncan Quietly Walked Away From The NBA" 588K · HoopsRyoku "Curry and Kobe Are Something Special" 3.0M.
 Lesson: the million-view story Shorts are titled "When <star> …" / "Why <star> …" — one star, one moment, a short story told by a player. Duncan is a proven topic (our 49K hit + 588K there).
 Owner downloads the top ones for us → Eyes compare.
+
+## Dec 11 2026 — session 2 (23:17)
+
+**Our numbers (IG):** Tatum 1,501 views / 52 likes / 2 comments / 1 save / 0 shares in ~1.5 h (fast start). Jordan 2,970 / 73 / 12 comments / 3 saves / 3 shares. Giannis 1,874 / 60 / 1 / 3 / 3. YouTube skipped (API quota used up until 10:00).
+
+**Winners (1M+, free page scan):** RmaagzHoopz "When LaMelo SQUARED UP With Lavar" 1.4M, "Austin Reaves Tried to BEAT LeBron to a Game" 1.3M; HoopsRyoku "Kelsey Plum Throws Like an NFL QB" 3.1M; ballislife "Nas made a business decision" 1.1M. Story winners are again "When/Why <star> did <one funny moment>" with 😂 in the title.
+
+**Web:** Instagram ranks Reels by watch time first, then sends (DM shares) per reach; sends are what push a Reel to non-followers. Sources: blog.hootsuite.com/instagram-algorithm, metricool.com/instagram-reels-guide, socialpilot.co (Reels algorithm 2026).
+
+**Rules for the next videos (suggestions, owner approves):**
+1. Our shares are tiny (0–3). Add a "send this to a friend who…" reason: a relatable line ("send this to the friend who said you'd never make it").
+2. Debate question at the end again (Jordan's MJ-or-LeBron got 12 comments vs 1–2 for others).
+3. Try one funny "When <star>…" moment story (the RmaagzHoopz format), 30–40 s.
