@@ -443,7 +443,7 @@ const buildShots = () => {
       g.restore();
       bigNum("HE WENT HOME CRYING", 540, 300, 92, C.white, u, {});
     } else {
-      C2("ma", 420, POSE_HUG, { h: 74 });
+      C2("ma", 500, { lean: 0.03, sh: [-0.15, 1.0], el: [0.05, -0.7], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.08 }, { h: 74 }); // hand on his shoulder
       C2("jtk", 650, P.stand, { h: 56, flip: true, smile: u > tN + 1.2 });
       if (u > tN) {
         g.fillStyle = "rgba(0,0,0,0.45)";
