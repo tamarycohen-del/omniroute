@@ -1,61 +1,68 @@
 {
-  "version": 2,
   "skills": {
     "ad-hook-analyzer": {
-      "source": "mbfinotti/advertising-skills",
       "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
-      "sourceType": "github",
+      "computedHash": "fa057c0d7948bd4b83319f74712b743070e1252f9ca4f395a351c1b57ff04735",
       "skillPath": "skills/ad-hook-analyzer/SKILL.md",
-      "computedHash": "fa057c0d7948bd4b83319f74712b743070e1252f9ca4f395a351c1b57ff04735"
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
     },
     "find-skills": {
-      "source": "vercel-labs/skills",
       "commit": "57217cf86ba38148a57af9e90d14a4c049558330",
-      "sourceType": "github",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f"
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
     },
     "hook-writer": {
-      "source": "social-media-skills/skills",
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
-      "sourceType": "github",
+      "computedHash": "8bed89a2afd944a962b28c6bd2c3480c69c56936d90d5f2ed5e7c5427a1da058",
       "skillPath": "skills/hook-writer/SKILL.md",
-      "computedHash": "8bed89a2afd944a962b28c6bd2c3480c69c56936d90d5f2ed5e7c5427a1da058"
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
     },
     "image-to-svg": {
-      "source": "shhac/skills",
       "commit": "0c9cf7516ec1c8a605ac0f8e8fbe6310f6dd325d",
-      "sourceType": "github",
+      "computedHash": "5b825b1c7245cb813246e7f7f53200cc1cbc27b0f65d99a2bb4ff2465b27dcaa",
       "skillPath": "skills/image-to-svg/SKILL.md",
-      "computedHash": "5b825b1c7245cb813246e7f7f53200cc1cbc27b0f65d99a2bb4ff2465b27dcaa"
+      "source": "shhac/skills",
+      "sourceType": "github"
+    },
+    "rembg-ops": {
+      "commit": "25a03abe26f6c595243a81104e831ab8c597bdbf",
+      "computedHash": "969c8dddfa9bb80bf31814d9799cbf6c39609014eeba35a3652c6f575d4d24b4",
+      "skillPath": "skills/rembg-ops/SKILL.md",
+      "source": "0xdarkmatter/claude-mods",
+      "sourceType": "github"
     },
     "remotion-motion-graphics": {
-      "source": "haidrrrry/claude-remotion-skill",
       "commit": "1dcbe5e3fc6cf970bd10d3cc05f0a8a5d19d0383",
-      "sourceType": "github",
+      "computedHash": "c7799765a90eb5cb3e75b6568e8692863ef2b601625cd13058c901d04a694b4e",
       "skillPath": "remotion-motion-graphics/SKILL.md",
-      "computedHash": "c7799765a90eb5cb3e75b6568e8692863ef2b601625cd13058c901d04a694b4e"
+      "source": "haidrrrry/claude-remotion-skill",
+      "sourceType": "github"
     },
     "short-form-video": {
-      "source": "iart-ai/tiktok-video-skills",
       "commit": "88e7152fc2710fa16852d013959cfd988a8adc8b",
-      "sourceType": "github",
+      "computedHash": "f55f26c6bb88e7391044300c8db24e732a7ba3e4f632b392201526fdf7a87e86",
       "skillPath": "skills/short-form-video/SKILL.md",
-      "computedHash": "f55f26c6bb88e7391044300c8db24e732a7ba3e4f632b392201526fdf7a87e86"
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
     },
     "youtube-shorts": {
-      "source": "social-media-skills/skills",
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
-      "sourceType": "github",
+      "computedHash": "849e8368eed3cc704c37e3bdab72c8dde5244189999dc8ae542db6a79401d9e2",
       "skillPath": "skills/youtube-shorts/SKILL.md",
-      "computedHash": "849e8368eed3cc704c37e3bdab72c8dde5244189999dc8ae542db6a79401d9e2"
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
     },
     "yt-retention": {
-      "source": "Jakeschincariol/youtube-agent-skill",
       "commit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
-      "sourceType": "github",
+      "computedHash": "86753b8ad02e72c47d35cc0d67de767d8359aa21b1a64051f9751ad2548335f5",
       "skillPath": "skills/yt-retention/SKILL.md",
-      "computedHash": "86753b8ad02e72c47d35cc0d67de767d8359aa21b1a64051f9751ad2548335f5"
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
