@@ -23,3 +23,9 @@ Sources: vidiq.com/blog/post/youtube-shorts-algorithm, opus.pro/blog/youtube-sho
 2. ✅ End on a 2-option question that is fun to argue ("Genius or petty?") — not a generic "comment below".
 3. Test one video at 30–40 s (ours are ~57 s) to see if completion rises.
 4. A/B later: 1-word captions + slower cuts (Duncan DNA) vs 3-word captions + fast cuts.
+
+### Dec 11 — update: real view counts (free method, no API quota)
+`curl` the channel page `https://www.youtube.com/@<handle>/shorts` and parse `shorts-shelf-item-<id>","accessibilityText":"<title>, N million views`.
+Top NBA Shorts found: NBA Memes "This Is Way Too Wholesome" 98M · RmaagzHoopz "LaMelo Ball on why his Stepback wasn't a TRAVEL" 3.5M, "When Steph Curry made 105 3s in a row" 2.0M, "Is Steph Curry BETTER than LeBron" 1.6M, "When Tyrese Haliburton Knew He Was NBA Ready" 1.5M, "Why Tim Duncan Quietly Walked Away From The NBA" 588K · HoopsRyoku "Curry and Kobe Are Something Special" 3.0M.
+Lesson: the million-view story Shorts are titled "When <star> …" / "Why <star> …" — one star, one moment, a short story told by a player. Duncan is a proven topic (our 49K hit + 588K there).
+Owner downloads the top ones for us → Eyes compare.
