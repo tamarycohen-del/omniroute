@@ -9,7 +9,12 @@
  "At fifteen, he posted a YouTube video... on how to tie a tie.",
  "Millions watched it. Years later, he admitted... he forgot how to tie a tie.",
  "His own teammate even joked he learned from it.",
- "Number three pick. Two Olympic golds. An NBA title in 2024.",
+ {
+  "clip": "draft_call.wav",
+  "from": 0.0,
+  "to": 4.3,
+  "text": "Number three pick. Two Olympic golds. An NBA title in 2024."
+ },
  "And a contract worth three hundred fourteen MILLION dollars.",
  "Pretty realistic... for a kid who can't tie a tie."
 ]

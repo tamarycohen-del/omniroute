@@ -523,12 +523,24 @@ const buildShots = () => {
   });
   // 10 proof: #3 pick, two Olympic golds, NBA title 2024
   S.push((u, d) => {
-    const tG = wt(10, /^two$/, 0, 1.3),
-      tT = wt(10, /^title/, 0, 2.8);
+    const tG = wt(10, /^two$/, 0, 5.8),
+      tT = wt(10, /^title/, 0, 7.3);
     stage(u);
-    if (u < tG) {
+    const tS = wt(10, /^select/, 0, 1.7),
+      tP = wt(10, /^number/, 0, 4.5);
+    if (u < tP) {
+      // the real 2017 draft call plays here
+      C2("jts", 540, u > tS + 0.6 ? POSE_RAISE : P.stand, { h: 86, smile: u > tS });
+      txt("2017 NBA DRAFT", 540, 260, 80, C.white, { stroke: 10 });
+      if (u > tS) {
+        bigNum("CELTICS SELECT", 540, 400, 100, GOLDL, u - tS, { glow: GOLDL });
+        bigNum("JAYSON TATUM", 540, 530, 110, C.white, u - tS - 0.5, {});
+        confetti(u - tS - 0.5, 60);
+        shotFlash(u - tS - 0.5, 0.12, 0.4);
+      }
+    } else if (u < tG) {
       C2("jts", 540, P.stand, { h: 86, smile: true });
-      bigNum("#3 PICK", 540, 380, 180, GOLDL, u, { glow: GOLDL });
+      bigNum("#3 PICK", 540, 380, 180, GOLDL, u - tP, { glow: GOLDL });
       txt("2017 NBA DRAFT", 540, 520, 64, C.white, { stroke: 8 });
     } else if (u < tT) {
       C2("jt", 540, POSE_RAISE, { h: 86, smile: true });

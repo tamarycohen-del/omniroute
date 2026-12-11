@@ -8,11 +8,11 @@ LINES = json.load(open(os.path.join(HERE, 'lines.json'))); WORDS = json.load(ope
 TOTAL = LINES[-1]['e'] + 0.6; N = int(TOTAL * SR); t = np.arange(N) / SR
 dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
 V = np.zeros((N, 2)); x = dec(os.path.join(A, 'voice.wav')); V[:min(N, len(x))] = x[:N]
-# owner's clip: real 2011 draft call (1.1-10.65 s of owner_clip.wav), placed at clips.json['draft']
+# real broadcast clip: 2017 draft call "The Boston Celtics select Jayson Tatum" (assets/sfx/draft_call.wav), placed at clips.json['draft']
 CL = json.load(open(os.path.join(HERE, 'clips.json')))
 if 'draft' in CL:
-    c = dec(os.path.join(A, 'sfx', 'owner_clip.wav'))[int(1.1 * SR):int(10.65 * SR)] * 0.9
-    f = int(0.15 * SR); c[:f] *= np.linspace(0, 1, f)[:, None]; c[-f:] *= np.linspace(1, 0, f)[:, None]
+    c = dec(os.path.join(A, 'sfx', 'draft_call.wav'))[:int(4.3 * SR)] * 0.9
+    f = int(0.08 * SR); c[:f] *= np.linspace(0, 1, f)[:, None]; c[-f:] *= np.linspace(1, 0, f)[:, None]
     i0 = int(CL['draft'] * SR); V[i0:i0 + len(c)] += c[:N - i0]
 S = np.zeros((N, 2)); x = dec(os.path.join(A, 'song.wav')); S[:min(N, len(x))] = x[:N]
 # soft pad: Am - F - C - G, slow, under the narration only
@@ -56,8 +56,9 @@ kit.place(L, R, 'impact-deep-soft', LINES[6]['s'], 0.5)
 kit.place(L, R, 'impact-light-firm', wt(7, r'^how', 3.2), 0.35)
 kit.place(L, R, 'impact-medium-firm', wt(8, r'^forgot', 4.0), 0.4)
 kit.place(L, R, 'impact-light-firm', wt(9, r'^learned', 2.2), 0.3)
-kit.place(L, R, 'impact-medium-firm', wt(10, r'^two$', 1.3), 0.35)
-kit.place(L, R, 'impact-medium-firm', wt(10, r'^title', 2.8), 0.4)
+kit.place(L, R, 'impact-medium-firm', wt(10, r'^number', 4.5), 0.35)
+kit.place(L, R, 'impact-medium-firm', wt(10, r'^two$', 5.8), 0.35)
+kit.place(L, R, 'impact-medium-firm', wt(10, r'^title', 7.3), 0.4)
 kit.place(L, R, 'impact-medium-firm', wt(11, r'^million', 2.4), 0.45)
 kit.place(L, R, 'impact-light-firm', LINES[12]['s'], 0.3)
 env = np.convolve(np.abs(V[:, 0]), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same'); duck = 1 - 0.35 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)

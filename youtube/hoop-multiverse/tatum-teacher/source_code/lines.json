@@ -61,20 +61,20 @@
  },
  {
   "emotion": "x",
-  "text": "Number three pick. Two Olympic golds. An NBA title in 2024.",
+  "text": "the Boston Celtics select Jayson Tatum Number three pick. Two Olympic golds. An NBA title in 2024.",
   "s": 49.205,
-  "e": 53.7
+  "e": 58.25
  },
  {
   "emotion": "x",
   "text": "And a contract worth three hundred fourteen MILLION dollars.",
-  "s": 54.1,
-  "e": 57.961
+  "s": 58.65,
+  "e": 62.511
  },
  {
   "emotion": "x",
   "text": "Pretty realistic... for a kid who can't tie a tie.",
-  "s": 58.361,
-  "e": 62.122
+  "s": 62.911,
+  "e": 66.672
  }
 ]
