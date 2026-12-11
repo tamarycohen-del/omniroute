@@ -28,7 +28,7 @@ Still in force: no gore, no end card, hook starts with action, facts researched,
 | Tue Dec 8 | TRUE STORY: Dennis Rodman "The Janitor" (rodman/, already uploaded PRIVATE to YouTube, videoId 7-AQ3_7R5M8; moved from Dec 7 by the owner) | true story format |
 | Wed Dec 9 | TRUE STORY: Giannis "couldn't leave Greece" (giannis/giannis.mp4 + giannis/publish.md, narrated, owner approved Dec 9) | strange-fact hook like Duncan |
 | Thu Dec 10 | TRUE STORY: Jordan quit to play baseball (jordan-baseball/jordan.mp4 + jordan-baseball/publish.md, SILENT version, owner asked Dec 9; replaces LeBron 1960) | GOAT-debate hook |
-| Fri Dec 11 | Prime Shaq vs Wemby 1-on-1 (or repeat the week's best format) | versus / double down |
+| Fri Dec 11 | Tatum: teacher said NBA was "not realistic" + his "TIE A TIE" video (owner's idea, Dec 10; folder tatum-teacher/) | strange fact + funny twist |
 | Sat Dec 12 | Part 2 of the week's winner | double down |
 
 ## Update Dec 6
@@ -71,3 +71,4 @@ NOTE Dec 6: ElevenLabs free tier used up (48 of 10,000 left); resets Dec 26, 10:
 - Power words: before writing any script/title, use youtube/hoop-multiverse/power_words.md (skill: power-words). Refresh the bank every ~2 weeks.
 - TOOL (Dec 10): REV skill (github.com/Bajanpunkw/reverse-engineer-video, MIT, free) installed in ~/.claude/skills/reverse-engineer-video (container only: reinstall with git clone + PUPPETEER_SKIP_DOWNLOAD=1 PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium bash scripts/setup.sh). 2D canvas renders OK; 3D/WebGL test frame times out on CPU. YouTube blocks yt-dlp here: download reference videos with yt-dlp in the Composio workbench, then curl -L the upload_local_file link.
 - PUBLISH ADDS (Dec 10, from Clip Drop ideas, free): IG cover (cover.jpg in the folder -> cover_url, else thumb_offset on the style-1 title frame) + 48 h scoreboard vs the last 5 videos. Skipped: best-time (all our posts are at 21:45, no data to compare), trial reels (not supported by our Instagram tool), Pozy itself (paid, card required).
+- STATS Dec 11 07:15 (IG): Jordan 2,265 views / 58 likes / 7 comments / 3 shares in 11 h (most comments since Duncan: the MJ-or-LeBron debate question works). Giannis 1,866 / 59. Rodman 1,431 / 54. Butler 1,592 / 58. Kawhi 2,836 / 120. Duncan 48,990 / 2,974. YouTube: quota used up by last night's upload, check after 10:00.
