@@ -27,12 +27,25 @@ SHEETS = {
 sheet = sys.argv[1]
 src = cv2.imread(os.path.join(HERE, '..', 'assets', 'ref', sheet)); H0, W0 = src.shape[:2]
 b, g, r = [src[:, :, i].astype(int) for i in range(3)]
-fg = (b < r + 12)
+fg_col = (b < r + 12)
 yy, xx = np.mgrid[0:H0, 0:W0]
+ML = os.environ.get('ML', '1') == '1'  # rembg isnet-general-use matte (rembg-ops skill); ML=0 -> colour rule only
+if ML:
+    from rembg import new_session, remove
+    from PIL import Image
+    SESSION = new_session('isnet-general-use')
+def ml_mask(cx, top, chin):
+    """rembg needs context: run it on a wide crop around the head (2x up), return a full-size bool mask."""
+    x0, y0, x1, y1 = max(0, cx - 260), max(0, top - 60), min(W0, cx + 260), min(H0, chin + 180)
+    crop = Image.fromarray(src[y0:y1, x0:x1, ::-1]); w, h = crop.size
+    a = np.array(remove(crop.resize((w * 2, h * 2), Image.LANCZOS), session=SESSION).resize((w, h), Image.LANCZOS))[:, :, 3]
+    out = np.zeros((H0, W0), bool); out[y0:y1, x0:x1] = a > 128
+    return out
 for name, (cx, top, eye, mouth, chin, hw, rx) in SHEETS[sheet].items():
     box = (xx >= cx - hw) & (xx <= cx + hw) & (yy >= top) & (yy <= chin)
     ry = chin - mouth + 40
     jaw = ((xx - cx) / rx) ** 2 + ((yy - (chin - ry)) / ry) ** 2 <= 1.0
+    fg = ml_mask(cx, top, chin) if ML else fg_col
     m = (fg & box & ((yy < mouth) | jaw)).astype(np.uint8)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(m)
@@ -40,6 +53,7 @@ for name, (cx, top, eye, mouth, chin, hw, rx) in SHEETS[sheet].items():
     ff = (1 - m).astype(np.uint8); cv2.floodFill(ff, np.zeros((H0 + 2, W0 + 2), np.uint8), (0, 0), 2)
     inner = ((xx - cx) / (rx * 0.85)) ** 2 + ((yy - eye) / (chin - eye)) ** 2 <= 1.0
     m = np.where((ff == 1) & (fg | inner), 1, m).astype(np.uint8)  # fill holes (eye whites) but keep background-coloured holes (earring loops) clear
+    m = (m & (fg_col | inner)).astype(np.uint8)  # background-coloured pixels off the face core (earring loops, edge fringe) stay clear
     m = cv2.erode(m, np.ones((3, 3), np.uint8))  # drop the 1px purple fringe
     alpha = cv2.GaussianBlur(m.astype(np.float32) * 255, (3, 3), 0).astype(np.uint8)
     ys, xs = np.where(m > 0); a0, a1, b0, b1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
