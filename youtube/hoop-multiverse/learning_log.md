@@ -1,0 +1,25 @@
+# Multiverse Hoops — learning log (twice daily)
+
+Each session: own stats -> watch 1-2 winning NBA story shorts (Claude Eyes) -> web insight -> 1-3 concrete rules for the next video.
+Rules marked ✅ are applied in the next script.
+
+## Dec 11 2026 — session 1 (afternoon)
+
+**Watched / scanned:** YouTube search "NBA animated story shorts" + "NBA player story #shorts" (since Oct 1). Video download for Eyes blocked today (YouTube bot check in the workbench, API quota used up) — Eyes compare only on our own library (Duncan/Kawhi/Jordan/Tatum, see week_plan.md EYES DNA).
+
+**What the animated NBA story channels do right now (titles = the hook):**
+- *World-rule* stories: "In This Town, Every Three-Pointer Shrinks Your Hoop… Steph's Is A Coin" (Bloxxy Stories), "Every Three Turns You Into Your Hero" / "Rookie Card" (PenguRuckus). One crazy rule + one star, stated in the title. Very close to our multiverse idea.
+- *Childhood origin* stories: "The List That Made Michael Jordan" (Before the Glory) — same lane as our Tatum-teacher video.
+- *Petty/legend* stories: "Michael Jordan Made Up Trash Talk Just to Destroy Him?!" (Legends Drawn) ends with a question ("Genius or petty?") → comments.
+- *"Why would he…"* curiosity: "Why an NBA Millionaire Got a Regular Job" (Ron Artest), "He Dunked So Hard The NBA Changed The Rules".
+
+**Web (Shorts 2026):** first ~1.7–3 s decide the swipe; rewatch/loop and completion weigh heavily; payoff should start early; many guides test 15–35 s.
+Sources: vidiq.com/blog/post/youtube-shorts-algorithm, opus.pro/blog/youtube-shorts-hook-formulas, toptal.com/creator/post/youtube-shorts-length, vidiq.com/blog/post/viral-video-hooks-youtube-shorts.
+
+**Our data:** Duncan 49K vs others 1.4–2.8K. Eyes: editing DNA alone doesn't explain it → topic + hook do.
+
+**Rules for the next videos:**
+1. ✅ Title = one strange rule or one "why would he…" question, star name inside, under ~60 chars.
+2. ✅ End on a 2-option question that is fun to argue ("Genius or petty?") — not a generic "comment below".
+3. Test one video at 30–40 s (ours are ~57 s) to see if completion rises.
+4. A/B later: 1-word captions + slower cuts (Duncan DNA) vs 3-word captions + fast cuts.
