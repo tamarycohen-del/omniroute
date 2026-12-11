@@ -1,6 +1,6 @@
 # Tatum teacher — publish pack — PUBLISH FRI DEC 11, 21:45 (owner's idea Dec 10)
 
-Video: tatum-teacher/tatum.mp4 (57.1 s, NARRATED: owner saw the silent cut + exact text and said "תקליט ותתזמן" Dec 11 = APPROVED for tonight's 21:45 slot. Clancy eleven_v4: excited hook take h0 (149 credits) + body j0 (679 credits). Real 2017 draft-call audio ("The Boston Celtics select Jayson Tatum", 4.3 s) at 40.0 s. Faces from the owner's Gemini sheets; mom + teacher still placeholder heads.)
+Video: tatum-teacher/tatum.mp4 (57.1 s, NARRATED: owner saw the silent cut + exact text and said "תקליט ותתזמן" Dec 11 = APPROVED for tonight's 21:45 slot. Clancy eleven_v4: excited hook take h0 (149 credits) + body j0 (679 credits). Real 2017 draft-call audio ("The Boston Celtics select Jayson Tatum", 4.3 s) at 40.0 s. All faces from the owner's Gemini sheets (adult/teen JT, Derrick White, kid JT + mom + teacher).)
 Cover: tatum-teacher/cover.jpg (hook title frame)
 
 YouTube title: His teacher said his NBA dream was NOT realistic… BIG mistake 😬

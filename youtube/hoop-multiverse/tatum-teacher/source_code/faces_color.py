@@ -15,6 +15,14 @@ SHEETS = {
         'dw_face': (544, 160, 304, 390, 476, 130, 112), 'dw_happy': (864, 160, 304, 390, 476, 130, 112),
         'dw_sad': (1184, 160, 306, 390, 476, 130, 112),
     },
+    'family_sheet2x.png': {
+        'jtk_face': (250, 132, 235, 290, 322, 82, 62), 'jtk_happy': (500, 132, 235, 290, 322, 82, 62),
+        'jtk_sad': (750, 132, 237, 290, 322, 82, 62),
+        'ma_face': (1094, 120, 232, 296, 324, 80, 72), 'ma_happy': (1346, 120, 232, 296, 324, 80, 72),
+        'ma_angry': (1594, 120, 232, 296, 324, 80, 72),
+        'tch_face': (1936, 120, 236, 306, 324, 98, 62), 'tch_shock': (2190, 120, 236, 306, 326, 98, 62),
+        'tch_smug': (2444, 120, 236, 306, 324, 98, 62),
+    },
 }
 sheet = sys.argv[1]
 src = cv2.imread(os.path.join(HERE, '..', 'assets', 'ref', sheet)); H0, W0 = src.shape[:2]
@@ -30,7 +38,8 @@ for name, (cx, top, eye, mouth, chin, hw, rx) in SHEETS[sheet].items():
     n, lab, st, _ = cv2.connectedComponentsWithStats(m)
     m = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
     ff = (1 - m).astype(np.uint8); cv2.floodFill(ff, np.zeros((H0 + 2, W0 + 2), np.uint8), (0, 0), 2)
-    m = np.where(ff == 1, 1, m).astype(np.uint8)
+    inner = ((xx - cx) / (rx * 0.85)) ** 2 + ((yy - eye) / (chin - eye)) ** 2 <= 1.0
+    m = np.where((ff == 1) & (fg | inner), 1, m).astype(np.uint8)  # fill holes (eye whites) but keep background-coloured holes (earring loops) clear
     m = cv2.erode(m, np.ones((3, 3), np.uint8))  # drop the 1px purple fringe
     alpha = cv2.GaussianBlur(m.astype(np.float32) * 255, (3, 3), 0).astype(np.uint8)
     ys, xs = np.where(m > 0); a0, a1, b0, b1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
