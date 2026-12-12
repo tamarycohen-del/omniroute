@@ -42,3 +42,21 @@ Owner downloads the top ones for us → Eyes compare.
 1. Our shares are tiny (0–3). Add a "send this to a friend who…" reason: a relatable line ("send this to the friend who said you'd never make it").
 2. Debate question at the end again (Jordan's MJ-or-LeBron got 12 comments vs 1–2 for others).
 3. Try one funny "When <star>…" moment story (the RmaagzHoopz format), 30–40 s.
+
+## Dec 12 2026 — session 3 (10:17)
+IG lifetime (views / reach / likes / comments / saves / shares):
+- Tatum (Dec 11, ~12 h): 1,671 / 1,264 / 58 / 3 / 1 / 4
+- Jordan baseball (Dec 10): 3,016 / 2,164 / 74 / 14 / 3 / 3  ← best of the week; the GOAT-debate question drove 14 comments
+- Giannis (Dec 9): 1,879 / 1,396 / 61 / 1 / 4 / 3
+- Rodman: 1,436 / 1,064 / 54 / 1 / 2 / 1
+YouTube skipped (keep quota for the 21:45 upload). Composio disconnected mid-session; YouTube first comment on Tatum still unverified.
+
+Winners scanned (free channel /shorts pages): StephenCurry30 "How Many Points Can Stephen Curry Score In A High School Game Right Now?" 2.4M (https://youtube.com/shorts/exFljz5uG5k);
+"Getting in the rhythm!" 2.7M (star's own channel, not copyable); ballislife "Nas made a business decision" 1.1M (already logged). Official channels (NBA, ESPN, NBA TV) had no 1M+ Shorts on the first page.
+
+Web: guides agree on hook clarity in the first seconds, a setup → tension → payoff structure for stories, and loops; no solid data that emotion beats other formats in the first 3 s (creator blogs, treat numbers as anecdotal).
+
+Rules for the next script (suggestions; the owner approves):
+1. Title/hook as a concrete question with a number ("How many…", "23 minutes…") — matches the 2.4M Curry title and our Durant hook.
+2. Keep a comment trigger at the end: the only video with real comments (Jordan, 14) asked a debate question. For the Durant video (owner: not interactive) use the share line, and put a soft question in the CAPTION instead ("Who's YOUR real MVP? 👇").
+3. Emotional story = setup → tension → payoff; the Durant draft already follows it (re-hook at ~22 s).
