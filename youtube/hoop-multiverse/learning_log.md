@@ -60,3 +60,19 @@ Rules for the next script (suggestions; the owner approves):
 1. Title/hook as a concrete question with a number ("How many…", "23 minutes…") — matches the 2.4M Curry title and our Durant hook.
 2. Keep a comment trigger at the end: the only video with real comments (Jordan, 14) asked a debate question. For the Durant video (owner: not interactive) use the share line, and put a soft question in the CAPTION instead ("Who's YOUR real MVP? 👇").
 3. Emotional story = setup → tension → payoff; the Durant draft already follows it (re-hook at ~22 s).
+
+## Dec 12 2026 — session 4 (23:17)
+IG lifetime (views / likes / comments / saves / shares / avg watch):
+- Durant "Real MVP" (Dec 12, ~1.5 h, owner posted it in the app with an IG-library song): 2,435 / 159 / 3 / 12 / 3 / 23.9 s  ← 1 like per 15 views (2x our usual), most saves this week after Duncan/Kawhi
+- Tatum (Dec 11): 1,790 / 66 / 4 / 2 / 6 / 22.2 s
+- Jordan (Dec 10): 3,038 / 74 / 14 / 3 / 3 / 21.1 s
+YouTube skipped (quota used by tonight's upload; first comment scheduled Dec 13 10:05).
+
+Winners (free /shorts scan): NBAMemes_Official "This Is Way Too Wholesome 😭🥺" 98M (https://youtube.com/shorts/VYcsWlCnvHc); RmaagzHoopz "When Steph Curry made 105 3s in a row" 2.0M (https://youtube.com/shorts/EA3QFqBksWc); also RmaagzHoopz "LaMelo Ball on why his Stepback wasn't a TRAVEL" 3.5M, overtime "Not breaking it for his brother Bronny" 4.0M. Not downloaded (blocked here): ask the owner to send them for Claude Eyes.
+
+Web: guides (socialpilot, metricool, unfollr; vendor blogs, unverified) rank Reels by watch time/completion first, then sends per reach; likes mostly help with existing followers. Pinned comments (up to 3) are cheap to add; no evidence that friend tags boost reach by themselves.
+
+Rules for the next script (suggestions; the owner approves):
+1. Emotional/wholesome family stories win (Durant: best like-rate of the week; 98M "wholesome" Short). Keep this lane: star + parent/sibling sacrifice.
+2. Sends drive non-follower reach and ours are still 3-6: end with a concrete "send this to …" line AND pin the caption question as the first comment.
+3. Average watch is ~22-24 s on 50-57 s videos: try a 35-40 s cut to raise completion.
