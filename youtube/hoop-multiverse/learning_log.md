@@ -76,3 +76,4 @@ Rules for the next script (suggestions; the owner approves):
 1. Emotional/wholesome family stories win (Durant: best like-rate of the week; 98M "wholesome" Short). Keep this lane: star + parent/sibling sacrifice.
 2. Sends drive non-follower reach and ours are still 3-6: end with a concrete "send this to …" line AND pin the caption question as the first comment.
 3. Average watch is ~22-24 s on 50-57 s videos: try a 35-40 s cut to raise completion.
+- TOOL (Dec 13): YouTube Shorts DO download from a link in the Composio workbench: pip install -U yt-dlp; python -m yt_dlp -f "mp4/best" <url> (works without ffmpeg/JS runtime, ~1 MB per Short), then upload_local_file and curl -L the link here. savefrom.net is closed in the US (the workbench is in the US).
