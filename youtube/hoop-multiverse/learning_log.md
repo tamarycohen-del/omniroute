@@ -77,3 +77,9 @@ Rules for the next script (suggestions; the owner approves):
 2. Sends drive non-follower reach and ours are still 3-6: end with a concrete "send this to …" line AND pin the caption question as the first comment.
 3. Average watch is ~22-24 s on 50-57 s videos: try a 35-40 s cut to raise completion.
 - TOOL (Dec 13): YouTube Shorts DO download from a link in the Composio workbench: pip install -U yt-dlp; python -m yt_dlp -f "mp4/best" <url> (works without ffmpeg/JS runtime, ~1 MB per Short), then upload_local_file and curl -L the link here. savefrom.net is closed in the US (the workbench is in the US).
+
+## Dec 13 2026 — owner's reference: Nonstop "How A 3 Star Recruit Became An NBA Legend" (https://youtu.be/4CLMddQvZeU)
+3.4M views / 51K likes / 1.4K comments, 15:19 LANDSCAPE documentary (not a Short), real licensed footage (Getty), calm narrator ~155 wpm (same as ours), ~28 cuts/min, median shot 2.1 s (first 10 min).
+Structure: 0-13 s = bold claim ("greatest shooter of all time… top 10 ever") + promise ("this is the story of how a skinny, unranked kid became an all-time great"). Then oddly specific facts that make people stop (born in the same hospital as LeBron; beat NBA players in 3-pt contests at 12; 1-on-1 vs Vince Carter), a clear weakness (smallest, skinniest kid, oversized jerseys), and a FAILURE beat (box-and-one in the state final: 8 points, a loss) before the rise.
+Visual grammar: location title cards ("AKRON, OHIO"), name lower-thirds ("LEBRON JAMES", "DELL CURRY"), old photos on a dark background with a slow push, childhood home-video clips.
+Take for us (suggestions; owner approves): 1) hook = claim + one-sentence promise of the transformation; 2) 2-3 "wait, really?" specific facts in the first 20 s; 3) one clear failure moment before the payoff; 4) add location cards + name tags to our rig scenes. Option to discuss: a long-form YouTube version (5-10 min) of our best stories.
