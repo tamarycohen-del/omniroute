@@ -1,5 +1,5 @@
 """KD sprites from the owner's Gemini sheets (assets/ref). Background removed with rembg isnet-general-use.
-Writes head sprites cut at the chin (s_neu/s_hap/s_sad/cry_g/j_neu/j_hap/j_sad) + sprites.json
+Writes head sprites cut at the chin (s_ suit / j_ jersey / k_ kid KD: neu, hap, sad; cry_g) + sprites.json
 (rig sprite format: w, h, cx, eye, chin, faceW) for our animated KD rig."""
 import os, json, numpy as np, cv2
 from rembg import remove, new_session
@@ -30,8 +30,8 @@ def save(name, a, k, meta):
     alpha = cv2.GaussianBlur(k.astype(np.float32) * 255, (3, 3), 0).astype(np.uint8)
     Image.fromarray(np.dstack([a, alpha])).save(os.path.join(HERE, name + '.png')); meta['w'], meta['h'] = int(k.shape[1]), int(k.shape[0]); meta['eye'] = int(meta['chin'] * 0.47); row = np.where(k[meta['eye']] > 0)[0]; meta['faceW'] = int((row.max() - row.min()) * 0.86); SP[name] = meta
 SP = {}
-FIX = {'s_hap': 173, 'j_hap': 172, 'cry_g': 372}  # smiles / open mouth break the goatee scan; checked by eye
-for sheet, pre in (('kd_suit_sheet.png', 's'), ('kd_jersey_sheet.png', 'j')):
+FIX = {'s_hap': 173, 'j_hap': 172, 'cry_g': 372, 'k_neu': 152, 'k_hap': 154, 'k_sad': 153}  # smiles, open mouth and the beardless kid break the goatee scan; read off a grid by eye
+for sheet, pre in (('kd_suit_sheet.png', 's'), ('kd_jersey_sheet.png', 'j'), ('kd_kid_sheet.png', 'k')):
     for nm, box in (('neu', (530, 100, 810, 375)), ('hap', (530, 450, 810, 720)), ('sad', (530, 795, 810, 1065))):
         a, k = cut(sheet, box, 6); cx, c = chin(a, k); c = FIX.get(f'{pre}_{nm}', c); k[c:] = 0; save(f'{pre}_{nm}', a[:c], k[:c], {'cx': cx, 'chin': c, 'headH': c})
 a, k = cut('kd_cry_sheet.png', (60, 60, 660, 640), 6); cx, c = chin(a, k); c = FIX['cry_g']; k[c:] = 0; save('cry_g', a[:c], k[:c], {'cx': cx, 'chin': c, 'headH': c})
