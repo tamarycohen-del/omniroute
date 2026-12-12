@@ -1,6 +1,6 @@
 # Durant "The Real MVP" — publish pack — PUBLISH SAT DEC 12, 21:45
 
-Video: durant-mvp/durant.mp4 (57.2 s, NARRATED. Owner saw the cut + exact text and said "פשוט תקליט את הקול ותתזמן" Dec 12 = text approved. Clancy eleven_v4, one take, 940 credits. No song: owner chose no "Boys Don't Cry" (copyright); soft synth pad only. Faces: owner's Gemini sheets (suit + crying + jersey + kid KD #32 on the hill) on our animated rig.)
+Video: durant-mvp/durant.mp4 (57.2 s, NARRATED. Owner saw the cut + exact text and said "פשוט תקליט את הקול ותתזמן" Dec 12 = text approved. Clancy eleven_v4, one take, 940 credits. No song: owner chose no "Boys Don't Cry" (copyright); soft synth pad only. Faces: owner's Gemini sheets (suit + crying + jersey + kid KD #32 on the hill + his mom Wanda) on our animated rig.)
 Status: waiting for the owner's OK to upload tonight.
 Cover: durant-mvp/cover.jpg (crying close-up + "WHO IS SHE?")
 

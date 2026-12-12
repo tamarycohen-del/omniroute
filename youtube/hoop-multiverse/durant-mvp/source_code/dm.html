@@ -351,6 +351,8 @@ LOOK.kdj = { spriteKey: 'KDJ', skin: '#a55f37', skinD: '#74411f', hair: false, b
 LOOK.kds = { spriteKey: 'KDS', skin: '#a55f37', skinD: '#74411f', hair: false, beard: false, band: null, name: '', num: '', numc: '#4a2c6e', numo: '#4a2c6e', jc: '#4a2c6e', jc2: '#3a2257', trim: '#4a2c6e', side: '#4a2c6e', sole: '#111111', shoeCol: '#141416', shoeBack: '#0c0c0e', dsuit: true, shirt: '#ffffff', tie: '#1c1c24', longSleeve: true, pants: true, pantsCol: '#4a2c6e', noV: true, sock: '#1c1c24' };
 LOOK.kdc = Object.assign({}, LOOK.kds, { spriteKey: 'KDC' });
 LOOK.kdkid = { spriteKey: 'KDK', skin: '#a55f37', skinD: '#74411f', hair: false, beard: false, band: null, jc: '#1c2433', jc2: '#141a26', trim: '#efe6d2', side: '#efe6d2', sole: '#ffffff', shoeCol: '#1c2433', shoeBack: '#141a26', name: '', num: '32', numc: '#efe6d2', numo: '#1c2433', tee: true, teeCol: '#efe6d2', sock: '#141414' };
+LOOK.bro = { skin: '#a55f37', skinD: '#74411f', hair: true, beard: false, band: null, jc: '#2e6b4a', jc2: '#225238', trim: '#efe6d2', side: '#efe6d2', sole: '#ffffff', shoeCol: '#f2f2f2', shoeBack: '#cfd3da', name: '', num: '', numc: '#2e6b4a', numo: '#2e6b4a', tee: true, teeCol: '#efe6d2' };  // his older brother Tony (drawn head, no face sheet)
+LOOK.wanda = { spriteKey: 'WAN', skin: '#8a5235', skinD: '#5e3622', hair: false, beard: false, band: null, jc: '#f4f4f6', jc2: '#d8d8de', trim: '#1c2433', side: '#1c2433', name: '', num: '', numc: '#f4f4f6', numo: '#f4f4f6', tee: true, teeCol: '#f4f4f6', pants: true, pantsCol: '#1a1d26', noV: true, sole: '#111111', shoeCol: '#111111', shoeBack: '#0c0c0e', sock: '#1a1d26', limbK: 0.8 };  // his mom Wanda (owner's sheet)
 const kd = (x, y, s, pose, o = {}) => player(x, y, s, pose, Object.assign({ look: o.rigHead ? LOOK.kdkid : LOOK.kdj }, o));
 
 // ---------- Durant: The Real MVP (shots anchored to narration lines) ----------
@@ -390,6 +392,8 @@ const card = (x, y, rot, name, a = 1) => { g.save(); g.globalAlpha = a; g.transl
 const SPR = {};
 const kdS = (x, y, s, mood = 'neu', o = {}) => { const flip = o.flip ?? true; player(x, y, s, o.pose || P.stand, { look: mood === 'cry' ? LOOK.kdc : LOOK.kds, smile: mood === 'hap', sad: mood === 'sad', flip, noBall: true, noShadow: o.noShadow });
   return [x + (flip ? -1 : 1) * 4 * s, y - 858 * s, 150 * s]; };
+// his mom Wanda = the same rig with the owner's Wanda head (faces right, toward KD, unless flip)
+const wanda = (x, y, s, mood = 'neu', o = {}) => player(x, y, s, o.pose || P.stand, { look: LOOK.wanda, smile: mood === 'hap', sad: mood === 'sad', flip: o.flip ?? false, noBall: true, noShadow: o.noShadow });
 // KD at the podium (behind it)
 const kdPodium = (u, o = {}) => { const e = kdS(o.x ?? 600, o.y ?? 1560, o.s ?? 1.25, o.mood || 'neu'); podium(o.px ?? 600, o.py ?? 1190, o.ps ?? 1); return e; };
 const tears2 = (e, u, s = 1) => { tear(e[0] - e[2] * 0.2, e[1] + e[2] * 0.1, u, s); tear(e[0] + e[2] * 0.2, e[1] + e[2] * 0.1, u - 0.5, s); };
@@ -398,7 +402,7 @@ const tears2 = (e, u, s = 1) => { tear(e[0] - e[2] * 0.2, e[1] + e[2] * 0.1, u, 
 const S = [
   // 0 hook: timer racing, he stops, turns, eyes fill
   (u, d) => { g.save(); const br = clamp((u - 4.95) / 0.5); cam(lerp(zoomIn(u, 1, 1.12, d), 1.9, ease(br)), lerp(560, 600, br), lerp(1000, 560, br)); stage(u); crowd(1640, 14, 0.9); const e = kdPodium(u, { mood: u > 4.95 ? 'cry' : u > 3.2 ? 'neu' : 'hap' }); if (u > 5.15) tears2(e, u - 5.15, 0.8); g.restore();
-    if (u < 5.1) { g.save(); g.globalAlpha = clamp((5.1 - u) / 0.3); clockBig(540, 190, Math.min(23, u * 7.5), 130); g.restore(); } if (u > 4.0) { g.save(); g.globalAlpha = clamp((u - 4.0) / 0.4); glow(180, 1500, 380, '255,200,140', 0.45); momBack(180, 1960, 1.15, { rim: 'rgba(255,215,160,0.9)' }); g.restore(); } pop('WHO IS SHE?', 540, 1270, 130, '#ffd23f', u - 5.5); },
+    if (u < 5.1) { g.save(); g.globalAlpha = clamp((5.1 - u) / 0.3); clockBig(540, 190, Math.min(23, u * 7.5), 130); g.restore(); } if (u > 4.0) { g.save(); g.globalAlpha = clamp((u - 4.0) / 0.4); glow(180, 1500, 380, '255,200,140', 0.45); wanda(170, 1900, 0.86, 'neu'); g.restore(); } pop('WHO IS SHE?', 540, 1270, 130, '#ffd23f', u - 5.5); },
   // 1 the world cries: screens + phones
   (u) => { g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); for (let i = 0; i < 6; i++) { const x = 190 + (i % 2) * 700 * 0.0 + (i % 3) * 350, y = 420 + Math.floor(i / 3) * 620 + Math.sin(T * 2 + i) * 8; g.save(); g.translate(x, y); g.rotate((hash(i) - 0.5) * 0.12); g.fillStyle = '#111'; g.fillRect(-150, -260, 300, 520); g.fillStyle = TB; g.fillRect(-135, -240, 270, 480); g.beginPath(); g.rect(-135, -240, 270, 480); g.clip(); const e = kdS(0, 600, 0.85, 'cry', { noShadow: true }); if (u > 0.3 + i * 0.25) tears2(e, u + i, 0.5); g.restore(); }
     pop('THE WHOLE WORLD', 540, 1600, 110, '#ffffff', u - 0.1); pop('CRIED', 540, 1740, 150, '#ffd23f', u - 0.6); },
@@ -413,16 +417,16 @@ const S = [
   // 5 re-hook: hard cut, music drops
   (u) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.save(); g.globalAlpha = 0.35; cam(1.4, 600, 600); kdS(600, 1560, 1.25, 'sad'); g.restore(); pop('WAIT.', 540, 820, 230, '#ffffff', u); pop('THAT WASN\'T WHY', 540, 1120, 90, '#ffd23f', u - 0.5); pop('PEOPLE CRIED', 540, 1240, 90, '#ffd23f', u - 0.9); },
   // 6 front row: mom silhouette, voice breaks
-  (u, d) => { g.save(); cam(zoomIn(u, 1, 1.25, d), 420, 1100); stage(u, 1); crowd(1500, 12, 1, 1); glow(250, 1300, 420, '255,210,150', 0.35); momBack(260, 1900, 1.25, { arm: u > 3 ? -2.4 : 0 }); const e = kdS(745, 1640, 1.05, u > 3.8 ? 'cry' : 'sad'); if (u > 4.0) tears2(e, u - 4.0, 0.7); g.restore(); pop('HIS MOM, WANDA', 540, 330, 100, '#ffd23f', u - 1.6); },
+  (u, d) => { g.save(); cam(zoomIn(u, 1, 1.25, d), 420, 1100); stage(u, 1); crowd(1500, 12, 1, 1); glow(250, 1300, 420, '255,210,150', 0.35); wanda(250, 1880, 0.9, u > 3.8 ? 'sad' : 'hap'); const e = kdS(745, 1640, 1.05, u > 3.8 ? 'cry' : 'sad'); if (u > 4.0) tears2(e, u - 4.0, 0.7); g.restore(); pop('HIS MOM, WANDA', 540, 330, 100, '#ffd23f', u - 1.6); },
   // 7 first apartment: no bed, no furniture, hugging
   (u, d) => { g.save(); cam(zoomIn(u, 1, 1.1, d), 540, 1100); g.fillStyle = '#c9b89a'; g.fillRect(-200, -200, W + 400, 1500); g.fillStyle = '#8a6a48'; g.fillRect(-200, 1300, W + 400, 900); g.fillStyle = '#5b4632'; g.fillRect(-200, 1290, W + 400, 20);
     g.fillStyle = '#20314f'; g.fillRect(640, 380, 300, 400); g.strokeStyle = '#efe6d2'; g.lineWidth = 18; g.strokeRect(640, 380, 300, 400); g.beginPath(); g.moveTo(790, 380); g.lineTo(790, 780); g.moveTo(640, 580); g.lineTo(940, 580); g.stroke(); glow(790, 580, 360, '255,240,200', 0.18);
-    const hug = clamp((u - 4.5) / 1.2); momBack(470, 1620, 1.0, { arm: lerp(0, -1.2, hug), arm2: lerp(0, -1.2, hug), rim: 'rgba(255,240,210,0.4)' }); kid(lerp(250, 360, hug), 1620, 0.95); kid(lerp(700, 580, hug), 1620, 1.1); g.restore();
+    const hug = clamp((u - 4.5) / 1.2); wanda(500, 1640, 0.85, 'hap', { flip: hug < 0.5 }); kd(lerp(220, 330, hug), 1640, 0.52, P.stand, { noBall: true, rigHead: true, smile: true, noShadow: true }); kd(lerp(790, 680, hug), 1640, 0.6, P.stand, { look: LOOK.bro, flip: true, noBall: true, noShadow: true, smile: true }); g.restore();
     pop('NO BED.', 540, 300, 120, '#ffffff', u - 1.4); pop('NO FURNITURE.', 540, 450, 110, '#ffffff', u - 2.3); if (u > 6.8) pop('"WE MADE IT"', 540, 1820, 96, '#ffd23f', u - 6.8); },
   // 8 summer nights: hill run + mom cheering
   (u, d) => { if (u < d * 0.55) { g.save(); cam(1, 540, 960); const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#060a1c'); q.addColorStop(1, '#1b2340'); g.fillStyle = q; g.fillRect(0, 0, W, H); for (let i = 0; i < 80; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + 0.5 * hash(i)})`; g.fillRect(hash(i + 3) * W, hash(i + 5) * 900, 3, 3); } g.fillStyle = '#e8e6d8'; g.beginPath(); g.arc(860, 300, 70, 0, 7); g.fill();
       g.fillStyle = '#0d1a14'; g.beginPath(); g.moveTo(-50, 1920); g.lineTo(-50, 1500); g.quadraticCurveTo(500, 1300, 1130, 900); g.lineTo(1130, 1920); g.closePath(); g.fill(); const k = clamp(u / (d * 0.55)); const x = lerp(200, 820, k), y = hillY(x) + 40; g.save(); g.translate(x, y); g.rotate(0.12); kd(0, 0, 0.62, mixP(P.drive, P.dribA, 0.5 + 0.5 * Math.sin(T * 12)), { noBall: true, rigHead: true, noShadow: true }); g.restore(); g.restore(); pop('SUMMER NIGHTS', 540, 300, 100, '#ffffff', u - 0.2); pop('RUN THE HILL', 540, 430, 100, '#ffd23f', u - 0.8); }
-    else { const v = u - d * 0.55; g.fillStyle = '#0a1220'; g.fillRect(0, 0, W, H); g.fillStyle = '#9b6234'; g.fillRect(0, 1250, W, 700); crowd(1100, 12, 1, 1); momBack(540, 1950, 1.3, { arm: -2.6 + Math.sin(T * 14) * 0.25, arm2: -2.6 - Math.sin(T * 14) * 0.25 }); pop('EVERY GAME', 540, 330, 120, '#ffd23f', v); } },
+    else { const v = u - d * 0.55; g.fillStyle = '#0a1220'; g.fillRect(0, 0, W, H); g.fillStyle = '#9b6234'; g.fillRect(0, 1250, W, 700); crowd(1100, 12, 1, 1); wanda(540, 1880, 1.15, 'hap', { pose: mixP(P.flex, P.stand, 0.25 + 0.25 * Math.sin(T * 14)), noShadow: true }); pop('EVERY GAME', 540, 330, 120, '#ffd23f', v); } },
   // 9 one plate, she goes to bed hungry
   (u, d) => { g.save(); cam(zoomIn(u, 1, 1.15, d), 540, 1000); g.fillStyle = '#2a1d14'; g.fillRect(0, 0, W, H); glow(540, 600, 700, '255,200,130', 0.35); g.fillStyle = '#6b4a2e'; g.fillRect(-100, 1150, W + 200, 900); kid(330, 1180, 0.9); kid(750, 1180, 1.0);
     const push = clamp((u - 1.0) / 1.0); g.fillStyle = '#efefe8'; g.beginPath(); g.ellipse(540 + lerp(0, -40, push), 1260, 150, 46, 0, 0, 7); g.fill(); g.fillStyle = '#c98f45'; g.beginPath(); g.ellipse(540 + lerp(0, -40, push), 1250, 80, 22, 0, 0, 7); g.fill();
@@ -431,7 +435,7 @@ const S = [
   // 10 four words: silence, close-up
   (u, d) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.save(); cam(lerp(1.6, 2.1, clamp(u / d)), 600, 600); stage(u, 1); const e = kdPodium(u, { mood: 'sad' }); tears2(e, u, 0.6); g.restore(); if (u > 1.2) { g.save(); g.globalAlpha = clamp((u - 1.2) / 0.4); for (let i = 0; i < 4; i++) { g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(390 + i * 100, 1700, 22, 0, 7); g.fill(); } g.restore(); } },
   // 11 YOU'RE THE REAL MVP: mom stands, crowd stands
-  (u, d) => { g.save(); cam(zoomIn(u, 1.05, 1, 1.5), 540, 1000); stage(u, 1); crowd(1500 - 40 * clamp(u / 0.8), 12, 1, 1); glow(330, 1300, 520, '255,210,150', 0.4 + 0.2 * Math.sin(T * 3)); momBack(330, 1950 - 60 * clamp(u / 0.8), 1.3, { arm: -0.8, arm2: -2.2 }); const e = kdS(745, 1640, 1.05, 'cry'); tears2(e, u, 0.7); g.restore();
+  (u, d) => { g.save(); cam(zoomIn(u, 1.05, 1, 1.5), 540, 1000); stage(u, 1); crowd(1500 - 40 * clamp(u / 0.8), 12, 1, 1); glow(330, 1300, 520, '255,210,150', 0.4 + 0.2 * Math.sin(T * 3)); wanda(320, 1880, 0.92, 'sad'); const e = kdS(745, 1640, 1.05, 'cry'); tears2(e, u, 0.7); g.restore();
     pop("YOU'RE THE", 540, 330, 120, '#ffffff', u); pop('REAL MVP', 540, 500, 190, '#ffd23f', u - 0.35); if (u > LINES[11].e - LINES[11].s + 0.45) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 1640, W, 220); st1('SEND THIS TO THE PERSON', 540, 1710, 62, '#ffffff'); st1('WHO SACRIFICED FOR YOU ❤', 540, 1800, 62, '#ffd23f'); } },
 ];
 // 1-word captions (Duncan DNA), lines with big on-screen text skip captions
@@ -447,7 +451,7 @@ window.renderFrame = (f) => { const t = f / 30; T = t; g.setTransform(1, 0, 0, 1
   const u = t - s0; if (u < 0.08 && i > 0) { g.fillStyle = `rgba(255,255,255,${0.12 * (1 - u / 0.08)})`; g.fillRect(0, 0, W, H); }
   return true; };
 const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
-const SPRK = { KDS: 's_neu', KDS_SM: 's_hap', KDS_SD: 's_sad', KDC: 'cry_g', KDJ: 'j_neu', KDJ_SM: 'j_hap', KDJ_SD: 'j_sad', KDK: 'k_neu', KDK_SM: 'k_hap', KDK_SD: 'k_sad' };
+const SPRK = { KDS: 's_neu', KDS_SM: 's_hap', KDS_SD: 's_sad', KDC: 'cry_g', KDJ: 'j_neu', KDJ_SM: 'j_hap', KDJ_SD: 'j_sad', KDK: 'k_neu', KDK_SM: 'k_hap', KDK_SD: 'k_sad', WAN: 'w_neu', WAN_SM: 'w_hap', WAN_SD: 'w_sad' };
 const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
 Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 2.4; window.ready = true; });
 
