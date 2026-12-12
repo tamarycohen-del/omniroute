@@ -1,0 +1,18 @@
+# Durant "The Real MVP" — publish pack — PUBLISH SAT DEC 12, 21:45
+
+Video: durant-mvp/durant.mp4 (57.2 s, NARRATED. Owner saw the cut + exact text and said "פשוט תקליט את הקול ותתזמן" Dec 12 = text approved. Clancy eleven_v4, one take, 940 credits. No song: owner chose no "Boys Don't Cry" (copyright); soft synth pad only. Faces: owner's Gemini sheets (suit + crying + jersey heads) on our animated rig.)
+Status: waiting for the owner's OK to upload tonight.
+Cover: durant-mvp/cover.jpg (crying close-up + "WHO IS SHE?")
+
+YouTube title: He thanked EVERYONE for 23 minutes… then he looked at ONE woman 😢
+YouTube description:
+May 6, 2014. Kevin Durant wins MVP and thanks his coach and every teammate, one by one. Then he looks at the front row, at his mom Wanda, and his voice breaks. No bed, no furniture, summer nights running up a hill, and the nights she went to bed hungry so her boys could eat. Then: "You're the real MVP."
+Who's YOUR real MVP? 👇
+#shorts #nba #kevindurant #mvp #basketball #nbastory #mom
+
+Instagram caption:
+He thanked EVERYONE for 23 minutes… then he looked at ONE woman 😢 "You're the real MVP." Send this to the person who sacrificed for you ❤️ Who's YOUR real MVP? 👇 #nba #kevindurant #mvp #basketball #nbastory #mom
+
+First comment (both): Who's YOUR real MVP? Tag them 👇
+
+Facts (checked, see script.md): MVP speech May 6, 2014, ~26 min; about 23 min in he turned to his mom Wanda Pratt; 2013-14: 32.0 ppg, 41 straight games with 25+; first apartment with no bed / furniture; she woke the boys in summer to run up a hill; she went to bed hungry so the boys could eat; "You're the real MVP."

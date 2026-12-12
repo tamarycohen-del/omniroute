@@ -1,62 +1,74 @@
 [
  {
+  "emotion": "x",
   "text": "He thanked EVERYONE for twenty-three minutes\u2026 then he looked at one woman \u2014 and broke.",
-  "s": 0.2,
-  "e": 5.663
+  "s": 0.0,
+  "e": 5.48
  },
  {
+  "emotion": "x",
   "text": "And what he said next\u2026 made the whole world cry.",
-  "s": 5.963,
-  "e": 9.402
+  "s": 6.17,
+  "e": 9.08
  },
  {
+  "emotion": "x",
   "text": "May 2014. Kevin Durant wins MVP. Thirty-two points a game. Forty-one straight games with twenty-five or more.",
-  "s": 9.702,
-  "e": 16.895
+  "s": 9.89,
+  "e": 17.4
  },
  {
+  "emotion": "x",
   "text": "He walks on stage\u2026 and starts thanking people. His coach. His teammates \u2014 one by one.",
-  "s": 17.195,
-  "e": 23.0
+  "s": 17.83,
+  "e": 23.4
  },
  {
+  "emotion": "x",
   "text": "Ten minutes. Fifteen. Twenty.",
-  "s": 23.3,
-  "e": 25.501
+  "s": 23.81,
+  "e": 25.9
  },
  {
+  "emotion": "x",
   "text": "But that wasn't why people cried.",
-  "s": 25.801,
-  "e": 28.05
+  "s": 26.49,
+  "e": 27.92
  },
  {
+  "emotion": "x",
   "text": "Then he looks at the front row. His mom, Wanda. And his voice breaks.",
-  "s": 28.35,
-  "e": 33.414
+  "s": 28.47,
+  "e": 32.68
  },
  {
+  "emotion": "x",
   "text": "He remembers their first apartment. No bed. No furniture. Just a family hugging in an empty living room\u2026 like they had made it.",
-  "s": 33.714,
-  "e": 42.404
+  "s": 33.29,
+  "e": 40.38
  },
  {
+  "emotion": "x",
   "text": "She woke him up on summer nights to run up a hill. She screamed for him at every game.",
-  "s": 42.704,
-  "e": 48.676
+  "s": 40.83,
+  "e": 45.2
  },
  {
+  "emotion": "x",
   "text": "And when there wasn't enough food\u2026 she went to bed hungry, so her boys could eat.",
-  "s": 48.976,
-  "e": 54.617
+  "s": 45.65,
+  "e": 49.44
  },
  {
+  "emotion": "x",
   "text": "Then he said four words the whole world still uses today:",
-  "s": 54.917,
-  "e": 58.709
+  "s": 49.87,
+  "e": 52.9
  },
  {
+  "emotion": "x",
   "text": "\"You're the real MVP.\"",
-  "s": 59.009,
-  "e": 60.281
+  "s": 53.51,
+  "e": 54.78
  }
 ]
