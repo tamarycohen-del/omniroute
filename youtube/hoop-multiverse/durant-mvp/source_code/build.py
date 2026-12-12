@@ -1,20 +1,24 @@
-# Durant "The Real MVP": reuses the QA'd KD rig (kdg2.html, lines 1-135: helpers, env, VFX, kd()) in Thunder colours + new shots (shots.js).
-import os
+# Durant "The Real MVP": our animated player rig (the Tatum build's parametrised KD rig: looks, suits, sprite heads)
+# + the owner's Gemini KD heads (prep_faces.py) + shots.js.
+import os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', '..', '..', 'you-experiment', 'kd-galactus', 'source_code', 'kdg2.html')
-L = open(SRC).read().split('\n')
-end = [i for i, l in enumerate(L) if l.startswith('const ghost')][0]
-head = '\n'.join(L[:end])
-head = head.replace("blue: '#1d428a', blue2: '#14306a', gold: '#ffc72c'", "blue: '#007ac1', blue2: '#005a91', gold: '#ef3b24'")
-head = head.replace("'rgba(185,150,255,0.45)'", "'rgba(255,214,150,0.35)'")  # warm stage rim light instead of cosmic violet
-# rig head -> owner's Gemini jersey head (chin-cut, so the jersey colour stays the rig's Thunder blue); rigHead keeps the drawn head (kid on the hill)
-a = "g.translate(0, -395); g.rotate(p.head);\n"
-assert a in head
-head = head.replace(a, a + "  if (window.SPR && SPR.j_neu && !o.rigHead) { const F = SPR[o.smile ? 'j_hap' : o.sad ? 'j_sad' : 'j_neu'], kk = 140 / F.m.chin; g.save(); if (o.flip) g.scale(-1, 1); g.drawImage(F.im, -F.m.cx * kk, 64 - F.m.chin * kk, F.m.w * kk, F.m.h * kk); g.restore(); } else {\n", 1)
-b = "\n  g.restore();\n  const hand = arm(1, false);"
-assert b in head
-head = head.replace(b, "\n  }" + b, 1)
+TT = os.path.join(HERE, '..', '..', 'tatum-teacher', 'source_code')
+src = open(os.path.join(TT, 'build.py')).read()
+src = src[:src.index("shots = '\\n'.join")].replace("open(os.path.join(HERE, '_rig.html'), 'w').write(txt)", "")
+ns = {'__file__': os.path.join(TT, 'build.py')}
+exec(compile(src, 'tatum_build_rig', 'exec'), ns)
+rig = ns['txt']
+rig = rig.replace("const font = (s, w = 900, it = 'italic ') => `${it}${w} ${s}px \"DejaVu Sans\", sans-serif`;", "const font = (s, w = 900, it = '') => `${s}px \"Anton\", \"DejaVu Sans\", sans-serif`;")
+rig = rig.replace("'rgba(185,150,255,0.45)'", "'rgba(255,214,150,0.35)'")  # warm stage rim light instead of cosmic violet
+looks = '''
+// Durant looks: Thunder 2013-14 jersey, the purple MVP-speech suit (owner's Gemini faces), crying, and kid KD (drawn head)
+LOOK.kdj = { spriteKey: 'KDJ', skin: '#a55f37', skinD: '#74411f', hair: false, beard: false, band: null, jc: '#007ac1', jc2: '#005a91', trim: '#ef3b24', side: '#ef3b24', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#007ac1', name: 'THUNDER', num: '35', numc: '#ffffff', numo: '#ef3b24' };
+LOOK.kds = { spriteKey: 'KDS', skin: '#a55f37', skinD: '#74411f', hair: false, beard: false, band: null, name: '', num: '', numc: '#4a2c6e', numo: '#4a2c6e', jc: '#4a2c6e', jc2: '#3a2257', trim: '#4a2c6e', side: '#4a2c6e', sole: '#111111', shoeCol: '#141416', shoeBack: '#0c0c0e', dsuit: true, shirt: '#ffffff', tie: '#1c1c24', longSleeve: true, pants: true, pantsCol: '#4a2c6e', noV: true, sock: '#1c1c24' };
+LOOK.kdc = Object.assign({}, LOOK.kds, { spriteKey: 'KDC' });
+LOOK.kdkid = { skin: '#a55f37', skinD: '#74411f', hair: true, beard: false, band: null, jc: '#3a6ab0', jc2: '#2c5290', trim: '#3a6ab0', side: '#3a6ab0', sole: '#ffffff', shoeCol: '#f2f2f2', shoeBack: '#cfd3da', name: '', num: '', numc: '#3a6ab0', numo: '#3a6ab0', tee: true, teeCol: '#3a6ab0' };
+const kd = (x, y, s, pose, o = {}) => player(x, y, s, pose, Object.assign({ look: o.rigHead ? LOOK.kdkid : LOOK.kdj }, o));
+'''
 shots = open(os.path.join(HERE, 'shots.js')).read()
-html = head + '\n' + shots + '\n</script></body></html>\n'
+html = rig + '\n' + looks + '\n' + shots + '\n</script></body></html>\n'
 open(os.path.join(HERE, 'dm.html'), 'w').write(html)
 print('ok', len(html))
