@@ -21,6 +21,10 @@ for k in range(int(TOTAL / bar) + 1):
         if a0 + n < N: xx = np.arange(n) / SR; M[a0:a0 + n] += 0.1 * (np.sin(2 * np.pi * f * xx) + 0.3 * np.sin(4 * np.pi * f * xx)) * np.exp(-xx * 1.3)
 M = M / (np.abs(M).max() + 1e-9) * 0.09 * np.interp(t, [0, 0.5, TOTAL - 1.0, TOTAL], [0.5, 1, 1, 0])
 L = M.copy(); R = M.copy()
+if os.environ.get('MUSIC'):  # optional real music bed (kept out of the repo): MUSIC=<file> OFFSET=<s>; level ~16 dB under the voice
+    mx = dec(os.environ['MUSIC']); o = int(float(os.environ.get('OFFSET', '0')) * SR); mx = mx[o:o + N]; mm = np.zeros((N, 2)); mm[:len(mx)] = mx
+    vr = np.sqrt(np.mean(V[np.abs(V[:, 0]) > 0.01] ** 2)) if (np.abs(V[:, 0]) > 0.01).any() else 0.1; mr = np.sqrt(np.mean(mm ** 2)) + 1e-9
+    mm *= (vr * 10 ** (-float(os.environ.get('MDB', '15')) / 20) / mr) * np.interp(t, [0, 1.0, TOTAL - 1.5, TOTAL], [0, 1, 1, 0])[:, None]; L = mm[:, 0].copy(); R = mm[:, 1].copy()
 kit = Kit(SR)
 def wt(rx, d):
     m = [w for w in WORDS if re.match(rx, w['w'], re.I)]
