@@ -1,7 +1,7 @@
 # Durant "The Real MVP" — publish pack — PUBLISH SAT DEC 12, 21:45
 
 Video: durant-mvp/durant.mp4 (57.2 s, NARRATED. Owner saw the cut + exact text and said "פשוט תקליט את הקול ותתזמן" Dec 12 = text approved. Clancy eleven_v4, one take, 940 credits. No song: owner chose no "Boys Don't Cry" (copyright); soft synth pad only. Faces: owner's Gemini sheets (suit + crying + jersey + kid KD #32 on the hill + his mom Wanda) on our animated rig.)
-Status: APPROVED by the owner Dec 12 ("תעלה אתה ביוטיוב עם סאונד רקע שתבחר"). YouTube ONLY: durant.mp4 with music "Touching Moments Two - Higher" (Kevin MacLeod, CC BY 4.0, credit in the description). Instagram: the OWNER posts it himself in the app (durant_ig_voice_only.mp4 + IG library song). Do NOT post to Instagram.
+Status: PUBLISHED on YouTube Dec 12 21:43 Israel, PUBLIC: https://youtube.com/shorts/UqL5DtZxWSM (music "Touching Moments Two - Higher", Kevin MacLeod, CC BY 4.0, credited in the description). First comment: quota exceeded, scheduled for Dec 13 10:05. Instagram: the OWNER posts it himself (durant_ig_voice_only.mp4 + IG library song). Do NOT post to Instagram.
 Cover: durant-mvp/cover.jpg (crying close-up + "WHO IS SHE?")
 
 YouTube title: He thanked EVERYONE for 23 minutes… then he looked at ONE woman 😢
