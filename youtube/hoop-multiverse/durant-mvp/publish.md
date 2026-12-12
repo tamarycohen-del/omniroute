@@ -1,7 +1,7 @@
 # Durant "The Real MVP" — publish pack — PUBLISH SAT DEC 12, 21:45
 
 Video: durant-mvp/durant.mp4 (57.2 s, NARRATED. Owner saw the cut + exact text and said "פשוט תקליט את הקול ותתזמן" Dec 12 = text approved. Clancy eleven_v4, one take, 940 credits. No song: owner chose no "Boys Don't Cry" (copyright); soft synth pad only. Faces: owner's Gemini sheets (suit + crying + jersey + kid KD #32 on the hill + his mom Wanda) on our animated rig.)
-Status: waiting for the owner's OK to upload tonight.
+Status: waiting for the owner's OK to upload tonight. YouTube: durant.mp4 (as is) by the 21:45 run. Instagram: the OWNER schedules it himself in the app with a song from the IG library -> use durant_ig_voice_only.mp4 (voice only, no music). The 21:45 run must NOT post to Instagram.
 Cover: durant-mvp/cover.jpg (crying close-up + "WHO IS SHE?")
 
 YouTube title: He thanked EVERYONE for 23 minutes… then he looked at ONE woman 😢
