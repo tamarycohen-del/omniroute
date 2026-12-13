@@ -345,8 +345,6 @@ const player = (x, y, s, pose, o = {}) => { const LK = o.look || LOOK.jordan; wi
   if (bp) { if (o.item) o.item(bp[0], bp[1]); else ball(bp[0], bp[1], 36, T * 6); }
   g.restore(); return bp ? [x + bp[0] * s * (o.flip ? -1 : 1), y - (o.jump || 0) + bp[1] * s] : null; };
 const ghost = (fn, n = 4) => { for (let i = n; i >= 1; i--) { g.save(); g.globalAlpha = 0.12 * (n - i + 1) / n; g.filter = 'none'; fn(i); g.restore(); } g.save(); fn(0); g.restore(); };
-window.SUBS = true;
-
 
 // Curry looks (owner's Gemini faces): Warriors home #30 today, 2018 face, teen at Charlotte Christian (Knights #20), Davidson #30, draft suit
 const CSK = { skin: '#c27e52', skinD: '#8f5634', hair: false, beard: false, band: null };
