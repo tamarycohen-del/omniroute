@@ -47,6 +47,7 @@ for sheet, pre in (('curry_gsw_sheet.png', 'g'), ('curry_kid_sheet.png', 'k')):
         k = cv2.morphologyEx(k, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); k = fillholes(k); n, lab, st, _ = cv2.connectedComponentsWithStats(k); k = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
         er = np.where(k[int(c * 0.5)] > 0)[0]; m0, hw = (er.min() + er.max()) / 2, (er.max() - er.min()) / 2 * 1.06; r0 = int(c * 0.5); k[r0:, :max(0, int(m0 - hw))] = 0; k[r0:, int(m0 + hw) + 1:] = 0  # clamp only below the eyes (hair keeps its round shape) to the ear-to-ear span: drops bokeh / court touching the jaw
         if f'{pre}_{nm}' == 'k_sad': lo = cv2.morphologyEx(k, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)); k[int(c * 0.5):] = lo[int(c * 0.5):]  # thin court strips next to the jaw
+        if f'{pre}_{nm}' == 'k_sad': k = cv2.erode(k, np.ones((5, 5), np.uint8))  # orange court halo around the sad teen
         if pre == 'k': nw = (er.max() - er.min()) * 0.27; k[c:, :max(0, int(m0 - nw))] = 0; k[c:, int(m0 + nw) + 1:] = 0  # teen: below the chin keep only a neck-wide strip
         ys, xs = np.where(k[:c] > 0); a, k = a[:, xs.min():xs.max() + 1], k[:, xs.min():xs.max() + 1]; cx = int(np.mean(np.where(k[:max(8, c // 12)].any(0))[0]))
         save(f'{pre}_{nm}', a[:cb], k[:cb], {'cx': cx, 'chin': c, 'headH': c})

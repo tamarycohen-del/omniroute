@@ -5,15 +5,15 @@ Narrator: Clancy (ElevenLabs), NOT recorded yet. Target ~60 s, ~165 words. No en
 
 | # | Narration | On screen |
 |---|-----------|-----------|
-| 1 | His ankle rolls… AGAIN. And the whole league says two words: glass ankles. | (action open) Curry in Warriors #30 lands on a foot, ankle turns, he grabs it on the floor. Caption slams: GLASS ANKLES. |
+| 1 | Everyone told him the same thing: you're too small. | (action open, owner's new hook Dec 13) Teen Curry shoots, a giant swats it: BLOCKED. Players laugh; bubbles TOO SMALL / TOO SKINNY / NO CHANCE; red stamp TOO SMALL. |
 | 2 | Nobody knew this skinny kid was about to change basketball forever. | Quick flash forward: a ball swishes from very deep, crowd explodes. Caption: FOREVER. |
-| 3 | He was always the smallest kid on the court. Five-nine in high school. Skinny arms. A jersey way too big. | Little Steph next to tall players; height bar 5'9". Jersey hangs to his knees. |
+| 3 | Five-nine in high school. Skinny arms. A jersey way too big. | Little Steph next to tall players; height bar 5'9". Jersey hangs to his knees. |
 | 4 | The big colleges didn't want him. Even his dad's school only offered him a walk-on spot. | Letters fly in, stamped NO / NO / NO. Last one: WALK-ON ONLY. |
 | 5 | So he went to tiny Davidson… and dropped forty on Gonzaga in March Madness. | Davidson #30, counter rolls to 40 PTS. |
 | 6 | Seventh pick in the draft. He finally made it. | Draft stage, card "7". |
 | 7 | But then… his body broke. | Hard cut, music drops. Caption: WAIT. (re-hook ~25 s) |
 | 8 | Ankle surgery. Then another one. One season, he played just twenty-six games. | Hospital bed, crutches; "SURGERY 1", "SURGERY 2"; calendar "26 GAMES". |
-| 9 | People said he was done. | Phones / headlines: "GLASS ANKLES". "DONE?" |
+| 9 | People called him glass ankles. They said he was done. | Phones / headlines; glass cracks: GLASS ANKLES, DONE? |
 | 10 | Golden State bet on him anyway. Forty-four million dollars. Everyone called it a mistake. | Contract signed, "$44M"; red stamp: MISTAKE? |
 | 11 | He rebuilt his body. And started shooting from places nobody had ever shot from. | Training montage; then he pulls up from the logo, swish. |
 | 12 | MVP. Then the first unanimous MVP ever. Four championships. | Trophies drop: MVP · UNANIMOUS MVP · 4 RINGS. |

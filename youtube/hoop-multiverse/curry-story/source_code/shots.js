@@ -44,12 +44,18 @@ const ruler = (x, yFeet, s, hFt, u) => { const top = yFeet - 900 * s; g.save(); 
 
 // ---- shots (one per narration line) ----
 const S = [
-  // 0 hook: Curry drives, lands, ankle rolls AGAIN, glass cracks: GLASS ANKLES
-  (u, d) => { const hit = 1.35, f = clamp((u - hit) / 0.45), fx = lerp(520, 780, clamp(u / hit)); g.save(); if (u > hit && u < hit + 0.5) shake(18 * (1 - (u - hit) / 0.5)); cam(lerp(1, 1.15, ease(clamp((u - hit) / 0.6))), lerp(560, 470, clamp((u - hit) / 0.6)), lerp(1050, 1420, clamp((u - hit) / 0.6))); arena(u);
-    if (u < hit) { const air = clamp((u - 0.6) / (hit - 0.6)); cur(fx, 1700, 0.95, LOOK.cg, u < 0.6 ? mixP(P.dribA, P.dribB, 0.5 + 0.5 * Math.sin(T * 14)) : mixP(P.drive, P.load, air), 'neu', { ball: true, extra: { jump: u > 0.6 ? 120 * Math.sin(air * Math.PI) : 0 } }); }
-    else { cur(fx, 1700, 0.95, LOOK.cg, mixP(P.load, P.shrug, f), 'sad', { rot: -1.25 * ease(f) }); glow(fx, 1660, 170, '255,60,40', 0.7 * (0.6 + 0.4 * Math.sin(T * 12))); ball(fx + 200 + (u - hit) * 260, 1660 - Math.abs(Math.sin((u - hit) * 7)) * 120 * Math.exp(-(u - hit)), 44, (u - hit) * 9); }
-    g.restore(); if (u > hit && u < hit + 0.12) { g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillRect(0, 0, W, H); } pop('AGAIN.', 540, 330, 150, '#ffffff', u - (hit + 0.15));
-    const gl = d - 1.7; crack(700, 1500, u - gl + 0.15, 900, 14); pop('GLASS', 540, 820, 210, '#bfe9ff', u - gl, { rot: -0.05 }); pop('ANKLES', 540, 1030, 210, '#bfe9ff', u - gl - 0.3, { rot: -0.05 }); },
+  // 0 hook: teen Curry shoots, a giant swats it, everyone laughs: YOU'RE TOO SMALL
+  (u, d) => { const blk = 0.55, hit = u > blk; g.save(); if (u > blk && u < blk + 0.35) shake(16 * (1 - (u - blk) / 0.35)); cam(lerp(1.05, 1.15, ease(clamp(u / d))), 540, 1150); gym(u);
+    const laugh = u > blk + 0.4 ? Math.abs(Math.sin(T * 10)) * 10 : 0, jp = 160 * Math.sin(clamp((u - 0.15) / 0.8) * Math.PI);
+    cur(870, 1770 - (u > blk + 0.4 ? Math.abs(Math.sin(T * 9 + 1)) * 8 : 0), 1.2, LOOK.big2, null, u > blk + 0.4 ? 'hap' : 'neu', { flip: true });
+    cur(440, 1760, 0.8, LOOK.ck, u < blk ? shootPose(clamp(u / blk) * 0.6) : null, u > blk + 0.3 ? 'sad' : 'neu');
+    cur(690, 1770 - laugh, 1.25, LOOK.big1, u < 1.0 ? Object.assign({}, P.shoot, { sh: [-2.9, 0.2], el: [-0.1, 0.1] }) : null, u > blk + 0.4 ? 'hap' : 'neu', { flip: true, extra: { jump: u < 1.0 ? jp : 0 } });
+    if (u < blk) { const [bx, by] = arcPt(450, 930, 600, 520, 80, clamp(u / blk)); ball(bx, by, 32, u * 8); } else { const v = clamp((u - blk) / 0.6); ball(lerp(600, -150, v), lerp(520, 260, v) + 300 * v * v, 32, u * 14); }
+    if (u > blk && u < blk + 0.5) burst(600, 520, (u - blk) / 0.5, 30, '255,255,255', 260); g.restore();
+    if (u > blk && u < blk + 0.1) { g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(0, 0, W, H); } if (u < blk + 1.2) pop('BLOCKED.', 540, 200, 130, '#ffffff', u - blk - 0.05);
+    const B = [['TOO SMALL', 420, 330, 0.85], ['TOO SKINNY', 230, 640, 1.3], ['NO CHANCE', 860, 300, 1.75]];
+    B.forEach(([t, x, y, t0]) => { if (u < t0 || u > d - 1.1) return; g.save(); g.globalAlpha = clamp((u - t0) / 0.1); g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(x, y, 190, 72, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 30, y + 55); g.lineTo(x + 10, y + 120); g.lineTo(x + 30, y + 50); g.fill(); g.restore(); pop(t, x, y + 4, 64, '#111111', u - t0, { maxW: 360 }); });
+    if (u > d - 1.1) { g.fillStyle = `rgba(0,0,0,${0.45 * clamp((u - d + 1.1) / 0.2)})`; g.fillRect(0, 0, W, H); stamp(540, 820, "TOO SMALL", u - (d - 1.1), 170); } },
   // 1 promise: flash forward, a pull-up from the logo, swish, crowd explodes: FOREVER
   (u, d) => { g.save(); cam(zoomIn(u, 1.08, 1, d), 540, 1000); arena(u, { jump: u > 1.6 ? 1 : 0, flash: u > 1.6 ? 1 : 0.3 }); g.save(); g.globalAlpha = 0.5; g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.beginPath(); g.ellipse(250, 1760, 220, 60, 0, 0, 7); g.stroke(); g.restore(); st1('LOGO', 250, 1770, 50, 'rgba(255,255,255,0.55)');
     const k = clamp(u / 0.7); cur(250, 1760, 0.72, LOOK.cg, shootPose(k), u > 1.6 ? 'hap' : 'neu'); rimAt(920, 900, 0.9); const bk = clamp((u - 0.35) / 1.25); if (bk > 0 && bk < 1) { const [bx, by] = arcPt(250, 980, 875, 905, 520, bk); ball(bx, by, 34, bk * 12); } else if (bk >= 1) ball(875, 905 + Math.min(180, (u - 1.6) * 600), 34, 0);
@@ -77,7 +83,7 @@ const S = [
     pop('SURGERY #1', 540, 300, 120, '#ffffff', u - 0.1); if (u > d * 0.3) pop('SURGERY #2', 540, 450, 120, '#ff5a4a', u - d * 0.3); if (u > d * 0.6) { g.save(); g.translate(820, 950); g.rotate(0.06); g.fillStyle = '#ffffff'; g.fillRect(-170, -150, 340, 300); g.fillStyle = RED; g.fillRect(-170, -150, 340, 70); g.restore(); st1('ONE SEASON', 820, 850, 40, '#ffffff'); pop('26', 820, 960, 150, '#111111', u - d * 0.6); st1('GAMES', 820, 1060, 48, RED); } },
   // 8 people said he was done
   (u, d) => { g.fillStyle = '#07090f'; g.fillRect(0, 0, W, H); g.save(); cam(zoomIn(u, 1.05, 1, d), 540, 960); const P3 = [['GLASS ANKLES?', 'IS IT OVER?'], ['INJURED AGAIN', 'OUT FOR SEASON'], ['TOO FRAGILE', 'TRADE HIM?']];
-    P3.forEach(([h, s], i) => phone(200 + i * 340, 700 + (i % 2) * 120 + Math.sin(T * 2 + i) * 8, (hash(i + 2) - 0.5) * 0.18, h, s, clamp((u - i * 0.25) / 0.2))); g.restore(); g.save(); g.globalAlpha = 0.9; cur(540, 1980, 0.9, LOOK.cg, null, 'sad', { noShadow: true }); g.restore(); pop('DONE?', 540, 1300, 220, '#ff5a4a', u - 0.6); },
+    P3.forEach(([h, s], i) => phone(200 + i * 340, 700 + (i % 2) * 120 + Math.sin(T * 2 + i) * 8, (hash(i + 2) - 0.5) * 0.18, h, s, clamp((u - i * 0.25) / 0.2))); g.restore(); g.save(); g.globalAlpha = 0.9; cur(540, 1980, 0.9, LOOK.cg, null, 'sad', { noShadow: true }); g.restore(); crack(540, 1250, u - 0.2, 800, 12); pop('GLASS ANKLES', 540, 1180, 120, '#bfe9ff', u - 0.3); if (u > d * 0.55) pop('DONE?', 540, 1380, 200, '#ff5a4a', u - d * 0.55); },
   // 9 Golden State bet $44M; everyone called it a mistake
   (u, d) => { g.save(); cam(zoomIn(u, 1, 1.08, d), 540, 1000); g.fillStyle = '#1b2440'; g.fillRect(-100, -100, W + 200, H + 200); glow(540, 900, 800, '255,210,140', 0.2); g.fillStyle = '#3a2a1c'; g.fillRect(-100, 1450, W + 200, 800);
     g.save(); g.translate(430, 1000); g.rotate(-0.05); g.fillStyle = '#fbf8f0'; g.fillRect(-300, -420, 600, 840); g.fillStyle = '#c9c2b0'; for (let i = 0; i < 12; i++) g.fillRect(-240, -260 + i * 42, 480 - (i % 3) * 90, 12); g.strokeStyle = '#1d428a'; g.lineWidth = 6; g.beginPath(); const sg = clamp((u - 0.4) / 1.0); for (let i = 0; i <= 40 * sg; i++) { const x = -220 + i * 9, y = 330 + Math.sin(i * 0.7) * 22 - i * 1.2; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore(); st1('CONTRACT', 430, 650, 70, '#1d428a');
