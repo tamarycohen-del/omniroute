@@ -83,3 +83,8 @@ Rules for the next script (suggestions; the owner approves):
 Structure: 0-13 s = bold claim ("greatest shooter of all time… top 10 ever") + promise ("this is the story of how a skinny, unranked kid became an all-time great"). Then oddly specific facts that make people stop (born in the same hospital as LeBron; beat NBA players in 3-pt contests at 12; 1-on-1 vs Vince Carter), a clear weakness (smallest, skinniest kid, oversized jerseys), and a FAILURE beat (box-and-one in the state final: 8 points, a loss) before the rise.
 Visual grammar: location title cards ("AKRON, OHIO"), name lower-thirds ("LEBRON JAMES", "DELL CURRY"), old photos on a dark background with a slow push, childhood home-video clips.
 Take for us (suggestions; owner approves): 1) hook = claim + one-sentence promise of the transformation; 2) 2-3 "wait, really?" specific facts in the first 20 s; 3) one clear failure moment before the payoff; 4) add location cards + name tags to our rig scenes. Option to discuss: a long-form YouTube version (5-10 min) of our best stories.
+
+### Dec 13 08:40 — Durant at ~11 h (owner asked me to guess first)
+IG: 21,190 views · reach 14,371 · 1,045 likes · 71 saves · 46 shares · 4 comments · avg watch 24.2 s. YT: 1,415 views (public page; API quota still out).
+My guess was IG 13,000 views / 700 likes / 55 saves / 15 shares / 8 comments; YT 3,000. Under on IG (shares 3x my guess — the "real MVP / mom" line gets sent to people), over on YT.
+Lesson: the emotional family story + a share line ("Send this to the person who sacrificed for you") drives shares on IG. Comments stay low because there is no question to answer.
