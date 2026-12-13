@@ -23,6 +23,11 @@ Narrator: Clancy (ElevenLabs), NOT recorded yet. Target ~60 s, ~165 words. No en
 
 Word count: ~165.
 
+Last 2 s on screen (no voice), share line — owner's idea (Dec 13), pick one:
+- A: "Send this to the person who doesn't believe in you 😤"
+- B: "Send this to someone YOU don't believe in 💀"  (funniest, recommended)
+- C: "Send this to the friend who said you're too small 😂"
+
 ## 7-step map
 1 hook: line 1 (action: ankle rolls + "GLASS ANKLES") · 2 promise: line 2 (paid off in 14-15)
 3 cuts every ~2 s · 4 proof numbers: 5'9", 40 pts, #7 pick, 26 games, $44M, 4 titles, 4,000 threes
