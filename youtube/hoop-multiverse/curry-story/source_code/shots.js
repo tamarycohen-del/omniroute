@@ -113,19 +113,20 @@ const S = [
     pop('EVERY KID.', 540, 120, 110, '#ffffff', u - 0.3); pop('EVERY GYM.', 540, 760, 110, '#ffffff', u - 0.7); if (u > d * 0.6) pop('BECAUSE OF HIM', 540, 1400, 130, '#ffd23f', u - d * 0.6); },
   // 14 finale: the kid who was too small changed the game forever (+ share line B)
   (u, d) => { g.save(); cam(zoomIn(u, 1.15, 1, 2.0), 540, 1100); arena(u, { jump: 1.2, flash: 1.2 }); confetti(u, 70); glow(540, 1100, 600, '255,210,120', 0.35 + 0.1 * Math.sin(T * 3)); cur(540, 1790, 1.1, LOOK.cg, u > 0.6 ? Object.assign({}, P.shoot, { sh: [-2.9, 0.15], el: [-0.1, 0.1], lean: -0.02 }) : null, 'hap'); g.restore();
-    pop('THE KID WHO WAS', 540, 280, 96, '#ffffff', u - 0.1); pop('TOO SMALL', 540, 410, 130, '#ffffff', u - 0.5); const e = LD(14); if (u > e * 0.55) { pop('CHANGED THE GAME', 540, 600, 110, '#ffd23f', u - e * 0.55); pop('FOREVER', 540, 760, 180, '#ffd23f', u - e * 0.55 - 0.35); }
+    pop('THE KID WHO WAS', 540, 280, 96, '#ffffff', u - 0.1); pop('TOO SMALL', 540, 410, 130, '#ffffff', u - 0.5); const e = LD(LINES.length - 1); if (u > e * 0.55) { pop('CHANGED THE GAME', 540, 600, 110, '#ffd23f', u - e * 0.55); pop('FOREVER', 540, 760, 180, '#ffd23f', u - e * 0.55 - 0.35); }
     if (u > e + 0.4) { g.fillStyle = 'rgba(0,0,0,0.62)'; g.fillRect(0, 1620, W, 240); st1('SEND THIS TO SOMEONE', 540, 1695, 66, '#ffffff'); st1("YOU DON'T BELIEVE IN 💀", 540, 1790, 66, '#ffd23f'); } },
 ];
 // 1-word captions (Duncan DNA); lines with big on-screen text skip captions
 const NOCAP = new Set([0, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14]);
 const KEY = /^(AGAIN|GLASS|ANKLES|FOREVER|SMALLEST|SKINNY|DAVIDSON|FORTY|SEVENTH|BROKE|SURGERY|DONE|MISTAKE|NOBODY|MVP|FOUR|THOUSAND|KID|SMALL)$/;
 const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase(); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(540, 1470); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? '#ffd23f' : '#ffffff'); g.restore(); };
+const SH = (i) => (LINES[i] && LINES[i].shot != null ? LINES[i].shot : i); // which shot a line uses (short cut reuses shots)
 const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i + 1].s - 0.15) i++; return i; };
 window.renderFrame = (f) => { const t = f / 30; T = t; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
-  g.save(); { const uu = t - s0, pk = i > 0 ? 1 + 0.07 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; g.translate(W / 2 + Math.sin(t * 0.8) * 5, H / 2 + Math.cos(t * 0.65) * 5); g.scale(pk * 1.012, pk * 1.012); g.translate(-W / 2, -H / 2); } S[i](t - s0, d); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.save(); { const uu = t - s0, pk = i > 0 ? 1 + 0.07 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; g.translate(W / 2 + Math.sin(t * 0.8) * 5, H / 2 + Math.cos(t * 0.65) * 5); g.scale(pk * 1.012, pk * 1.012); g.translate(-W / 2, -H / 2); } S[SH(i)](t - s0, d); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
   const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.78); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   for (let k = 0; k < 500; k++) { g.fillStyle = hash(k + f * 3.1) > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.05)'; g.fillRect(hash(k * 1.3 + f) * W, hash(k * 2.7 + f * 3) * H, 2, 2); }
-  if (!NOCAP.has(i)) caption(t);
+  if (!NOCAP.has(SH(i))) caption(t);
   if (window.SUBS && LINES[i] && t <= LINES[i].e + 0.2) { g.fillStyle = 'rgba(0,0,0,0.7)'; g.fillRect(30, 1868, W - 60, 46); g.font = '26px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText(LINES[i].text.length > 80 ? LINES[i].text.slice(0, 78) + '…' : LINES[i].text, W / 2, 1891); } // preview only (no voice yet)
   const u = t - s0; if (u < 0.08 && i > 0) { g.fillStyle = `rgba(255,255,255,${0.12 * (1 - u / 0.08)})`; g.fillRect(0, 0, W, H); }
   return true; };
