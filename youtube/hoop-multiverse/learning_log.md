@@ -100,3 +100,16 @@ Rules for the next video (suggestions; owner approves scripts):
 1. Family / emotional stories + a share line on screen win: Durant has 8-14x the views and 15x the shares of Jordan/Tatum. Curry keeps the share line (B).
 2. One huge number sells a Curry short (105 in a row → 2M). Our Curry has 4,000 threes: give it a full beat, big counter.
 3. Try a loop on Curry: last frame (crowd roar, Curry pointing up) cuts straight back to the ankle-roll opening.
+
+## Dec 13 2026 — session (23:17 Israel)
+IG lifetime (views / reach / likes / comments / saves / shares / avg watch):
+- Curry "Too Small" (posted by owner 22:35, ~40 min): 173 / 88 / 11 / 2 / 0 / 3 / 19.7 s (too early to judge)
+- Durant "Real MVP" (~27 h): 102,034 / 68,330 / 4,827 / 8 / 285 / 297 / 24.3 s ← our first 100K. Sends per reach 0.43%, saves 0.42%.
+- Tatum (2 days): 1,825 / 1,360 / 67 / 4 / 2 / 6 / 22.2 s
+YouTube skipped (quota used by tonight's Curry upload; Curry first comment scheduled Dec 14 10:05).
+Winners (free /shorts scan, 1M+): RmaagzHoopz "When Tyrese Haliburton Knew He Was NBA Ready" 1.5M (https://youtube.com/shorts/5uC-8-O1VBE); RmaagzHoopz "Is Steph Curry BETTER than LeBron James" 1.6M (https://youtube.com/shorts/wU2iqd4NRfc); overtime "Not breaking it for his brother Bronny" 4.3M (family, again).
+Web: 2026 guides (Buffer, SocialPilot, Linqia; secondary sources) agree: watch time first, then sends per reach (counts most for non-followers), then likes per reach.
+Rules for the next video (suggestions; owner approves):
+1. Durant shows the formula: parent/family emotion + a "send this to …" line = 100K and ~300 shares. Next story should have a person the viewer can send it to.
+2. Track sends/reach after 24 h (Durant 0.43%) as our main score, not likes.
+3. "When X knew he was ready" / "Is X better than Y" titles = a question or a turning moment in the title; use one in the next title.
