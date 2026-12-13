@@ -88,3 +88,15 @@ Take for us (suggestions; owner approves): 1) hook = claim + one-sentence promis
 IG: 21,190 views · reach 14,371 · 1,045 likes · 71 saves · 46 shares · 4 comments · avg watch 24.2 s. YT: 1,415 views (public page; API quota still out).
 My guess was IG 13,000 views / 700 likes / 55 saves / 15 shares / 8 comments; YT 3,000. Under on IG (shares 3x my guess — the "real MVP / mom" line gets sent to people), over on YT.
 Lesson: the emotional family story + a share line ("Send this to the person who sacrificed for you") drives shares on IG. Comments stay low because there is no question to answer.
+
+## Dec 13 session (10:17 Israel)
+Numbers — IG: Durant 25,943 views · 1,250 likes · 79 saves · 46 shares · avg 24.2 s (12.5 h) | Jordan 1,805 · 67 · 2 · 6 · 22.2 s | Tatum 3,053 · 74 · 3 · 3 · 21.1 s.
+YT (08:06): Durant 1,553 views / 23 likes · Tatum 1,846 / 36. First comments posted on both.
+Winners (free scan of channel pages; owner wants story content, not memes/highlights):
+- "When Steph Curry made 105 3s in a row" — RmaagzHoopz, 2.0M — https://www.youtube.com/shorts/EA3QFqBksWc (one wild Curry number = the whole video)
+- "Why Tim Duncan Quietly Walked Away From The NBA" — RmaagzHoopz, 597K — https://www.youtube.com/shorts/o2PNs1J1d8U (backstory "why" question in the title)
+Insight (web): a final frame that flows back into the opening makes viewers rewatch (loop) — vidIQ / opus.pro guides.
+Rules for the next video (suggestions; owner approves scripts):
+1. Family / emotional stories + a share line on screen win: Durant has 8-14x the views and 15x the shares of Jordan/Tatum. Curry keeps the share line (B).
+2. One huge number sells a Curry short (105 in a row → 2M). Our Curry has 4,000 threes: give it a full beat, big counter.
+3. Try a loop on Curry: last frame (crowd roar, Curry pointing up) cuts straight back to the ankle-roll opening.
