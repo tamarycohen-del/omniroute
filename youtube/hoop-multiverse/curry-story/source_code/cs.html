@@ -406,10 +406,15 @@ const stamp = (x, y, txt0, u, size = 120, col = RED) => { if (u <= 0) return; co
 const phone = (x, y, rot, head, sub, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.fillStyle = '#0d0d10'; g.fillRect(-170, -300, 340, 600); g.fillStyle = '#f4f4f6'; g.fillRect(-150, -270, 300, 540); g.fillStyle = RED; g.fillRect(-150, -270, 300, 70); g.fillStyle = '#c9ccd4'; for (let i = 0; i < 6; i++) g.fillRect(-120, 90 + i * 28, 240 - (i % 3) * 50, 12); g.restore(); g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); st1('BREAKING', 0, -236, 40, '#ffffff', { maxW: 260 }); st1(head, 0, -100, 62, '#111111', { maxW: 270 }); st1(sub, 0, 10, 40, RED, { maxW: 270 }); g.restore(); };
 const ruler = (x, yFeet, s, hFt, u) => { const top = yFeet - 900 * s; g.save(); g.globalAlpha = clamp(u / 0.3); g.fillStyle = '#f2d36b'; g.fillRect(x - 10, top, 20, yFeet - top); for (let i = 0; i <= 8; i++) g.fillRect(x - 24, lerp(yFeet, top, i / 8) - 3, 48, 6); g.restore(); pop(hFt, x + 10, top - 70, 90, '#ffd23f', u - 0.2); };
 
+// hook part 2: grown Curry lands, the ankle rolls, glass cracks: GLASS ANKLES
+const hookB = (u, d) => { const hit = 0.35, f = clamp((u - hit) / 0.4), fx = lerp(640, 780, clamp(u / hit)); g.save(); if (u > hit && u < hit + 0.45) shake(18 * (1 - (u - hit) / 0.45)); cam(lerp(1, 1.15, ease(clamp((u - hit) / 0.5))), lerp(560, 470, clamp((u - hit) / 0.5)), lerp(1050, 1420, clamp((u - hit) / 0.5))); arena(u);
+  if (u < hit) cur(fx, 1700, 0.95, LOOK.cg, P.load, 'neu', { extra: { jump: 110 * (1 - u / hit) } }); else { cur(fx, 1700, 0.95, LOOK.cg, mixP(P.load, P.shrug, f), 'sad', { rot: -1.25 * ease(f) }); glow(fx, 1660, 170, '255,60,40', 0.7 * (0.6 + 0.4 * Math.sin(T * 12))); ball(fx + 200 + (u - hit) * 260, 1660 - Math.abs(Math.sin((u - hit) * 7)) * 120 * Math.exp(-(u - hit)), 44, (u - hit) * 9); }
+  g.restore(); if (u > hit && u < hit + 0.1) { g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillRect(0, 0, W, H); }
+  crack(700, 1500, u - hit, 900, 14); pop('GLASS', 540, 700, 210, '#bfe9ff', u - hit - 0.1, { rot: -0.05 }); pop('ANKLES', 540, 910, 210, '#bfe9ff', u - hit - 0.35, { rot: -0.05 }); };
 // ---- shots (one per narration line) ----
 const S = [
   // 0 hook: teen Curry shoots, a giant swats it, everyone laughs: YOU'RE TOO SMALL
-  (u, d) => { const blk = 0.55, hit = u > blk; g.save(); if (u > blk && u < blk + 0.35) shake(16 * (1 - (u - blk) / 0.35)); cam(lerp(1.05, 1.15, ease(clamp(u / d))), 540, 1150); gym(u);
+  (u, d) => { const dB = 2.0; if (u > d - dB) return hookB(u - (d - dB), dB); d = d - dB; const blk = 0.55, hit = u > blk; g.save(); if (u > blk && u < blk + 0.35) shake(16 * (1 - (u - blk) / 0.35)); cam(lerp(1.05, 1.15, ease(clamp(u / d))), 540, 1150); gym(u);
     const laugh = u > blk + 0.4 ? Math.abs(Math.sin(T * 10)) * 10 : 0, jp = 160 * Math.sin(clamp((u - 0.15) / 0.8) * Math.PI);
     cur(870, 1770 - (u > blk + 0.4 ? Math.abs(Math.sin(T * 9 + 1)) * 8 : 0), 1.2, LOOK.big2, null, u > blk + 0.4 ? 'hap' : 'neu', { flip: true });
     cur(440, 1760, 0.8, LOOK.ck, u < blk ? shootPose(clamp(u / blk) * 0.6) : null, u > blk + 0.3 ? 'sad' : 'neu');

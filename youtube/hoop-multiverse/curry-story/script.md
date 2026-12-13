@@ -5,7 +5,7 @@ Narrator: Clancy (ElevenLabs), NOT recorded yet. Target ~60 s, ~165 words. No en
 
 | # | Narration | On screen |
 |---|-----------|-----------|
-| 1 | Everyone told him the same thing: you're too small. | (action open, owner's new hook Dec 13) Teen Curry shoots, a giant swats it: BLOCKED. Players laugh; bubbles TOO SMALL / TOO SKINNY / NO CHANCE; red stamp TOO SMALL. |
+| 1 | Everybody was telling him he's too small. And he had glass ankles. | (action open, owner's hook Dec 13) Teen Curry shoots, a giant swats it: BLOCKED. Players laugh; bubbles TOO SMALL / TOO SKINNY / NO CHANCE; red stamp TOO SMALL. Then grown Curry lands, ankle rolls, glass cracks: GLASS ANKLES. |
 | 2 | Nobody knew this skinny kid was about to change basketball forever. | Quick flash forward: a ball swishes from very deep, crowd explodes. Caption: FOREVER. |
 | 3 | Five-nine in high school. Skinny arms. A jersey way too big. | Little Steph next to tall players; height bar 5'9". Jersey hangs to his knees. |
 | 4 | The big colleges didn't want him. Even his dad's school only offered him a walk-on spot. | Letters fly in, stamped NO / NO / NO. Last one: WALK-ON ONLY. |
