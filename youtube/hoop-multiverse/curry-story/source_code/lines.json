@@ -1,68 +1,68 @@
 [
  {
-  "text": "Nobody believed this skinny kid would change basketball forever.",
+  "text": "Everybody told him he was too small. And he had glass ankles.",
   "s": 0.2,
-  "e": 4.155,
+  "e": 4.416,
+  "shot": 0
+ },
+ {
+  "text": "Nobody believed this skinny kid would change basketball forever.",
+  "s": 4.716,
+  "e": 8.671,
   "shot": 1
  },
  {
-  "text": "Five-nine in high school. Skinny arms. A jersey way too big.",
-  "s": 4.455,
-  "e": 8.694,
-  "shot": 2
- },
- {
   "text": "The big colleges didn't want him. Even his dad's school only offered him a walk-on spot.",
-  "s": 8.994,
-  "e": 14.811,
+  "s": 8.971,
+  "e": 14.788,
   "shot": 3
  },
  {
   "text": "So he went to tiny Davidson\u2026 and dropped forty on Gonzaga in March Madness.",
-  "s": 15.111,
-  "e": 20.151,
+  "s": 15.088,
+  "e": 20.128,
   "shot": 4
  },
  {
   "text": "But then\u2026 his body broke.",
-  "s": 20.451,
-  "e": 22.394,
+  "s": 20.428,
+  "e": 22.371,
   "shot": 6
  },
  {
   "text": "Ankle surgery. Then another one.",
-  "s": 22.694,
-  "e": 24.966,
+  "s": 22.671,
+  "e": 24.943,
   "shot": 7
  },
  {
   "text": "People called him glass ankles. They said he was done.",
-  "s": 25.266,
-  "e": 28.987,
+  "s": 25.243,
+  "e": 28.964,
   "shot": 8
  },
  {
   "text": "He rebuilt his body. And started shooting from places nobody had ever shot from.",
-  "s": 29.287,
-  "e": 34.562,
+  "s": 29.264,
+  "e": 34.539,
   "shot": 10
  },
  {
   "text": "The first unanimous MVP ever. Four championships.",
-  "s": 34.862,
-  "e": 38.099,
+  "s": 34.839,
+  "e": 38.076,
   "shot": 11
  },
  {
   "text": "Today, every kid in every gym pulls up from deep. Because of him.",
-  "s": 38.399,
-  "e": 43.039,
+  "s": 38.376,
+  "e": 43.016,
   "shot": 13
  },
  {
   "text": "The kid who was too small\u2026 changed the game forever.",
-  "s": 43.339,
-  "e": 46.966,
+  "s": 43.316,
+  "e": 46.943,
   "shot": 14
  }
 ]
