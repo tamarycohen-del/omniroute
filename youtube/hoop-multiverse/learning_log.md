@@ -113,3 +113,7 @@ Rules for the next video (suggestions; owner approves):
 1. Durant shows the formula: parent/family emotion + a "send this to …" line = 100K and ~300 shares. Next story should have a person the viewer can send it to.
 2. Track sends/reach after 24 h (Durant 0.43%) as our main score, not likes.
 3. "When X knew he was ready" / "Is X better than Y" titles = a question or a turning moment in the title; use one in the next title.
+
+### Dec 14 — Curry "Too Small" flopped on IG (owner's call; reel later removed from the account)
+At ~40 min: 173 views / 88 reach / avg watch 19.7 s (our worst start). The test: open with 14.4 s of real MVP-speech footage (calm, head down, no action) before the animation.
+Lesson: the hook must start with ACTION and our own animated style in the first second. A slow real clip as the opening loses the swipe. If real audio is used again: max 2-3 s, over our animation, never as a long cold open.
