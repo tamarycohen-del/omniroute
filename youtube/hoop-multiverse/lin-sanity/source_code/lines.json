@@ -1,74 +1,80 @@
 [
  {
   "emotion": "x",
-  "text": "His mom gave him two years\u2026 and he used them to drop thirty-eight on Kobe.",
+  "text": "From his mom's secret\u2026 to dropping thirty-eight on Kobe.",
   "s": 0.0,
-  "e": 4.66
+  "e": 3.44
  },
  {
   "emotion": "x",
-  "text": "After Harvard, no NBA team drafted him. And his parents had lost their jobs.",
-  "s": 5.29,
-  "e": 10.64
+  "text": "And it took him seven years to learn what that secret was.",
+  "s": 4.11,
+  "e": 7.74
  },
  {
   "emotion": "x",
-  "text": "Then one day, his mom called. I found some money. Don't worry where it's from.",
-  "s": 11.19,
-  "e": 15.26
+  "text": "After Harvard, no NBA team drafted him. His parents had lost their jobs.",
+  "s": 8.25,
+  "e": 13.4
  },
  {
   "emotion": "x",
-  "text": "You have two years. If it doesn't work\u2026 you quit.",
-  "s": 15.51,
-  "e": 18.88
+  "text": "Then his mom called. I found some money. Don't worry where it's from.",
+  "s": 13.93,
+  "e": 17.52
+ },
+ {
+  "emotion": "x",
+  "text": "You have two years.",
+  "s": 17.89,
+  "e": 18.82
  },
  {
   "emotion": "x",
   "text": "His hometown Warriors cut him. Then the Rockets cut him.",
   "s": 19.37,
-  "e": 22.48
+  "e": 22.38
  },
  {
   "emotion": "x",
   "text": "He slept on his brother's couch. Almost two years in\u2026 the Knicks were close to cutting him too.",
-  "s": 22.87,
-  "e": 28.34
+  "s": 22.75,
+  "e": 28.0
  },
  {
   "emotion": "x",
   "text": "Then one night, the coach ran out of options\u2026 and sent him in.",
-  "s": 28.89,
-  "e": 32.06
+  "s": 28.53,
+  "e": 32.04
  },
  {
   "emotion": "x",
   "text": "Twenty-five points. Then twenty-eight. Then thirty-eight\u2026 on Kobe.",
-  "s": 32.59,
-  "e": 37.04
+  "s": 32.39,
+  "e": 36.6
  },
  {
   "emotion": "x",
   "text": "A game-winner in Toronto. The whole world went crazy\u2026 Linsanity.",
-  "s": 37.53,
-  "e": 42.38
+  "s": 37.15,
+  "e": 42.02
  },
  {
   "emotion": "x",
-  "text": "Seven years later, he asked his mom\u2026 where did that money come from?",
-  "s": 42.93,
-  "e": 46.78
+  "text": "Seven years later, he finally asked his mom\u2026 where did that money come from?",
+  "s": 42.53,
+  "e": 47.1
  },
  {
   "emotion": "x",
   "text": "It was her retirement savings.",
-  "s": 47.11,
-  "e": 48.52
+  "s": 47.45,
+  "e": 48.74
  },
  {
   "emotion": "x",
   "text": "She bet her future\u2026 on his dream.",
-  "s": 49.21,
-  "e": 51.4
+  "s": 49.53,
+  "e": 51.38
  }
 ]

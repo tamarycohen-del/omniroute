@@ -45,3 +45,7 @@ Harvard/undrafted/parents laid off → mom's call ("I found some money. Don't wo
 2-year rule → cut by Warriors + Rockets → brother's couch, Knicks contract not guaranteed → "Lin. Go." → 25 (Nets), 28 (Jazz), 38 (Kobe) →
 Toronto game-winner → Linsanity → "Seven years later" (Lin: "you didn't tell me until seven years into the NBA") → her retirement savings →
 "She bet her future… on his dream" + SEND THIS TO THE MOM WHO BET ON YOU ❤️. 53.8 s, free Edge voice, voice only. Reference audio not used.
+
+## v4 (Dec 14 night) — owner: open with "From … to dropping 38 on Kobe"; layout per the owner's IG reference (robertmckeaveney "Everything has a space on screen": keep text off the bottom description zone and the right-side buttons)
+Hook: "From his mom's secret… to dropping thirty-eight on Kobe." + "And it took him seven years to learn what that secret was." (open loop, paid off at the end).
+Captions moved from y 1470 to 1240, share line from the bottom to the middle band (1130-1350), text max width 860 (clear of the buttons). 53.8 s.

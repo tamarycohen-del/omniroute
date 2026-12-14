@@ -3,7 +3,7 @@ let LINES = [];
 const GB = '#1d428a', GG = '#fdb927', RED = '#ff3b30';
 const anton = (s) => `${s}px Anton, Impact, sans-serif`;
 // style-1 on-screen text: Anton + hard drop shadow
-const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!s) return; g.save(); g.font = anton(size); g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = size; while (g.measureText(s).width > (o.maxW || 960) && fs > 20) { fs -= 4; g.font = anton(fs); }
+const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!s) return; g.save(); g.font = anton(size); g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = size; while (g.measureText(s).width > (o.maxW || 860) && fs > 20) { fs -= 4; g.font = anton(fs); }
   g.globalAlpha = o.a ?? 1; g.fillStyle = 'rgba(0,0,0,0.85)'; g.fillText(s, x + fs * 0.06, y + fs * 0.07); g.lineJoin = 'round'; g.lineWidth = fs * 0.09; g.strokeStyle = '#000'; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); };
 const pop = (s, x, y, size, col, u, o = {}) => { if (u <= 0) return; const k = back(clamp(u / 0.22)); g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); st1(s, 0, 0, size, col, { ...o, a: clamp(u / 0.1) }); g.restore(); };
 const zoomIn = (u, a = 1, b = 1.08, d = 4) => lerp(a, b, clamp(u / d));
@@ -66,7 +66,10 @@ const phoneIcon = (x, y, s = 1) => { g.save(); g.translate(x, y); g.scale(s, s);
 const S = [
   // 0 HOOK: his mom gave him 2 years... he dropped 38 on Kobe (action from frame 1)
   (u, d) => { g.save(); cam(zoomIn(u, 1.12, 1, d), 540, 1150); arena(u, { jump: 1.1, flash: 1.2 }); shootLoop(u, LOOK.lw, 0.75, { def: LOOK.lal }); g.restore();
-    counter(Math.round(38 * ease(clamp(u / (d * 0.8)))), 'POINTS ON KOBE', u); pop('HIS MOM GAVE HIM', 540, 270, 100, '#ffffff', u - 0.05); pop('2 YEARS', 540, 420, 170, '#ffd23f', u - 0.35); },
+    counter(Math.round(38 * ease(clamp(u / (d * 0.8)))), 'POINTS ON KOBE', u); pop("FROM HIS MOM'S SECRET…", 520, 300, 86, '#ffffff', u - 0.05); if (u > d * 0.4) pop('TO 38 ON KOBE', 520, 440, 120, '#ffd23f', u - d * 0.4); },
+  // 1 the secret took him seven years to learn
+  (u, d) => { g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1150); glow(540, 1150, 560, '255,200,140', 0.22); momBack(540, 2050, 1.55, { rim: 'rgba(255,205,150,0.85)' }); g.restore(); pop('?', 540, 720, 240, '#ffd23f', u - 0.2);
+    pop('HER SECRET', 520, 330, 120, '#ffffff', u - 0.05); if (u > d * 0.45) pop('7 YEARS TO FIND OUT', 520, 470, 84, '#ffd23f', u - d * 0.45); },
   // 1 Harvard 2010: undrafted; parents laid off
   (u, d) => { g.save(); cam(zoomIn(u, 1, 1.06, d), 540, 1150); const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#8a2a36'); q.addColorStop(1, '#2a0b10'); g.fillStyle = q; g.fillRect(-100, -100, W + 200, H + 200); caps(u); floor(1800, 0); cur(540, 1820, 1.0, LOOK.lcas, null, u > d * 0.3 ? 'sad' : 'hap'); g.restore();
     pop('HARVARD, 2010', 540, 250, 110, '#ffffff', u - 0.05); if (u < d * 0.5) stamp(540, 480, 'UNDRAFTED', u - d * 0.18, 130); else { letter(540, 520, 0.03, 'MOM & DAD'); stamp(540, 560, 'LAID OFF', u - d * 0.5 - 0.2, 110); } },
@@ -76,7 +79,7 @@ const S = [
   // 3 "You have two years. If it doesn't work, you quit."
   (u, d) => { g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1150); glow(540, 1350, 600, '255,220,170', 0.22); floor(1800, 0); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(-100, 1800, W + 200, 500); cur(540, 1820, 1.0, LOOK.lcas, null, 'neu'); g.restore();
     const k = clamp(u / (d * 0.9)); g.save(); g.lineWidth = 26; g.strokeStyle = 'rgba(255,255,255,0.15)'; g.beginPath(); g.arc(540, 470, 170, 0, 7); g.stroke(); g.strokeStyle = '#ffd23f'; g.beginPath(); g.arc(540, 470, 170, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); g.stroke(); g.restore();
-    pop('2', 540, 450, 190, '#ffd23f', u - 0.05); st1('YEARS', 540, 575, 56, '#ffffff', { a: clamp(u / 0.3) }); if (u > d * 0.5) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 1180, W, 260); pop("IT DOESN'T WORK?", 540, 1250, 90, '#ffffff', u - d * 0.5); } if (u > d * 0.72) pop('YOU QUIT.', 540, 1370, 110, RED, u - d * 0.72); },
+    pop('2', 540, 450, 190, '#ffd23f', u - 0.05); st1('YEARS', 540, 575, 56, '#ffffff', { a: clamp(u / 0.3) }); },
   // 4 hometown Warriors cut him; then the Rockets
   (u, d) => { g.save(); cam(zoomIn(u, 1, 1.06, d), 540, 960); const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#0d1630'); q.addColorStop(1, '#050913'); g.fillStyle = q; g.fillRect(-100, -100, W + 200, H + 200); cur(540, 1960, 0.95, LOOK.lcas, null, 'sad', { noShadow: true });
     pop('CUT. TWICE.', 540, 230, 140, '#ffffff', u - d * 0.75); const L2 = [['HOMETOWN WARRIORS', 0.05], ['ROCKETS', d * 0.5]]; L2.forEach(([t, t0], i) => { const k = u - t0; if (k < 0) return; letter(lerp(1400, 540 + i * 20, ease(clamp(k / 0.35))), 560 + i * 300, (i ? 0.05 : -0.05), t); stamp(560 + i * 20, 600 + i * 300, 'CUT', k - 0.35, 140); }); g.restore(); },
@@ -103,13 +106,13 @@ const S = [
     g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 230, W, 340); pop('HER RETIREMENT', 540, 330, 120, '#ffd23f', u - d * 0.25); pop('SAVINGS', 540, 470, 150, '#ffd23f', u - d * 0.35); },
   // 11 finale: she bet her future on his dream (+ share line)
   (u, d) => { g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1200); arena(u, { jump: 1.2, flash: 1 }); confetti(u, 70); cur(640, 1790, 1.0, LOOK.lw, P.flex || P.stand, 'hap'); momBack(380, 1900, 1.1, { arm: -0.5, arm2: 0.3, rim: 'rgba(255,215,140,0.85)' }); g.restore();
-    pop('SHE BET HER FUTURE', 540, 280, 96, '#ffffff', u - 0.05); const e = LD(11); if (u > e * 0.5) pop('ON HIS DREAM ❤️', 540, 420, 110, '#ffd23f', u - e * 0.5);
-    if (u > e + 0.4) { g.fillStyle = 'rgba(0,0,0,0.65)'; g.fillRect(0, 1700, W, 220); st1('SEND THIS TO THE MOM', 540, 1765, 66, '#ffffff'); st1('WHO BET ON YOU ❤️', 540, 1860, 66, '#ffd23f'); } },
+    pop('SHE BET HER FUTURE', 540, 280, 96, '#ffffff', u - 0.05); const e = LD(12); if (u > e * 0.5) pop('ON HIS DREAM ❤️', 540, 420, 110, '#ffd23f', u - e * 0.5);
+    if (u > e + 0.4) { g.fillStyle = 'rgba(0,0,0,0.65)'; g.fillRect(0, 1130, W, 220); st1('SEND THIS TO THE MOM', 520, 1195, 66, '#ffffff'); st1('WHO BET ON YOU ❤️', 520, 1290, 66, '#ffd23f'); } },
 ];
 // 1-word captions (Duncan DNA); lines with big on-screen text skip captions
-const NOCAP = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11]);
+const NOCAP = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12]);
 const KEY = /^(COUCH|BROTHER'S|BELONG|LINSANITY|BANG|CUT|KOBE|MOM|HARVARD|JOBS|DREAM|RETIREMENT|SAVINGS|HER|YEARS)$/;
-const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase(); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(540, 1470); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? '#ffd23f' : '#ffffff'); g.restore(); };
+const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase(); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(520, 1240); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? '#ffd23f' : '#ffffff'); g.restore(); };
 const SH = (i) => (LINES[i] && LINES[i].shot != null ? LINES[i].shot : i); // which shot a line uses (short cut reuses shots)
 const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i + 1].s - 0.15) i++; return i; };
 window.renderFrame = (f) => { const t = f / 30; T = t; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
