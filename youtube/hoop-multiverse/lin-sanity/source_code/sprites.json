@@ -108,57 +108,57 @@
   "faceW": 83
  },
  "kb_neu": {
-  "cx": 50,
-  "chin": 108,
-  "headH": 108,
+  "cx": 51,
+  "chin": 126,
+  "headH": 126,
   "w": 104,
-  "h": 120,
-  "eye": 54,
-  "faceW": 79
+  "h": 138,
+  "eye": 63,
+  "faceW": 87
  },
  "kb_hap": {
   "cx": 51,
-  "chin": 110,
-  "headH": 110,
+  "chin": 128,
+  "headH": 128,
   "w": 104,
-  "h": 122,
-  "eye": 55,
-  "faceW": 83
+  "h": 140,
+  "eye": 64,
+  "faceW": 87
  },
  "kb_sad": {
   "cx": 51,
-  "chin": 109,
-  "headH": 109,
+  "chin": 124,
+  "headH": 124,
   "w": 104,
-  "h": 121,
-  "eye": 54,
-  "faceW": 82
+  "h": 136,
+  "eye": 62,
+  "faceW": 87
  },
  "jc_neu": {
-  "cx": 52,
-  "chin": 121,
-  "headH": 121,
+  "cx": 51,
+  "chin": 132,
+  "headH": 132,
   "w": 104,
-  "h": 133,
-  "eye": 60,
-  "faceW": 79
+  "h": 144,
+  "eye": 66,
+  "faceW": 87
  },
  "jc_hap": {
-  "cx": 51,
-  "chin": 122,
-  "headH": 122,
+  "cx": 52,
+  "chin": 134,
+  "headH": 134,
   "w": 105,
-  "h": 134,
-  "eye": 61,
-  "faceW": 82
+  "h": 146,
+  "eye": 67,
+  "faceW": 88
  },
  "jc_sad": {
-  "cx": 52,
-  "chin": 120,
-  "headH": 120,
+  "cx": 51,
+  "chin": 133,
+  "headH": 133,
   "w": 105,
-  "h": 132,
-  "eye": 60,
-  "faceW": 79
+  "h": 145,
+  "eye": 66,
+  "faceW": 87
  }
 }

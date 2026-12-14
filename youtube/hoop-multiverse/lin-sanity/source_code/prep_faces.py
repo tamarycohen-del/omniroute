@@ -16,8 +16,8 @@ SHEETS = [('lin_knicks_sheet_clean.png', 'l', {'neu': 145, 'hap': 145, 'sad': 14
         ('josh_sheet.png', 'jo', {'neu': 138, 'hap': 139, 'sad': 140}, 0),       # brother Josh
         ('shirley_sheet.png', 'sh', {'neu': 138, 'hap': 139, 'sad': 139}, 14),   # mom Shirley (bob haircut below the jaw)
         ('dantoni_sheet.png', 'da', {'neu': 144, 'hap': 143, 'sad': 145}, 0),    # coach Mike D'Antoni
-        ('kobe_sheet.png', 'kb', {'neu': 134, 'hap': 135, 'sad': 135}, 0),       # Kobe Bryant
-        ('calderon_sheet.png', 'jc', {'neu': 134, 'hap': 134, 'sad': 134}, 0)]   # Jose Calderon (Toronto)
+        ('kobe_sheet.png', 'kb', {'neu': 152, 'hap': 153, 'sad': 150}, 0),       # Kobe Bryant (goatee bottom)
+        ('calderon_sheet.png', 'jc', {'neu': 145, 'hap': 146, 'sad': 147}, 0)]   # Jose Calderon (Toronto, beard bottom)
 SP = {}
 for sheet, pre, CHIN, keep in SHEETS:
   for nm, box in BOX.items():
@@ -31,6 +31,7 @@ for sheet, pre, CHIN, keep in SHEETS:
     nw = ew * 0.24; k[c + keep:, :max(0, int(m0 - nw))] = 0; k[c + keep:, int(m0 + nw) + 1:] = 0   # below the chin keep only a neck-wide strip
     ys, xs = np.where(k > 0); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     a, k = a[y0:y1, x0:x1], k[y0:y1, x0:x1]; ch = c - y0
+    if pre in ('kb', 'jc'): k = cv2.erode(k, np.ones((3, 3), np.uint8))  # drop the light-grey halo around Kobe / Calderon
     alpha = cv2.GaussianBlur(k.astype(np.float32) * 255, (3, 3), 0).astype(np.uint8)
     Image.fromarray(np.dstack([a, alpha])).save(os.path.join(HERE, f'{pre}_{nm}.png'))
     cx = int(m0 - x0)

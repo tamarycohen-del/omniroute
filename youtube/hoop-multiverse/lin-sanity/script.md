@@ -62,3 +62,4 @@ Captions moved from y 1470 to 1240, share line from the bottom to the middle ban
 - Owner approved the exact 14 lines. Voice Clancy (FLpz0UhC9a7CIfUSBo6S), eleven_v4, one take per line, 916 credits.
 - Takes: assets/el/clancy/l0..l13.mp3, joined with 0.35 s gaps -> assets/el/c0.mp3 (Edge take backed up in the scratchpad only).
 - Re-timed with whisper; the animation follows the new word times. 66.7 s.
+- v8.1: Kobe + Calderon faces re-cut at the real chin (goatee/beard were cut flat at 134) and 1 px halo removed.
