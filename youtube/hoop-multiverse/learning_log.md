@@ -117,3 +117,18 @@ Rules for the next video (suggestions; owner approves):
 ### Dec 14 — Curry "Too Small" flopped on IG (owner's call; reel later removed from the account)
 At ~40 min: 173 views / 88 reach / avg watch 19.7 s (our worst start). The test: open with 14.4 s of real MVP-speech footage (calm, head down, no action) before the animation.
 Lesson: the hook must start with ACTION and our own animated style in the first second. A slow real clip as the opening loses the swipe. If real audio is used again: max 2-3 s, over our animation, never as a long cold open.
+
+## Dec 14 2026 — session (10:17 Israel)
+IG lifetime (views / reach / likes / comments / saves / shares / avg watch):
+- Curry "Too Small" (~12.5 h): 156 / 114 / 11 / 3 / 0 / 3 / 14.0 s ← avg watch fell from 19.7 s; the slow real-clip open lost people (reel is still on the account, earlier "does not exist" was a wrong id).
+- Durant "Real MVP" (~38 h): 110,199 / 74,283 / 5,492 / 9 / 329 / 361 / 24.3 s (still growing: +8K views, +64 shares since last night).
+- Tatum (~2.5 days): 1,826 / 1,360 / 67 / 4 / 2 / 6 / 22.1 s (flat).
+YouTube (public channel page, no API quota used): Curry 1.3K · Durant 1.9K · Tatum 1.8K · Jordan 3.2K · Giannis 1.7K. First comment on Curry posted 10:07.
+Winners (free /shorts scan, new 1M+):
+- NBAMemes_Official "This Is Way Too Wholesome 😭🥺" — 98M — https://youtube.com/shorts/VYcsWlCnvHc (pure warm emotion, again)
+- RmaagzHoopz "LaMelo Ball on why his Stepback wasn't a TRAVEL 😂" — 3.5M — https://youtube.com/shorts/7B5o0D3fg_I (player's own funny quote)
+Web: 2026 practitioner guides (opus.pro, submagic, metricool — secondary sources) — IG now shows a retention chart + skip rate per reel; a visual change every 1.5-3 s; a hook that promises more than the reel delivers raises skips.
+Rules for the next video (Lin; suggestions, owner approves):
+1. Open on action in our style — Lin's frozen game-winner (already shot 0), no real-footage cold open.
+2. Give the brother/couch the "send this to…" line (the Durant formula: a person to send it to). Already in the Lin draft finale.
+3. After posting, check the IG skip rate in the reel's insights in the app (owner) — first 3 s is the number to beat.
