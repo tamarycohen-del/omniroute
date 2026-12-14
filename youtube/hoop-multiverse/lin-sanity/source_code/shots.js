@@ -108,9 +108,13 @@ const S = [
   (u, d) => { g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1200); arena(u, { jump: 1.2, flash: 1 }); confetti(u, 70); cur(640, 1790, 1.0, LOOK.lw, P.flex || P.stand, 'hap'); momBack(380, 1900, 1.1, { arm: -0.5, arm2: 0.3, rim: 'rgba(255,215,140,0.85)' }); g.restore();
     pop('SHE BET HER FUTURE', 540, 280, 96, '#ffffff', u - 0.05); const e = LD(12); if (u > e * 0.5) pop('ON HIS DREAM ❤️', 540, 420, 110, '#ffd23f', u - e * 0.5);
     if (u > e + 0.4) { g.fillStyle = 'rgba(0,0,0,0.65)'; g.fillRect(0, 1130, W, 220); st1('SEND THIS TO THE MOM', 520, 1195, 66, '#ffffff'); st1('WHO BET ON YOU ❤️', 520, 1290, 66, '#ffd23f'); } },
+  // 13 that's the real Linsanity (+ share line)
+  (u, d) => { g.save(); cam(zoomIn(u, 1, 1.12, d), 520, 1250); arena(u, { jump: 1.4, flash: 1.4 }); confetti(u + 3, 90); cur(640, 1790, 1.0, LOOK.lw, P.flex || P.stand, 'hap'); momBack(380, 1900, 1.1, { arm: -0.5, arm2: 0.3, rim: 'rgba(255,215,140,0.85)' }); g.restore();
+    pop("THAT'S THE REAL", 520, 300, 90, '#ffffff', u - 0.05); pop('LINSANITY', 520, 460, 190, '#ffd23f', u - LD(13) * 0.45, { rot: -0.04 });
+    if (u > LD(13) + 0.3) { g.fillStyle = 'rgba(0,0,0,0.65)'; g.fillRect(0, 1130, W, 220); st1('SEND THIS TO THE MOM', 520, 1195, 66, '#ffffff'); st1('WHO BET ON YOU ❤️', 520, 1290, 66, '#ffd23f'); } },
 ];
 // 1-word captions (Duncan DNA); lines with big on-screen text skip captions
-const NOCAP = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12]);
+const NOCAP = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13]);
 const KEY = /^(COUCH|BROTHER'S|BELONG|LINSANITY|BANG|CUT|KOBE|MOM|HARVARD|JOBS|DREAM|RETIREMENT|SAVINGS|HER|YEARS)$/;
 const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase(); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(520, 1240); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? '#ffd23f' : '#ffffff'); g.restore(); };
 const SH = (i) => (LINES[i] && LINES[i].shot != null ? LINES[i].shot : i); // which shot a line uses (short cut reuses shots)
