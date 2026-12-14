@@ -16,7 +16,7 @@ lines, k = [], 0
 for t, l in zip(TEXT, script):
     seg = words[k:k + len(l)]; k += len(l)
     lines.append({'emotion': 'x', 'text': t, 's': 0.0 if not lines else round(seg[0]['s'] - 0.05, 3), 'e': seg[-1]['e']})
-TOTAL = lines[-1]['e'] + 2.4; N = int(TOTAL * SR)
+TOTAL = lines[-1]["e"] + float(os.environ.get("TAIL", 2.4)); N = int(TOTAL * SR)
 V = np.zeros((N, 2), np.float32); i0 = int(INTRO * SR); V[i0:i0 + len(x)] = x[:N - i0]
 w_ = wave.open(os.path.join(A, 'voice.wav'), 'wb'); w_.setnchannels(2); w_.setsampwidth(2); w_.setframerate(SR)
 w_.writeframes((np.clip(V, -1, 1) * 32767).astype(np.int16).tobytes()); w_.close()
