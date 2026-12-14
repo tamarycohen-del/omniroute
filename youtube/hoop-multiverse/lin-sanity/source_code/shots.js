@@ -66,10 +66,10 @@ const phoneIcon = (x, y, s = 1) => { g.save(); g.translate(x, y); g.scale(s, s);
 const S = [
   // 0 HOOK: his mom gave him 2 years... he dropped 38 on Kobe (action from frame 1)
   (u, d) => { g.save(); cam(zoomIn(u, 1.12, 1, d), 540, 1150); arena(u, { jump: 1.1, flash: 1.2 }); shootLoop(u, LOOK.lw, 0.75, { def: LOOK.lal }); g.restore();
-    counter(Math.round(38 * ease(clamp(u / (d * 0.8)))), 'POINTS ON KOBE', u); pop("FROM HIS MOM'S SECRET…", 520, 300, 86, '#ffffff', u - 0.05); if (u > d * 0.4) pop('TO 38 ON KOBE', 520, 440, 120, '#ffd23f', u - d * 0.4); },
+    counter(Math.round(38 * ease(clamp(u / (d * 0.8)))), 'POINTS ON KOBE', u); pop("FROM HIS BROTHER'S COUCH…", 520, 300, 80, '#ffffff', u - 0.05); if (u > d * 0.4) pop('TO 38 ON KOBE', 520, 440, 120, '#ffd23f', u - d * 0.4); },
   // 1 the secret took him seven years to learn
   (u, d) => { g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1150); glow(540, 1150, 560, '255,200,140', 0.22); momBack(540, 2050, 1.55, { rim: 'rgba(255,205,150,0.85)' }); g.restore(); pop('?', 540, 720, 240, '#ffd23f', u - 0.2);
-    pop('HER SECRET', 520, 330, 120, '#ffffff', u - 0.05); if (u > d * 0.45) pop('7 YEARS TO FIND OUT', 520, 470, 84, '#ffd23f', u - d * 0.45); },
+    pop("HIS MOM'S SECRET", 520, 330, 110, '#ffffff', u - 0.05); if (u > d * 0.45) pop('7 YEARS TO FIND OUT', 520, 470, 84, '#ffd23f', u - d * 0.45); },
   // 1 Harvard 2010: undrafted; parents laid off
   (u, d) => { g.save(); cam(zoomIn(u, 1, 1.06, d), 540, 1150); const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#8a2a36'); q.addColorStop(1, '#2a0b10'); g.fillStyle = q; g.fillRect(-100, -100, W + 200, H + 200); caps(u); floor(1800, 0); cur(540, 1820, 1.0, LOOK.lcas, null, u > d * 0.3 ? 'sad' : 'hap'); g.restore();
     pop('HARVARD, 2010', 540, 250, 110, '#ffffff', u - 0.05); if (u < d * 0.5) stamp(540, 480, 'UNDRAFTED', u - d * 0.18, 130); else { letter(540, 520, 0.03, 'MOM & DAD'); stamp(540, 560, 'LAID OFF', u - d * 0.5 - 0.2, 110); } },
