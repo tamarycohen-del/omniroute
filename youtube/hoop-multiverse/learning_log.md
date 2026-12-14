@@ -132,3 +132,16 @@ Rules for the next video (Lin; suggestions, owner approves):
 1. Open on action in our style — Lin's frozen game-winner (already shot 0), no real-footage cold open.
 2. Give the brother/couch the "send this to…" line (the Durant formula: a person to send it to). Already in the Lin draft finale.
 3. After posting, check the IG skip rate in the reel's insights in the app (owner) — first 3 s is the number to beat.
+
+## Dec 14 2026 — session (23:17 Israel)
+IG lifetime (views / reach / likes / comments / saves / shares / avg watch):
+- Curry "Too Small" (~25 h): 170 / 124 / 12 / 3 / 1 / 3 / 14.3 s (dead; the slow real-clip open)
+- Durant "Real MVP" (~2 days): 117,588 / 79,995 / 5,985 / 9 / 353 / 400 / 24.1 s (still growing: +7K views, +39 shares since the morning). Sends/reach 0.50%.
+- Tatum (3 days): 1,837 / 1,360 / 68 / 4 / 2 / 7 / 22.1 s (flat). Jordan: 3,147 / 2,258 / 79 / 14 / 3 / 3 / 20.9 s.
+YouTube skipped (quota kept for uploads).
+Winners (free /shorts scan, new 1M+ only): bleacherreport "Sir Jumps-A-Lot shows off what he can do" 2.1M (https://youtube.com/shorts/IMC_JcsGysY), "Bro's toupee went flying" 1.6M (https://youtube.com/shorts/pwBaZMJMLek) — both funny real clips, no new 1M+ story Short this round.
+Web: Mosseri (Jan 2025) named watch time, likes and sends as the top 3 signals; 2026 guides (Buffer, SocialPilot, Later — secondary) say sends count most for non-followers and replays help.
+Rules for the next video (suggestions; owner approves):
+1. Durant keeps growing on sends (400): every story needs a person to send it to + an on-screen share line (Lin has "SEND THIS TO THE MOM WHO BET ON YOU").
+2. Keep the first second as action in our style (Curry's real-clip open died at 14 s avg watch).
+3. Lin is 66.8 s, longer than Durant (~57 s) — watch its avg watch time; if it is under 24 s, cut the next one to ~55 s.
