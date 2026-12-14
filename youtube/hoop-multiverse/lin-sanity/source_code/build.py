@@ -12,7 +12,7 @@ rig = rig.replace("const font = (s, w = 900, it = 'italic ') => `${it}${w} ${s}p
 rig = rig.replace("'rgba(185,150,255,0.45)'", "'rgba(255,214,150,0.35)'")
 looks = '''
 // Jeremy Lin looks: the owner's Gemini Lin faces (prep_faces.py: l_neu / l_hap / l_sad) on every Lin look; brother + others keep drawn heads
-LOOK.lk = { spriteKey: 'LIN', skin: '#edae7b', skinD: '#c48a5c', hair: false, beard: false, band: null, jc: '#006bb6', jc2: '#00559a', trim: '#f58426', side: '#f58426', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#006bb6', name: 'KNICKS', num: '17', numc: '#ffffff', numo: '#f58426' };
+LOOK.lk = { spriteKey: 'LIN', headK: 0.92, skin: '#edae7b', skinD: '#c48a5c', hair: false, beard: false, band: null, jc: '#006bb6', jc2: '#00559a', trim: '#f58426', side: '#f58426', sole: '#ffffff', shoeCol: '#ffffff', shoeBack: '#006bb6', name: 'KNICKS', num: '17', numc: '#ffffff', numo: '#f58426' };
 LOOK.lw = Object.assign({}, LOOK.lk, { jc: '#f4f4f6', jc2: '#d6d6dc', trim: '#006bb6', side: '#f58426', name: 'NEW YORK', numc: '#006bb6', numo: '#f58426' });
 LOOK.lcas = Object.assign({}, LOOK.lk, { jc: '#5b6475', jc2: '#4a5262', trim: '#5b6475', side: '#5b6475', name: '', num: '', numc: '#5b6475', numo: '#5b6475', shoeCol: '#e8e8e8', shoeBack: '#9aa0aa' });
 LOOK.bro = Object.assign({}, LOOK.lcas, { spriteKey: null, skin: '#e3b98f', skinD: '#b88c63', hair: true, jc: '#7a3b3b', jc2: '#632f2f', trim: '#7a3b3b', side: '#7a3b3b', numc: '#7a3b3b', numo: '#7a3b3b' });

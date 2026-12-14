@@ -1,92 +1,74 @@
 [
  {
   "emotion": "x",
-  "text": "Half a second left. The whole world is watching him.",
+  "text": "His mom gave him two years\u2026 and he used them to drop thirty-eight on Kobe.",
   "s": 0.0,
-  "e": 3.32
+  "e": 4.66
  },
  {
   "emotion": "x",
-  "text": "Two weeks earlier\u2026 he was sleeping on his brother's couch.",
-  "s": 3.71,
-  "e": 6.68
+  "text": "After Harvard, no NBA team drafted him. And his parents had lost their jobs.",
+  "s": 5.29,
+  "e": 10.64
  },
  {
   "emotion": "x",
-  "text": "No team drafted him. Two teams cut him.",
-  "s": 7.29,
-  "e": 9.98
+  "text": "Then one day, his mom called. I found some money. Don't worry where it's from.",
+  "s": 11.19,
+  "e": 15.26
  },
  {
   "emotion": "x",
-  "text": "The Knicks kept him at the end of the bench. His contract wasn't even guaranteed.",
-  "s": 10.35,
-  "e": 14.72
+  "text": "You have two years. If it doesn't work\u2026 you quit.",
+  "s": 15.51,
+  "e": 18.88
  },
  {
   "emotion": "x",
-  "text": "People said he didn't belong in the NBA.",
-  "s": 15.25,
-  "e": 17.58
+  "text": "His hometown Warriors cut him. Then the Rockets cut him.",
+  "s": 19.37,
+  "e": 22.48
+ },
+ {
+  "emotion": "x",
+  "text": "He slept on his brother's couch. Almost two years in\u2026 the Knicks were close to cutting him too.",
+  "s": 22.87,
+  "e": 28.34
  },
  {
   "emotion": "x",
   "text": "Then one night, the coach ran out of options\u2026 and sent him in.",
-  "s": 18.13,
-  "e": 21.86
+  "s": 28.89,
+  "e": 32.06
  },
  {
   "emotion": "x",
-  "text": "Twenty-five points off the bench.",
-  "s": 22.23,
-  "e": 23.74
+  "text": "Twenty-five points. Then twenty-eight. Then thirty-eight\u2026 on Kobe.",
+  "s": 32.59,
+  "e": 37.04
  },
  {
   "emotion": "x",
-  "text": "Then Kobe and the Lakers came to New York. Kobe barely knew who he was. He dropped thirty-eight.",
-  "s": 24.23,
-  "e": 29.98
+  "text": "A game-winner in Toronto. The whole world went crazy\u2026 Linsanity.",
+  "s": 37.53,
+  "e": 42.38
  },
  {
   "emotion": "x",
-  "text": "The whole city went crazy. They called it\u2026 Linsanity.",
-  "s": 30.57,
-  "e": 34.22
+  "text": "Seven years later, he asked his mom\u2026 where did that money come from?",
+  "s": 42.93,
+  "e": 46.78
  },
  {
   "emotion": "x",
-  "text": "And in Toronto, with half a second left\u2026",
-  "s": 34.73,
-  "e": 37.26
+  "text": "It was her retirement savings.",
+  "s": 47.11,
+  "e": 48.52
  },
  {
   "emotion": "x",
-  "text": "Bang. The kid who didn't belong\u2026 won the game.",
-  "s": 37.91,
-  "e": 40.5
- },
- {
-  "emotion": "x",
-  "text": "But Jeremy didn't know the whole story.",
-  "s": 40.93,
-  "e": 42.8
- },
- {
-  "emotion": "x",
-  "text": "By the time he left Harvard, his parents had lost their jobs. But his mom gave him money to chase his dream. Two years. That's it.",
-  "s": 43.27,
-  "e": 51.48
- },
- {
-  "emotion": "x",
-  "text": "Years later, she told him where that money came from\u2026 her retirement savings.",
-  "s": 51.95,
-  "e": 56.94
- },
- {
-  "emotion": "x",
-  "text": "Linsanity\u2026 started with her.",
-  "s": 57.69,
-  "e": 59.28
+  "text": "She bet her future\u2026 on his dream.",
+  "s": 49.21,
+  "e": 51.4
  }
 ]

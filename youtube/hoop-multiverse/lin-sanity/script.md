@@ -37,3 +37,11 @@ Sources: [NBC News](https://www.nbcnews.com/news/asian-america/jeremy-lin-recall
 [Complex](https://www.complex.com/sports/a/jose-martinez/jeremy-lin-mom-emptied-out-401k-to-help-him-prepare-for-nba-draft) ·
 [ESPN recap](https://www.espn.com/nba/recap/_/gameId/320210018) · [CBS/AP](https://www.cbsnews.com/news/lin-scores-38-to-lead-knicks-over-lakers-92-85)
 Mom is shown from behind (no face sheet). Brother, Kobe, coach keep drawn heads.
+
+## v3 (Dec 14 evening) — owner: head too big, bad cut, story not interesting; reference short "The Untold Story of Jeremy Lin" (Hall of Game, 9.2M views, https://youtube.com/shorts/0Qj3W50ukmk — Lin tells his mom the story on a podcast)
+Faces re-cut from the clean sheet (lin_knicks_sheet_clean.png); faceW = ear-to-ear * 0.85 + headK 0.92 (head was ~25% too tall).
+New order: hook = "His mom gave him two years… and he used them to drop thirty-eight on Kobe" (action: Lin scoring on Kobe, 38 counter) →
+Harvard/undrafted/parents laid off → mom's call ("I found some money. Don't worry where it's from." — Lin's own words in the reference) →
+2-year rule → cut by Warriors + Rockets → brother's couch, Knicks contract not guaranteed → "Lin. Go." → 25 (Nets), 28 (Jazz), 38 (Kobe) →
+Toronto game-winner → Linsanity → "Seven years later" (Lin: "you didn't tell me until seven years into the NBA") → her retirement savings →
+"She bet her future… on his dream" + SEND THIS TO THE MOM WHO BET ON YOU ❤️. 53.8 s, free Edge voice, voice only. Reference audio not used.
