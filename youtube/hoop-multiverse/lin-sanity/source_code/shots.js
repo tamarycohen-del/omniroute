@@ -52,6 +52,42 @@ const momBack = (x, y, s, o = {}) => { g.save(); g.translate(x, y); g.scale(s, s
 const envelope = (x, y, s, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = '#f3ead2'; g.fillRect(-110, -70, 220, 140); g.strokeStyle = '#cbbd98'; g.lineWidth = 5; g.strokeRect(-110, -70, 220, 140); g.beginPath(); g.moveTo(-110, -70); g.lineTo(0, 10); g.lineTo(110, -70); g.stroke(); g.restore(); g.save(); g.globalAlpha = a; st1('$', x, y + 30 * s, 70 * s, '#2e8b57'); g.restore(); };
 const kitchen = () => { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#3a2a22'); q.addColorStop(1, '#1d1512'); g.fillStyle = q; g.fillRect(-100, -100, W + 200, H + 200); g.fillStyle = '#ffd99a'; g.fillRect(620, 620, 300, 380); g.fillStyle = '#2a3550'; g.fillRect(640, 640, 260, 340); g.fillStyle = '#ffd99a'; g.fillRect(765, 640, 10, 340); g.fillRect(640, 805, 260, 10); glow(770, 800, 420, '255,210,150', 0.25); g.fillStyle = '#4a352b'; g.fillRect(-100, 1560, W + 200, 600); };
 
+// time (relative to the shot start) of the first word in line i matching re
+const WT = (re, i) => { if (!LINES[i]) return null; const s0 = LINES[i].s - 0.15, w = WORDS.find((x) => x.s >= LINES[i].s - 0.05 && x.s <= LINES[i].e + 0.1 && re.test(x.w)); return w ? w.s - s0 : null; };
+// his mom, Shirley (owner's Gemini face): the Durant build's mom figure, light-blue cardigan
+const MOMC = { skin: '#eeb582', skinD: '#c99068', tee: '#a7c4e2', teeD: '#8fb0d4', trim: '#8aa9cc', pants: '#1f2638', pantsD: '#161b29', shoe: '#1a2233' };
+const MOMH = { down: [[26, 268], [26, 268]], chest: [[-96, 74], [-104, 58]], cheer: [[60, -250], [54, -246]], open: [[150, 190], [150, 190]], clasp: [[-84, 190], [-84, 190]], wave: [[26, 268], [110, -220]], face: [[-64, -40], [26, 268]] };
+const momIK = (sx, sy, hx, hy, sd, L1 = 140, L2 = 134) => { let dx = hx - sx, dy = hy - sy, d = Math.hypot(dx, dy); const m = L1 + L2 - 2; if (d > m) { dx *= m / d; dy *= m / d; d = m; } const a = Math.atan2(dy, dx), c = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)), b = a + sd * c; return [sx + Math.cos(b) * L1, sy + Math.sin(b) * L1, sx + dx, sy + dy]; };
+const momP = (name) => MOMH[name] || MOMH.down;
+const mom = (x, y, s, mood = 'neu', o = {}) => {
+  const C = MOMC, t = T + (o.ph || 0), br = Math.sin(t * 2.4), flip = o.flip ?? false;
+  const A = o.arms || momP(o.pose || 'down'), B = o.arms2 ? o.arms2 : A, ak = o.armK ?? 0, arm = A.map((h, i) => [lerp(h[0], B[i][0], ak), lerp(h[1], B[i][1], ak)]);
+  g.save(); g.translate(x, y); g.scale(s * (flip ? -1 : 1), s);
+  if (!o.noShadow) { g.fillStyle = 'rgba(0,0,0,0.32)'; g.beginPath(); g.ellipse(0, 4, 120, 16, 0, 0, 7); g.fill(); }
+  g.rotate(Math.sin(t * 1.3) * 0.012 + (o.lean || 0));
+  // legs (pants) + shoes
+  for (const sd of [-1, 1]) { const hx = sd * 40, fx = sd * 40; g.fillStyle = sd < 0 ? C.pantsD : C.pants; g.beginPath(); g.moveTo(hx - 44, -410); g.lineTo(hx + 42, -410); g.quadraticCurveTo(fx + 30, -200, fx + 21, -28); g.lineTo(fx - 21, -28); g.quadraticCurveTo(fx - 34, -200, hx - 44, -410); g.closePath(); g.fill(); g.fillStyle = C.shoe; g.beginPath(); g.ellipse(fx + sd * 10, -16, 40, 17, 0, 0, 7); g.fill(); }
+  const ty = -br * 3; g.translate(0, ty);
+  const SH = [[-92, -642], [92, -642]];
+  const drawArm = (i) => { const sd = i ? 1 : -1, [sx, sy] = SH[i], h = arm[i], [ex, ey, hx, hy] = momIK(sx, sy, sx + sd * h[0], sy + h[1], sd * (h[1] < 0 ? 1 : -1)); const col = C.skin;
+    bone(sx, sy, ex, ey, 40, col); bone(ex, ey, hx, hy, 33, col); g.fillStyle = col; g.beginPath(); g.ellipse(hx, hy, 21, 24, 0, 0, 7); g.fill();
+    const mx = lerp(sx, ex, 0.5), my = lerp(sy, ey, 0.5); bone(sx, sy, mx, my, 50, C.tee); bone(lerp(sx, ex, 0.42), lerp(sy, ey, 0.42), mx, my, 52, C.trim); bone(sx, sy, lerp(sx, ex, 0.4), lerp(sy, ey, 0.4), 50, C.tee); };
+  // torso: white tee (shoulders → waist → hips)
+  const torso = () => { g.fillStyle = C.tee; g.beginPath(); g.moveTo(-96, -630); g.quadraticCurveTo(-100, -665, -60, -672); g.lineTo(60, -672); g.quadraticCurveTo(100, -665, 96, -630); g.quadraticCurveTo(88, -540, 74, -490); g.quadraticCurveTo(92, -430, 96, -385); g.lineTo(-96, -385); g.quadraticCurveTo(-92, -430, -74, -490); g.quadraticCurveTo(-88, -540, -96, -630); g.closePath(); g.fill();
+    g.save(); g.clip(); g.fillStyle = C.teeD; g.fillRect(-110, -690, 34, 320); g.fillStyle = 'rgba(0,0,0,0.06)'; g.fillRect(-110, -400, 220, 16); g.restore(); };
+  const ra = arm[1][0] < 4, la = arm[0][0] < 4; // arms folded in front of the chest
+  if (!la) drawArm(0); if (!ra) drawArm(1); torso();
+  // neck + head sprite (sprite carries jaw, neck and necklace); collar on top hides the cut
+  const ex = mood === 'hap' || mood === 'smile' ? '_SM' : mood === 'sad' || mood === 'cry' ? '_SD' : '', F = window['SHIR' + ex] || window.SHIR, M = window['SHIR' + ex + '_M'] || window.SHIR_M;
+  const k = 190 / M.chin, cy = -704 + Math.sin(t * 1.3 + 0.6) * 1.5; g.fillStyle = C.skinD; g.fillRect(-30, -700, 60, 60);
+  g.save(); g.beginPath(); g.moveTo(-200, -1100); g.lineTo(200, -1100); g.lineTo(200, -671); g.lineTo(64, -671); g.quadraticCurveTo(0, -626, -64, -671); g.lineTo(-200, -671); g.closePath(); g.clip(); g.translate(4, cy); g.rotate((o.tilt || 0) + Math.sin(t * 1.1) * 0.02); g.drawImage(F, -M.cx * k, -M.chin * k, M.w * k, M.h * k); g.restore();
+  g.fillStyle = C.tee; g.beginPath(); g.moveTo(-62, -672); g.quadraticCurveTo(0, -630, 62, -672); g.lineTo(80, -665); g.quadraticCurveTo(0, -612, -80, -665); g.closePath(); g.fill();
+  g.strokeStyle = C.trim; g.lineWidth = 9; g.beginPath(); g.moveTo(-64, -671); g.quadraticCurveTo(0, -626, 64, -671); g.stroke();
+  if (la) drawArm(0); if (ra) drawArm(1);
+  g.restore();
+  const eyeY = y + s * (ty + cy - (M.chin - M.eye) * k); return [x + (flip ? -1 : 1) * 4 * s, eyeY, 150 * s];
+};
+
 // shared: the game-winner (used by the hook and the payoff). k = 0..1 through the shot; freeze stops it at the release
 const gameWinner = (u, d, o = {}) => { const rel = o.rel ?? 0.9; g.save(); cam(lerp(1.08, 1, ease(clamp(u / 1.5))), 560, 1150); arena(u, { jump: o.won ? 1.4 : 0.2, flash: o.won ? 1.4 : 0.3 }); rimAt(950, 950, 0.85);
   cur(760, 1770, 0.92, LOOK.tor, null, 'neu', { flip: true }); const k = o.freeze ? Math.min(rel, u / 1.2) : u / 1.2; cur(420, 1770, 0.95, LOOK.lw, k < rel * 0.6 ? (Math.floor(u * 6) % 2 ? P.dribA : P.dribB) : shootPose(0.3 + (k - rel * 0.6) / (rel * 0.4) * 0.3), o.won ? 'hap' : 'neu', { ball: k < rel * 0.6 });
@@ -64,18 +100,18 @@ const shootLoop = (u, look, per, o = {}) => { const k = (u % per) / per; cur(380
 const caps = (u) => { for (let i = 0; i < 9; i++) { const x = 120 + i * 105 + Math.sin(i * 3) * 30, y = 1250 - ((u * (500 + hash(i) * 300)) % 1500); g.save(); g.translate(x, y); g.rotate(u * 3 + i); g.fillStyle = '#111'; g.fillRect(-45, -12, 90, 24); g.fillStyle = '#c8102e'; g.fillRect(-4, 0, 8, 40); g.restore(); } };
 const phoneIcon = (x, y, s = 1) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#0d0d10'; g.fillRect(-34, -60, 68, 120); g.fillStyle = '#7fd3ff'; g.fillRect(-28, -52, 56, 98); g.restore(); };
 const S = [
-  // 0 HOOK: his mom gave him 2 years... he dropped 38 on Kobe (action from frame 1)
+  // 0 HOOK: from his brother's couch... to 38 on Kobe Bryant (action from frame 1)
   (u, d) => { g.save(); cam(zoomIn(u, 1.12, 1, d), 540, 1150); arena(u, { jump: 1.1, flash: 1.2 }); shootLoop(u, LOOK.lw, 0.75, { def: LOOK.lal }); g.restore();
-    counter(Math.round(38 * ease(clamp(u / (d * 0.8)))), 'POINTS ON KOBE', u); pop("FROM HIS BROTHER'S COUCH…", 520, 300, 80, '#ffffff', u - 0.05); if (u > d * 0.4) pop('TO 38 ON KOBE', 520, 440, 120, '#ffd23f', u - d * 0.4); },
-  // 1 the secret took him seven years to learn
-  (u, d) => { g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1150); glow(540, 1150, 560, '255,200,140', 0.22); momBack(540, 2050, 1.55, { rim: 'rgba(255,205,150,0.85)' }); g.restore(); pop('?', 540, 720, 240, '#ffd23f', u - 0.2);
+    counter(Math.round(38 * ease(clamp(u / (d * 0.8)))), 'POINTS ON KOBE', u); pop("FROM HIS BROTHER'S COUCH…", 520, 300, 80, '#ffffff', u - 0.05); if (u > d * 0.4) pop('TO 38 ON KOBE BRYANT', 520, 440, 100, '#ffd23f', u - d * 0.4); },
+  // 1 it all started with his mom's secret (7 years to find out)
+  (u, d) => { g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1150); glow(540, 1150, 560, '255,200,140', 0.25); mom(540, 1880, 1.05, 'neu', { pose: 'clasp' }); g.restore(); pop('?', 540, 640, 200, '#ffd23f', u - 0.2);
     pop("HIS MOM'S SECRET", 520, 330, 110, '#ffffff', u - 0.05); if (u > d * 0.45) pop('7 YEARS TO FIND OUT', 520, 470, 84, '#ffd23f', u - d * 0.45); },
   // 1 Harvard 2010: undrafted; parents laid off
   (u, d) => { g.save(); cam(zoomIn(u, 1, 1.06, d), 540, 1150); const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#8a2a36'); q.addColorStop(1, '#2a0b10'); g.fillStyle = q; g.fillRect(-100, -100, W + 200, H + 200); caps(u); floor(1800, 0); cur(540, 1820, 1.0, LOOK.lcas, null, u > d * 0.3 ? 'sad' : 'hap'); g.restore();
     pop('HARVARD, 2010', 540, 250, 110, '#ffffff', u - 0.05); if (u < d * 0.5) stamp(540, 480, 'UNDRAFTED', u - d * 0.18, 130); else { letter(540, 520, 0.03, 'MOM & DAD'); stamp(540, 560, 'LAID OFF', u - d * 0.5 - 0.2, 110); } },
-  // 2 the phone call: "I found some money. Don't worry where it's from."
-  (u, d) => { g.save(); cam(1, 540, 960); kitchen(); momBack(270, 2000, 1.4, { arm: Math.PI * 0.82, rim: 'rgba(255,205,150,0.75)' }); phoneIcon(395, 1290, 0.9); g.fillStyle = '#0c1424'; g.fillRect(560, -100, 700, 2200); glow(800, 1200, 420, '170,200,255', 0.18); cur(800, 1820, 0.95, LOOK.lcas, null, u > d * 0.6 ? 'hap' : 'neu', { flip: true }); phoneIcon(720, 1010, 0.8); g.fillStyle = '#ffd23f'; g.fillRect(552, -100, 10, 2200); g.restore();
-    pop('MOM CALLS', 540, 230, 100, '#ffffff', u - 0.05); pop('"I FOUND SOME MONEY."', 540, 400, 84, '#ffd23f', u - d * 0.25); if (u > d * 0.58) pop('"DON\'T WORRY WHERE', 540, 540, 74, '#ffffff', u - d * 0.58); if (u > d * 0.66) pop('IT\'S FROM."', 540, 640, 74, '#ffffff', u - d * 0.66); },
+  // 3 the phone call: "I found some money. Don't worry where it's from."
+  (u, d) => { g.save(); cam(1, 540, 960); kitchen(); mom(270, 1880, 0.95, u > d * 0.6 ? 'hap' : 'neu', { pose: 'face' }); phoneIcon(218, 1190, 0.6); g.fillStyle = '#0c1424'; g.fillRect(560, -100, 700, 2200); glow(800, 1200, 420, '170,200,255', 0.18); cur(800, 1820, 0.95, LOOK.lcas, null, u > d * 0.6 ? 'hap' : 'neu', { flip: true }); phoneIcon(720, 1010, 0.8); g.fillStyle = '#ffd23f'; g.fillRect(552, -100, 10, 2200); g.restore();
+    pop('MOM CALLS', 520, 300, 100, '#ffffff', u - 0.05); pop('"I FOUND SOME MONEY."', 520, 440, 80, '#ffd23f', u - d * 0.25); if (u > d * 0.58) pop('"DON\'T WORRY WHERE', 520, 570, 70, '#ffffff', u - d * 0.58); if (u > d * 0.66) pop('IT\'S FROM."', 520, 660, 70, '#ffffff', u - d * 0.66); },
   // 3 "You have two years. If it doesn't work, you quit."
   (u, d) => { g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1150); glow(540, 1350, 600, '255,220,170', 0.22); floor(1800, 0); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(-100, 1800, W + 200, 500); cur(540, 1820, 1.0, LOOK.lcas, null, 'neu'); g.restore();
     const k = clamp(u / (d * 0.9)); g.save(); g.lineWidth = 26; g.strokeStyle = 'rgba(255,255,255,0.15)'; g.beginPath(); g.arc(540, 470, 170, 0, 7); g.stroke(); g.strokeStyle = '#ffd23f'; g.beginPath(); g.arc(540, 470, 170, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); g.stroke(); g.restore();
@@ -91,25 +127,45 @@ const S = [
   // 6 the coach ran out of options and sent him in
   (u, d) => { g.save(); cam(zoomIn(u, 1, 1.1, d), 540, 1150); arena(u, { jump: 0.3 }); const k = ease(clamp((u - d * 0.5) / 0.6)); cur(300, 1780, 0.95, LOOK.coach, u > d * 0.3 ? Object.assign({}, P.stand, { sh: [-0.2, -1.6], el: [0.2, 0.1] }) : P.shrug, 'neu'); cur(lerp(600, 880, k), 1780, 0.95, LOOK.lw, k > 0 ? (Math.floor(u * 6) % 2 ? P.drive : P.dribA) : null, k > 0 ? 'hap' : 'neu'); g.restore();
     pop('NO OPTIONS LEFT', 540, 260, 110, '#ffffff', u - 0.1); if (u > d * 0.45) pop('"LIN. GO."', 540, 470, 150, '#ffd23f', u - d * 0.45); },
-  // 7 25, then 28, then 38 on Kobe
-  (u, d) => { const p1 = d * 0.25, p2 = d * 0.5; const ph = u < p1 ? 0 : u < p2 ? 1 : 2; g.save(); cam(zoomIn(u, 1, 1.08, d), 540, 1150); arena(u, { jump: 0.8 + ph * 0.3, flash: 1 }); shootLoop(u, LOOK.lw, 0.7, ph === 2 ? { def: LOOK.lal } : {}); g.restore();
-    const [n, lab, t0] = [[25, 'VS NETS', 0], [28, 'VS JAZZ', p1], [38, 'VS KOBE', p2]][ph]; counter(n, lab, u - t0, ph === 2 ? '#fdb927' : '#ffd23f'); if (ph === 2) pop('KOBE & THE LAKERS', 540, 300, 100, '#fdb927', u - p2); },
+  // 8 THE RUN: 25 off the bench (drive + pull-up) -> 28 -> Kobe Bryant comes to the Garden -> 38 on him (crossover + step-back, slow-mo swish)
+  (u, d) => { const t28 = WT(/^twenty-eight$/, 8) ?? d * 0.25, tK = WT(/^kobe$/, 8) ?? d * 0.42, t38 = WT(/^thirty-eight$/, 8) ?? d * 0.75, tD = Math.min(t38 - 1.15, (WT(/^and$/, 8) ?? t38 - 1.15));
+    if (u < t28) { // A: 25 off the bench: two plays
+      const p = u < t28 * 0.5 ? 0 : 1, v = p ? u - t28 * 0.5 : u, L = t28 * 0.5; g.save(); cam(lerp(1.0, 1.1, v / L), lerp(420, 640, v / L), 1150); arena(u, { jump: 0.9, flash: 1 });
+      if (!p) { const k = clamp(v / (L * 0.6)), jx = lerp(180, 760, ease(k)), up = v > L * 0.6 ? Math.sin(clamp((v - L * 0.6) / (L * 0.4)) * Math.PI) * 120 : 0; rimAt(950, 1000, 0.85); cur(560, 1770, 0.95, LOOK.nets, null, 'neu', { flip: true }); cur(jx, 1760 - up, 0.95, LOOK.lw, k < 1 ? (Math.floor(u * 8) % 2 ? P.drive : P.dribA) : P.shoot, 'hap', { ball: k < 1 });
+        if (k >= 1) { const bk = clamp((v - L * 0.6) / (L * 0.35)); if (bk < 1) { const [bx, by] = arcPt(jx + 40, 880 - up, 905, 1000, 90, bk); ball(bx, by, 32, bk * 8); } else burst(905, 1010, (v - L * 0.95) / 0.5, 40, '255,214,80', 300); } }
+      else { const k = clamp(v / (L * 0.45)); rimAt(950, 1000, 0.85); cur(520, 1770, 0.95, LOOK.nets, null, 'neu', { flip: true }); cur(250, 1760, 0.95, LOOK.lw, k < 1 ? mixP(P.dribA, P.load, k) : shootPose(0.3 + clamp((v - L * 0.45) / 0.4) * 0.5), 'hap', { ball: k < 1 }); const bk = clamp((v - L * 0.5) / (L * 0.45)); if (bk > 0 && bk < 1) { const [bx, by] = arcPt(270, 860, 905, 1000, 430, bk); ball(bx, by, 32, bk * 10); } if (bk >= 1) burst(905, 1010, (v - L * 0.95) / 0.5, 50, '255,214,80', 360); }
+      g.restore(); counter(Math.round(25 * ease(clamp(u / (t28 * 0.95)))), 'OFF THE BENCH', u); if (!p && v > L * 0.9) pop('+2', 860, 820, 110, '#ffffff', v - L * 0.9); if (p && v > L * 0.95) pop('+3', 860, 820, 120, '#ffd23f', v - L * 0.95); return; }
+    if (u < tK) { // B: 28 - quick floater, counter slams
+      const v = u - t28; g.save(); shake(v < 0.25 ? 14 * (1 - v / 0.25) : 0); cam(1.15, 700, 1150); arena(u, { jump: 1.2, flash: 1.3 }); rimAt(950, 1000, 0.85); cur(560, 1770, 0.95, LOOK.jazz, null, 'neu', { flip: true }); cur(760, 1700, 0.95, LOOK.lw, P.shoot, 'hap'); const bk = clamp(v / 0.5); if (bk < 1) { const [bx, by] = arcPt(800, 820, 905, 1000, 160, bk); ball(bx, by, 32, bk * 8); } else burst(905, 1010, (v - 0.5) / 0.5, 40, '255,214,80', 300); g.restore();
+      counter(Math.round(lerp(25, 28, ease(clamp(v / 0.35)))), 'NEXT GAME', v); if (v > 0.5) pop('+3', 860, 820, 120, '#ffd23f', v - 0.5); return; }
+    if (u < tD) { // C: Kobe Bryant comes to the Garden - lights down, spotlight, face-off
+      const v = u - tK, D = tD - tK; g.fillStyle = '#020308'; g.fillRect(0, 0, W, H); g.save(); cam(lerp(1.0, 1.18, ease(clamp(v / D))), 640, 1250); arena(u, { jump: 0 }); g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(-200, -200, W + 400, H + 400);
+      const sp = (x, a) => { const q = g.createRadialGradient(x, 1500, 40, x, 1500, 420); q.addColorStop(0, `rgba(255,230,170,${0.45 * a})`); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x - 500, 700, 1000, 1300); }; sp(780, clamp(v / 0.3)); sp(330, clamp((v - D * 0.4) / 0.3));
+      cur(780, 1780, 1.02, LOOK.lal, null, 'neu', { flip: true }); if (v > D * 0.4) cur(330, 1780, 0.95, LOOK.lw, Math.floor(u * 4) % 2 ? P.dribA : P.dribB, 'neu', { ball: true }); g.restore();
+      pop('KOBE BRYANT', 520, 330, 150, '#fdb927', v - 0.05); st1('MADISON SQUARE GARDEN · FEB 10, 2012', 520, 460, 44, '#ffffff', { a: clamp((v - 0.3) / 0.3) }); if (v > D * 0.45) pop('VS', 540, 1180, 120, '#ffffff', v - D * 0.45); return; }
+    // D: 38 on Kobe - crossover, step-back three, slow-mo arc, the Garden explodes
+    const v = u - tD, MK = t38 - tD + 0.05, cross = clamp(v / 0.42), stepK = clamp((v - 0.42) / 0.23), lx = 520 - 140 * Math.sin(cross * Math.PI * 2) * (1 - stepK) - 120 * ease(stepK), bk = clamp((v - 0.65) / (MK - 0.65)), made = bk >= 1;
+    g.save(); if (made) shake(18 * clamp(1 - (v - MK) / 0.5)); cam(made ? lerp(1.15, 1.05, clamp((v - MK) / 0.6)) : lerp(1.05, 1.22, clamp(v / MK)), made ? 760 : 620, 1150); arena(u, { jump: made ? 1.8 : 0.5, flash: made ? 2 : 0.6 }); rimAt(950, 1000, 0.85);
+    cur(lx + 230 - 60 * cross, 1775, 1.02, LOOK.lal, cross < 1 && Math.sin(cross * Math.PI * 2) > 0 ? P.dribB : null, made ? 'sad' : 'neu', { flip: true }); cur(lx, 1760, 0.97, LOOK.lw, stepK < 1 ? (Math.floor(v * 10) % 2 ? P.dribA : P.dribB) : shootPose(0.3 + clamp((v - 0.65) / 0.3) * 0.6), made ? 'hap' : 'neu', { ball: stepK < 1 });
+    if (bk > 0 && bk < 1) { const [bx, by] = arcPt(lx + 20, 840, 905, 1000, 470, ease(bk)); for (let k = 1; k < 6; k++) { const [tx, ty] = arcPt(lx + 20, 840, 905, 1000, 470, ease(Math.max(0, bk - k * 0.03))); g.globalAlpha = 0.18; ball(tx, ty, 30, 0); g.globalAlpha = 1; } ball(bx, by, 34, bk * 12); }
+    if (made) { burst(905, 1010, (v - MK) / 0.9, 90, '255,214,80', 620); confetti(v, 80); } g.restore();
+    if (bk > 0 && !made) { g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, 0, W, H); st1('SLOW-MO', 120, 150, 40, '#ffffff', { a: 0.7 }); }
+    counter(made ? 38 : 35, 'ON KOBE BRYANT', made ? v - MK : v, made ? '#fdb927' : '#ffd23f'); if (v < 0.42) pop('CROSSOVER', 520, 330, 110, '#ffffff', v); else if (!made) pop('STEP-BACK…', 520, 330, 110, '#ffffff', v - 0.42); else { pop('BANG!', 520, 330, 170, '#ffd23f', v - MK, { rot: -0.05 }); if (v > MK + 0.25) pop('+3', 860, 800, 130, '#ffd23f', v - 2.4); } },
   // 8 game-winner in Toronto -> the world went crazy: LINSANITY
   (u, d) => { const h = d * 0.5; if (u < h) { const v = u * 3.3 / h; gameWinner(v, d, { won: v > 2.25 }); pop('TORONTO', 540, 280, 120, '#ffffff', u - 0.05); if (v > 2.25) pop('BANG!', 540, 440, 170, '#ffd23f', (v - 2.25) * h / 3.3, { rot: -0.05 }); return; }
     const v = u - h; g.fillStyle = '#0a0d18'; g.fillRect(0, 0, W, H); g.save(); cam(zoomIn(v, 1.05, 1, d), 540, 960); for (let i = 0; i < 9; i++) { const x = 120 + (i % 3) * 420, y = 250 + Math.floor(i / 3) * 520; g.save(); g.globalAlpha = clamp((v - i * 0.08) / 0.12); g.translate(x, y); g.rotate((hash(i) - 0.5) * 0.25); g.fillStyle = '#f2efe6'; g.fillRect(-170, -220, 340, 440); g.fillStyle = '#c9c4b5'; for (let j = 0; j < 7; j++) g.fillRect(-140, -40 + j * 30, 280 - (j % 2) * 80, 12); g.restore(); g.save(); g.globalAlpha = clamp((v - i * 0.08) / 0.12); g.translate(x, y); g.rotate((hash(i) - 0.5) * 0.25); st1(['LIN!', 'WHO?', 'LIN-CREDIBLE', 'LINSANE', 'ALL LIN', 'MR. LIN', 'LIN-VINCIBLE', 'LIN!', 'LINSANITY'][i], 0, -130, 56, '#111111', { maxW: 300 }); g.restore(); } g.restore();
-    if (v > (d - h) * 0.45) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 0, W, H); pop('LINSANITY', 540, 960, 200, '#ffd23f', v - (d - h) * 0.45, { rot: -0.05 }); } },
-  // 9 seven years later he asked: where did that money come from?
-  (u, d) => { g.save(); cam(zoomIn(u, 1.12, 1, d), 540, 1150); const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#0d1630'); q.addColorStop(1, '#050913'); g.fillStyle = q; g.fillRect(-100, -100, W + 200, H + 200); glow(540, 1300, 520, '255,220,170', 0.25); cur(540, 1900, 1.05, LOOK.lcas, null, 'neu'); g.restore();
-    pop('7 YEARS LATER', 540, 250, 110, '#ffffff', u - 0.05); if (u > d * 0.35) pop('WHERE DID THAT', 540, 470, 96, '#ffd23f', u - d * 0.35); if (u > d * 0.45) pop('MONEY COME FROM?', 540, 590, 96, '#ffd23f', u - d * 0.45); },
-  // 10 it was her retirement savings
-  (u, d) => { g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.save(); cam(lerp(1.25, 1.45, clamp(u / d)), 540, 1050); glow(540, 1100, 500, '255,220,170', 0.25); cur(540, 1900, 1.05, LOOK.lcas, null, 'sad'); g.restore(); tear(470, 820, u, 1.6); tear(610, 826, u + 0.5, 1.6);
-    g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 230, W, 340); pop('HER RETIREMENT', 540, 330, 120, '#ffd23f', u - d * 0.25); pop('SAVINGS', 540, 470, 150, '#ffd23f', u - d * 0.35); },
-  // 11 finale: she bet her future on his dream (+ share line)
-  (u, d) => { g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1200); arena(u, { jump: 1.2, flash: 1 }); confetti(u, 70); cur(640, 1790, 1.0, LOOK.lw, P.flex || P.stand, 'hap'); momBack(380, 1900, 1.1, { arm: -0.5, arm2: 0.3, rim: 'rgba(255,215,140,0.85)' }); g.restore();
-    pop('SHE BET HER FUTURE', 540, 280, 96, '#ffffff', u - 0.05); const e = LD(12); if (u > e * 0.5) pop('ON HIS DREAM ❤️', 540, 420, 110, '#ffd23f', u - e * 0.5);
-    if (u > e + 0.4) { g.fillStyle = 'rgba(0,0,0,0.65)'; g.fillRect(0, 1130, W, 220); st1('SEND THIS TO THE MOM', 520, 1195, 66, '#ffffff'); st1('WHO BET ON YOU ❤️', 520, 1290, 66, '#ffd23f'); } },
+    if (v > (d - h) * 0.45) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 0, W, H); pop('THEY CALLED IT', 540, 800, 90, '#ffffff', v - (d - h) * 0.45); pop('LINSANITY', 540, 960, 200, '#ffd23f', v - (d - h) * 0.55, { rot: -0.05 }); } },
+  // 10 seven years later he asked his mom: where did that money come from?
+  (u, d) => { g.save(); cam(zoomIn(u, 1.08, 1, d), 540, 1150); kitchen(); mom(300, 1880, 0.95, 'neu', { pose: 'clasp' }); cur(780, 1820, 0.95, LOOK.lcas, null, 'neu', { flip: true }); g.restore();
+    pop('7 YEARS LATER', 520, 300, 110, '#ffffff', u - 0.05); if (u > d * 0.35) pop('"MOM… WHERE DID THAT', 520, 470, 80, '#ffd23f', u - d * 0.35); if (u > d * 0.45) pop('MONEY COME FROM?"', 520, 570, 80, '#ffd23f', u - d * 0.45); },
+  // 11 she told him: it was her retirement savings
+  (u, d) => { g.save(); cam(lerp(1.0, 1.15, clamp(u / d)), 540, 1150); kitchen(); const e1 = mom(300, 1880, 0.95, 'sad', { pose: 'chest' }); cur(780, 1820, 0.95, LOOK.lcas, null, 'sad', { flip: true }); g.restore();
+    tear(735, 930, u, 1.2); tear(820, 934, u + 0.5, 1.2); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 230, W, 380); pop('SHE TOLD HIM:', 520, 300, 80, '#ffffff', u - 0.05); pop('HER RETIREMENT', 520, 420, 110, '#ffd23f', u - d * 0.35); pop('SAVINGS', 520, 540, 130, '#ffd23f', u - d * 0.45); },
+  // 12 finale: she bet her future on his dream
+  (u, d) => { g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1200); arena(u, { jump: 1.2, flash: 1 }); confetti(u, 70); cur(700, 1790, 1.0, LOOK.lw, P.flex || P.stand, 'hap'); mom(330, 1880, 0.98, 'hap', { pose: 'chest' }); g.restore();
+    pop('SHE BET HER FUTURE', 520, 300, 96, '#ffffff', u - 0.05); const e = LD(12); if (u > e * 0.5) pop('ON HIS DREAM ❤️', 520, 440, 110, '#ffd23f', u - e * 0.5); },
   // 13 that's the real Linsanity (+ share line)
-  (u, d) => { g.save(); cam(zoomIn(u, 1, 1.12, d), 520, 1250); arena(u, { jump: 1.4, flash: 1.4 }); confetti(u + 3, 90); cur(640, 1790, 1.0, LOOK.lw, P.flex || P.stand, 'hap'); momBack(380, 1900, 1.1, { arm: -0.5, arm2: 0.3, rim: 'rgba(255,215,140,0.85)' }); g.restore();
+  (u, d) => { g.save(); cam(zoomIn(u, 1, 1.12, d), 520, 1250); arena(u, { jump: 1.4, flash: 1.4 }); confetti(u + 3, 90); cur(700, 1790, 1.0, LOOK.lw, P.flex || P.stand, 'hap'); mom(330, 1880, 0.98, 'hap', { pose: 'cheer' }); g.restore();
     pop("THAT'S THE REAL", 520, 300, 90, '#ffffff', u - 0.05); pop('LINSANITY', 520, 460, 190, '#ffd23f', u - LD(13) * 0.45, { rot: -0.04 });
     if (u > LD(13) + 0.3) { g.fillStyle = 'rgba(0,0,0,0.65)'; g.fillRect(0, 1130, W, 220); st1('SEND THIS TO THE MOM', 520, 1195, 66, '#ffffff'); st1('WHO BET ON YOU ❤️', 520, 1290, 66, '#ffd23f'); } },
 ];
@@ -128,6 +184,6 @@ window.renderFrame = (f) => { const t = f / 30; T = t; g.setTransform(1, 0, 0, 1
   const u = t - s0; if (u < 0.08 && i > 0) { g.fillStyle = `rgba(255,255,255,${0.12 * (1 - u / 0.08)})`; g.fillRect(0, 0, W, H); }
   return true; };
 const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
-const SPRK = { LIN: 'l_neu', LIN_SM: 'l_hap', LIN_SD: 'l_sad' }; // owner's Gemini Lin faces
+const SPRK = { LIN: 'l_neu', LIN_SM: 'l_hap', LIN_SD: 'l_sad', JOSH: 'jo_neu', JOSH_SM: 'jo_hap', JOSH_SD: 'jo_sad', SHIR: 'sh_neu', SHIR_SM: 'sh_hap', SHIR_SD: 'sh_sad', DANT: 'da_neu', DANT_SM: 'da_hap', DANT_SD: 'da_sad', KOBE: 'kb_neu', KOBE_SM: 'kb_hap', KOBE_SD: 'kb_sad', CALD: 'jc_neu', CALD_SM: 'jc_hap', CALD_SD: 'jc_sad' }; // owner's Gemini Lin faces
 const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
 Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 2.4; window.ready = true; });

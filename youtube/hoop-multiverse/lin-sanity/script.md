@@ -49,3 +49,11 @@ Toronto game-winner → Linsanity → "Seven years later" (Lin: "you didn't tell
 ## v4 (Dec 14 night) — owner: open with "From … to dropping 38 on Kobe"; layout per the owner's IG reference (robertmckeaveney "Everything has a space on screen": keep text off the bottom description zone and the right-side buttons)
 Hook: "From his mom's secret… to dropping thirty-eight on Kobe." + "And it took him seven years to learn what that secret was." (open loop, paid off at the end).
 Captions moved from y 1470 to 1240, share line from the bottom to the middle band (1130-1350), text max width 860 (clear of the buttons). 53.8 s.
+
+## v7 (Dec 14)
+- Owner faces for Josh, Shirley (mom), D'Antoni, Kobe, Calderón (owner Gemini sheets).
+- Hook ends "...to dropping thirty-eight on Kobe Bryant."
+- New 4-phase scoring run: 25 off the bench (drive +2, pull-up +3) -> 28 (+3) -> KOBE BRYANT spotlight (MSG, Feb 10 2012) -> crossover, step-back, slow-mo, BANG lands on "thirty-eight".
+- "A game-winner in Toronto. The whole world went crazy. They called it... Linsanity."
+- "She told him... it was her retirement savings."
+- 63.2 s.
