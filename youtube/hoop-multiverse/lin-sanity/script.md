@@ -25,3 +25,15 @@ Facts (checked Dec 14):
 - "Coach ran out of options": D'Antoni played him with the team short on guards and losing (widely reported); keep the wording soft.
 
 Faces needed (owner, free Gemini; neutral / happy / sad): Jeremy Lin 2012 Knicks (#17, short black hair), plus his brother (casual).
+
+## Final (Dec 14) — owner's faces + mom's 401(k) twist, free Edge voice, voice only → `lin_voice_only.mp4` (61.7 s)
+Owner asked to add the Kobe game and his mom's sacrifice, and to check every fact. Fixes vs the owner's memory: the money was NOT for college
+(Harvard gives no sports scholarships, and it was after Harvard) — it funded his pre-draft training in 2010 (food, coaching), with a 2-year limit;
+he learned only years later that it came from her 401(k) (retirement savings). The amount is not known, so the script does not say "all".
+Kobe: 38 pts (career high) vs Kobe's 34, Knicks 92-85, MSG, Feb 10 2012. The famous "I don't even know what he's done" quote could not be
+verified, so the line says only "Kobe barely knew who he was" (AP: Bryant "didn't know much about Jeremy Lin" before the game).
+Sources: [NBC News](https://www.nbcnews.com/news/asian-america/jeremy-lin-recalls-moms-sacrifice-pursue-basketball-dream-rcna613) ·
+[SCMP](https://www.scmp.com/sport/basketball/article/3128581/jeremy-lin-says-nba-dream-and-linsanity-was-funded-mothers-401k) ·
+[Complex](https://www.complex.com/sports/a/jose-martinez/jeremy-lin-mom-emptied-out-401k-to-help-him-prepare-for-nba-draft) ·
+[ESPN recap](https://www.espn.com/nba/recap/_/gameId/320210018) · [CBS/AP](https://www.cbsnews.com/news/lin-scores-38-to-lead-knicks-over-lakers-92-85)
+Mom is shown from behind (no face sheet). Brother, Kobe, coach keep drawn heads.

@@ -8,61 +8,85 @@
  {
   "emotion": "x",
   "text": "Two weeks earlier\u2026 he was sleeping on his brother's couch.",
-  "s": 3.69,
-  "e": 6.46
+  "s": 3.71,
+  "e": 6.68
  },
  {
   "emotion": "x",
   "text": "No team drafted him. Two teams cut him.",
-  "s": 7.05,
-  "e": 9.82
+  "s": 7.29,
+  "e": 9.98
  },
  {
   "emotion": "x",
   "text": "The Knicks kept him at the end of the bench. His contract wasn't even guaranteed.",
-  "s": 10.17,
-  "e": 14.36
+  "s": 10.35,
+  "e": 14.72
  },
  {
   "emotion": "x",
   "text": "People said he didn't belong in the NBA.",
-  "s": 14.93,
-  "e": 17.18
+  "s": 15.25,
+  "e": 17.58
  },
  {
   "emotion": "x",
   "text": "Then one night, the coach ran out of options\u2026 and sent him in.",
-  "s": 17.77,
-  "e": 20.96
+  "s": 18.13,
+  "e": 21.86
  },
  {
   "emotion": "x",
   "text": "Twenty-five points off the bench.",
-  "s": 21.33,
-  "e": 22.8
+  "s": 22.23,
+  "e": 23.74
  },
  {
   "emotion": "x",
-  "text": "Then Kobe and the Lakers came to New York. He dropped thirty-eight.",
-  "s": 23.27,
-  "e": 26.84
+  "text": "Then Kobe and the Lakers came to New York. Kobe barely knew who he was. He dropped thirty-eight.",
+  "s": 24.23,
+  "e": 29.98
  },
  {
   "emotion": "x",
   "text": "The whole city went crazy. They called it\u2026 Linsanity.",
-  "s": 26.79,
-  "e": 31.12
+  "s": 30.57,
+  "e": 34.22
  },
  {
   "emotion": "x",
   "text": "And in Toronto, with half a second left\u2026",
-  "s": 31.07,
-  "e": 34.08
+  "s": 34.73,
+  "e": 37.26
  },
  {
   "emotion": "x",
   "text": "Bang. The kid who didn't belong\u2026 won the game.",
-  "s": 34.71,
-  "e": 37.28
+  "s": 37.91,
+  "e": 40.5
+ },
+ {
+  "emotion": "x",
+  "text": "But Jeremy didn't know the whole story.",
+  "s": 40.93,
+  "e": 42.8
+ },
+ {
+  "emotion": "x",
+  "text": "By the time he left Harvard, his parents had lost their jobs. But his mom gave him money to chase his dream. Two years. That's it.",
+  "s": 43.27,
+  "e": 51.48
+ },
+ {
+  "emotion": "x",
+  "text": "Years later, she told him where that money came from\u2026 her retirement savings.",
+  "s": 51.95,
+  "e": 56.94
+ },
+ {
+  "emotion": "x",
+  "text": "Linsanity\u2026 started with her.",
+  "s": 57.69,
+  "e": 59.28
  }
 ]
