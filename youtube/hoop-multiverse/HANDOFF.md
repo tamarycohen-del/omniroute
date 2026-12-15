@@ -1,6 +1,7 @@
 # Multiverse Hoops — handoff for a new session (READ THIS FIRST, then learning_log.md)
 
 A new session does not remember the old chat. Everything important is here. Last updated Dec 15 2026.
+Also read `OWNER_MESSAGES.md` — every message the owner sent (Dec 11-15), word for word, plus key earlier instructions.
 Branch: `claude/happy-newton-la11y6` (commit + push there; the stop hook wants a clean git status).
 Note: this repo is PUBLIC — this file holds work preferences only, no private details.
 
