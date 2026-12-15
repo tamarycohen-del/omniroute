@@ -67,8 +67,8 @@ Note: this repo is PUBLIC — this file holds work preferences only, no private 
 - Winners scan: `curl -A "Mozilla/5.0" https://www.youtube.com/@<handle>/shorts` and parse
   `shorts-shelf-item-<id>","accessibilityText":"<title>, N million views`.
 - Composio still asks permission in this cloud setup even with the allow rule in .claude/settings.json; Auto mode is the fix.
-- Scheduled learning sessions (10:17 + 23:17 Israel, trig_013YtAQJSWqL94wXTJLk5Rrr) fire into the OLD session
-  (session_013waGN2ARspf4yShZssZUe5). In a new session they won't arrive unless that task is pointed at the new session.
+- Scheduled learning sessions (10:17 + 23:17 Israel, trig_01F3z2VaYRNta4UDFRf8jLnA) fire into session_013waGN4bChi2WHZP8puVijc (moved Dec 15; old trigger deleted).
+  In a new session they won't arrive unless that task is pointed at the new session.
 
 ## 5. Video pipeline (lin-sanity/ is the newest full example)
 script_lines.json -> narration (assets/el/) -> whisper_words.py (faster-whisper small.en, initial_prompt with names,
