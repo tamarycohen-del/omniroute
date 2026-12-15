@@ -217,3 +217,8 @@
 - **הלקח: כשהוא נותן משפט מדויק — משתמשים בו מילה במילה. "תשנה קצת" = מילה או שתיים, לא משמעות אחרת.** אם יש בעיית עובדות — אומרים לו, אבל ההחלטה שלו.
 - הפתיחה הסופית: "From being a role player… to be called the Jewish LeBron." ("to be called", לא "to being called").
 - ביקש גם: איכות גבוהה יותר (הלין היה "באיכות פיקסלים נמוכה") → צינור HD (ראה deni-avdija/script.md).
+
+## 15. Narration = ONE take of the whole script (Dec 15, Deni)
+- Owner: "ההתחלה תהיה בקריינות כמו אצל קווין דורנט. אתה כל הזמן משנה את ההבעה של הקריינות... זה הורס לנו." ("Start the narration like Kevin Durant's. You keep changing how the narration is delivered… it's ruining things for us.")
+- Durant = ONE Clancy take of the whole text (eleven_v4) -> one flowing story voice. Per-line takes give a different delivery every line. ALWAYS record the whole approved text as one take, then time the shots to its word timings.
+- No silent 15 s montages: narration runs to the end. Copy a reference's telling where it fits, add our own lines where it doesn't.

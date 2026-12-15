@@ -26,3 +26,6 @@ Draft video: deni_draft_free_voice.mp4 (56.3 s, narration to the end, HD, free E
 
 FINAL (owner, Dec 15): lines 1-14 approved, "Not bad for a role player." dropped; the video ends on "first Israeli All-Star ever" + confetti.
 Recorded with Clancy (eleven_v4, one take per line, ~854 credits). deni_voice_only.mp4 = 59.0 s (YouTube-safe). Post text: post_text.md.
+
+RE-RECORD (Dec 15, owner: narration must sound like Durant): ONE Clancy take of all 14 lines (867 credits, assets/el/v0.mp3, 53.5 s);
+word times = faster-whisper (source_code/whisper_words.py) -> voice1.py. Per-line takes moved out. deni_voice_only.mp4 = 54.7 s.
