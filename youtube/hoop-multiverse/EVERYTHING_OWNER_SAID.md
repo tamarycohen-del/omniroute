@@ -222,3 +222,6 @@
 - Owner: "ההתחלה תהיה בקריינות כמו אצל קווין דורנט. אתה כל הזמן משנה את ההבעה של הקריינות... זה הורס לנו." ("Start the narration like Kevin Durant's. You keep changing how the narration is delivered… it's ruining things for us.")
 - Durant = ONE Clancy take of the whole text (eleven_v4) -> one flowing story voice. Per-line takes give a different delivery every line. ALWAYS record the whole approved text as one take, then time the shots to its word timings.
 - No silent 15 s montages: narration runs to the end. Copy a reference's telling where it fits, add our own lines where it doesn't.
+
+## 16. No fixed title bar (Dec 15 2026)
+- Owner: no fixed/persistent title bar at the top of the video (rejected the "5 TIMES THEY DOUBTED HIM" counter bar idea).

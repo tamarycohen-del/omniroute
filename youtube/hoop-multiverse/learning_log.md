@@ -183,7 +183,7 @@ Rules for the next video (suggestions; owner approves):
 ## Dec 15 2026 — 4 reference reels from the owner (lessons, not copied)
 Sources (IG): ameliagonzamonte "negatives attract" (38.5M-view example, 26K likes), viralclubhouse_ "first million view video" (78K likes, 4.8K comments), jayto.ai "AI slop, 3 fixes", ameliagonzamonte "gaps sell" (15M-view example, 356K likes).
 What they teach:
-1. Open ONE clear question in the first 2 s and answer it only at the end (curiosity gap). The question stays on screen the whole time (a fixed top title, like "Day 41 · until he rates one a 10/10").
+1. Open ONE clear question in the first 2 s and answer it only at the end (curiosity gap). (Owner: NO fixed title bar on screen; ask the question in the narration/hook only.)
 2. A visible count gives viewers a finish line: "3 FIXES ↓" — people stay to reach the last item.
 3. "Do not …" hooks + naming a specific person ("a mom") → people feel seen and SEND it to that person. We already do this with "Send this to your best friend".
 4. Proof in the first frame: a big real number (38.5M views). For us: a big number/fact in frame 1 (4,000 FANS).
