@@ -1,4 +1,4 @@
-# Deni Avdija — "Nothing special" (draft v1, waiting for owner approval)
+# Deni Avdija — "Nothing special" (draft v2, waiting for owner approval of exact text)
 
 Reference (owner, Dec 15): TikTok @sunslegacy "does Deni Avdija deserve to be an all star" — 282.6K views, 31.3K likes, 1.5K reposts.
 Its story: role player → slipped from 4th to 9th → "pretty good, nothing special" in DC → trade to Portland → huge numbers
@@ -6,7 +6,7 @@ Its story: role player → slipped from 4th to 9th → "pretty good, nothing spe
 Owner: "almost copy it" (content), opening = "from being a role player to being called the Jewish LeBron". Our animated style, our narrator.
 
 ## Lines (~48–52 s)
-1. From a role player… to being called the Jewish LeBron.   [hook — see fact note]
+1. From a role player… to LeBron James calling him an All-Star.   [hook — owner let me pick; true version of 'Jewish LeBron']
 2. Deni Avdija was supposed to go top five in the 2020 draft.
 3. He slipped all the way to number nine.
 4. In Washington, they said the same thing every year: pretty good… nothing special.
@@ -16,7 +16,7 @@ Owner: "almost copy it" (content), opening = "from being a role player to being 
 8. Twenty-four points. Seven rebounds. Seven assists. Every night.
 9. Portland fans started chanting… M-V-P.
 10. In 2026, Deni became the first Israeli ever to play in an NBA All-Star Game.
-11. And LeBron James said: "He's an All-Star."
+11. And LeBron James? He said: "He's an All-Star."
 12. He said Washington must be kicking themselves.
 13. The whole NBA was wrong about Deni Avdija.
 14. Pretty good… nothing special. Right?   [loop back to line 4]
