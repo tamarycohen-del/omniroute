@@ -145,3 +145,20 @@ Rules for the next video (suggestions; owner approves):
 1. Durant keeps growing on sends (400): every story needs a person to send it to + an on-screen share line (Lin has "SEND THIS TO THE MOM WHO BET ON YOU").
 2. Keep the first second as action in our style (Curry's real-clip open died at 14 s avg watch).
 3. Lin is 66.8 s, longer than Durant (~57 s) — watch its avg watch time; if it is under 24 s, cut the next one to ~55 s.
+
+## Dec 15 2026 — session (10:17 Israel)
+IG lifetime (views / reach / likes / comments / saves / shares / avg watch):
+- Lin "Linsanity" (posted by owner Dec 14 ~00:06, ~10 h): 2,545 / 1,842 / 93 / 4 / 2 / 7 / 30.6 s ← our BEST avg watch ever (Durant 24.1 s), but reach is small so far.
+- Curry "Too Small" (~1.5 days): 174 / 126 / 12 / 3 / 1 / 3 / 14.0 s (dead).
+- Durant "Real MVP" (~2.5 days): 119,600 / 81,769 / 6,138 / 10 / 373 / 410 / 24.1 s (+2K views overnight; slowing).
+- Tatum: 1,842 / 1,364 / 68 / 4 / 2 / 7 / 22.2 s.
+YouTube skipped (quota kept for uploads).
+Winners (free /shorts scan, new 1M+ not logged before):
+- overtime "Bro laughed cause that shi was ahh 😭" — 5.6M — https://youtube.com/shorts/YYoP_TLf9PU (funny real clip)
+- RmaagzHoopz "When LaMelo SQUARED UP With Lavar 😂😂" — 1.4M — https://youtube.com/shorts/omDRcSt_VGw (father-son moment, "When X…" title again)
+- also: HoopsRyoku "Kelsey Plum Throws Like an NFL QB" 3.7M, "Too Easy for Steph" 2.7M; houseofhighlights "Bro is out here causing havoc" 2.8M.
+Web (secondary: vidIQ, Social Media Examiner, opus.pro): viewers decide in the first 1-2 s; a Short is first tested on a small seed audience and stops if the hold is weak; stories work when simple: one obstacle -> one payoff.
+Rules for the next video (suggestions; owner approves):
+1. Lin proves the long emotional story holds people (30.6 s avg) — the problem is reach, not retention. Make the first 2 s even louder: the biggest number/moment on screen from frame 1.
+2. Share/save are low on Lin (7/2 vs Durant 410/373 at a similar stage?) — Durant's share line named a person ("the person who sacrificed for you"); keep a named person in the share line AND in the pinned comment.
+3. Father/son and family moments keep winning (Bronny 4.5M, LaMelo-Lavar 1.4M, Durant's mom): next topic should have a parent or sibling at its heart.
