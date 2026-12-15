@@ -30,3 +30,14 @@ Narration: ONE Clancy take of the whole text (like Durant).
 
 ## Faces needed (owner, free Gemini, 3 moods)
 Jaylen Brown (Celtics #7). Optional: Luka Dončić (Mavs #77). Tatum and KD faces already exist (tatum-teacher, durant-mvp).
+
+## v2 proposal (owner, Dec 15: "his best friend killed himself, check it")
+Checked: Trevin Steede, Brown's best friend since high school in Marietta, Georgia, died Nov 15, 2017, age 22. Widely reported
+as a suicide (Boston Globe/NBC Sports Boston coverage via search; the family did not give details at the time, Brown asked for privacy).
+Next night, Nov 16, 2017, vs Golden State: Brown played, scored 22 (Trevin's age), Boston won (14th straight); "RIP TLS" on his sneakers.
+Safe-messaging: say "died by suicide", no method, no details; add a help line (988 in the US) in the description/caption.
+Proposed change: replace line 3 (Durant trade) with:
+3a. In 2017, his best friend Trevin died by suicide.
+3b. The next night, Jaylen played anyway… and scored twenty-two. Trevin's age.
+Recap line 10 -> Booed. "Too smart." Heartbroken. "Overpaid." Snubbed.
+Share line 12 -> Send this to your best friend.
