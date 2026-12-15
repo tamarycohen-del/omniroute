@@ -41,3 +41,8 @@ Proposed change: replace line 3 (Durant trade) with:
 3b. The next night, Jaylen played anyway… and scored twenty-two. Trevin's age.
 Recap line 10 -> Booed. "Too smart." Heartbroken. "Overpaid." Snubbed.
 Share line 12 -> Send this to your best friend.
+
+## v2 built (Dec 16, owner: "build the video itself, story style, our rules")
+Final 13 lines = source_code/script_lines.json (Trevin lines in, Durant-trade line out, name held until line 12, share line "Send this to your best friend").
+Draft: jaylen_draft_free_voice.mp4 (53.7 s, HD, free Edge TTS as ONE take, timing only). Jaylen's head is a plain drawn placeholder until the owner's Gemini sheet arrives.
+Tatum + Derrick White heads: tatum-teacher cut, EDSR x4 (prep_faces.py). Help line for the post text: 988 (US) / ERAN 1201 (Israel).
