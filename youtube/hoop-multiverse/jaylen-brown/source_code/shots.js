@@ -15,11 +15,11 @@ const CARDS = [['BOOED', 300, 330, -0.08], ['"TOO SMART"', 780, 440, 0.06], ['HE
 const S = [
   // 0 "Four thousand Celtics fans booed when Boston drafted him." draft stage, booing crowd from frame 1
   (u, d) => { const tB = WT(/^booed$/, 0) ?? d * 0.35; g.save(); if (u > tB) shake(10 * clamp(1 - (u - tB) / 0.8)); cam(zoomIn(u, 1.08, 1.0, d), 540, 1150); navyBg('#0e1e3a', '#04070f'); glow(540, 900, 520, '255,240,200', 0.25);
-    g.fillStyle = '#0b1633'; g.fillRect(140, 700, 800, 200); g.strokeStyle = '#c9d1e0'; g.lineWidth = 6; g.strokeRect(140, 700, 800, 200); st1('NBA DRAFT 2016', 540, 770, 76, '#ffffff'); st1('PICK #3', 540, 855, 54, '#ffd23f');
+    g.fillStyle = '#0b1633'; g.fillRect(140, 655, 800, 135); g.strokeStyle = '#c9d1e0'; g.lineWidth = 6; g.strokeRect(140, 655, 800, 135); st1('NBA DRAFT 2016', 540, 708, 62, '#ffffff'); st1('PICK #3', 540, 768, 44, '#ffd23f');
     cur(540, 1560, 0.82, LOOK.jbs, null, u > tB + 0.4 ? 'sad' : 'neu'); crowd(1520, 12, 1, 1, 1.3);
     for (let i = 0; i < 10; i++) { const t0 = i * 0.22 - 0.2, k = u - t0; if (k > 0) booBubble(i % 2 ? 120 + hash(i) * 260 : 700 + hash(i) * 260, 1500 - k * 260 - hash(i + 4) * 120, 0.7 + hash(i + 1) * 0.4, clamp(k / 0.15) * clamp(1.8 - k)); }
     for (let i = 0; i < 7; i++) thumbDown(100 + i * 150, 1470 + Math.abs(Math.sin(T * 6 + i)) * -30, 0.9); g.restore();
-    pop('4,000 FANS', 540, 250, 140, '#ffffff', u - 0.02); if (u > tB) stamp(540, 420, 'BOOED', u - tB, 130); },
+    pop('4,000 FANS', 540, 250, 140, '#ffffff', u - 0.02); if (u > tB) stamp(540, 1330, 'BOOED', u - tB, 150); },
   // 1 'An NBA executive said he was "too smart" for the league.'
   (u, d) => { const tS = WT(/^smart/, 1) ?? d * 0.6; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1150); navyBg('#10131f', '#05060b'); phone(290, 900, -0.08, 'NBA EXEC', '“TOO SMART”', clamp(u / 0.25)); cur(780, 1880, 0.85, LOOK.jbs, null, 'neu', { flip: true }); g.restore();
     for (let i = 0; i < 5; i++) { const a = T * 1.6 + i * 1.26; st1('?', 780 + Math.cos(a) * 250, 1000 + Math.sin(a) * 120, 80, '#ffd23f', { a: clamp((u - 0.3 - i * 0.12) / 0.2) }); }
@@ -78,6 +78,6 @@ window.renderFrame = (f) => { const t = f / 30; T = t; g.setTransform(SC, 0, 0, 
   return true; };
 const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
 // HD heads: Tatum + Derrick White (tatum-teacher cut, EDSR x4); Jaylen's own sheet (owner, Gemini) -> jb_* when it arrives
-const SPRK = { JT: 'jt_neu', JT_SM: 'jt_hap', JT_SD: 'jt_sad', DW: 'dw_neu', DW_SM: 'dw_hap', DW_SD: 'dw_sad', JB: 'jb_neu', JB_SM: 'jb_hap', JB_SD: 'jb_sad' };
+const SPRK = { JT: 'jt_neu', JT_SM: 'jt_hap', JT_SD: 'jt_sad', DW: 'dw_neu', DW_SM: 'dw_hap', DW_SD: 'dw_sad', JB: 'jb_neu', JB_SM: 'jb_hap', JB_SD: 'jb_sad', LK: 'lk_neu', LK_SM: 'lk_hap', LK_SD: 'lk_sad' };
 const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
 Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + MONT; window.ready = true; });
