@@ -1,6 +1,6 @@
 # Multiverse Hoops — handoff for a new session (READ THIS FIRST, then learning_log.md)
 
-A new session does not remember the old chat. Everything important is here. Last updated Dec 15 2026.
+A new session does not remember the old chat. Everything important is here. Last updated Dec 15 2026 (evening, session 2). New-session checklist: EVERYTHING_OWNER_SAID.md chapter 0.
 FIRST read `EVERYTHING_OWNER_SAID.md` (everything the owner told me, by topic). Word-for-word: `OWNER_MESSAGES.md`; full chat (his + mine): `CONVERSATION.md`.
 Branch: `claude/happy-newton-la11y6` (commit + push there; the stop hook wants a clean git status).
 Note: this repo is PUBLIC — this file holds work preferences only, no private details.
@@ -66,7 +66,10 @@ Note: this repo is PUBLIC — this file holds work preferences only, no private 
   then upload_local_file and `curl -L` the backend.composio.dev link here.
 - Winners scan: `curl -A "Mozilla/5.0" https://www.youtube.com/@<handle>/shorts` and parse
   `shorts-shelf-item-<id>","accessibilityText":"<title>, N million views`.
-- Composio still asks permission in this cloud setup even with the allow rule in .claude/settings.json; Auto mode is the fix.
+- Composio still asks permission: a cloud session reads .claude/settings.json ONLY when it has one repository; ours had two
+  (omniroute + ponytail). Fix: start the session with omniroute only, and/or Auto mode in the mode dropdown.
+- Instagram reels ALSO download in the workbench: python -m yt_dlp -f "mp4/best" <reel url> (worked Dec 15). So download
+  reference links yourself; don't ask the owner to download.
 - Scheduled learning sessions (10:17 + 23:17 Israel, trig_01F3z2VaYRNta4UDFRf8jLnA) fire into session_013waGN4bChi2WHZP8puVijc (moved Dec 15; old trigger deleted).
   In a new session they won't arrive unless that task is pointed at the new session.
 
@@ -81,8 +84,9 @@ render.mjs in 6 parallel chunks (wait for build first) -> ffmpeg encode with lou
   +2/+3 pops, shake, slow-mo arc, BANG on the exact spoken word (time it with WT(word, line)).
 - YouTube <=60 s cut: lin-sanity/short/ (same takes, pauses squeezed, one repeated line dropped).
 
-## 6. Current state (Dec 15 2026)
+## 6. Current state (Dec 15 2026, evening)
 - Lin done and posted (IG 66.8 s, YT 59.2 s). Kobe + Calderon faces fixed after posting.
-- Next video: he is choosing between (1) LeBron & mom Gloria (moved in with a coach's family; school days missed — sources
-  say 82/83/~100, verify), (2) Westbrook & best friend Khelcey Barrs ("KB3" bracelet, "Why not?"), (3) Ja Morant & dad Tee
-  (Ray Allen's HS teammate, backyard court). Research every fact, write the script, get approval, then ask for faces (names only).
+- Next video: owner said "I'll come with another idea, wait" — WAIT for his idea. Backup ideas if he returns to them:
+  (1) LeBron & mom Gloria (school days missed — sources say 82/83/~100, verify), (2) Westbrook & Khelcey Barrs ("KB3", "Why not?"),
+  (3) Ja Morant & dad Tee. Research every fact, script, approval, then faces (names only).
+- He re-sent the McKeaveney layout reel (already applied); asked him for the right link.
