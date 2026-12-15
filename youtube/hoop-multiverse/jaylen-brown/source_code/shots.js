@@ -19,7 +19,7 @@ const S = [
     cur(540, 1560, 0.82, LOOK.jbs, null, u > tB + 0.4 ? 'sad' : 'neu'); crowd(1520, 12, 1, 1, 1.3);
     for (let i = 0; i < 10; i++) { const t0 = i * 0.22 - 0.2, k = u - t0; if (k > 0) booBubble(i % 2 ? 120 + hash(i) * 260 : 700 + hash(i) * 260, 1500 - k * 260 - hash(i + 4) * 120, 0.7 + hash(i + 1) * 0.4, clamp(k / 0.15) * clamp(1.8 - k)); }
     for (let i = 0; i < 7; i++) thumbDown(100 + i * 150, 1470 + Math.abs(Math.sin(T * 6 + i)) * -30, 0.9); g.restore();
-    pop('4,000 FANS', 540, 250, 140, '#ffffff', u - 0.02); if (u > tB) stamp(540, 1330, 'BOOED', u - tB, 150); },
+    pop('4,000', 540, 215, 160, '#ffffff', u - 0.02); pop('CELTICS FANS', 540, 345, 92, '#3ddc84', u - 0.32); if (u > tB) stamp(540, 1330, 'BOOED', u - tB, 150); },
   // 1 'An NBA executive said he was "too smart" for the league.'
   (u, d) => { const tS = WT(/^smart/, 1) ?? d * 0.6; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1150); navyBg('#10131f', '#05060b'); phone(290, 900, -0.08, 'NBA EXEC', '“TOO SMART”', clamp(u / 0.25)); cur(780, 1880, 0.85, LOOK.jbs, null, 'neu', { flip: true }); g.restore();
     for (let i = 0; i < 5; i++) { const a = T * 1.6 + i * 1.26; st1('?', 780 + Math.cos(a) * 250, 1000 + Math.sin(a) * 120, 80, '#ffd23f', { a: clamp((u - 0.3 - i * 0.12) / 0.2) }); }
