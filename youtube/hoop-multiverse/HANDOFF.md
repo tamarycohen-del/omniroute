@@ -70,7 +70,7 @@ Note: this repo is PUBLIC — this file holds work preferences only, no private 
   (omniroute + ponytail). Fix: start the session with omniroute only, and/or Auto mode in the mode dropdown.
 - Instagram reels ALSO download in the workbench: python -m yt_dlp -f "mp4/best" <reel url> (worked Dec 15). So download
   reference links yourself; don't ask the owner to download.
-- Scheduled learning sessions (10:17 + 23:17 Israel, trig_01AkbDpzFM3A2FnjWqf1PSA7) fire into session_013waGN1cpMyG4pZtjuEdweM (moved Dec 15 evening, session 3; old trig_01F3z2VaYRNta4UDFRf8jLnA deleted).
+- Scheduled learning sessions (10:17 + 23:17 Israel, trig_01PwCkuqTdAvvV6mG46bbtH1) fire into the ORIGINAL session session_013waGN2ARspf4yShZssZUe5 (owner chose to stay there Dec 15; session 2/3 tasks deleted).
   In a new session they won't arrive unless that task is pointed at the new session.
 
 ## 5. Video pipeline (lin-sanity/ is the newest full example)
