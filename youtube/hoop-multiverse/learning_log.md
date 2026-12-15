@@ -179,3 +179,15 @@ Rules for the next video (suggestions; owner approves):
 1. Narration = ONE take of the whole script (Durant style) — the per-line Deni takes changed the delivery line to line (owner's note).
 2. Deni's 17.3 s avg watch at 1 h is below Lin/Durant: check it again tomorrow morning; if it stays under ~20 s, the opening needs a bigger action/number in the first 2 s.
 3. Deni has no named-person share line yet — next story keep "send this to <person>" (Durant 415 shares vs 3).
+
+## Dec 15 2026 — 4 reference reels from the owner (lessons, not copied)
+Sources (IG): ameliagonzamonte "negatives attract" (38.5M-view example, 26K likes), viralclubhouse_ "first million view video" (78K likes, 4.8K comments), jayto.ai "AI slop, 3 fixes", ameliagonzamonte "gaps sell" (15M-view example, 356K likes).
+What they teach:
+1. Open ONE clear question in the first 2 s and answer it only at the end (curiosity gap). The question stays on screen the whole time (a fixed top title, like "Day 41 · until he rates one a 10/10").
+2. A visible count gives viewers a finish line: "3 FIXES ↓" — people stay to reach the last item.
+3. "Do not …" hooks + naming a specific person ("a mom") → people feel seen and SEND it to that person. We already do this with "Send this to your best friend".
+4. Proof in the first frame: a big real number (38.5M views). For us: a big number/fact in frame 1 (4,000 FANS).
+5. Hook text builds word by word (Negatives → ATTRACT), big, centred, from frame 1.
+6. A series word ("until", "Day 41") makes people FOLLOW to see the ending in a later video.
+7. Text long enough to make people rewatch; a clean loop back to the start counts extra views (views now count replays).
+Not for us: "comment X and I'll send the link" (owner rule: nothing interactive), talking-head format, trending-sound advice (owner adds music himself).
