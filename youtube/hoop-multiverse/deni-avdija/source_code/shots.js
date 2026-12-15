@@ -1,0 +1,92 @@
+// ---------- Deni Avdija: "Nothing special" (one shot per narration line; helpers come from lin-sanity/shots.js) ----------
+const WIZR = '#e31837', WIZN = '#002b5c', POR = '#e03a3e', ISB = '#0038b8';
+// owner's Gemini head on its own (no body): base = 'DENIW' | 'DENIP' | 'LBJ'; w = face width on screen
+const face = (base, mood, x, y, w, o = {}) => { const ex = mood === 'hap' ? '_SM' : mood === 'sad' ? '_SD' : '', F = window[base + ex] || window[base], M = window[base + ex + '_M'] || window[base + '_M']; if (!F) return; const k = w / M.faceW; g.save(); g.globalAlpha = o.a ?? 1; g.translate(x, y); g.rotate(o.rot || 0); g.drawImage(F, -M.cx * k, -M.eye * k, M.w * k, M.h * k); g.restore(); };
+const navyBg = (c0 = '#0b1a36', c1 = '#040914') => { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, c0); q.addColorStop(1, c1); g.fillStyle = q; g.fillRect(-300, -300, W + 600, H + 600); };
+const wizArena = (u, o = {}) => { arena(u, o); g.fillStyle = WIZN; g.fillRect(-400, 1320, W + 800, 70); g.fillStyle = WIZR; g.fillRect(-400, 1384, W + 800, 10); };
+const porArena = (u, o = {}) => { arena(u, o); g.fillStyle = '#111111'; g.fillRect(-400, 1320, W + 800, 70); g.fillStyle = POR; g.fillRect(-400, 1384, W + 800, 10); };
+const wheelchair = (x, y, s, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.strokeStyle = '#ffffff'; g.lineWidth = 22; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.arc(0, 0, 150, 0, 7); g.stroke(); g.lineWidth = 8; for (let i = 0; i < 6; i++) { const a2 = i * Math.PI / 3 + T; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a2) * 140, Math.sin(a2) * 140); g.stroke(); }
+  g.lineWidth = 22; g.beginPath(); g.arc(230, 110, 40, 0, 7); g.stroke(); g.beginPath(); g.moveTo(-60, -260); g.lineTo(-40, -40); g.lineTo(170, -40); g.lineTo(230, 70); g.stroke(); g.beginPath(); g.moveTo(-60, -260); g.lineTo(-120, -270); g.stroke(); g.restore(); };
+const flagIL = (x, y, s, a = 1, wave = 0) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.rotate(Math.sin(T * 2) * 0.03 * wave); g.fillStyle = '#ffffff'; g.fillRect(-220, -160, 440, 320); g.fillStyle = ISB; g.fillRect(-220, -125, 440, 40); g.fillRect(-220, 85, 440, 40);
+  g.strokeStyle = ISB; g.lineWidth = 12; for (const sg of [1, -1]) { g.beginPath(); g.moveTo(0, -62 * sg); g.lineTo(54, 31 * sg); g.lineTo(-54, 31 * sg); g.closePath(); g.stroke(); } g.restore(); };
+const star = (x, y, r, col = '#ffd23f', rot = 0) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = col; g.beginPath(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.45 : r, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); g.restore(); };
+const starsBg = (u) => { navyBg('#14103a', '#05040f'); for (let i = 0; i < 40; i++) { const tw = 0.5 + 0.5 * Math.sin(T * 3 + i); star(hash(i) * W, hash(i + 3) * 1500, 6 + hash(i + 5) * 14, `rgba(255,230,140,${0.3 + 0.6 * tw})`, T + i); } };
+const podium = (x, y) => { g.fillStyle = '#2a2f3a'; g.fillRect(x - 170, y, 340, 420); g.fillStyle = '#3a4150'; g.fillRect(x - 190, y - 20, 380, 40); g.fillStyle = '#fdb927'; g.fillRect(x - 120, y + 90, 240, 70); g.fillStyle = '#552583'; g.font = anton(48); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PRESS', x, y + 127);
+  for (const dx of [-70, 0, 70]) { g.strokeStyle = '#111'; g.lineWidth = 10; g.beginPath(); g.moveTo(x + dx, y - 20); g.lineTo(x + dx * 0.4, y - 150); g.stroke(); g.fillStyle = '#1a1a1a'; g.beginPath(); g.ellipse(x + dx * 0.4, y - 170, 22, 32, 0, 0, 7); g.fill(); } };
+const bubble = (x, y, w, h, txt, size, u, col = '#111') => { if (u <= 0) return; const k = back(clamp(u / 0.25)); g.save(); g.translate(x, y); g.scale(k, k); g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 40); g.fill(); g.beginPath(); g.moveTo(-60, h / 2 - 4); g.lineTo(-130, h / 2 + 90); g.lineTo(10, h / 2 - 4); g.fill();
+  g.font = anton(size); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, 4); g.restore(); };
+// newspaper / phone headline cards
+const card = (x, y, rot, head, a = 1, col = '#f2efe6') => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(-196, -116, 400, 240); g.fillStyle = col; g.fillRect(-200, -120, 400, 240); g.fillStyle = '#222'; g.fillRect(-170, -95, 340, 14); for (let i = 0; i < 4; i++) g.fillRect(-170, 40 + i * 18, 340 - (i % 2) * 90, 8);
+  g.font = anton(head.length > 14 ? 44 : 56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#111'; g.fillText(head, 0, -30); g.restore(); };
+// mock draft board: rows 1..10, Deni's card at slot p (float, animates)
+const draftBoard = (u, p, mood = 'neu', o = {}) => { navyBg('#0d1b3d', '#050a18'); st1('2020 NBA DRAFT', 540, 250, 96, '#ffffff'); const y0 = 400, dy = 100;
+  for (let i = 1; i <= 10; i++) { const y = y0 + (i - 1) * dy; g.fillStyle = i <= 5 ? 'rgba(255,210,63,0.10)' : 'rgba(255,255,255,0.06)'; g.fillRect(150, y - 46, 780, 92); g.font = anton(56); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = i <= 5 ? '#ffd23f' : '#8ea0c0'; g.fillText('#' + i, 180, y); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(320, y - 8, 380 - (i * 37 % 120), 16); }
+  if (o.top5) { g.strokeStyle = '#ffd23f'; g.lineWidth = 8; g.setLineDash([18, 12]); g.strokeRect(140, y0 - 56, 800, dy * 5); g.setLineDash([]); st1('TOP 5', 860, y0 - 90, 54, '#ffd23f'); }
+  const y = y0 + (p - 1) * dy; g.save(); if (o.shk) shake(o.shk); g.fillStyle = '#ffd23f'; g.fillRect(300, y - 52, 620, 104); g.fillStyle = '#111'; g.font = anton(62); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('DENI AVDIJA', 440, y + 2); face('DENIW', mood, 370, y - 8, 92); g.restore(); };
+const S = [
+  // 0 HOOK: role player on the bench -> drives and dunks; LeBron: "ALL-STAR"
+  (u, d) => { const tL = WT(/^lebron$/, 0) ?? d * 0.45; if (u < tL) { g.save(); cam(zoomIn(u, 1.12, 1.0, tL), 540, 1250); porArena(u, { jump: 0.1 }); const sx = 540 + Math.sin(u * 7) * 70; cur(230, 1790, 0.92, LOOK.nets, null, 'neu'); cur(860, 1790, 0.92, LOOK.jazz, null, 'neu', { flip: true }); cur(sx, 1775, 1.0, LOOK.dpor, Math.floor(u * 7) % 2 ? P.dribA : P.dribB, 'neu', { ball: true }); g.restore();
+      pop('ROLE PLAYER', 540, 330, 150, '#c9d1e0', u - 0.05); return; }
+    const v = u - tL, k = clamp(v / 0.7), up = Math.sin(clamp((v - 0.5) / 0.6) * Math.PI) * 260, dunk = v > 0.85; g.save(); if (dunk) shake(16 * clamp(1 - (v - 0.85) / 0.5)); cam(lerp(1.0, 1.12, clamp(v / 1.2)), 700, 1150); porArena(u, { jump: dunk ? 1.6 : 0.6, flash: dunk ? 1.6 : 0.5 }); rimAt(950, 1000, 0.85);
+    cur(lerp(300, 780, ease(k)), 1760 - up, 0.97, LOOK.dpor, k < 1 ? (Math.floor(v * 10) % 2 ? P.drive : P.dribA) : P.shoot, dunk ? 'hap' : 'neu', { ball: v < 0.85 }); if (dunk) { ball(905, 1030 + Math.min(260, (v - 0.85) * 900), 32, v * 6); burst(905, 1010, (v - 0.85) / 0.8, 70, '255,214,80', 520); } g.restore();
+    face('LBJ', 'hap', 190, 760, 210, { a: clamp((v - 0.15) / 0.2) }); bubble(560, 560, 600, 170, 'ALL-STAR!', 120, v - 0.3, '#552583'); st1('— LEBRON JAMES', 560, 700, 50, '#fdb927', { a: clamp((v - 0.6) / 0.2) }); star(860, 400, 60 * clamp((v - 0.5) / 0.2), '#ffd23f', T); },
+  // 1 2020 draft: projected top five
+  (u, d) => { g.save(); cam(zoomIn(u, 1.08, 1, d), 540, 900); draftBoard(u, lerp(12, 4, ease(clamp(u / 0.6))), 'hap', { top5: u > d * 0.45 }); g.restore(); pop('PROJECTED: TOP 5', 540, 1430, 90, '#ffd23f', u - d * 0.5); },
+  // 2 slipped all the way to number nine (card drops, shakes)
+  (u, d) => { const k = clamp((u - 0.25) / (d * 0.6)), p = lerp(4, 9, ease(k)); g.save(); cam(lerp(1, 1.1, k), 540, 900); draftBoard(u, p, k > 0.2 ? 'sad' : 'neu', { top5: true, shk: k < 1 ? 6 : 0 }); g.restore(); if (k >= 1) stamp(820, 1240, '#9', u - 0.25 - d * 0.6, 170); pop('SLIPPED…', 540, 1430, 100, '#ffffff', u - 0.2); },
+  // 3 Washington: "pretty good... nothing special" every year
+  (u, d) => { const tN = WT(/^nothing$/, 3) ?? d * 0.7; g.save(); cam(zoomIn(u, 1, 1.08, d), 540, 1150); wizArena(u, { jump: 0.15 }); shootLoop(u, LOOK.dwiz, 1.4); g.restore(); const yr = 2020 + Math.min(3, Math.floor(u / (tN * 0.9) * 4)); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(420, 340, 240, 100); st1(String(yr), 540, 390, 76, '#ffffff');
+    pop('WASHINGTON', 540, 260, 110, WIZR, u - 0.05); if (u > tN - 1.1) card(540, 640, -0.04, 'PRETTY GOOD…', clamp((u - tN + 1.1) / 0.2)); if (u > tN) stamp(540, 680, 'NOTHING SPECIAL', u - tN, 100); },
+  // 4 rookie season ends: drive, fall, broken ankle, wheelchair
+  (u, d) => { const tW = WT(/^wheelchair/, 4) ?? d * 0.6, fall = clamp((u - 0.5) / 0.35); g.save(); if (fall > 0 && fall < 1) shake(14); cam(lerp(1.0, 1.15, clamp(u / tW)), 560, 1400); wizArena(u, { jump: 0 }); if (u > 0.5) { g.fillStyle = 'rgba(120,0,0,0.25)'; g.fillRect(-200, -200, W + 400, H + 400); }
+    cur(lerp(300, 560, clamp(u / 0.5)), 1760, 0.97, LOOK.dwiz, fall <= 0 ? (Math.floor(u * 10) % 2 ? P.drive : P.dribA) : P.stand, fall > 0 ? 'sad' : 'neu', { rot: -1.45 * ease(fall), ball: fall <= 0 }); if (fall >= 1) crack(600, 1745, u - 0.85, 260, 9); g.restore();
+    pop('ROOKIE SEASON', 540, 270, 100, '#ffffff', u - 0.05); if (fall >= 1) pop('BROKEN ANKLE', 540, 410, 120, RED, u - 0.85); if (u > tW) { g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 0, W, H); wheelchair(560, 900, 1.2, clamp((u - tW) / 0.25)); pop('SEASON OVER', 540, 1330, 120, '#ffffff', u - tW - 0.2); } },
+  // 5 traded away... to Portland (jersey swap)
+  (u, d) => { const tP = WT(/^portland/, 5) ?? d * 0.75, sw = u > tP; g.save(); cam(zoomIn(u, 1.05, 1, d), 540, 1150); if (!sw) wizArena(u, { jump: 0 }); else porArena(u, { jump: 0.6, flash: 0.5 }); cur(540, 1780, 1.0, sw ? LOOK.dpor : LOOK.dwiz, null, sw ? 'neu' : 'sad'); g.restore();
+    pop('2024', 540, 250, 110, '#ffffff', u - 0.05); if (!sw) { letter(540, 600, 0.03, 'WASHINGTON WIZARDS'); stamp(540, 640, 'TRADED', u - d * 0.3, 140); } else { if (u - tP < 0.1) { g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(0, 0, W, H); } pop('→ PORTLAND', 540, 520, 140, POR, u - tP); } },
+  // 6 "And then... it happened." spotlight, flash on "happened"
+  (u, d) => { const tH = WT(/^happened/, 6) ?? d * 0.6; g.fillStyle = '#020308'; g.fillRect(0, 0, W, H); g.save(); if (u > tH) shake(18 * clamp(1 - (u - tH) / 0.6)); cam(lerp(1.25, 1.05, ease(clamp(u / d))), 540, 1250); const q = g.createRadialGradient(540, 1500, 40, 540, 1500, 520); q.addColorStop(0, `rgba(255,230,170,${u > tH ? 0.6 : 0.35})`); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 600, W, 1400);
+    cur(540, 1780, 1.05, LOOK.dpor, u > tH ? P.flex : null, u > tH ? 'hap' : 'neu'); g.restore(); if (u > tH) { burst(540, 1100, (u - tH) / 0.9, 80, '255,214,80', 700); if (u - tH < 0.12) { g.fillStyle = `rgba(255,255,255,${0.8 * (1 - (u - tH) / 0.12)})`; g.fillRect(0, 0, W, H); } pop('IT HAPPENED.', 540, 400, 140, '#ffd23f', u - tH); } else st1('AND THEN…', 540, 400, 110, '#ffffff', { a: clamp(u / 0.3) }); },
+  // 7 24 / 7 / 7 every night: scoring montage, the three numbers slam in on the spoken words
+  (u, d) => { const t1 = WT(/^twenty-four$|^twenty$/, 7) ?? d * 0.05, t2 = WT(/^seven$/, 7) ?? d * 0.35, t3 = (() => { if (!LINES[7]) return d * 0.6; const s0 = LINES[7].s - 0.15, ws = WORDS.filter((x) => x.s >= LINES[7].s - 0.05 && x.s <= LINES[7].e + 0.1 && /^seven$/.test(x.w)); return ws[1] ? ws[1].s - s0 : d * 0.6; })(), tE = WT(/^every$/, 7) ?? d * 0.8;
+    g.save(); cam(zoomIn(u, 1.05, 1.12, d), 600, 1150); porArena(u, { jump: 1.1, flash: 1.1 }); shootLoop(u, LOOK.dpor, 0.9, { def: LOOK.nets }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(60, 200, 960, 330);
+    [[t1, '24', 'PTS', 220], [t2, '7', 'REB', 540], [t3, '7', 'AST', 860]].forEach(([t0, n, lb, x]) => { if (u >= t0) { pop(n, x, 330, 190, '#ffd23f', u - t0); st1(lb, x, 470, 56, '#ffffff', { a: clamp((u - t0) / 0.2) }); } }); if (u > tE) pop('EVERY NIGHT', 540, 640, 110, '#ffffff', u - tE); },
+  // 8 Portland fans chanting M-V-P (letters on the chant)
+  (u, d) => { const tM = WT(/^m/, 8) ?? d * 0.6; g.save(); cam(zoomIn(u, 1.12, 1, d), 540, 1150); porArena(u, { jump: 1.8, flash: 1.6, cy: 1000 }); cur(540, 1780, 1.02, LOOK.dpor, u > tM ? P.flex : null, 'hap'); g.restore(); pop('PORTLAND FANS', 540, 270, 100, '#ffffff', u - 0.05);
+    ['M', 'V', 'P'].forEach((c, i) => { const t0 = tM + i * Math.max(0.22, (d - tM - 0.3) / 3.5); if (u > t0) pop(c + '!', 270 + i * 270, 520, 190, i === 1 ? '#ffffff' : POR, u - t0, { rot: (i - 1) * 0.06 }); }); },
+  // 9 2026: first Israeli ever in an All-Star Game
+  (u, d) => { const tA = WT(/^all-star$|^all$/, 9) ?? d * 0.7; g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1150); starsBg(u); floor(1600, 1); flagIL(540, 760, 0.75, clamp((u - 0.4) / 0.4) * (u > tA ? clamp(1 - (u - tA) / 0.2) : 1), 1); cur(540, 1800, 1.0, LOOK.dpor, u > tA ? P.flex : null, 'hap'); if (u > tA) confetti(u - tA, 90); g.restore();
+    pop('2026', 540, 240, 100, '#ffffff', u - 0.05); if (u > d * 0.3) pop('1ST ISRAELI EVER', 540, 380, 96, '#ffffff', u - d * 0.3); if (u > tA) { pop('NBA ALL-STAR', 540, 560, 140, '#ffd23f', u - tA, { rot: -0.04 }); star(150, 560, 50, '#ffd23f', T); star(930, 560, 50, '#ffd23f', -T); } },
+  // 10 LeBron at the press conference: "He's an All-Star."
+  (u, d) => { const tQ = WT(/^said/, 10) ?? d * 0.45; g.save(); cam(zoomIn(u, 1.35, 1.45, d), 540, 1000); navyBg('#2a1640', '#0c0614'); for (let i = 0; i < 12; i++) { const k = (T * 2 + hash(i) * 10) % 1; if (k < 0.1) glow(hash(i) * W, 1300 + hash(i + 2) * 500, 80, '255,255,255', 1 - k / 0.1); }
+    cur(540, 1700, 1.02, LOOK.lbj, null, u > tQ ? 'hap' : 'neu'); podium(540, 1320); g.restore(); pop('LEBRON JAMES', 540, 210, 110, '#fdb927', u - 0.05); bubble(540, 440, 800, 190, '"HE\'S AN ALL-STAR."', 96, u - tQ); },
+  // 11 Washington must be kicking themselves
+  (u, d) => { const tK = WT(/^kicking/, 11) ?? d * 0.6; g.save(); cam(zoomIn(u, 1, 1.1, d), 540, 1150); wizArena(u, { jump: 0 }); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(-200, -200, W + 400, H + 400); cur(770, 1800, 0.95, LOOK.lbj, null, 'hap'); g.restore();
+    pop('WASHINGTON', 540, 260, 120, WIZR, u - 0.05); letter(320, 700, -0.05, 'TRADED: DENI AVDIJA', clamp(u / 0.2)); if (u > tK) { stamp(320, 740, 'OOPS.', u - tK, 140); pop('KICKING THEMSELVES', 540, 400, 90, '#ffffff', u - tK - 0.1); } },
+  // 12 the whole NBA was wrong: old headlines get stamped WRONG
+  (u, d) => { const tW = WT(/^wrong/, 12) ?? d * 0.45; g.save(); cam(zoomIn(u, 1.1, 1, d), 540, 1150); porArena(u, { jump: 1.2, flash: 1 }); cur(540, 1900, 0.85, LOOK.dpor, P.flex, 'hap'); g.restore();
+    [['ROLE PLAYER', 300, 380, -0.08], ['NOTHING SPECIAL', 780, 500, 0.06], ['#9 PICK', 310, 640, 0.05], ['JUST OKAY', 770, 770, -0.05]].forEach(([h, x, y, r], i) => { const t0 = i * 0.18; if (u > t0) { card(lerp(x < 540 ? -300 : 1400, x, ease(clamp((u - t0) / 0.3))), y, r, h); if (u > tW + i * 0.1) stamp(x, y + 10, 'WRONG', u - tW - i * 0.1, 90); } });
+    if (u > tW) pop('THE WHOLE NBA WAS WRONG', 540, 220, 78, '#ffd23f', u - tW); },
+  // 13 loop: "Pretty good... nothing special. Right?" (All-Star Deni winks back to the start)
+  (u, d) => { const tR = WT(/^right/, 13) ?? d * 0.6; g.save(); cam(zoomIn(u, 1, 1.1, d), 540, 1150); porArena(u, { jump: 1.4, flash: 1.3 }); confetti(u + 3, 70); cur(540, 1900, 0.9, LOOK.dpor, P.flex, 'hap'); g.restore();
+    pop('PRETTY GOOD…', 540, 280, 110, '#ffffff', u - 0.05); if (u > d * 0.25) pop('NOTHING SPECIAL.', 540, 430, 120, '#c9d1e0', u - d * 0.25); if (u > tR) pop('RIGHT?', 540, 620, 200, '#ffd23f', u - tR, { rot: -0.05 }); },
+];
+// 1-word captions only where the screen has no big text
+const NOCAP = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+const KEY = /^(ALL-STAR|NOTHING|SPECIAL|PORTLAND|LEBRON|WRONG)$/;
+const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase(); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(520, 1240); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? '#ffd23f' : '#ffffff'); g.restore(); };
+const SH = (i) => (LINES[i] && LINES[i].shot != null ? LINES[i].shot : i);
+const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i + 1].s - 0.15) i++; return i; };
+// HD: the canvas is SC x the 1080x1920 design size (1440x2560) so faces and text stay sharp after Instagram/YouTube compression; no film grain (it turned to blocks)
+const SC = cv.width / W;
+window.renderFrame = (f) => { const t = f / 30; T = t; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
+  g.save(); { const uu = t - s0, pk = i > 0 ? 1 + 0.07 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; g.translate(W / 2 + Math.sin(t * 0.8) * 5, H / 2 + Math.cos(t * 0.65) * 5); g.scale(pk * 1.012, pk * 1.012); g.translate(-W / 2, -H / 2); } S[SH(i)](t - s0, d); g.restore(); g.setTransform(SC, 0, 0, SC, 0, 0);
+  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.78); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.45)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  if (!NOCAP.has(SH(i))) caption(t);
+  const u = t - s0; if (u < 0.08 && i > 0) { g.fillStyle = `rgba(255,255,255,${0.12 * (1 - u / 0.08)})`; g.fillRect(0, 0, W, H); }
+  return true; };
+const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
+const SPRK = { DENIW: 'dw_neu', DENIW_SM: 'dw_hap', DENIW_SD: 'dw_sad', DENIP: 'dp_neu', DENIP_SM: 'dp_hap', DENIP_SD: 'dp_sad', LBJ: 'lb_neu', LBJ_SM: 'lb_hap', LBJ_SD: 'lb_sad' }; // owner's Gemini faces (HD cut)
+const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
+Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + 2.0; window.ready = true; });

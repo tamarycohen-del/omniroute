@@ -38,3 +38,9 @@ Pinned comment idea: "Tag someone everyone said was 'nothing special' 👇🔥"
   (c) "to LeBron James calling him an All-Star" (fully true).
 
 ## Faces needed (owner makes in Gemini, 3 moods): Deni Avdija (Wizards + Blazers), LeBron James (we only have old-style LeBron faces).
+
+## v1 video (Dec 15): deni_draft_free_voice.mp4 — 52.97 s, 1440x2560 HD
+- Owner: "make the video without the sound yet, just do it well" + Lin looked low-res -> HD pipeline:
+  faces upscaled x4 with EDSR super-resolution before cutting (prep_faces.py), canvas 1440x2560 (same 1080x1920 design coords),
+  no film grain (it turned to blocks after IG/YT compression), JPEG 0.97 frames, x264 crf 15 -tune animation.
+- Narration in this file is a FREE Edge TTS draft (timing only). Clancy takes go to assets/el/d0..d13.mp3, then voice.py + render.
