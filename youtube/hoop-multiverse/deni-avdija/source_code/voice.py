@@ -7,7 +7,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HERE, '..', 'assets'); SR = 48000; INTRO = 0.1
 TEXT = json.load(open(os.path.join(HERE, 'script_lines.json')))
-GAP = {4: 0.35}  # extra beat after "...it happened."
+GAP = {4: 0.35, 9: 0.3}  # beats after "...it happened." and after the big question
 m = WhisperModel('small.en', device='cpu', compute_type='int8')
 tok = lambda w: re.sub(r"^[^\w']+|[^\w'\-]+$", '', w).lower()
 pcm = lambda f, sr, ch: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', str(ch), '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)

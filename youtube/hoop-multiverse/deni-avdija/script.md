@@ -16,6 +16,10 @@ Owner: "almost copy it" (content), opening = "from being a role player to being 
 8. Well, it turns out the entire NBA was wrong about Deni Avdija.
 9. He is now the best player on a Blazers team pushing for playoffs in the West.
 10. So, what is it that made him so overlooked and disrespected until now?
-+ ~14 s silent action montage (crossover, dunk, step-back three, dunk, celebration) — owner adds the song, like the reference.
-Removed at owner's request: LeBron quote, ankle, MVP chants, All-Star line, "kicking themselves".
-Draft video: deni_draft_free_voice.mp4 (51.4 s, HD, free Edge TTS for timing only).
+v3 (owner: "no 15 s without narration; add parts of your own, copy only what fits"): silent montage removed, our own lines added:
+11. Here's the thing: in Washington, he was just the guy who defends and stands in the corner.
+12. In Portland, they finally gave him the ball.
+13. Twenty-four points, seven rebounds, seven assists a night.   [2025-26: 24.2 / 6.9 / 6.7]
+14. And in 2026, he became the first Israeli All-Star ever.
+15. Not bad for a role player.
+Draft video: deni_draft_free_voice.mp4 (56.3 s, narration to the end, HD, free Edge TTS for timing only).
