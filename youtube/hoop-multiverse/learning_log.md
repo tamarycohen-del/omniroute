@@ -162,3 +162,20 @@ Rules for the next video (suggestions; owner approves):
 1. Lin proves the long emotional story holds people (30.6 s avg) — the problem is reach, not retention. Make the first 2 s even louder: the biggest number/moment on screen from frame 1.
 2. Share/save are low on Lin (7/2 vs Durant 410/373 at a similar stage?) — Durant's share line named a person ("the person who sacrificed for you"); keep a named person in the share line AND in the pinned comment.
 3. Father/son and family moments keep winning (Bronny 4.5M, LaMelo-Lavar 1.4M, Durant's mom): next topic should have a parent or sibling at its heart.
+
+## Dec 15 2026 — session (23:17 Israel)
+IG lifetime (views / reach / likes / comments / saves / shares / avg watch):
+- Deni "Jewish LeBron" (posted by owner ~22:09, ~1 h): 1,484 / 921 / 62 / 3 / 3 / 3 / 17.3 s ← faster start than Lin, but avg watch is lower (Lin 29.8 s, Durant 24.1 s).
+- Lin "Linsanity" (~1 day): 3,344 / 2,528 / 128 / 4 / 5 / 11 / 29.8 s (still our best hold; reach still small).
+- Curry "Too Small": 179 / 129 / 12 / 3 / 1 / 3 / 13.6 s (dead).
+- Durant "Real MVP" (~3 days): 121,246 / 82,850 / 6,269 / 11 / 384 / 415 / 24.1 s (slowing).
+YouTube skipped (quota kept for uploads).
+Winners (free /shorts scan, new 1M+ not logged before; not downloaded/watched this round):
+- overtime "Nah that laugh crazy 🤣" — 1.1M — https://youtube.com/shorts/cPvoUuPG6ek (funny real clip)
+- overtime "I need the best Jamal edit 🔥" — 1.4M — https://youtube.com/shorts/bMKtCtX07I4 (brother/family again)
+- houseofhighlights "I'd genuinely be weak tryna fight him😂😭" — 1.3M — https://youtube.com/shorts/VfR8J6bd0TI; "HOW did the REFS MISS THAT?!😭" — 1.0M — https://youtube.com/shorts/NIwQfS19e0A
+Web (secondary: Sproutsocial, Later, Hootsuite; no confirmed Dec 2026 change): Views now count every time a post appears on screen, replays included; sends/shares stay the most stressed signal.
+Rules for the next video (suggestions; owner approves):
+1. Narration = ONE take of the whole script (Durant style) — the per-line Deni takes changed the delivery line to line (owner's note).
+2. Deni's 17.3 s avg watch at 1 h is below Lin/Durant: check it again tomorrow morning; if it stays under ~20 s, the opening needs a bigger action/number in the first 2 s.
+3. Deni has no named-person share line yet — next story keep "send this to <person>" (Durant 415 shares vs 3).
