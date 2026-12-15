@@ -23,3 +23,6 @@ v3 (owner: "no 15 s without narration; add parts of your own, copy only what fit
 14. And in 2026, he became the first Israeli All-Star ever.
 15. Not bad for a role player.
 Draft video: deni_draft_free_voice.mp4 (56.3 s, narration to the end, HD, free Edge TTS for timing only).
+
+FINAL (owner, Dec 15): lines 1-14 approved, "Not bad for a role player." dropped; the video ends on "first Israeli All-Star ever" + confetti.
+Recorded with Clancy (eleven_v4, one take per line, ~854 credits). deni_voice_only.mp4 = 59.0 s (YouTube-safe). Post text: post_text.md.

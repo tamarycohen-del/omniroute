@@ -24,7 +24,7 @@ for i, txt in enumerate(TEXT):
         print('spread', i, len(sw))
     for w, (s, e) in zip(sw, ww): words.append({'w': tok(w), 'br': w.rstrip('"')[-1] in '.,!?:…', 's': round(t + s, 3), 'e': round(t + e, 3)})
     lines.append({'text': txt, 's': 0.0 if not lines else round(t - 0.05, 3), 'e': round(t + len(x) / SR, 3)})
-    out.append(x); t += len(x) / SR; g = 0.24 + GAP.get(i, 0); out.append(np.zeros(int(g * SR), np.float32)); t += g
+    out.append(x); t += len(x) / SR; g = 0.2 + GAP.get(i, 0); out.append(np.zeros(int(g * SR), np.float32)); t += g
 TOTAL = lines[-1]['e'] + float(os.environ.get('TAIL', 2.0)); V = np.concatenate(out); V = np.pad(V, (0, max(0, int(TOTAL * SR) - len(V))))[:int(TOTAL * SR)]
 V = np.repeat(V[:, None], 2, 1)
 w_ = wave.open(os.path.join(A, 'voice.wav'), 'wb'); w_.setnchannels(2); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((np.clip(V, -1, 1) * 32767).astype(np.int16).tobytes()); w_.close()

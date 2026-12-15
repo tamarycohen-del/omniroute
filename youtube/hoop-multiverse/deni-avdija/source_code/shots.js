@@ -33,7 +33,7 @@ const threePlay = (v, o = {}) => { const st = clamp((v - 0.35) / 0.25), lx = 420
   if (bk > 0 && bk < 1) { const [bx, by] = arcPt(lx + 20, 840, 905, 1000, 470, ease(bk)); ball(bx, by, 34, bk * 12); } if (made) { burst(905, 1010, (v - 1.7) / 0.9, 90, '255,214,80', 600); confetti(v, 60); } g.restore(); return made; };
 // crossover drive past a defender
 const crossPlay = (v) => { const k = clamp(v / 2.2), x = lerp(250, 820, ease(k)) + Math.sin(v * 9) * 60 * (1 - k); g.save(); cam(lerp(1.1, 1.0, k), x, 1200); porArena(v, { jump: 0.9, flash: 0.8 }); cur(560, 1780, 0.97, LOOK.nets, v > 0.9 ? P.stand : P.dribB, 'neu', { flip: true, rot: v > 0.9 ? 0.25 * ease(clamp((v - 0.9) / 0.3)) : 0 }); cur(x, 1765, 0.97, LOOK.dpor, Math.floor(v * 10) % 2 ? P.dribA : P.dribB, 'hap', { ball: true }); g.restore(); };
-const MONT = 1.3; // short hold after the last line (narration runs to the end)
+const MONT = 1.5; // short hold after the last line (narration runs to the end)
 const S = [
   // 0 HOOK: "From being a role player... to be called the Jewish LeBron" (action from frame 1)
   (u, d) => { const tL = WT(/^called$/, 0) ?? d * 0.5, tJ = WT(/^jewish$/, 0) ?? tL + 0.3; if (u < tL) { g.save(); cam(zoomIn(u, 1.12, 1.0, tL), 540, 1250); porArena(u, { jump: 0.1 }); const sx = 540 + Math.sin(u * 7) * 70; cur(230, 1790, 0.92, LOOK.nets, null, 'neu'); cur(860, 1790, 0.92, LOOK.jazz, null, 'neu', { flip: true }); cur(sx, 1775, 1.0, LOOK.dpor, Math.floor(u * 7) % 2 ? P.dribA : P.dribB, 'neu', { ball: true }); g.restore();
@@ -79,10 +79,7 @@ const S = [
     if (u > tP - 0.25) pop('24 PTS', 540, 270, 150, '#ffd23f', u - tP + 0.25); if (u > tR - 0.25) pop('7 REB', 540, 450, 130, '#ffffff', u - tR + 0.25); if (u > tA - 0.25) pop('7 AST', 540, 620, 130, '#ffffff', u - tA + 0.25); },
   // 13 (ours) "And in 2026, he became the first Israeli All-Star ever."
   (u, d) => { const tI = WT(/^israeli$/, 13) ?? d * 0.55, tS = WT(/^all-star$/, 13) ?? d * 0.7; starsBg(u); if (u < 0.08) { g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillRect(0, 0, W, H); } g.save(); cam(zoomIn(u, 1.08, 1.0, d), 540, 1100); glow(540, 1500, 560, '255,214,80', 0.3); cur(540, 2080, 0.9, LOOK.dpor, P.flex, 'hap'); g.restore();
-    pop('2026', 540, 250, 120, '#ffffff', u - 0.05); if (u > tI) { flagIL(540, 450, 0.5, clamp((u - tI) / 0.2), 1); pop('FIRST ISRAELI', 540, 620, 110, '#ffffff', u - tI); } if (u > tS) { star(160, 330, 60, '#ffd23f', T); star(920, 330, 60, '#ffd23f', -T); pop('ALL-STAR', 540, 770, 150, '#ffd23f', u - tS, { rot: -0.03 }); burst(540, 770, (u - tS) / 0.9, 60, '255,214,80', 500); } },
-  // 14 (ours) "Not bad for a role player." dunk + celebration
-  (u, d) => { const tR = WT(/^role$/, 14) ?? d * 0.5; if (u < 1.4) { dunkPlay(u * 1.1, LOOK.dpor, { def: LOOK.jazz }); } else { const w = u - 1.4; g.save(); cam(zoomIn(w, 1.15, 1.0, 2), 540, 1200); porArena(w, { jump: 1.8, flash: 1.6 }); confetti(w, 90); cur(540, 1800, 1.04, LOOK.dpor, P.flex, 'hap'); g.restore(); }
-    pop('NOT BAD', 540, 260, 150, '#ffd23f', u - 0.05, { rot: -0.04 }); if (u > tR - 0.2) pop('FOR A ROLE PLAYER', 540, 420, 90, '#ffffff', u - tR + 0.2); },
+    pop('2026', 540, 250, 120, '#ffffff', u - 0.05); if (u > tI) { flagIL(540, 450, 0.5, clamp((u - tI) / 0.2), 1); pop('FIRST ISRAELI', 540, 620, 110, '#ffffff', u - tI); } if (u > tS) { star(160, 330, 60, '#ffd23f', T); star(920, 330, 60, '#ffd23f', -T); pop('ALL-STAR', 540, 770, 150, '#ffd23f', u - tS, { rot: -0.03 }); burst(540, 770, (u - tS) / 0.9, 60, '255,214,80', 500); confetti(u - tS, 90); } },
 ];
 // 1-word captions only where the screen has no big text
 const NOCAP = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
