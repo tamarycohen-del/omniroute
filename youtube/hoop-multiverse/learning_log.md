@@ -274,3 +274,24 @@ For us:
   - We are storytelling, which is the middle tier.
   - To climb, make the videos a SERIES with a name and episode number on screen and in the caption. The obvious one, from our numbers, is the mom/family stories (Durant, Duncan).
   - End each episode with one spoken line saying who is next. This is not an end card or a choice, so it is not interactive.
+
+## Dec 17 — two reels by kawoon.lee (De0VADmC1Tl 6.5K likes; DfGYwwsP6WE), parts of one series
+- Same template in both:
+  - "My talking heads [result] after I [action]."
+  - Proof line: 34-35K followers in 135 days.
+  - "3 things" with on-screen numbers.
+  - "But none of this works if [the NEXT topic]… I'm sorry."
+  - "Next, I'll cover…"
+- Each episode ends by naming the next one. That is the series engine Victor Calderon talked about, done in one sentence.
+- Edit rules:
+  1. Zoom in on the spoken hook, with a rising sound.
+  2. Zoom in on a reflective turning point, zoom out on a realization.
+  3. Hard zoom-cut (no easing) on the word you stress.
+- Script rules:
+  1. One core message written at the top; cut any detail that doesn't serve it.
+  2. Be specific (what you heard, where you sat, what you smelled), because it puts the viewer in the moment.
+  3. Use simple comparisons instead of numbers ("an extra-large coffee's worth").
+- For us:
+  - Our rig can do all 3 zooms (cam/zoomIn): hard-cut zoom on the stamp word, zoom out on the twist.
+  - In the mom stories, use sensory detail (Durant: no bed, the family hugging on the floor) and simple comparisons for money and records.
+  - End each episode with one bridge line naming the next story.
