@@ -20,7 +20,7 @@ for n, (v, s, d) in CL.items():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s), '-t', str(d), '-i', os.path.join(HM, v), '-vf', 'fps=30,scale=1080:1920', '-q:v', '3', os.path.join(D, n + '_%03d.jpg')], check=True)
     meta[n] = len([f for f in os.listdir(D) if f.startswith(n + '_')])
 STILLS = {'s_jb': ('jaylen-brown/jaylen_voice_only.mp4', 40), 's_lin': ('lin-sanity/lin_voice_only.mp4', 46), 's_rose': ('tatum-teacher/tatum.mp4', 48.5), 's_deni': ('deni-avdija/deni_voice_only.mp4', 51),
-          's_kd': ('durant-mvp/durant_ig_voice_only.mp4', 20), 's_kaw': ('kawhi/kawhi_leonard.mp4', 10)}
+          's_kd': ('durant-mvp/durant_ig_voice_only.mp4', 20), 's_kaw': ('duncan/tim_duncan.mp4', 3.2)}
 for n, (v, t) in STILLS.items():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', os.path.join(HM, v), '-frames:v', '1', '-vf', 'scale=540:960', '-q:v', '3', os.path.join(D, n + '.jpg')], check=True)
 json.dump(meta, open(os.path.join(HERE, 'clips.json'), 'w')); print(meta)

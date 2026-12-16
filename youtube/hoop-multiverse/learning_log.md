@@ -261,4 +261,4 @@ For us:
   - Every line has its own picture (thumbnail, emoji, graph).
   - "When a video goes viral, double down": post more of the same kind.
   - The follow ask gives a reason and a brag ("Why me? Best marketer in world").
-- For us: Deni went viral (24.9K IG views, 119 shares), so make the next videos Deni-like (a doubted player who became a star, told plainly, an identity angle). In the about-us video, proof works: show a real number.
+- For us (corrected Dec 17 after the owner's note): the top IG reels are Durant "Real MVP" (125,383 views, 427 shares), Duncan (51,643 views, 191 shares), then Deni (25,616) and Jaylen (10,229 within hours). The two biggest are both about a MOM (Wanda; Duncan's promise to his mom), so that is the theme to double down on: family sacrifice and a promise. In the about-us video, proof works: show a real number.
