@@ -234,3 +234,22 @@ For us:
 - Owner's sound: The Weeknd "Die For You" (from lyrics). No music for the first ~21 s (boos, executive, Trevin); it comes in on "Then Boston gave him…" and stays only ~2-3 dB under the voice (about level with it near 48 s).
 - The lyric at ~49 s has a swear word.
 - YouTube upload used the IG audio mix as-is: watch for a Content ID claim. First comment failed (API quota); scheduled for 10:05.
+
+## Dec 16 night learning session (23:17 Israel)
+**IG, last 3 reels:**
+- Jaylen (posted 22:17, ~1 h): 1,631 views / 348 reach / 79 likes / 3 comments / 3 saves / 6 shares / 21.3 s avg watch.
+- Deni (1 day): 24,871 views / 18,494 reach / 1,283 likes / 17 comments / 54 saves / 119 shares / 24.6 s avg watch. Our biggest IG reel since Durant. Reach is far above our 125 followers, so it went to non-followers.
+- Lin (2 days): 3,425 views / 129 likes / 6 saves / 11 shares / 29.6 s avg watch (best watch time).
+
+**YouTube:** skipped (API quota used up by tonight's upload).
+
+**New winners (YouTube Shorts page scan):**
+- Overtime Tmixnf4hvpA "Not breaking it for his brother Bronny is crazy", 4.7M views. Tylil James holds a stick and is told to break it when he hears a better hooper. Names escalate (Kai Cenat, Speed, Flight… "never, ever, ever"). Even Bronny gets a "No", then LeBron gets "Yes". Repetition with escalation, then a twist payoff inside a family.
+- HoopsRyoku DKqhwsYXq1M "Kelsey Plum Throws Like an NFL QB", 3.7M views. One action and one question (does it go in?), with the ball in the air for seconds and the crowd reaction as the payoff. No narration.
+
+**Web:** pin up to 3 reels; the first pin should be the "who we are" story reel; visitors decide fast whether to follow; tell them exactly what to do. Sources: socialmediaexaminer.com pinning guide, instantdm.com pinned-post formula (Apr 2026).
+
+**Rules for the next video:**
+1. Use a repeated pattern that escalates (like our "Booed. Too smart. Heartbroken…"), then break it once with the twist.
+2. Leave one open question on screen that only the last second answers.
+3. Pin the about-us reel first on IG and keep Deni pinned: it is our proof video.
