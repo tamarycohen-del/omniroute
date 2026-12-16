@@ -50,3 +50,6 @@ Tatum + Derrick White heads: tatum-teacher cut, EDSR x4 (prep_faces.py). Help li
 ## v3 (Dec 16) — new opening (owner's exact line) + hairline line after Trevin (not right after)
 Lines in source_code/script_lines.json (14 lines). Preview built with the free voice: jaylen_preview_free_voice.mp4 (62.8 s; Clancy expected ~59 s).
 NOT recorded with Clancy yet — waiting for the owner's approval of the exact text. Old Clancy 13-line take kept as assets/el/v0_clancy_13lines.mp3.
+
+## FINAL (Dec 16) — owner: keep the Clancy take, re-record only the new opening (111 credits)
+Voice = new opening (assets/el/v1_opening.mp3) + old Clancy take from line 2 (assets/el/v0_clancy_13lines.mp3), 'for the Olympics' cut out. Hairline line NOT in this version (owner asked to record only the opening). Hairline shot code kept in scratchpad. Video: jaylen_voice_only.mp4 (58.6 s).
