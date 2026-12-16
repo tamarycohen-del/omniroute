@@ -46,3 +46,7 @@ Share line 12 -> Send this to your best friend.
 Final 13 lines = source_code/script_lines.json (Trevin lines in, Durant-trade line out, name held until line 12, share line "Send this to your best friend").
 Draft: jaylen_draft_free_voice.mp4 (53.7 s, HD, free Edge TTS as ONE take, timing only). Jaylen's head is a plain drawn placeholder until the owner's Gemini sheet arrives.
 Tatum + Derrick White heads: tatum-teacher cut, EDSR x4 (prep_faces.py). Help line for the post text: 988 (US) / ERAN 1201 (Israel).
+
+## v3 (Dec 16) — new opening (owner's exact line) + hairline line after Trevin (not right after)
+Lines in source_code/script_lines.json (14 lines). Preview built with the free voice: jaylen_preview_free_voice.mp4 (62.8 s; Clancy expected ~59 s).
+NOT recorded with Clancy yet — waiting for the owner's approval of the exact text. Old Clancy 13-line take kept as assets/el/v0_clancy_13lines.mp3.

@@ -1,67 +1,72 @@
 [
  {
-  "text": "Four thousand Celtics fans booed when Boston drafted him.",
+  "text": "Four thousand fans booed a nineteen-year-old on his draft night\u2026 eight years later, he won them a championship.",
   "s": 0.0,
-  "e": 3.52
+  "e": 5.09
  },
  {
   "text": "An NBA executive said he was \"too smart\" for the league.",
-  "s": 3.89,
-  "e": 6.98
+  "s": 5.867,
+  "e": 8.802
  },
  {
   "text": "In 2017, his best friend Trevin died by suicide.",
-  "s": 7.57,
-  "e": 10.78
+  "s": 9.605,
+  "e": 13.165
  },
  {
   "text": "The next night, he played anyway\u2026 and scored twenty-two. Trevin's age.",
-  "s": 11.39,
-  "e": 15.82
+  "s": 13.956,
+  "e": 18.67
  },
  {
   "text": "Then Boston gave him the biggest contract in NBA history at the time\u2026 and everyone said: overpaid.",
-  "s": 16.53,
-  "e": 22.46
+  "s": 19.461,
+  "e": 24.812
  },
  {
-  "text": "One year later, he guarded Luka Don\u010di\u0107 for five games\u2026 and won Finals MVP.",
-  "s": 23.03,
-  "e": 27.78
+  "text": "They even said he had the worst hairline ever.",
+  "s": 25.603,
+  "e": 27.924
  },
  {
-  "text": "But the worst disrespect came after that.",
-  "s": 28.51,
-  "e": 30.8
+  "text": "Then he guarded Luka Don\u010di\u0107 for five games\u2026 and won Finals MVP.",
+  "s": 28.716,
+  "e": 32.408
  },
  {
-  "text": "Team USA needed one more player for the Olympics\u2026 and picked his own teammate instead.",
-  "s": 31.27,
-  "e": 35.76
+  "text": "But the worst was still coming.",
+  "s": 33.211,
+  "e": 34.775
+ },
+ {
+  "text": "Team USA needed one more player\u2026 and picked his own teammate instead.",
+  "s": 35.555,
+  "e": 39.223
  },
  {
   "text": "Then Jayson Tatum went down, and everyone said Boston was done.",
-  "s": 36.45,
-  "e": 39.98
+  "s": 40.014,
+  "e": 43.381
  },
  {
-  "text": "So he scored almost twenty-nine a night, the most of his career.",
-  "s": 40.49,
-  "e": 43.92
+  "text": "So he averaged almost twenty-nine, a career high.",
+  "s": 44.185,
+  "e": 46.915
  },
  {
   "text": "Booed. \"Too smart.\" Heartbroken. \"Overpaid.\" Snubbed.",
-  "s": 44.67,
-  "e": 49.8
+  "s": 47.706,
+  "e": 54.739
  },
  {
   "text": "And every single time\u2026 Jaylen Brown answered.",
-  "s": 50.25,
-  "e": 53.02
+  "s": 55.519,
+  "e": 58.886
  },
  {
   "text": "Send this to your best friend.",
-  "s": 53.47,
-  "e": 54.66
+  "s": 59.677,
+  "e": 61.266
  }
 ]
