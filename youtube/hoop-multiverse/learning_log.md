@@ -262,3 +262,15 @@ For us:
   - "When a video goes viral, double down": post more of the same kind.
   - The follow ask gives a reason and a brag ("Why me? Best marketer in world").
 - For us (corrected Dec 17 after the owner's note): the top IG reels are Durant "Real MVP" (125,383 views, 427 shares), Duncan (51,643 views, 191 shares), then Deni (25,616) and Jaylen (10,229 within hours). The two biggest are both about a MOM (Wanda; Duncan's promise to his mom), so that is the theme to double down on: family sacrifice and a promise. In the about-us video, proof works: show a real number.
+
+## Dec 17 — reel DdmJA2wzMr7 (Victor Calderon, "a million views and no one stays")
+- His story: 1M views, only 70 follows (0.007%), which is our exact problem (Durant 125,383 views; the page has 125 followers).
+- His ranking after studying 300 viral videos, by how many follows each type brings:
+  1. Series: best ("everyone wants to follow to see part 2").
+  2. Education and storytelling: good, because they give value.
+  3. Memes and funny: worst, because viewers don't meet your personality and you don't help them.
+- Format: problem in the first 5 s with a real number (whiteboard: 1,000,000 → 70 → 0.007%), then the research, a visual ranking ladder (worst/good/best on stairs), and a "don't be me" ending.
+- For us:
+  - We are storytelling, which is the middle tier.
+  - To climb, make the videos a SERIES with a name and episode number on screen and in the caption. The obvious one, from our numbers, is the mom/family stories (Durant, Duncan).
+  - End each episode with one spoken line saying who is next. This is not an end card or a choice, so it is not interactive.
