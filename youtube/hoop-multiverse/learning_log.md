@@ -211,3 +211,13 @@ For us:
 1. Pick stories that ALREADY went viral (1M+ live-action/podcast clips) and retell them in our animated style + our own twist (we did this with Deni). Check every idea: "did this story already hit 1M somewhere?"
 2. Make videos feel like episodes of one series (title/caption, e.g. "Disrespected, Ep. 2") so people binge and follow — no fixed on-screen bar (owner rule).
 3. Timely: a player who is in the NBA news this week gets shares.
+
+## Dec 16 — reel DeGKimsMWqb (Elisha_creates, 44K likes): "virality = relatability"
+- Her claim: a 2M-view video was not shot or edited better than her other videos. It showed a moment everyone has lived through, so people sent it to friends, and those friends sent it on.
+- Hashtags, many SFX and 4K "won't get the results". Ask: "who will see this and think: that's literally me?"
+- Her format: opens with a contrast (2M views vs a couple thousand), then one claim, the proof, and the question to ask yourself. On-screen captions show one short phrase at a time, plus big key words (FEEL).
+- For us:
+  1. Every story needs one "that's me" moment: being doubted, booed, called overpaid, a friend you lost. Say it as a feeling the viewer has had, not as stats.
+  2. The share CTA must name a person in the viewer's life ("Send this to your best friend" — already in Jaylen).
+  3. Don't spend time on more SFX or polish. Spend it on the relatable line and the hook.
+  4. The caption question should ask about the viewer's own life ("Who doubted you?"), not only about the player.
