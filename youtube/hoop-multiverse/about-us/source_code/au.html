@@ -46,7 +46,7 @@ const S = [
     const k = ease(u / Math.max(d, 0.5)); g.save(); g.translate(540, lerp(1080, 1000, k)); g.scale(z / 0.95, z / 0.95); g.translate(-lerp(540, 600, k), -lerp(1080, 747, k)); phone(540, 1080, 0.95, '125', clamp((u - tF) / 0.25)); g.restore();
     if (u > tA - 0.1) pop('ALMOST NOBODY', 540, 200, 120, '#ffffff', u - tA + 0.1); if (u > tF) pop('FOLLOWS US', 540, 340, 110, '#ff3b3b', u - tF); },
   // 4 "But every night, we post a new story about someone who proved them wrong."
-  (u, d) => { bg('#1a1430', '#07060f'); const tW = WT(/^proved$/, 4) ?? d * 0.8; const L = ['deni', 'kd', 'r50', 'lwin'], n0 = 0.35, step = Math.max((d - n0) / 4, 0.6); const i = clamp(Math.floor((u - n0) / step), 0, 3);
+  (u, d) => { bg('#1a1430', '#07060f'); const tW = WT(/^proved$/, 4) ?? d * 0.8; const L = ['deni', 'kd', 'gia', 'lwin'], n0 = 0.35, step = Math.max((d - n0) / 4, 0.6); const i = clamp(Math.floor((u - n0) / step), 0, 3);
     if (u > n0) { const v = u - n0 - i * step; card(L[i], v, 150, 470, 780, [0.02, -0.025, 0.02, -0.02][i]); if (v < 0.06) { g.fillStyle = `rgba(255,255,255,${0.4 * (1 - v / 0.06)})`; g.fillRect(0, 0, W, H); } }
     pop('EVERY NIGHT', 540, 190, 110, '#ffffff', u - 0.05); 
     if (u > tW) stamp(540, 335, 'PROVED THEM WRONG', u - tW, 88, '#3ddc84', -0.04); },
