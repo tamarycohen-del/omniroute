@@ -9,7 +9,7 @@ Narration: ONE Clancy take of the whole text (like Durant).
 | 1 | Four thousand Celtics fans booed when Boston drafted him. | (action from frame 1) draft stage, crowd thumbs-down, BOO bubbles flying, shake. "4,000 FANS BOOED" |
 | 2 | An NBA executive said he was "too smart" for the league. | GM on the phone, big quote card "TOO SMART" |
 | 3 | In 2022, Boston reportedly offered him in a trade for Kevin Durant. | trade machine: his card → KD card, "ALMOST TRADED" |
-| 4 | Then they gave him the biggest contract in NBA history… and everyone said: overpaid. | "$304,000,000" counter, stamp "OVERPAID" |
+| 4 | Then they gave him the biggest contract in NBA history at the time… and everyone said: overpaid. | "$304,000,000" counter, stamp "OVERPAID" |
 | 5 | One year later, he guarded Luka Dončić for five games… and won Finals MVP. | defense on Luka, trophy drop "FINALS MVP 2024" |
 | 6 | But the worst disrespect came after that. | hard cut to black, "WAIT." (re-hook) |
 | 7 | Team USA needed one more player for the Olympics… and picked his own teammate instead. | USA roster board, last slot flips to "D. WHITE", his face sad |
