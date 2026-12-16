@@ -229,3 +229,8 @@ For us:
 - Good graph: the hook asks a question, the buildup makes it stronger, the payoff answers it.
 - His own format: 28 s, one repeated sentence pattern ("If your watch time looks like this…") x4, the graph on screen every time, red arrow + X label. Ends with a follow ask that has a reason ("follow to learn more content strategies").
 - For us: in each learning session, check where the Studio retention graph drops and name hook / buildup / payoff. A follow ask works only with a reason and a promise.
+
+## Dec 16 — Jaylen posted (IG DhBcPswohIy 22:17 Israel; YouTube c9IYZMyLiy8, public, audio taken from the IG post)
+- Owner's sound: The Weeknd "Die For You" (from lyrics). No music for the first ~21 s (boos, executive, Trevin); it comes in on "Then Boston gave him…" and stays only ~2-3 dB under the voice (about level with it near 48 s).
+- The lyric at ~49 s has a swear word.
+- YouTube upload used the IG audio mix as-is: watch for a Content ID claim. First comment failed (API quota); scheduled for 10:05.
