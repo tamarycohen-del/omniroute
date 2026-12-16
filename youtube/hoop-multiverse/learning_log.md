@@ -272,7 +272,7 @@ For us:
 - Format: problem in the first 5 s with a real number (whiteboard: 1,000,000 → 70 → 0.007%), then the research, a visual ranking ladder (worst/good/best on stairs), and a "don't be me" ending.
 - For us:
   - We are storytelling, which is the middle tier.
-  - To climb, make the videos a SERIES with a name and episode number on screen and in the caption. The obvious one, from our numbers, is the mom/family stories (Durant, Duncan).
+  - To climb, make the videos a SERIES with a name and episode number on screen and in the caption. (Owner Dec 17: NOT a mom-stories series.)
   - End each episode with one spoken line saying who is next. This is not an end card or a choice, so it is not interactive.
 
 ## Dec 17 — two reels by kawoon.lee (De0VADmC1Tl 6.5K likes; DfGYwwsP6WE), parts of one series

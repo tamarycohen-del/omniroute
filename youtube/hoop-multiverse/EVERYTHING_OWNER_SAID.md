@@ -225,3 +225,7 @@
 
 ## 16. No fixed title bar (Dec 15 2026)
 - Owner: no fixed/persistent title bar at the top of the video (rejected the "5 TIMES THEY DOUBTED HIM" counter bar idea).
+
+## 17. No mom-stories series (Dec 17)
+- I suggested turning the mom/family stories into a named series, because Durant and Duncan are our top reels. He said: "לא, אני לא רוצה סדרה על סיפורי אימא." ("No, I don't want a series about mom stories.")
+- So: don't brand videos as a mom series. A single video can still have a mom in it when the story calls for it.
