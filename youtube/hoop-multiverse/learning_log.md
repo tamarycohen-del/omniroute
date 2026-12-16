@@ -203,3 +203,11 @@ Rules for the next video (suggestions; owner approves):
 1. Escalation in 3 steps (try, bigger try, closest try) before the payoff — fits Jaylen's "booed → too smart → … → answered".
 2. One picture per spoken phrase, with a key word in yellow (we already do big text; add the small icon/emoji per item).
 3. A rating/opinion question can go in the TITLE/caption only (not in the video — owner: nothing interactive) — e.g. "Rate Jaylen's comeback 1-10".
+
+## Dec 16 2026 — 2 more reference reels from the owner
+- robertmckeaveney "This strategy made my career" (24.9K likes): "Take a video concept that has gone viral before, add your own twist" — shows the original (1M) next to his own versions (12M, 24M).
+- ameliagonzamonte "content by goal" (29K likes): binge-watch = series/episodes; shares = hot takes, reactions, NEWS; "only option" = signature series + storytelling + your unique style; (sales content — not for us).
+For us:
+1. Pick stories that ALREADY went viral (1M+ live-action/podcast clips) and retell them in our animated style + our own twist (we did this with Deni). Check every idea: "did this story already hit 1M somewhere?"
+2. Make videos feel like episodes of one series (title/caption, e.g. "Disrespected, Ep. 2") so people binge and follow — no fixed on-screen bar (owner rule).
+3. Timely: a player who is in the NBA news this week gets shares.
