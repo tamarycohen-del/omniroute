@@ -229,3 +229,4 @@
 ## 17. No mom-stories series (Dec 17)
 - I suggested turning the mom/family stories into a named series, because Durant and Duncan are our top reels. He said: "לא, אני לא רוצה סדרה על סיפורי אימא." ("No, I don't want a series about mom stories.")
 - So: don't brand videos as a mom series. A single video can still have a mom in it when the story calls for it.
+- Series in general are NOT a rule conflict. He just has not decided if he wants series at all (Dec 17: "אני לא יודע אם בא לעשות סדרות"). Treat series as an open idea: do not push it and do not treat it as banned.
