@@ -253,3 +253,12 @@ For us:
 1. Use a repeated pattern that escalates (like our "Booed. Too smart. Heartbroken…"), then break it once with the twist.
 2. Leave one open question on screen that only the last second answers.
 3. Pin the about-us reel first on IG and keep Deni pinned: it is our proof video.
+
+## Dec 17 — reel Ddk47-gT6AC (Robert McKeaveney, "how to go viral for caveman")
+- Same lesson as his retention reel: the hook asks a question, the buildup tells the story, the payoff answers it, the viewer feels it, then likes, comments and shares.
+- New lessons:
+  - The first frame is PROOF: a 19,329,610-views insights screenshot.
+  - Every line has its own picture (thumbnail, emoji, graph).
+  - "When a video goes viral, double down": post more of the same kind.
+  - The follow ask gives a reason and a brag ("Why me? Best marketer in world").
+- For us: Deni went viral (24.9K IG views, 119 shares), so make the next videos Deni-like (a doubted player who became a star, told plainly, an identity angle). In the about-us video, proof works: show a real number.

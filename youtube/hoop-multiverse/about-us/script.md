@@ -12,4 +12,4 @@ Note: IG bio and YouTube description still say "NBA what-ifs". The videos are no
 | 4 | Right now, almost nobody follows us. | Profile follower number zooms in (125 IG / 198 YT). |
 | 5 | But every night, we post a new story about someone who proved them wrong. | Clock 21:45 + quick montage of finished videos. |
 | 6 | Our goal: one thousand followers. | Progress bar 125 → 1,000 fills toward the goal. |
-| 7 | If you've ever been doubted… follow, and send this to the friend who never quits. | Follow button pressed, paper plane (share) flies out. No end card. |
+| 7 | If you've ever been doubted… follow, and send this to a friend. | Follow button pressed, paper plane (share) flies out. No end card. |
