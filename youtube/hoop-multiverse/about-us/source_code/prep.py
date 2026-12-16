@@ -14,7 +14,7 @@ json.dump(lines, open(os.path.join(HERE, 'lines.json'), 'w'), indent=1, ensure_a
 for i, l in enumerate(lines): print(i, l['s'], l['e'], l['text'][:50])
 CL = {  # name: (video, start, seconds)
  'jb': ('jaylen-brown/jaylen_voice_only.mp4', 0.3, 1.6), 'lin': ('lin-sanity/lin_voice_only.mp4', 21.95, 1.6), 'rose': ('rose-what-if/rose_what_if.mp4', 1.9, 2.0),
- 'deni': ('deni-avdija/deni_voice_only.mp4', 50.0, 1.2), 'kd': ('durant-mvp/durant_ig_voice_only.mp4', 53.6, 1.2), 'gia': ('giannis/giannis.mp4', 38.2, 1.2), 'lwin': ('lin-sanity/lin_voice_only.mp4', 44.6, 1.2)}
+ 'deni': ('deni-avdija/deni_voice_only.mp4', 50.0, 1.2), 'kd': ('durant-mvp/durant_ig_voice_only.mp4', 53.6, 1.2), 'gia': ('giannis/giannis.mp4', 40.6, 1.2), 'lwin': ('lin-sanity/lin_voice_only.mp4', 44.6, 1.2)}
 D = os.path.join(HERE, 'clips'); os.makedirs(D, exist_ok=True); meta = {}
 for n, (v, s, d) in CL.items():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s), '-t', str(d), '-i', os.path.join(HM, v), '-vf', 'fps=30,scale=1080:1920', '-q:v', '3', os.path.join(D, n + '_%03d.jpg')], check=True)
