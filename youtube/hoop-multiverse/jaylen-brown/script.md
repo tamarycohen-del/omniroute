@@ -53,3 +53,6 @@ NOT recorded with Clancy yet — waiting for the owner's approval of the exact t
 
 ## FINAL (Dec 16) — owner: keep the Clancy take, re-record only the new opening (111 credits)
 Voice = new opening (assets/el/v1_opening.mp3) + old Clancy take from line 2 (assets/el/v0_clancy_13lines.mp3), 'for the Olympics' cut out. Hairline line NOT in this version (owner asked to record only the opening). Hairline shot code kept in scratchpad. Video: jaylen_voice_only.mp4 (58.6 s).
+
+## v4 FINAL (Dec 16) — hairline line added
+Owner approved: "They even said he had the worst hairline ever." after the Finals MVP line, before "But the worst disrespect came after that." Recorded alone (Clancy, 46 credits, assets/el/v2_hairline.mp3) and spliced into the take. Long pauses tightened (no words cut) so it stays under 60 s. Video: jaylen_voice_only.mp4 (59.25 s). Previous audio kept as assets/el/v0_before_hairline.mp3.
