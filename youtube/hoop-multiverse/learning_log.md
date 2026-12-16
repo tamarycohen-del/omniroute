@@ -191,3 +191,15 @@ What they teach:
 6. A series word ("until", "Day 41") makes people FOLLOW to see the ending in a later video.
 7. Text long enough to make people rewatch; a clean loop back to the start counts extra views (views now count replays).
 Not for us: "comment X and I'll send the link" (owner rule: nothing interactive), talking-head format, trending-sound advice (owner adds music himself).
+
+## Dec 16 2026 — session (10:20 Israel)
+Own numbers (IG lifetime): Deni 11,113 views · 572 likes · 28 saves · 55 shares · 23.9 s avg watch (big step up from 17.3 s at 1 h) · Lin 3,409 / 29.7 s · Rose 185 / 13.7 s · Durant 122,592 / 24.1 s / 421 shares.
+YouTube: Deni 1,452 views / 21 likes · Lin 1,132 / 20 · Rose 1,699 / 34.
+Winners (new, 1M+):
+- RmaagzHoopz "Austin Reaves Tried to BEAT LeBron to a Game" https://youtube.com/shorts/6LFz07cXlEk — 1.33M views, 26K likes, 29 s. One tiny goal + 3 escalating tries (2:30 → 1:30 → "saw him driving down the tunnel") + funny give-up punchline. Every spoken phrase has its own matching picture.
+- NBA "Rate JT's breakfast on a scale of 1-10" https://youtube.com/shorts/Q8j8XW6Ij8c — 1.29M views, 575 comments (very high), 21 s. The TITLE asks a rating question (comments), the video lists items with a yellow key word + a small emoji icon for each item.
+Web (vidIQ/Metricool 2026, unverified numbers): first frame must be a visual hook; swipe-away in the first 3 s is the key signal; a shorter video watched fully beats a longer one quit halfway.
+Rules for the next video (suggestions; owner approves):
+1. Escalation in 3 steps (try, bigger try, closest try) before the payoff — fits Jaylen's "booed → too smart → … → answered".
+2. One picture per spoken phrase, with a key word in yellow (we already do big text; add the small icon/emoji per item).
+3. A rating/opinion question can go in the TITLE/caption only (not in the video — owner: nothing interactive) — e.g. "Rate Jaylen's comeback 1-10".
