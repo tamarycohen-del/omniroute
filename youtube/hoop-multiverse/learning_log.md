@@ -221,3 +221,11 @@ For us:
   2. The share CTA must name a person in the viewer's life ("Send this to your best friend" — already in Jaylen).
   3. Don't spend time on more SFX or polish. Spend it on the relatable line and the hook.
   4. The caption question should ask about the viewer's own life ("Who doubted you?"), not only about the player.
+
+## Dec 16 — reel DfrEJGFTZ7J (Robert McKeaveney, 56K likes): read the retention graph
+- Sharp drop in the first seconds = the hook is the problem (spark a question; use visual, spoken, text and audio hooks together; copy proven hook formats).
+- Slow steady slide through the middle = the buildup is the problem (each beat must strengthen the question).
+- Drop near the end = the payoff is the problem (answer the question, don't drag after it).
+- Good graph: the hook asks a question, the buildup makes it stronger, the payoff answers it.
+- His own format: 28 s, one repeated sentence pattern ("If your watch time looks like this…") x4, the graph on screen every time, red arrow + X label. Ends with a follow ask that has a reason ("follow to learn more content strategies").
+- For us: in each learning session, check where the Studio retention graph drops and name hook / buildup / payoff. A follow ask works only with a reason and a promise.
