@@ -40,10 +40,14 @@ const S = [
   // 2 "And honestly? This page is the same."
   (u, d) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); const tP = WT(/^page$/, 2) ?? d * 0.5, tS = WT(/^same$/, 2) ?? d * 0.8;
     pop('HONESTLY?', 540, 200, 110, '#ffffff', u - 0.05); if (u > tP - 0.2) { const k = ease((u - tP + 0.2) / 0.5); phone(540, lerp(2300, 1080, k), 0.95, '125', 0); } if (u > tS) stamp(540, 360, 'THIS PAGE IS THE SAME', u - tS, 84, '#ffd23f', -0.04); },
-  // 3 "Right now, almost nobody follows us."
-  (u, d) => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); const tA = WT(/^almost$/, 3) ?? d * 0.3, tF = WT(/^follows$/, 3) ?? d * 0.7; const z = lerp(0.95, 1.9, ease(u / Math.max(d, 0.5)));
-    const k = ease(u / Math.max(d, 0.5)); g.save(); g.translate(540, lerp(1080, 1000, k)); g.scale(z / 0.95, z / 0.95); g.translate(-lerp(540, 600, k), -lerp(1080, 747, k)); phone(540, 1080, 0.95, '125', clamp((u - tF) / 0.25)); g.restore();
-    if (u > tA - 0.1) pop('ALMOST NOBODY', 540, 200, 120, '#ffffff', u - tA + 0.1); if (u > tF) pop('FOLLOWS US', 540, 340, 110, '#ff3b3b', u - tF); },
+  // 3 "Our videos get over a hundred thousand views… but almost nobody follows us." (Durant reel: 125,383 IG views; 125 followers)
+  (u, d) => { const tB = WT(/^but$/, 3) ?? d * 0.55, tF = WT(/^follows$/, 3) ?? d * 0.85;
+    if (u < tB) { bg(); card('kd', u * 0.6, 240, 520, 600, -0.02); const n = Math.round(125383 * ease((u - 0.2) / Math.max(tB - 0.5, 0.6)));
+      g.save(); g.fillStyle = 'rgba(0,0,0,0.75)'; rr(190, 1420, 700, 150, 30); g.fill(); g.restore(); txt(n.toLocaleString('en-US') + ' VIEWS', 540, 1497, 96, '#ffd23f');
+      pop('OUR VIDEOS GET', 540, 200, 100, '#ffffff', u - 0.05); pop('100,000+ VIEWS', 540, 340, 120, '#3ddc84', u - 0.35); }
+    else { const v = u - tB; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); const z = lerp(0.95, 1.9, ease(v / Math.max(d - tB, 0.5))); const k = ease(v / Math.max(d - tB, 0.5));
+      g.save(); g.translate(540, lerp(1080, 1000, k)); g.scale(z / 0.95, z / 0.95); g.translate(-lerp(540, 600, k), -lerp(1080, 747, k)); phone(540, 1080, 0.95, '125', clamp((u - tF) / 0.25)); g.restore();
+      pop('BUT ALMOST NOBODY', 540, 200, 110, '#ffffff', v); if (u > tF) pop('FOLLOWS US', 540, 340, 120, '#ff3b3b', u - tF); } },
   // 4 "But every night, we post a new story about someone who proved them wrong."
   (u, d) => { bg('#1a1430', '#07060f'); const tW = WT(/^proved$/, 4) ?? d * 0.8; const L = ['deni', 'kd', 'gia', 'lwin'], n0 = 0.35, step = Math.max((d - n0) / 4, 0.6); const i = clamp(Math.floor((u - n0) / step), 0, 3);
     if (u > n0) { const v = u - n0 - i * step; card(L[i], v, 150, 470, 780, [0.02, -0.025, 0.02, -0.02][i]); if (v < 0.06) { g.fillStyle = `rgba(255,255,255,${0.4 * (1 - v / 0.06)})`; g.fillRect(0, 0, W, H); } }
