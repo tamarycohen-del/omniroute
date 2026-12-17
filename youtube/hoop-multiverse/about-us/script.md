@@ -25,7 +25,7 @@ Note: IG bio and YouTube description still say "NBA what-ifs". The videos are no
 | # | v2 | v3 (why) |
 |---|---|---|
 | 2 | Every story on this page is about a player nobody believed in. | Every story here? Nobody believed in them. (12 → 7 words; ends on a question) |
-| 4 | Our videos get over a hundred thousand views… but almost nobody follows us. | One of our videos got 125,383 views. (specific number, not a summary) |
+| 4 | Our videos get over a hundred thousand views… but almost nobody follows us. | One of our videos got 125,000 views. (owner Dec 17: say the round number; the screen counts to 125,383) |
 | 4b | (same line) | But only 125 people follow us. (specific; its own beat, hard cut) |
 | 5 | But every night, we post a new story about someone who proved them wrong. | Every night, we post a new comeback story. (14 → 8 words) |
 Lines 1, 3, 6 and 7 are unchanged; 7 keeps the owner's exact CTA.
