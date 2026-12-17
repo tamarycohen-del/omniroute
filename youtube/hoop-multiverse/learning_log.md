@@ -356,3 +356,4 @@ For us:
 - Claim: a free Claude Code skill that breaks down how any video animation was made and rebuilds the style with your own story. 874 likes, 1,208 comments (comment-to-get CTA).
 - Free match found: kelano86/reverse-video (MIT, 82★): cuts, pacing, camera, captions, palette, loudness, SFX, all local. Installed as `.claude/skills/reverse-video` (examples/ left out).
 - Limits here: needs a heavy venv (torch, Whisper, Demucs, ~3 GB of models) and yt-dlp can't download IG/YouTube from this container, so feed it a local mp4.
+- Update: the reel's actual "REV" is Bajanpunkw/reverse-engineer-video (MIT): it analyses a video AND rebuilds the style in code (canvas/three.js → mp4) with approval stops. Installed as `.claude/skills/reverse-engineer-video` (examples/ and server/ left out; its SKILL.md still mentions examples/). reverse-video stays for measurement-only teardowns. The guide's "Sandcastles" tip is on our banned list.
