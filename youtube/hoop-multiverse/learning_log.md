@@ -295,3 +295,10 @@ For us:
   - Our rig can do all 3 zooms (cam/zoomIn): hard-cut zoom on the stamp word, zoom out on the twist.
   - In the mom stories, use sensory detail (Durant: no bed, the family hugging on the floor) and simple comparisons for money and records.
   - End each episode with one bridge line naming the next story.
+
+## Dec 17 — reel DcGakwqDYYa (personalbrandlaunch "Ava", 19K likes): multi-shot hooks (owner: "very important")
+- Format: quiz "Video A or video B — which got more views?" x3 pairs; then the answer on a lime screen. Lower-view storytelling videos (≈100K-300K): ONE shot in the hook, talking to camera. Higher-view ones (≈1.2M-8.7M): voiceover + 4-6 DIFFERENT shots in the hook (b-roll of different things, not one b-roll).
+- Her sample is small (3 vs 3) and she says it is from "studying a ton" of videos, not a measured test.
+- Our own check (scene cuts in the first 6 s, ffmpeg scene>0.2): Durant (125K, our best) = 1 shot; Duncan (51K) = 3 shots; Deni (25K) = 3; Jaylen (10K) = 1 shot until 4.7 s; CJ (5.6K) = 3; Lin = 1 until 5.0 s; Rose (185) = 1; Tatum = 4. Mixed — Durant won with one shot, so shot count is not the only thing. But our voiceover format already matches her "winners".
+- For us (suggestion; owner decides): test a hook with 3-4 different shots in the first 3 s (cuts on the key words), like the about-us opening (Jaylen / Lin / Rose in 3.7 s). Compare its 3-s hold with Jaylen/Lin.
+- Bonus: the "A or B — which got more views?" quiz is light viewer participation that costs us nothing (fits the Dec 17 rule update).
