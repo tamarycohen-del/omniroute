@@ -13,3 +13,10 @@ Note: IG bio and YouTube description still say "NBA what-ifs". The videos are no
 | 5 | But every night, we post a new story about someone who proved them wrong. | Clock 21:45 + quick montage of finished videos. |
 | 6 | Our goal: one thousand followers. | Progress bar 125 → 1,000 fills toward the goal. |
 | 7 | If you've ever been doubted… follow, and send this to a friend. | Follow button pressed, paper plane (share) flies out. No end card. |
+
+## Edit v2 (Dec 17, "make it look really professional")
+- Zoom-blur transition on every new line (snap from 112% + slide + short flash), slow camera push-in on every shot, push-in inside each clip card, light film grain.
+- Rose clip cropped so the old "WHAT IF" title never shows. No white flash on frame 1; the hook text is up from frame 1.
+- "Honestly?" no longer sits on a black empty screen; the views counter moved out of the IG bottom zone.
+- Ending: confetti on FOLLOW, 125 → 126 followers, then the paper plane flies to a friend, "SENT ✓".
+- Free SFX synthesized in code (`sfx_mix.py`, cues from `window.sfx()` in au.html), at about half the voice level. No music (owner adds it).
