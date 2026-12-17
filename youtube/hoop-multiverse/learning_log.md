@@ -357,3 +357,19 @@ For us:
 - Free match found: kelano86/reverse-video (MIT, 82★): cuts, pacing, camera, captions, palette, loudness, SFX, all local. Installed as `.claude/skills/reverse-video` (examples/ left out).
 - Limits here: needs a heavy venv (torch, Whisper, Demucs, ~3 GB of models) and yt-dlp can't download IG/YouTube from this container, so feed it a local mp4.
 - Update: the reel's actual "REV" is Bajanpunkw/reverse-engineer-video (MIT): it analyses a video AND rebuilds the style in code (canvas/three.js → mp4) with approval stops. Installed as `.claude/skills/reverse-engineer-video` (examples/ and server/ left out; its SKILL.md still mentions examples/). reverse-video stays for measurement-only teardowns. The guide's "Sandcastles" tip is on our banned list.
+
+## Learning session — Dec 17 2026 (23:17 Israel)
+**Our numbers** (IG views / likes / saves / shares · YT views):
+- Jaylen (Dec 16): IG 20,199 / 648 / 33 / 71 (shares 0.35 %) · YT 4.7K
+- Deni (Dec 15): IG 27,999 / 1,455 / 59 / 179 (shares 0.64 %) · YT 1.9K
+- Lin (Dec 14): YT 1.1K (IG unchanged since the morning check)
+- IG followers **129**. No new post since Dec 16.
+
+**Winners:** the tracked channels have no NEW 1M+ Shorts today. Aries Spears/Angel Reese grew 2.6M → 3.2M (https://www.youtube.com/shorts/m7S_180Mc-8). Jeff Teague ref story 833K (https://www.youtube.com/shorts/QNdAZ-hcDXk). The format closest to ours, from a search: "3 TRUE NBA PLAYOFFS HORROR STORIES ANIMATED", 1.08M (https://www.youtube.com/watch?v=HT_5IwwDTuc). Download blocked (YouTube bot check in the workbench), so not watched and no Claude Eyes compare.
+
+**Insight:** I found no new reported change. The 28–30-day "freshness" drop is still the strongest report, but YouTube has not confirmed it ([ppc.land](https://ppc.land/youtube-creators-report-drops-in-shorts-viewership-after-september-algorithm-change/), [Tubefilter](https://www.tubefilter.com/2025/12/05/youtube-shorts-algorithm-change-new-uploads/)).
+
+**Rules for the next script (suggestions only):**
+1. Deni ended on a debate question ("Was the whole NBA wrong about him?") and got about twice Jaylen's share rate. Jaylen ended on "send this to…". End on a question people want to argue about.
+2. Post nightly: the gap since Dec 16 leaves the channel with no fresh video in the feed.
+3. The animated winner's title uses the word TRUE and a genre word (horror / untold). Try "The TRUE story of…" in a title.
