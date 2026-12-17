@@ -80,7 +80,12 @@ const w2s = (c, x, y) => [(x - c.x) * c.z + W / 2, (y - c.y) * c.z + H / 2];
 const txt = (s, x, y, size, col = C.ink, a = 1, maxW = 980) => { g.save(); g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(s).width, sc = w > maxW ? maxW / w : 1;
   g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowOffsetX = size * 0.05; g.shadowOffsetY = size * 0.06; g.shadowBlur = size * 0.12; g.fillStyle = col; g.fillText(s, 0, 0); g.restore(); };
 // entrance: ease-out 0.4 s with 26 px rise; exit: ease-in 0.18 s
-const say = (t, s, x, y, size, col, tin, tout) => { if (t < tin || t > tout) return; const a = eOut((t - tin) / 0.4) * (1 - clamp((t - tout + 0.18) / 0.18)); txt(s, x, y + (1 - eOut((t - tin) / 0.4)) * 26, size, col, a); };
+// kinetic-typography mask reveal (iart-ai skill): words rise from behind a baseline mask, 0.06 s stagger, 0.5 s easeOutExpo; exit 0.18 s
+const eExpo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(k)));
+const say = (t, s, x, y, size, col, tin, tout) => { if (t < tin || t > tout) return; const ex = 1 - clamp((t - tout + 0.18) / 0.18);
+  g.save(); g.font = `${size}px "Anton"`; const ws = s.split(' '), wd = ws.map((w) => g.measureText(w).width), gap = size * 0.25, tot = wd.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), sc = tot > 980 ? 980 / tot : 1; g.restore();
+  let cx = x - (tot * sc) / 2; ws.forEach((w, i) => { const k = eExpo((t - tin - i * 0.06) / 0.5), ww = wd[i] * sc, sz = size * sc; if (k > 0) { g.save(); g.beginPath(); g.rect(cx - 30, y - sz * 0.72, ww + 60, sz * 1.5); g.clip();
+    txt(w, cx + ww / 2, y + (1 - k) * sz * 1.05, sz, col, ex * clamp(k * 3)); g.restore(); } cx += ww + gap * sc; }); };
 const stamp = (t, s, x, y, size, tin, tout, col = C.red, rot = -0.06) => { if (t < tin || t > tout) return; const u = t - tin, k = u < 0.16 ? lerp(1.9, 1, eOut(u / 0.16)) : 1, a = clamp(u / 0.08) * (1 - clamp((t - tout + 0.12) / 0.12));
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.font = `${size}px "Anton"`; const w = g.measureText(s).width + 50; g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 10; g.strokeRect(-w / 2, -size * 0.7, w, size * 1.4); g.restore();
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.translate(-x, -y); txt(s, x, y, size, col, a); g.restore(); };
@@ -89,7 +94,7 @@ const hand = (x, y, k) => { g.save(); g.translate(x, y); g.rotate(-0.35); g.fill
 
 const overlay = (t, c) => {
   // top and bottom scrims keep type readable over anything
-  const heavy = t < 4.6 || (t > 11.3 && t < 14.43) || (t > 18.2 && t < 20.5) ? 1 : 0; let q = g.createLinearGradient(0, 0, 0, 560); q.addColorStop(0, 'rgba(6,9,18,0.9)'); q.addColorStop(heavy ? 0.62 : 0.3, `rgba(6,9,18,${heavy ? 0.9 : 0.6})`); q.addColorStop(1, 'rgba(6,9,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 560);
+  const heavy = t < 7.7 || (t > 11.3 && t < 14.43) || (t > 18.2 && t < 20.5) ? 1 : 0; let q = g.createLinearGradient(0, 0, 0, 560); q.addColorStop(0, 'rgba(6,9,18,0.9)'); q.addColorStop(heavy ? 0.62 : 0.3, `rgba(6,9,18,${heavy ? 0.9 : 0.6})`); q.addColorStop(1, 'rgba(6,9,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 560);
   const bot = t < 4.6 || (t > 11 && t < 14.43) ? 1 : 0; if (bot) { q = g.createLinearGradient(0, 980, 0, 1560); q.addColorStop(0, 'rgba(6,9,18,0)'); q.addColorStop(0.5, 'rgba(6,9,18,0.7)'); q.addColorStop(1, 'rgba(6,9,18,0.8)'); g.fillStyle = q; g.fillRect(0, 980, W, 580); }
   if (t >= K.but && t < K.night) { q = g.createLinearGradient(0, 0, 0, 660); q.addColorStop(0, 'rgba(13,19,34,1)'); q.addColorStop(0.75, 'rgba(13,19,34,0.95)'); q.addColorStop(1, 'rgba(13,19,34,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 660);
     q = g.createLinearGradient(0, 1120, 0, 1320); q.addColorStop(0, 'rgba(13,19,34,0)'); q.addColorStop(1, 'rgba(13,19,34,1)'); g.fillStyle = q; g.fillRect(0, 1120, W, 800); }
