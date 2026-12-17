@@ -329,3 +329,9 @@ For us:
   - silence right before the payoff, and the payoff is the loudest non-voice hit;
   - children lag their parents 2-4 frames;
   - no glow, particles or bouncy easing by default.
+
+## Dg_Bu0UBSaZ (eightsenses.media, Dec 15) — "Claude edits are garbage" → one text-animation skill
+- Effects shown: words bending on an arc around the person, 3D spiral of words, blue accent words, camera flying through text into the next scene. The person stands IN FRONT of the words (word-behind-the-head).
+- Her skill is paid: Gumroad bundle ~$49 (eightsensesmedia.gumroad.com, "Word Behind the Head Motion Graphics" etc.). "Group-buy" resellers = pirated, not used.
+- Free replacement installed: `.claude/skills/kinetic-typography` (iart-ai, MIT): split text, staggers, mask/blur reveals, text on a path.
+- Word-behind-the-head for our cartoons: cut the character with `rembg-ops` (already in repo) → draw text → draw the cut character on top. Camera-through-text = our canvas camera (v4 already flies through tiles).
