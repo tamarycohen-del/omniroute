@@ -310,3 +310,22 @@ For us:
 - For us: this is a warning about how I work. Our rules list is mostly steps ("7-step structure", "hook = action"). Each rule should carry its WHY (e.g. "action from frame 1 — because people decide in the first second whether to swipe"), so a new video is judged by the reason, not only by the checklist. Owner decides whether to rewrite the rules that way.
 - FOUND (Dec 17): the skill is public, free: https://github.com/aiwithremy/content-principles (one SKILL.md, no license file → NOT copied into our public repo). Installed for this session at ~/.claude/skills/content-principles. A new session must re-install it: `git clone --depth 1 https://github.com/aiwithremy/content-principles /tmp/cp && cp -r /tmp/cp/content-principles ~/.claude/skills/`.
 - Its main ideas, in short: write for ONE person you are sending it to; value-vs-time ratio; "does line 1 sell line 2?"; curiosity loops (open a new one at ~60-70% before the old one closes; never deflate a loop); specificity (number/name/date instead of a summary); 10-year-old test; a story needs a shocking concrete fact in the first 10 s; cut every line that doesn't serve the hook's promise; short sentences (<9 words); disarm the one objection this video creates; long-held frames lose people. "Priors, not rules."
+
+## Dec 17 — reel DhBYLz3oBG6 (varunmahaan_, 4.2K likes, 5.7K comments): "your Claude animation looks cheap — it needs direction"
+- Claim: "make me an animation" makes Claude guess 1,000 things, so it picks the safe option every time → a boring video. Decide 4 things before frame 1:
+  - movement (ease in/out, pull back before a jump, loose parts keep moving after the body stops);
+  - light (one bright spot per shot, the rest darker);
+  - camera (where it starts, where it ends and why);
+  - sound (every big move gets a sound, one moment gets silence).
+- Tip: watch once with the sound off and once with eyes closed, then say what felt wrong.
+- His own edit: one constant hero (a phoenix drawn in code) through the whole video, a small "movement / light / camera / sound" timeline at the bottom, the key word in amber, a new visual on every line.
+- His skill is behind "comment DIRECT". A free, MIT-licensed skill with the same idea (and much more) exists: win4r/video-director. It is installed in the repo at .claude/skills/video-director, so it stays across sessions. My old quick scorecard was renamed hoops-director-review.
+- Points from it we are not doing yet (for the about-us edit, Dec 18):
+  - one constant element and ONE hero moment at 60-90%;
+  - one accent colour with one meaning (we use yellow, green and red at once);
+  - a hue-tinted dark, not pure #000;
+  - every reveal cued to a word;
+  - about half the cuts get no sound;
+  - silence right before the payoff, and the payoff is the loudest non-voice hit;
+  - children lag their parents 2-4 frames;
+  - no glow, particles or bouncy easing by default.
