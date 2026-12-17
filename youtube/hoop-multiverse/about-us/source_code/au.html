@@ -23,7 +23,7 @@ const still = (name, x, y, w, k, rot) => { if (k <= 0) return; const im = IM[nam
 const phone = (cx, cy, s, followers, hi = 0) => { g.save(); g.translate(cx, cy); g.scale(s, s); g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 50; g.fillStyle = '#0d0d10'; rr(-300, -520, 600, 1040, 70); g.fill(); g.shadowColor = 'transparent';
   g.fillStyle = '#ffffff'; rr(-276, -496, 552, 992, 52); g.fill(); g.fillStyle = '#0d0d10'; rr(-70, -486, 140, 30, 15); g.fill();
   g.save(); g.beginPath(); g.arc(-150, -330, 95, 0, 7); g.clip(); if (IM.prof) g.drawImage(IM.prof, -245, -425, 190, 190); g.restore(); g.strokeStyle = '#d62976'; g.lineWidth = 7; g.beginPath(); g.arc(-150, -330, 103, 0, 7); g.stroke();
-  g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle'; const st = [['38', 'posts', -10], [followers, 'followers', 110], ['—', 'following', 225]];
+  g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle'; const st = [['39', 'posts', -10], [followers, 'followers', 110], ['—', 'following', 225]];
   st.forEach(([n, l, x], i) => { const big = i === 1 ? 1 + hi * 0.5 : 1; g.save(); g.translate(x, -350); g.scale(big, big); g.font = '46px "Anton"'; g.fillStyle = i === 1 && hi > 0 ? '#e8253a' : '#111'; g.fillText(n, 0, 0); g.restore(); g.font = '21px "DejaVu Sans"'; g.fillStyle = '#444'; g.fillText(l, x, -300); });
   g.textAlign = 'left'; g.font = '34px "Anton"'; g.fillStyle = '#111'; g.fillText('Multiverse Hoops', -240, -190); g.font = '25px "DejaVu Sans"'; g.fillStyle = '#333'; g.fillText('NBA stories nobody believed in 🏀', -240, -145);
   g.fillStyle = '#0095f6'; rr(-240, -100, 480, 70, 16); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '32px "Anton"'; g.fillText('Follow', 0, -64);
