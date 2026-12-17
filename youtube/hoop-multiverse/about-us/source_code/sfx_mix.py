@@ -21,7 +21,9 @@ def click():
     tt = t(0.04); return (np.sin(2 * np.pi * 2200 * tt) * np.exp(-tt * 150) + rng.standard_normal(len(tt)) * np.exp(-tt * 300) * 0.4) * 0.6
 def ding():
     tt = t(0.7); return (np.sin(2 * np.pi * 1318 * tt) + 0.5 * np.sin(2 * np.pi * 1976 * tt)) * np.exp(-tt * 6) * 0.35
-F = dict(whoosh=whoosh, hit=hit, boom=boom, pop=pop, click=click, ding=ding); X = np.zeros_like(V)
+def tap():
+    return np.concatenate([hit() * 2.4, np.zeros(1)])
+F = dict(tap=tap, whoosh=whoosh, hit=hit, boom=boom, pop=pop, click=click, ding=ding); X = np.zeros_like(V)
 for name, at in json.load(open(sys.argv[1])):
     s = F[name](); p = int(max(at, 0) * SR); X[p:p + len(s)] += s[:max(len(X) - p, 0)]
 vr = np.sqrt(np.mean(V[V != 0] ** 2)); xr = np.sqrt(np.mean(X[np.abs(X) > 1e-3] ** 2)); X *= (vr * 0.5) / xr   # SFX about half the voice level
