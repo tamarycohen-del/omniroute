@@ -335,3 +335,19 @@ For us:
 - Her skill is paid: Gumroad bundle ~$49 (eightsensesmedia.gumroad.com, "Word Behind the Head Motion Graphics" etc.). "Group-buy" resellers = pirated, not used.
 - Free replacement installed: `.claude/skills/kinetic-typography` (iart-ai, MIT): split text, staggers, mask/blur reveals, text on a path.
 - Word-behind-the-head for our cartoons: cut the character with `rembg-ops` (already in repo) → draw text → draw the cut character on top. Camera-through-text = our canvas camera (v4 already flies through tiles).
+
+## Learning session — Dec 17 2026 (10:17 Israel)
+**Our numbers** (IG views / likes / saves / shares · YT views / likes):
+- Jaylen (Dec 16): IG 17,122 / 543 / 28 / 59 · YT 3,192 / 93 (≈14 h old)
+- Deni (Dec 15): IG 26,665 / 1,381 / 56 / 139 · YT 1,935 / 24
+- Lin (Dec 14): IG 3,431 / 129 / 6 / 11 · YT 1,141 / 20
+- IG followers now **128** (was 125) → the about-us video's 125/126 numbers need updating before it posts.
+
+**New winners (1M+, channel shorts pages):** Steph "Too Easy for Steph" (HoopsRyoku, 2.7M) https://www.youtube.com/shorts/iFEmkb2RdAU · "Aries Spears Calls Angel Reese GARBAGE" (RmaagzHoopz, 2.6M) https://www.youtube.com/shorts/m7S_180Mc-8 · "Absolutely UNREAL strength" (Bleacher Report, 1.4M) https://www.youtube.com/shorts/XultYIaVgsY. Download blocked (YouTube bot check in the workbench) → not watched, no Claude Eyes compare this round.
+
+**Insight (third-party, unverified):** Shorts older than ~28–30 days may be pushed less ([SEJ](https://www.searchenginejournal.com/youtube-shorts-algorithm-may-now-favor-fresh-over-evergreen/562661/)); shares are repeatedly named the strongest signal ([vidIQ](https://vidiq.com/blog/post/youtube-shorts-algorithm/)).
+
+**Rules for the next script (suggestions only):**
+1. Shares/view: Deni 0.52 % > Jaylen 0.34 % > Lin 0.32 % — a question the viewer wants to argue ("Was the whole NBA wrong about him?") + an identity angle gets shared; end on a debate question, not only "send this to".
+2. Post every night: freshness may matter more than evergreen, so consistency beats re-pushing old videos.
+3. Winners again = one star + one reaction moment in the first second (Steph shrug, a roast quote). Open on the reaction line, then tell the story.
