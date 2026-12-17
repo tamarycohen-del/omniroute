@@ -302,3 +302,9 @@ For us:
 - Our own check (scene cuts in the first 6 s, ffmpeg scene>0.2): Durant (125K, our best) = 1 shot; Duncan (51K) = 3 shots; Deni (25K) = 3; Jaylen (10K) = 1 shot until 4.7 s; CJ (5.6K) = 3; Lin = 1 until 5.0 s; Rose (185) = 1; Tatum = 4. Mixed — Durant won with one shot, so shot count is not the only thing. But our voiceover format already matches her "winners".
 - For us (suggestion; owner decides): test a hook with 3-4 different shots in the first 3 s (cuts on the key words), like the about-us opening (Jaylen / Lin / Rose in 3.7 s). Compare its 3-s hold with Jaylen/Lin.
 - Bonus: the "A or B — which got more views?" quiz is light viewer participation that costs us nothing (fits the Dec 17 rule update).
+
+## Dec 17 — reel DeeroIoRpnr (aiwithremy, 14.9K likes, 40.5K comments): "teach the AI principles, not steps"
+- Claim: AI writes bad content because from all the hook videos it only takes the STEPS (bold claim → numbered list → CTA) and copies them blindly, missing the thinking behind them. Fix: give it principles ("how to think"): curiosity loops, specificity, line 1 has to sell line 2, tension, payoff, why a hook works.
+- He sells it as a Claude skill "Content Principles" (500 h of study; says views doubled to 1.8M in 30 days, +12K followers — his own numbers, unverified). You get it by commenting "skill" → 40.5K comments (comment-for-a-gift works hugely, but we have nothing to give right now).
+- His edit: talking head, but a new graphic every 2-4 s (mind-map, cards, insights screenshot), captions word by word.
+- For us: this is a warning about how I work. Our rules list is mostly steps ("7-step structure", "hook = action"). Each rule should carry its WHY (e.g. "action from frame 1 — because people decide in the first second whether to swipe"), so a new video is judged by the reason, not only by the checklist. Owner decides whether to rewrite the rules that way.
