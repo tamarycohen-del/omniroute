@@ -351,3 +351,8 @@ For us:
 1. Shares/view: Deni 0.52 % > Jaylen 0.34 % > Lin 0.32 % — a question the viewer wants to argue ("Was the whole NBA wrong about him?") + an identity angle gets shared; end on a debate question, not only "send this to".
 2. Post every night: freshness may matter more than evergreen, so consistency beats re-pushing old videos.
 3. Winners again = one star + one reaction moment in the first second (Steph shrug, a roast quote). Open on the reaction line, then tell the story.
+
+## Reel DgdSWvvTPw- (benkimball.ai, Dec 2 2026): "REV" skill
+- Claim: a free Claude Code skill that breaks down how any video animation was made and rebuilds the style with your own story. 874 likes, 1,208 comments (comment-to-get CTA).
+- Free match found: kelano86/reverse-video (MIT, 82★): cuts, pacing, camera, captions, palette, loudness, SFX, all local. Installed as `.claude/skills/reverse-video` (examples/ left out).
+- Limits here: needs a heavy venv (torch, Whisper, Demucs, ~3 GB of models) and yt-dlp can't download IG/YouTube from this container, so feed it a local mp4.
