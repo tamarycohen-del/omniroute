@@ -41,3 +41,8 @@ Director review (scores before → after):
 - tells 5
 
 The free voice is 29.1 s. Output: about_us_v3_principles.mp4. v2 is still about_us_free_voice.mp4.
+
+## Voice (Dec 17): ElevenLabs Drew (q0IMILNRPxOgtBTS4taI), eleven_v4, 1 take, 334 credits
+- Owner picked #46 from the free 52-voice preview reel. The text is exactly the 8 v3 lines.
+- `assets/el/drew_v1.mp3` (26.9 s) + `drew_v1_words.json`. `source_code/drew_timing.py` times the video to the take's own pauses.
+- Output: `about_us_drew.mp4` (28.4 s) uses the current v3 edit. The owner's plan for Dec 18 is to redo the editing and animation together, properly.
