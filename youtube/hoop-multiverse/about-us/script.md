@@ -20,3 +20,24 @@ Note: IG bio and YouTube description still say "NBA what-ifs". The videos are no
 - "Honestly?" no longer sits on a black empty screen; the views counter moved out of the IG bottom zone.
 - Ending: confetti on FOLLOW, 125 → 126 followers, then the paper plane flies to a friend, "SENT ✓".
 - Free SFX synthesized in code (`sfx_mix.py`, cues from `window.sfx()` in au.html), at about half the voice level. No music (owner adds it).
+
+## v3 (Dec 17): script audited with the content-principles skill, then a director review
+| # | v2 | v3 (why) |
+|---|---|---|
+| 2 | Every story on this page is about a player nobody believed in. | Every story here? Nobody believed in them. (12 → 7 words; ends on a question) |
+| 4 | Our videos get over a hundred thousand views… but almost nobody follows us. | One of our videos got 125,383 views. (specific number, not a summary) |
+| 4b | (same line) | But only 125 people follow us. (specific; its own beat, hard cut) |
+| 5 | But every night, we post a new story about someone who proved them wrong. | Every night, we post a new comeback story. (14 → 8 words) |
+Lines 1, 3, 6 and 7 are unchanged; 7 keeps the owner's exact CTA.
+
+Director review (scores before → after):
+- frame-0 4→5
+- specificity 3→5
+- hierarchy 3→4 (the big number was shown twice; now it is shown once)
+- craft 3→4 (the phone zoom cropped the name)
+- rhythm 4 (the Durant clip froze; it is now slowed so it plays the whole line)
+- motion 4
+- sound 4
+- tells 5
+
+The free voice is 29.1 s. Output: about_us_v3_principles.mp4. v2 is still about_us_free_voice.mp4.

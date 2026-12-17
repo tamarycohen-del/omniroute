@@ -47,28 +47,28 @@ const S = [
   // 2 "And honestly? This page is the same."
   (u, d) => { bg('#0c1222', '#000'); const tP = Math.min(WT(/^page$/, 2) ?? d * 0.5, 0.45), tS = WT(/^same$/, 2) ?? d * 0.8;
     pop('HONESTLY?', 540, 200, 110, '#ffffff', u - 0.05); if (u > tP - 0.2) { const k = ease((u - tP + 0.2) / 0.5); phone(540, lerp(2300, 1080, k), 0.95, '125', 0); } if (u > tS) stamp(540, 360, 'THIS PAGE IS THE SAME', u - tS, 84, '#ffd23f', -0.04); },
-  // 3 "Our videos get over a hundred thousand views… but almost nobody follows us." (Durant reel: 125,383 IG views; 125 followers)
-  (u, d) => { const tB = WT(/^but$/, 3) ?? d * 0.55, tF = WT(/^follows$/, 3) ?? d * 0.85;
-    if (u < tB) { bg(); card('kd', u * 0.6, 240, 520, 600, -0.02); const n = Math.round(125383 * ease((u - 0.2) / Math.max(tB - 0.5, 0.6)));
-      g.save(); g.fillStyle = 'rgba(0,0,0,0.75)'; rr(190, 1290, 700, 150, 30); g.fill(); g.restore(); txt(n.toLocaleString('en-US') + ' VIEWS', 540, 1367, 96, '#ffd23f');
-      pop('OUR VIDEOS GET', 540, 200, 100, '#ffffff', u - 0.05); pop('100,000+ VIEWS', 540, 340, 120, '#3ddc84', u - 0.35); }
-    else { const v = u - tB; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); const z = lerp(0.95, 1.9, ease(v / Math.max(d - tB, 0.5))); const k = ease(v / Math.max(d - tB, 0.5));
-      g.save(); g.translate(540, lerp(1080, 1000, k)); g.scale(z / 0.95, z / 0.95); g.translate(-lerp(540, 600, k), -lerp(1080, 747, k)); phone(540, 1080, 0.95, '125', clamp((u - tF) / 0.25)); g.restore();
-      pop('BUT ALMOST NOBODY', 540, 200, 110, '#ffffff', v); if (u > tF) pop('FOLLOWS US', 540, 340, 120, '#ff3b3b', u - tF); } },
-  // 4 "But every night, we post a new story about someone who proved them wrong."
-  (u, d) => { bg('#1a1430', '#07060f'); const tW = WT(/^proved$/, 4) ?? d * 0.8; const L = ['deni', 'kd', 'gia', 'lwin'], n0 = 0.35, step = Math.max((d - n0) / 4, 0.6); const i = clamp(Math.floor((u - n0) / step), 0, 3);
+  // 3 "One of our videos got 125,383 views." (Durant reel, IG insights Dec 17)
+  (u, d) => { bg(); const tV = WT(/^views$/, 3) ?? d * 0.85; card('kd', u * 0.28, 240, 420, 600, -0.02); const n = Math.round(125383 * ease((u - 0.2) / Math.max(tV - 0.3, 0.6)));
+    g.save(); g.fillStyle = 'rgba(0,0,0,0.75)'; rr(190, 1290, 700, 150, 30); g.fill(); g.restore(); txt(n.toLocaleString('en-US') + ' VIEWS', 540, 1367, 96, n >= 125383 ? '#3ddc84' : '#ffd23f');
+    pop('ONE OF OUR VIDEOS GOT', 540, 230, 104, '#ffffff', u - 0.05); },
+  // 4 "But only 125 people follow us." — hard cut to black, zoom into the follower count
+  (u, d) => { const tF = WT(/^follow$/, 4) ?? d * 0.7; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); const k = ease(u / Math.max(d, 0.5)), z = lerp(0.95, 1.6, k);
+    g.save(); g.translate(540, lerp(1080, 1000, k)); g.scale(z / 0.95, z / 0.95); g.translate(-lerp(540, 570, k), -lerp(1080, 800, k)); phone(540, 1080, 0.95, '125', clamp((u - (WT(/^125$/, 4) ?? 0.5)) / 0.25)); g.restore();
+    pop('BUT ONLY 125 PEOPLE', 540, 200, 110, '#ffffff', u); if (u > tF - 0.1) pop('FOLLOW US', 540, 340, 120, '#ff3b3b', u - tF + 0.1); },
+  // 5 "Every night, we post a new comeback story."
+  (u, d) => { bg('#1a1430', '#07060f'); const tW = WT(/^comeback$/, 5) ?? d * 0.6; const L = ['deni', 'kd', 'gia', 'lwin'], n0 = 0.35, step = Math.max((d - n0) / 4, 0.6); const i = clamp(Math.floor((u - n0) / step), 0, 3);
     if (u > n0) { const v = u - n0 - i * step; card(L[i], v, 150, 470, 780, [0.02, -0.025, 0.02, -0.02][i]); if (v < 0.06) { g.fillStyle = `rgba(255,255,255,${0.4 * (1 - v / 0.06)})`; g.fillRect(0, 0, W, H); } }
     pop('EVERY NIGHT', 540, 190, 110, '#ffffff', u - 0.05); 
-    if (u > tW) stamp(540, 335, 'PROVED THEM WRONG', u - tW, 88, '#3ddc84', -0.04); },
-  // 5 "Our goal: one thousand followers."
-  (u, d) => { bg(); const tT = WT(/^thousand$/, 5) ?? d * 0.5; pop('OUR GOAL', 540, 200, 120, '#ffffff', u - 0.05); if (u > tT - 0.15) pop('1,000 FOLLOWERS', 540, 345, 120, '#ffd23f', u - tT + 0.15);
+    if (u > tW) stamp(540, 335, 'A NEW COMEBACK STORY', u - tW, 84, '#3ddc84', -0.04); },
+  // 6 "Our goal: one thousand followers."
+  (u, d) => { bg(); const tT = WT(/^thousand$/, 6) ?? d * 0.5; pop('OUR GOAL', 540, 200, 120, '#ffffff', u - 0.05); if (u > tT - 0.15) pop('1,000 FOLLOWERS', 540, 345, 120, '#ffd23f', u - tT + 0.15);
     const bx = 110, by = 880, bw = 860, bh = 90; g.fillStyle = 'rgba(255,255,255,0.12)'; rr(bx, by, bw, bh, 45); g.fill(); const f = 0.125 * ease((u - 0.3) / 0.8); const q = g.createLinearGradient(bx, 0, bx + bw * 0.2, 0); q.addColorStop(0, '#3ddc84'); q.addColorStop(1, '#ffd23f'); g.fillStyle = q; rr(bx, by, Math.max(bw * f, bh), bh, 45); g.fill();
     txt('125', bx + Math.max(bw * f, bh) - 10, by - 70, 70, '#ffffff', { a: clamp((u - 0.5) / 0.3) }); g.save(); g.setLineDash([16, 14]); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 5; g.beginPath(); g.moveTo(bx + bw * 0.2, by + bh / 2); g.lineTo(bx + bw - 30, by + bh / 2); g.stroke(); g.restore();
     const pk = 1 + 0.08 * Math.sin(T * 7); g.save(); g.translate(bx + bw - 20, by - 40); g.scale(pk, pk); g.fillStyle = '#e8e8ec'; g.fillRect(-4, -110, 8, 170); g.fillStyle = '#ff3b3b'; g.beginPath(); g.moveTo(4, -110); g.lineTo(110, -80); g.lineTo(4, -50); g.fill(); g.restore(); txt('1,000', bx + bw - 30, by + bh + 80, 80, '#ffd23f');
     const bxp = bx + Math.max(bw * f, bh) - 45, by2 = by + bh / 2; g.save(); g.translate(bxp, by2); g.rotate(u * 6); g.fillStyle = '#f08a24'; g.beginPath(); g.arc(0, 0, 38, 0, 7); g.fill(); g.strokeStyle = '#3a1a05'; g.lineWidth = 4; g.beginPath(); g.moveTo(-38, 0); g.lineTo(38, 0); g.moveTo(0, -38); g.lineTo(0, 38); g.stroke(); g.restore();
     for (let i = 0; i < 3; i++) still(['s_deni', 's_lin', 's_rose'][i], 115 + i * 300, 1130, 250, (u - 0.6 - i * 0.15) / 0.3, (i - 1) * 0.04); },
-  // 6 "If you've ever been doubted… follow, and send this to a friend."
-  (u, d) => { bg(); const tF = WT(/^follow$/, 6) ?? d * 0.4, tS = WT(/^send$/, 6) ?? d * 0.55, on = u > tF + 0.2;
+  // 7 "If you've ever been doubted… follow, and send this to a friend."
+  (u, d) => { bg(); const tF = WT(/^follow$/, 7) ?? d * 0.4, tS = WT(/^send$/, 7) ?? d * 0.55, on = u > tF + 0.2;
     if (u < tS) { pop('EVER BEEN DOUBTED?', 540, 210, 110, '#ffffff', u - 0.05); } else { pop('SEND THIS', 540, 200, 110, '#ffffff', u - tS); pop('TO A FRIEND', 540, 340, 120, '#ffd23f', u - tS - 0.2); }
     g.save(); g.beginPath(); g.arc(540, 690, 170, 0, 7); g.clip(); if (IM.prof) g.drawImage(IM.prof, 370, 520, 340, 340); g.restore(); g.strokeStyle = '#d62976'; g.lineWidth = 12 + (on ? 5 * Math.abs(Math.sin(T * 4)) : 0); g.beginPath(); g.arc(540, 690, 182, 0, 7); g.stroke(); txt('Multiverse Hoops', 540, 920, 64, '#ffffff');
     const fk = on ? back((u - tF - 0.2) / 0.3) : 1; g.save(); g.translate(540, 990); g.scale(fk, fk); g.translate(-540, -990); txt((on ? '126' : '125') + ' followers', 540, 990, 44, on ? '#3ddc84' : '#aab3c5'); g.restore();
@@ -98,10 +98,10 @@ window.sfx = () => { const ev = [], s0 = (i) => (i === 0 ? 0 : LINES[i].s - 0.15
   for (let i = 1; i < LINES.length; i++) ev.push(['whoosh', s0(i) - 0.08]);
   const t1 = at(0, /^lin$/, 1.2), t2 = at(0, /^rose$/, 2.4); ev.push(['hit', 0.3], ['whoosh', t1 - 0.08], ['hit', t1 + 0.15], ['whoosh', t2 - 0.08], ['hit', t2 + 0.15]);
   for (let k = 0; k < 6; k++) ev.push(['pop', s0(1) + 0.1 + k * 0.22]);
-  ev.push(['hit', at(2, /^same$/, 1.8)], ['boom', at(3, /^but$/, 2)], ['hit', at(3, /^follows$/, 3)], ['hit', at(4, /^proved$/, 2.5)]);
-  const n0 = s0(4) + 0.35, st = Math.max((LINES[5].s - 0.15 - n0) / 4, 0.6); for (let k = 1; k < 4; k++) ev.push(['whoosh', n0 + k * st - 0.08]);
-  for (let k = 0; k < 3; k++) ev.push(['pop', s0(5) + 0.6 + k * 0.15]);
-  const tF = at(6, /^follow$/, 1), tS = at(6, /^send$/, 1.5); ev.push(['click', tF + 0.15], ['ding', tF + 0.22], ['whoosh', tS + 0.05], ['ding', tS + 1.0]);
+  ev.push(['hit', at(2, /^same$/, 1.8)], ['hit', at(3, /^views$/, 3.5)], ['boom', s0(4)], ['hit', at(4, /^follow$/, 2)], ['hit', at(5, /^comeback$/, 1.5)]);
+  const n0 = s0(5) + 0.35, st = Math.max((LINES[6].s - 0.15 - n0) / 4, 0.6); for (let k = 1; k < 4; k++) ev.push(['whoosh', n0 + k * st - 0.08]);
+  for (let k = 0; k < 3; k++) ev.push(['pop', s0(6) + 0.6 + k * 0.15]);
+  const tF = at(7, /^follow$/, 1), tS = at(7, /^send$/, 1.5); ev.push(['click', tF + 0.15], ['ding', tF + 0.22], ['whoosh', tS + 0.05], ['ding', tS + 1.0]);
   return ev; };
 const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
 Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), fetch('./clips.json').then((r) => r.json())]).then(async ([_f, w, ln, cl]) => {

@@ -5,33 +5,38 @@
   "e": 3.725
  },
  {
-  "text": "Every story on this page is about a player nobody believed in.",
+  "text": "Every story here? Nobody believed in them.",
   "s": 4.288,
-  "e": 7.662
+  "e": 6.737
  },
  {
   "text": "And honestly? This page is the same.",
-  "s": 8.225,
-  "e": 10.488
+  "s": 7.3,
+  "e": 9.562
  },
  {
-  "text": "Our videos get over a hundred thousand views… but almost nobody follows us.",
-  "s": 11.05,
-  "e": 15.613
+  "text": "One of our videos got 125,383 views.",
+  "s": 10.125,
+  "e": 14.463
  },
  {
-  "text": "But every night, we post a new story about someone who proved them wrong.",
-  "s": 16.175,
-  "e": 19.863
+  "text": "But only 125 people follow us.",
+  "s": 15.025,
+  "e": 17.863
+ },
+ {
+  "text": "Every night, we post a new comeback story.",
+  "s": 18.425,
+  "e": 20.85
  },
  {
   "text": "Our goal: one thousand followers.",
-  "s": 20.425,
-  "e": 22.525
+  "s": 21.413,
+  "e": 23.512
  },
  {
   "text": "If you've ever been doubted… follow, and send this to a friend.",
-  "s": 23.087,
-  "e": 26.613
+  "s": 24.075,
+  "e": 27.6
  }
 ]
