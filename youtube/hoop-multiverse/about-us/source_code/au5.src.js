@@ -95,15 +95,20 @@ const say = (t, s, x, y, size, col, tin, tout) => { if (t < tin || t > tout) ret
 // ---------- edit style copied from the reference reel: word behind the head, 3D spiral, words on an arc, blur fly-in ----------
 const BLUE = '#5aa9ff', BLUE_D = '#1f4f9e';
 const ext3d = (s, x, y, size, k, maxW, a = 1) => { if (k <= 0) return; g.save(); g.translate(x, y); g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const w = g.measureText(s).width, f = Math.min(1, maxW / w), sc = lerp(1.8, 1, eOut(k)) * f; g.scale(sc, sc); g.globalAlpha = a * clamp(k * 3); if (k < 1) g.filter = `blur(${((1 - eOut(k)) * 6).toFixed(1)}px)`;
-  const D = 16; for (let i = D; i > 0; i--) { g.fillStyle = i === D ? 'rgba(0,0,0,0.45)' : i > D * 0.45 ? BLUE_D : BLUE; g.fillText(s, i * 0.25, i * 0.75); }
-  const q = g.createLinearGradient(0, -size * 0.5, 0, size * 0.5); q.addColorStop(0, '#ffffff'); q.addColorStop(1, '#d4e6ff'); g.fillStyle = q; g.fillText(s, 0, 0); g.restore(); };
-const BEHIND = { jb: ['BOOED', 0.45, -1, K.lin, 0.4], lin: ['CUT', K.lin + 0.4, -1, K.rose, 0.6], rose: ['HURT', K.rose + 0.4, -1, 5.6, 0.56] };
+  const w = g.measureText(s).width, f = Math.min(1, maxW / w), e = eOut(k), sc = lerp(1.12, 1, e) * f; g.scale(sc, sc); g.globalAlpha = a * clamp(k * 2.5); if (k < 1) g.filter = `blur(${((1 - e) * 4).toFixed(1)}px)`;
+  g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 18; g.shadowOffsetY = 10; const D = 9; for (let i = D; i > 0; i--) { g.fillStyle = i > D * 0.5 ? '#1a3f80' : '#3d8cf0'; g.fillText(s, i * 0.2, i * 0.65); if (i === D) { g.shadowColor = 'transparent'; } }
+  const q = g.createLinearGradient(0, -size * 0.5, 0, size * 0.5); q.addColorStop(0, '#ffffff'); q.addColorStop(1, '#dbe8ff'); g.fillStyle = q; g.fillText(s, 0, 0); g.restore(); };
+const label = (s, x, y, size, k, a = 1) => { if (k <= 0) return; const e = eOut(k); g.save(); g.translate(x, y); g.scale(lerp(1.3, 1, e), lerp(1.3, 1, e)); g.globalAlpha = a * clamp(k * 2.5); if (k < 1) g.filter = `blur(${((1 - e) * 6).toFixed(1)}px)`;
+  g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 8; g.shadowOffsetY = 3; g.fillStyle = '#ffffff'; g.fillText(s, 0, 0); g.restore(); };
+const BEHIND = { jb: ['BOOED', 0.45, -0.5, K.lin, 0.42, 'JAYLEN GOT'], lin: ['CUT', K.lin + 0.4, K.lin, K.rose, 0.6, 'LIN GOT'], rose: ['HURT', K.rose + 0.4, K.rose, 4.5, 0.56, 'ROSE GOT'] };
 const helix = (t, cx, cy, R, word, size, k, front) => { const n = word.length, sw = Math.PI * 0.62, rot = (1 - eOut(k)) * -Math.PI * 1.1 + Math.sin(t * 0.9) * 0.08; g.save(); g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle';
   for (let i = 0; i < n; i++) { const th = Math.PI / 2 + (i / (n - 1) - 0.5) * sw + rot, z = Math.sin(th); if ((z > 0) !== front) continue; const x = cx - Math.cos(th) * R, y = cy + z * R * 0.22, d = 0.7 + 0.3 * (z + 1) / 2, sq = Math.max(0.2, Math.abs(z));
     g.save(); g.translate(x, y); g.scale(d * sq, d); g.globalAlpha = clamp(k * 3) * (front ? 1 : 0.45); g.fillStyle = front ? '#ffffff' : BLUE; g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 5; g.shadowOffsetY = 2; g.fillText(word[i], 0, 0); g.restore(); } g.restore(); };
 const fxTile = (t, tl, fr, x, y, w, h, put, z) => {
-  const b = BEHIND[tl.c]; if (b && t >= b[1] - 0.05 && t < b[3]) { const k = (t - b[1]) / 0.35, out = 1 - clamp((t - b[3] + 0.25) / 0.25); ext3d(b[0], x + w / 2, y + h * b[4], 150, k, w * 0.96, out); }
+  const b = BEHIND[tl.c]; if (b && t >= b[2] && t < b[3] + 0.3) { const out = 1 - clamp((t - b[3]) / 0.3), cx = x + w / 2, cy = y + h * b[4];
+    g.save(); g.globalAlpha = 0.78 * out * clamp((t - b[2]) / 0.25); g.fillStyle = '#060a16'; g.fillRect(x, y, w, h); g.restore();
+    ext3d(b[0], cx, cy, 150, (t - b[1]) / 0.4, w * 0.86, out); g.save(); g.font = '150px "Anton"'; const fh = 150 * Math.min(1, (w * 0.86) / g.measureText(b[0]).width); g.restore();
+    put(); label(b[5], cx, cy - fh * 0.5 - 30, 34, (t - b[2] - 0.05) / 0.35, out); return; }
   if (tl.c === 'kd' && t > 10.7 && t < 14.43) { const cx = x + w * 0.63, cy = y + h * 0.5, k = clamp((t - 10.75) / 0.9) * (1 - clamp((t - 14.2) / 0.23)), word = 'ONE OF OUR VIDEOS GOT';
     helix(t, cx, cy, w * 0.3, word, 25, k, false); put(); helix(t, cx, cy, w * 0.3, word, 25, k, true); return; }
   put(); };
@@ -127,7 +132,7 @@ const overlay = (t, c) => {
   // 1 · hook: what the page is + three doubts
   arcText(t, 'COMEBACK STORIES', 540, 900, 700, 92, C.ink, -1, 4.4);
   const P = t < K.lin ? ['JAYLEN', 'BOOED.', 0] : t < K.rose ? ['LIN', 'CUT.', K.lin] : ['ROSE', 'HURT.', K.rose];
-  if (t < 4.5) say(t, P[0] + ' GOT', 540, 1330, 104, C.ink, P[2] === 0 ? 0 : P[2], P[2] === K.rose ? 4.5 : P[2] === 0 ? K.lin - 0.02 : K.rose - 0.02);
+  
   // 2 · nobody believed
   say(t, 'EVERY STORY HERE', 540, 200, 96, C.ink, K.every - 0.05, 7.55); say(t, 'NOBODY BELIEVED IN THEM', 540, 330, 96, C.red, K.nobody - 0.05, 7.55);
   // 3 · this page
