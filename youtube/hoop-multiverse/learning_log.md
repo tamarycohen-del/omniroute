@@ -373,3 +373,19 @@ For us:
 1. Deni ended on a debate question ("Was the whole NBA wrong about him?") and got about twice Jaylen's share rate. Jaylen ended on "send this to…". End on a question people want to argue about.
 2. Post nightly: the gap since Dec 16 leaves the channel with no fresh video in the feed.
 3. The animated winner's title uses the word TRUE and a genre word (horror / untold). Try "The TRUE story of…" in a title.
+
+## Learning session — Dec 18 2026 (10:17 Israel)
+**Our numbers** (IG views / likes / saves / shares):
+- about-us reel (posted Dec 17 23:58 UTC, ~8 h): 66 / 44 / 0 / 4 (views insight may lag)
+- Jaylen (Dec 16): 20,330 / 658 / 33 / 72 · Deni (Dec 15): 28,280 / 1,478 / 61 / 181
+- IG followers **149** (129 last night): **+20 overnight**, the day the about-us/follow-ask reel went up.
+- YouTube: 201 subscribers, 81,291 channel views; best Shorts are 5.8K (n2Xqnn5CESc), Jaylen 5.5K, rlVBReRXBUE 4.8K.
+
+**Winners:** still no NEW 1M+ Shorts on the tracked channels. Aries Spears/Angel Reese is now 3.5M (https://www.youtube.com/shorts/m7S_180Mc-8). Not watched: the download is blocked.
+
+**Insight (vendor blogs, unverified):** a follow-ask tied to the content or a series converts better than a generic "follow for more", and viewers judge the profile grid in about 2 s ([DEV](https://dev.to/fermainpariz/instagram-reels-strategy-2026-what-actually-works-data-backed-guide-11hn), [Buffer](https://buffer.com/resources//grow-on-instagram/)).
+
+**Rules for the next script (suggestions only):**
+1. The about-us follow-ask may have converted (+20 followers in a night). Keep one tied ask in normal videos too ("a new comeback story every night"), not "follow for more".
+2. The grid is the second hook: the IG bio and YouTube description still mention "what-ifs". Update them to "comeback stories".
+3. Keep ending on a debate question; Deni still leads on shares (0.64 %).
