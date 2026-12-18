@@ -35,3 +35,27 @@ About 145 words ≈ 55 s with Clancy. About 780 characters ≈ 780 credits (elev
 
 ## Faces needed (owner, free Gemini, 3 moods)
 Lonnie Walker IV (new). Steph and Kobe heads already exist in earlier projects.
+
+## v2 proposal (Dec 18, owner sent 2 TikToks about the hair story)
+TikTok wa.nn__: 157.9K views / 36.7K likes (likes are 23 % of views). TikTok sunslegacy: 36.3K views. The hair story is what people react to.
+Fact check: June 2020, on Instagram, he cut his long hair and revealed he was sexually abused as a child. He grew the hair from 5th grade as "a cloaking device… my hair was a mask". (ESPN, SI, NBA.com, CNN)
+Safe-messaging: say "sexually abused", give no details about who or how, and put help lines in the caption and description (RAINN 1-800-656-4673 US; Israel 1202 women / 1203 men).
+To stay under 60 s, this version drops the Kobe line and the knee line, and merges Lithuania with the 17 points and Denver with Turkey.
+
+| # | Narration |
+|---|-----------|
+| 1 | For three quarters, he didn't take a single shot. |
+| 2 | Then, in the fourth, he scored fifteen… against Steph Curry's Warriors. |
+| 3 | After the game, he posted three words: "Candle stay lit." |
+| 4 | But nobody knew what he had survived to get there. |
+| 5 | When he was a kid, he was sexually abused. |
+| 6 | He grew his hair out to hide. He called it "a mask." |
+| 7 | In 2020, he cut it all off… and told the world. |
+| 8 | Then the NBA kept trying to blow his candle out. |
+| 9 | In 2024, Boston cut him before the season even started. |
+| 10 | So he went all the way to Lithuania… and came back to drop seventeen on Boston. |
+| 11 | Then he came here… to Tel Aviv. |
+| 12 | This year, Denver cut him again. Now he's in Turkey… still scoring. |
+| 13 | Abused. Cut. Sent overseas. Cut again. And that candle… is still lit. |
+| 14 | Does the NBA owe Lonnie Walker one more chance? |
+About 140 words ≈ 55 s; about 760 characters ≈ 760 credits.
