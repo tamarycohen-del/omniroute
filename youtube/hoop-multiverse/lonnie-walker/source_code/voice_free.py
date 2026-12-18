@@ -5,7 +5,7 @@ from the script line, script words are spread over the take by letter count. "tw
 import json, os, re, subprocess, wave
 import numpy as np
 from faster_whisper import WhisperModel
-HERE = os.path.dirname(os.path.abspath(__file__)); S = '/tmp/claude-0/s/799467672445/scratchpad/'; A = S + 'lw_edge/'; SR = 48000; INTRO = 0.1
+HERE = os.path.dirname(os.path.abspath(__file__)); S = '/tmp/claude-0/s/799467672445/scratchpad/'; A = S + os.environ.get('TAKES', 'lw_edge') + '/'; SR = 48000; INTRO = 0.1
 TEXT = [l['text'] for l in json.load(open(S + 'lw_lines_est.json'))]
 GAP = {2: 0.3, 8: 0.25, 11: 0.2}  # beat after "sexually abused.", before the 4th-quarter run, before the last post
 m = WhisperModel('base.en', device='cpu', compute_type='int8')
