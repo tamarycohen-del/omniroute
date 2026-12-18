@@ -407,3 +407,20 @@ The reel was simple: who I am, what I post, then "go to my page, tell me what to
 - **Kept:** a simpler edit for this kind of reel only: Drew's voice, few effects. The point is to sound like real people, not a promo.
 - **Dropped:** showing a face, age or personal details (we are a faceless animated page), the "unpatched method" hype, and the bare-chest selfie style.
 - **When:** once we reach 200 followers and Trial Reels unlock. The first trial is the about-us remake that opens on the paradox, plus the feedback ask at the end.
+
+## Dec 18 (23:17 session)
+**Our numbers (IG, lifetime):**
+- About-us (Dec 17): 113 plays / 1,212 reach / 45 likes / 0 saves / 4 shares.
+- Jaylen (Dec 16): 20,545 / 674 / 35 / 72.
+- Deni (Dec 15): 29,165 / 1,549 / 63 / 184.
+- Followers 152 (149 last session).
+- YouTube: skipped (the channel page scrape returned no shelf).
+
+**Winners:** still no NEW 1M+ Shorts on the tracked channels. Aries Spears/Angel Reese grew to 4M (https://www.youtube.com/shorts/m7S_180Mc-8). Not watched: the download is blocked.
+
+**Insight:** retention guides converge on hook → story → payoff that meets the hook's promise. Keep the story to one obstacle and its resolution ([Social Media Examiner](https://www.socialmediaexaminer.com/youtube-shorts-hooks-and-curiosity-loops-that-explode-your-views/), [Subscribr](https://subscribr.ai/youtube-strategy/perfect-youtube-short-length-structure-hooks)).
+
+**Rules for the next script (suggestions only):**
+1. Lonnie fits the rule: the hook (the hair, the secret) is paid off at the end (the candle). Keep that loop in every script.
+2. Deni still leads on shares (0.63 %). Identity/pride stories get shared, so pick the next player with a community that shares (e.g. Israeli or Jewish angle, a hometown).
+3. Faces: ask Gemini for head-only sheets on a flat BLUE background, not white. White ate the eye whites and teeth in the cut.
