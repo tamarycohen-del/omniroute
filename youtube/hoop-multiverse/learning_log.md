@@ -396,3 +396,14 @@ All three sell a "comment TRIAL" free training. Their view and follower claims a
 - **Kept:** one video, five posts: trial → main feed → 1.05× zoom as a trial → new text hook as a trial → main feed again ~90 days later. Most followers never saw it the first time (DgO-P3kg3yf).
 - **Dropped:** mirror, colour grade or font as the "versions" (Dg23f6Bq2hA). Those changes only dodge duplicate detection and don't change why people swipe. Mirroring also flips the on-screen text. The 1.05× zoom covers the same need with less risk.
 - **For us:** Trial Reels need 200 followers (we have 149). Until then, test the 3 hook types on YouTube Shorts, where no follower minimum applies. Repost proven winners (Deni) to the IG feed ~90 days after the first post.
+
+## Dec 18 — saved for Trial Reels: "sit the camera down, ask for feedback" (DZ9po2ZTeBz)
+A creator (700 followers at the time) says one Trial Reel gained about 60 followers from under 2,000 views, and that a remake of it got about 50. His other videos had 30K views and gained about 10 followers. These numbers are his own and unverified.
+
+The reel was simple: who I am, what I post, then "go to my page, tell me what to improve, in the comments." No edits, plain and human.
+
+- **Kept:** a plain "who we are" reel that asks people to visit the page and judge it, e.g. "Look at our page and tell us in the comments: which story should we do next?" This fits our own data: about-us gained 19 follows from 1,193 reach (~1.6 %). Light participation, low effort.
+- **Kept:** remake the same format a second time if it works. That fits the 5-post plan above.
+- **Kept:** a simpler edit for this kind of reel only: Drew's voice, few effects. The point is to sound like real people, not a promo.
+- **Dropped:** showing a face, age or personal details (we are a faceless animated page), the "unpatched method" hype, and the bare-chest selfie style.
+- **When:** once we reach 200 followers and Trial Reels unlock. The first trial is the about-us remake that opens on the paradox, plus the feedback ask at the end.
