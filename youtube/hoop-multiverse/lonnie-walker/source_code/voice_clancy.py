@@ -1,31 +1,32 @@
-"""Lonnie Walker: the approved Clancy take (ElevenLabs eleven_v4, one take of all 14 lines) in the scratchpad
-(lw_clancy.mp3; audio never goes in the repo) -> split into lines by faster-whisper word times matched to the script ->
-per-line clips d<i>.mp3 in lw_clancy/ -> voice_free.py-style layout via the same code path (A dir is an argument)."""
-import json, os, re, subprocess, sys
+"""Lonnie Walker: the approved Clancy take (ElevenLabs eleven_v4, one take, scratchpad lw_clancy.mp3) used WHOLE and
+uncut (owner: splitting/trimming caused audible cuts). faster-whisper word times are matched to the script lines ->
+lines.json + words.json; the take itself becomes lw_voice.wav (plus a short tail)."""
+import json, re, subprocess, wave
 import numpy as np
 from faster_whisper import WhisperModel
-S = '/tmp/claude-0/s/799467672445/scratchpad/'; SR = 48000; OUT = S + 'lw_clancy/'; os.makedirs(OUT, exist_ok=True)
+S = '/tmp/claude-0/s/799467672445/scratchpad/'; SR = 48000; TAIL = 1.2
 TEXT = [l['text'] for l in json.load(open(S + 'lw_lines_est.json'))]
 tok = lambda w: re.sub(r"[^\w]", '', w).lower()
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', S + 'lw_clancy.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
-x16 = x[::3]
-m = WhisperModel('base.en', device='cpu', compute_type='int8')
-segs, _ = m.transcribe(x16, word_timestamps=True, language='en', initial_prompt='Lonnie Walker, Spurs, Lakers, Warriors, Steph Curry, LeBron.')
+segs, _ = WhisperModel('base.en', device='cpu', compute_type='int8').transcribe(x[::3], word_timestamps=True, language='en', initial_prompt='Lonnie Walker, Spurs, Lakers, Warriors, Steph Curry, LeBron.')
 W = [(tok(w.word), w.start, w.end) for s in segs for w in s.words if tok(w.word)]
-# last word of every script line, in order; find it in the transcript after the previous cut
-cuts, k = [], 0
+lines, words, k = [], [], 0
 for i, t in enumerate(TEXT):
-    last = tok(t.split()[-1]); n = len([w for w in t.split() if tok(w)])
-    j = k + n - 1; best = None
+    sw = [w for w in t.split() if tok(w)]; last = tok(sw[-1]); j = k + len(sw) - 1; c = None
     for q in range(max(k, j - 4), min(len(W), j + 6)):
-        if W[q][0] == last or (last in W[q][0] or W[q][0] in last): best = q; break
-    if best is None: best = min(j, len(W) - 1); print('approx', i, last, W[best][0])
-    cuts.append(best); k = best + 1
-st = 0.0
-for i, c in enumerate(cuts):
-    e = W[c][2] + 0.08 if i < len(cuts) - 1 else len(x) / SR
-    nxt = W[c + 1][1] if c + 1 < len(W) else len(x) / SR
-    e = min(e + 0.1, (W[c][2] + nxt) / 2)
-    seg = x[int(st * SR):int(e * SR)]
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', OUT + f'd{i}.mp3'], input=seg.tobytes(), check=True)
-    print(i, round(st, 2), round(e, 2), TEXT[i][:40]); st = e
+        if W[q][0] == last or last in W[q][0] or W[q][0] in last: c = q; break
+    if c is None: c = min(j, len(W) - 1); print('approx', i)
+    ww = W[k:c + 1]
+    if len(ww) == len(sw): tm = [(a, b) for _, a, b in ww]
+    else:
+        s0, s1 = ww[0][1], ww[-1][2]; n = [len(tok(w)) + 2 for w in sw]; cc = np.cumsum([0] + n) / sum(n)
+        tm = [(s0 + (s1 - s0) * cc[q], s0 + (s1 - s0) * cc[q + 1] - 0.03) for q in range(len(sw))]; print('spread', i)
+    lw = [{'w': tok(w).lower(), 'br': w.rstrip('"')[-1] in '.,!?:…', 's': round(a, 3), 'e': round(b, 3)} for w, (a, b) in zip(sw, tm)]
+    for q in range(len(lw) - 1):
+        if lw[q]['w'] == 'twenty' and lw[q + 1]['w'] == 'twenty': lw[q] = {'w': '2020', 'br': lw[q + 1]['br'], 's': lw[q]['s'], 'e': lw[q + 1]['e']}; lw.pop(q + 1); break
+    words += lw; lines.append({'text': t, 's': 0.0 if not lines else round(ww[0][1] - 0.1, 3), 'e': round(ww[-1][2], 3)}); k = c + 1
+V = np.pad(x, (0, int(TAIL * SR)))
+w_ = wave.open(S + 'lw_voice.wav', 'wb'); w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((np.clip(V, -1, 1) * 32767).astype(np.int16).tobytes()); w_.close()
+json.dump(lines, open('lines.json', 'w'), indent=1); json.dump(words, open('words.json', 'w'))
+for i, l in enumerate(lines): print(i, l['s'], l['e'], l['text'][:40])
+print('total', round(len(V) / SR, 2))
