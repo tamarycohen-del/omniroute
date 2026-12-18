@@ -1,86 +1,72 @@
 [
  {
-  "text": "This player cut off all his hair… to finally tell the world his secret.",
+  "text": "This player cut off all his hair\u2026 to finally tell the world his secret.",
   "s": 0.0,
-  "e": 4.97,
-  "ESTIMATED": true
+  "e": 4.462
  },
  {
-  "text": "Three years later, with no mask… he stunned Steph Curry's Warriors.",
-  "s": 5.27,
-  "e": 9.23,
-  "ESTIMATED": true
+  "text": "Three years later, with no mask\u2026 he stunned Steph Curry's Warriors.",
+  "s": 4.612,
+  "e": 9.114
  },
  {
   "text": "When he was a kid, he was sexually abused.",
-  "s": 9.53,
-  "e": 12.53,
-  "ESTIMATED": true
+  "s": 9.264,
+  "e": 11.953
  },
  {
   "text": "In fifth grade, he started growing his hair out to hide. He called it \"a mask.\"",
-  "s": 12.83,
-  "e": 18.37,
-  "ESTIMATED": true
+  "s": 12.403,
+  "e": 17.444
  },
  {
   "text": "In 2018, the Spurs picked him in the first round of the NBA Draft.",
-  "s": 18.67,
-  "e": 23.33,
-  "ESTIMATED": true
+  "s": 17.594,
+  "e": 22.413
  },
  {
-  "text": "Everyone saw his potential… but he never found his place in the NBA.",
-  "s": 23.63,
-  "e": 28.27,
-  "ESTIMATED": true
+  "text": "Everyone saw his potential\u2026 but he never found his place in the NBA.",
+  "s": 22.563,
+  "e": 27.322
  },
  {
-  "text": "In twenty twenty… the mask came off.",
-  "s": 28.57,
-  "e": 31.2,
-  "ESTIMATED": true
+  "text": "In twenty twenty\u2026 the mask came off.",
+  "s": 27.472,
+  "e": 29.732
  },
  {
   "text": "Three years later. Game 4, Lakers against the Warriors. For three quarters, he didn't take a single shot.",
-  "s": 31.5,
-  "e": 37.9,
-  "ESTIMATED": true
+  "s": 29.882,
+  "e": 36.723
  },
  {
   "text": "Then the fourth quarter came.",
-  "s": 38.2,
-  "e": 39.87,
-  "ESTIMATED": true
+  "s": 36.873,
+  "e": 38.094
  },
  {
-  "text": "Bucket. Bucket. Fifteen points… and the go-ahead shot, right over Steph Curry.",
-  "s": 40.17,
-  "e": 44.87,
-  "ESTIMATED": true
+  "text": "Bucket. Bucket. Fifteen points\u2026 and the go-ahead shot, right over Steph Curry.",
+  "s": 38.494,
+  "e": 43.806
  },
  {
   "text": "After the game, LeBron said: \"We don't win this game without Lonnie Walker.\"",
-  "s": 45.17,
-  "e": 49.5,
-  "ESTIMATED": true
+  "s": 43.956,
+  "e": 48.674
  },
  {
   "text": "The hair was gone. The secret was out.",
-  "s": 49.8,
-  "e": 52.67,
-  "ESTIMATED": true
+  "s": 48.824,
+  "e": 51.016
  },
  {
   "text": "And that night, he posted three words: \"Candle stay lit.\"",
-  "s": 52.97,
-  "e": 56.3,
-  "ESTIMATED": true
+  "s": 51.366,
+  "e": 55.609
  },
  {
   "text": "Follow for more.",
-  "s": 56.6,
-  "e": 57.6,
-  "ESTIMATED": true
+  "s": 55.759,
+  "e": 56.613
  }
 ]
