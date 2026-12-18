@@ -84,3 +84,25 @@ Line 8 fact: first-round pick (No. 18, 2018). NBA teams: Spurs, Lakers, Nets, 76
 
 Faces (owner, Dec 18): assets/ref/lonnie_spurs_sheet.png (locks, before the 2020 haircut) and lonnie_lakers_sheet.png (short hair, 2023 Game 4).
 Cut to assets/faces/ with tools/face_cut.py.
+
+## v14 (Dec 18, owner's order: hook → childhood → NBA → 2020 → Game 4 → "Candle stay lit" → follow). Text NOT approved for recording yet.
+Visuals built first on ESTIMATED timings (source_code/lines.json, ~2.6 words/s like Clancy on Jaylen); retime to the real take.
+
+| # | Narration |
+|---|-----------|
+| 1 | This player cut off all his hair… to finally tell the world his secret. |
+| 2 | Three years later, with no mask… he stunned Steph Curry's Warriors. |
+| 3 | When he was a kid, he was sexually abused. |
+| 4 | In fifth grade, he started growing his hair out to hide. He called it "a mask." |
+| 5 | In 2018, the Spurs picked him in the first round of the NBA Draft. |
+| 6 | Everyone saw his potential… but he never found his place in the NBA. |
+| 7 | In twenty twenty… the mask came off. |
+| 8 | Three years later. Game 4, Lakers against the Warriors. For three quarters, he didn't take a single shot. |
+| 9 | Then the fourth quarter came. |
+| 10 | Bucket. Bucket. Fifteen points… and the go-ahead shot, right over Steph Curry. |
+| 11 | After the game, LeBron said: "We don't win this game without Lonnie Walker." |
+| 12 | The hair was gone. The secret was out. |
+| 13 | And that night, he posted three words: "Candle stay lit." |
+| 14 | Follow for more. |
+About 150 words ≈ 58 s; about 830 characters ≈ 830 credits.
+New facts: LeBron to TNT after Game 4: "I've been telling him, 'Lonnie, stay ready…'" and "We don't win this game without Lonnie Walker tonight." (Bleacher Report, Heavy, SI). Walker's mid-range pull-up over Curry after the 2-minute mark was the last lead change. (CBS, Ringer)
