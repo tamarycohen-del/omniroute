@@ -54,7 +54,7 @@ def main(sheet, pre, out, boxes):
         if os.environ.get('SOLID_NECK'):
             # owner (Dec 18): no fading neck. Keep the sheet's real neck, fully opaque, from the jaw down to the
             # jersey collar (first row where the neck band stops being skin) and cut it there.
-            nw = 0.34 * faceW; band = np.abs(xs - cx) < 0.22 * faceW; sk = skinish > 0.5; col = int(chin[1] + 0.1 * faceW)
+            nw = float(os.environ.get('NECK_W', 0.34)) * faceW; band = np.abs(xs - cx) < 0.22 * faceW; sk = skinish > 0.5; col = int(chin[1] + 0.1 * faceW)
             while col < h - 1 and sk[col, band].mean() > 0.85: col += 1
             side = np.clip((nw - np.abs(xs[None, :] - cx)) / (0.03 * faceW), 0, 1)
             mask = np.maximum(mask, side * skinish * ((yy > chin[1] - 0.3 * faceW) & (yy < col)))
