@@ -106,3 +106,18 @@ Visuals built first on ESTIMATED timings (source_code/lines.json, ~2.6 words/s l
 | 14 | Follow for more. |
 About 150 words ≈ 58 s; about 830 characters ≈ 830 credits.
 New facts: LeBron to TNT after Game 4: "I've been telling him, 'Lonnie, stay ready…'" and "We don't win this game without Lonnie Walker tonight." (Bleacher Report, Heavy, SI). Walker's mid-range pull-up over Curry after the 2-minute mark was the last lead change. (CBS, Ringer)
+
+## Director review (hoops-director-review, Dec 18, estimated timings, no voice)
+| Line | Regular | Directed | Note |
+|---|---|---|---|
+| 1 Frame 0 | 5 | 5 | clippers + falling hair + hook text on frame 0 |
+| 2 Message (muted) | 4 | 4 | titles on top + word captions |
+| 3 Specificity | 5 | 5 | real names, dates, #18, 15 pts, LeBron quote |
+| 4 Rhythm | 3 | 4 | directed: stronger camera drift on the still kid/hair shots |
+| 5 Hierarchy | 2 | 4 | directed: a caption word is hidden when the same word/number is already in a title (5TH/FIFTH, 2018, BUCKET, LAKERS vs WARRIORS) |
+| 6 Craft | 4 | 4 | captions y 1460, titles top, nothing on the right rail |
+| 7 Motion | 3 | 4 | directed: punch-in (+4.5 %) on every gold key word |
+| 8 Sound | 4 | 4 | free score + SFX synthesized in sound.py (no samples); loudest = go-ahead shot; near-silence before the candle |
+| 9 Tells | 4 | 5 | directed: no caption spills into the next line |
+Files: lonnie_regular_music_no_voice.mp4, lonnie_directed_music_no_voice.mp4 (render with QS='?dir=1').
+Hair: falls straight down and leaves the frame (owner, Dec 18).

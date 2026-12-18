@@ -7,7 +7,7 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
 await new Promise((res) => srv.listen(0, res)); const port = srv.address().port;
 const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1440, height: 2560 } });
 pg.on('pageerror', (e) => console.error('PAGEERR', e.message));
-await pg.goto(`http://127.0.0.1:${port}/lw.html`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
+await pg.goto(`http://127.0.0.1:${port}/lw.html${process.env.QS || ''}`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
 fs.mkdirSync(out, { recursive: true });
 for (let f = +a; f <= +b; f += step) { const d = await pg.evaluate((f) => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.97); }, f); fs.writeFileSync(path.join(out, `f${String(f).padStart(4, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64')); }
 await br.close(); srv.close(); console.log('done', a, b);
