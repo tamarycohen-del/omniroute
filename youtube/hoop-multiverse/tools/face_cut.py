@@ -25,6 +25,9 @@ def main(sheet, pre, out, boxes):
     for nm, box in zip(['neu', 'hap', 'sad'], boxes):
         a = cv2.cvtColor(sr.upsample(cv2.cvtColor(np.array(im.crop(box)), cv2.COLOR_RGB2BGR)), cv2.COLOR_BGR2RGB); h, w = a.shape[:2]
         al = np.array(remove(Image.fromarray(a), session=ses, only_mask=True)).astype(np.float32) / 255
+        # white sheets: eye whites / teeth can be matted out as "background" -> fill every hole inside the silhouette
+        sil = (al > 0.5).astype(np.uint8); ff = sil.copy(); cv2.floodFill(ff, np.zeros((h + 2, w + 2), np.uint8), (0, 0), 1)
+        al = np.maximum(al, (ff == 0).astype(np.float32))
         r = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(a)))
         if not r.face_landmarks: sys.exit(f'no face found in {sheet} {nm}')
         P = np.array([[p.x * w, p.y * h] for p in r.face_landmarks[0]])
@@ -34,6 +37,7 @@ def main(sheet, pre, out, boxes):
         head = np.zeros((h, w), np.uint8); yy = np.arange(h)[:, None]
         head[(yy <= jy[None, :]) | (jy[None, :] < 0) & (yy < chin[1] - 0.15 * faceW)] = 1
         cv2.fillPoly(head, [P[OVAL].astype(np.int32)], 1)
+        ov = np.zeros((h, w), np.uint8); cv2.fillPoly(ov, [P[OVAL].astype(np.int32)], 1); al = np.maximum(al, ov.astype(np.float32))  # face oval is never background
         # skin colour from the cheeks; beard = dark, non-skin matte pixels just below the jaw that touch the head
         ch = np.vstack([P[50], P[280]]).astype(int); skin = np.median(np.vstack([a[y - 8:y + 8, x - 8:x + 8].reshape(-1, 3) for x, y in ch]), 0)
         lab = cv2.cvtColor(a, cv2.COLOR_RGB2LAB).astype(np.float32); sl = cv2.cvtColor(np.uint8([[skin]]), cv2.COLOR_RGB2LAB)[0, 0].astype(np.float32)
