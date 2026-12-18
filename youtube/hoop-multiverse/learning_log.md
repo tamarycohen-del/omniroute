@@ -389,3 +389,10 @@ For us:
 1. The about-us follow-ask may have converted (+20 followers in a night). Keep one tied ask in normal videos too ("a new comeback story every night"), not "follow for more".
 2. The grid is the second hook: the IG bio and YouTube description still mention "what-ifs". Update them to "comeback stories".
 3. Keep ending on a debate question; Deni still leads on shares (0.64 %).
+
+## Dec 18 — 3 reels on "same video, many versions" (Dg23f6Bq2hA, DfLb9g8SLFd, DgO-P3kg3yf)
+All three sell a "comment TRIAL" free training. Their view and follower claims are marketing and unverified.
+- **Kept:** 3 versions of one video that differ only in the text hook: a WARNING, a promised RESULT, and CURIOSITY. Run each as a Trial Reel for 24 h, then post the winner to the main feed (DfLb9g8SLFd).
+- **Kept:** one video, five posts: trial → main feed → 1.05× zoom as a trial → new text hook as a trial → main feed again ~90 days later. Most followers never saw it the first time (DgO-P3kg3yf).
+- **Dropped:** mirror, colour grade or font as the "versions" (Dg23f6Bq2hA). Those changes only dodge duplicate detection and don't change why people swipe. Mirroring also flips the on-screen text. The 1.05× zoom covers the same need with less risk.
+- **For us:** Trial Reels need 200 followers (we have 149). Until then, test the 3 hook types on YouTube Shorts, where no follower minimum applies. Repost proven winners (Deni) to the IG feed ~90 days after the first post.
