@@ -59,3 +59,28 @@ To stay under 60 s, this version drops the Kobe line and the knee line, and merg
 | 13 | Abused. Cut. Sent overseas. Cut again. And that candle… is still lit. |
 | 14 | Does the NBA owe Lonnie Walker one more chance? |
 About 140 words ≈ 55 s; about 760 characters ≈ 760 credits.
+
+## v3 (Dec 18, owner: "say he was a player people saw potential in, but he didn't find himself in any team")
+Line 8 is new; it replaces "Then the NBA kept trying to blow his candle out." "In 2024," is dropped from line 9 so the take stays about the same length.
+
+| # | Narration |
+|---|-----------|
+| 1 | For three quarters, he didn't take a single shot. |
+| 2 | Then, in the fourth, he scored fifteen… against Steph Curry's Warriors. |
+| 3 | After the game, he posted three words: "Candle stay lit." |
+| 4 | But nobody knew what he had survived to get there. |
+| 5 | When he was a kid, he was sexually abused. |
+| 6 | He grew his hair out to hide. He called it "a mask." |
+| 7 | In 2020, he cut it all off… and told the world. |
+| 8 | Everyone saw his potential… but he never found his place on any team. |
+| 9 | Boston cut him before the season even started. |
+| 10 | So he went all the way to Lithuania… and came back to drop seventeen on Boston. |
+| 11 | Then he came here… to Tel Aviv. |
+| 12 | This year, Denver cut him again. Now he's in Turkey… still scoring. |
+| 13 | Abused. Cut. Sent overseas. Cut again. And that candle… is still lit. |
+| 14 | Does the NBA owe Lonnie Walker one more chance? |
+About 140 words ≈ 55 s; about 770 characters ≈ 770 credits (Clancy, eleven_v4, 1 take).
+Line 8 fact: first-round pick (No. 18, 2018). NBA teams: Spurs, Lakers, Nets, 76ers; cut in camp by Celtics (2024) and Nuggets (2026).
+
+Faces (owner, Dec 18): assets/ref/lonnie_spurs_sheet.png (locks, before the 2020 haircut) and lonnie_lakers_sheet.png (short hair, 2023 Game 4).
+Cut to assets/faces/ with tools/face_cut.py.
