@@ -47,7 +47,15 @@ def main(sheet, pre, out, boxes):
         side = np.clip((nw - np.abs(xs[None, :] - cx)) / (0.06 * faceW), 0, 1)
         fade = np.clip((n1 - yy) / (n1 - n0), 0, 1) ** 1.3 * (yy > n0)
         skinish = np.clip((40 - np.linalg.norm(lab - sl, axis=2)) / 14, 0, 1)  # the neck strip keeps skin only (no jersey collar)
-        mask = np.maximum(mask, side * fade * skinish)
+        if os.environ.get('SOLID_NECK'):
+            # owner (Dec 18): no fading neck. Keep the sheet's real neck, fully opaque, from the jaw down to the
+            # jersey collar (first row where the neck band stops being skin) and cut it there.
+            nw = 0.34 * faceW; band = np.abs(xs - cx) < 0.22 * faceW; sk = skinish > 0.5; col = int(chin[1] + 0.1 * faceW)
+            while col < h - 1 and sk[col, band].mean() > 0.85: col += 1
+            side = np.clip((nw - np.abs(xs[None, :] - cx)) / (0.03 * faceW), 0, 1)
+            mask = np.maximum(mask, side * skinish * ((yy > chin[1] - 0.3 * faceW) & (yy < col)))
+        else:
+            mask = np.maximum(mask, side * fade * skinish)
         A = np.clip(al * mask, 0, 1); A[A < 0.04] = 0
         # edge colour clean-up (no grey halo): refill half-transparent pixels from the solid inside
         inner = (A > 0.95).astype(np.uint8); edge = ((A > 0) & (A <= 0.95)).astype(np.uint8)

@@ -1,63 +1,63 @@
 {
  "lw_neu": {
-  "cx": 267,
-  "chin": 665,
-  "headH": 665,
-  "w": 530,
-  "h": 786,
-  "eye": 305,
-  "faceW": 440,
-  "skin": "#b2673f"
+  "cx": 268,
+  "chin": 668,
+  "headH": 668,
+  "w": 532,
+  "h": 860,
+  "eye": 306,
+  "faceW": 439,
+  "skin": "#b4653b"
  },
  "ls_neu": {
-  "cx": 224,
-  "chin": 770,
-  "headH": 770,
-  "w": 585,
-  "h": 882,
-  "eye": 443,
-  "faceW": 406,
-  "skin": "#ae653d"
+  "cx": 225,
+  "chin": 768,
+  "headH": 768,
+  "w": 586,
+  "h": 952,
+  "eye": 445,
+  "faceW": 404,
+  "skin": "#b36537"
  },
  "lw_hap": {
   "cx": 268,
-  "chin": 667,
-  "headH": 667,
+  "chin": 669,
+  "headH": 669,
   "w": 531,
-  "h": 787,
-  "eye": 305,
-  "faceW": 437,
-  "skin": "#b3683f"
+  "h": 860,
+  "eye": 306,
+  "faceW": 441,
+  "skin": "#b56639"
  },
  "ls_hap": {
-  "cx": 224,
-  "chin": 807,
-  "headH": 807,
+  "cx": 221,
+  "chin": 801,
+  "headH": 801,
   "w": 586,
-  "h": 919,
-  "eye": 475,
-  "faceW": 411,
-  "skin": "#af653c"
+  "h": 982,
+  "eye": 474,
+  "faceW": 404,
+  "skin": "#b0643a"
  },
  "lw_sad": {
   "cx": 264,
-  "chin": 675,
-  "headH": 675,
+  "chin": 674,
+  "headH": 674,
   "w": 529,
-  "h": 796,
+  "h": 857,
   "eye": 303,
-  "faceW": 442,
-  "skin": "#b2693e"
+  "faceW": 441,
+  "skin": "#b4663b"
  },
  "ls_sad": {
-  "cx": 226,
-  "chin": 834,
-  "headH": 834,
+  "cx": 224,
+  "chin": 825,
+  "headH": 825,
   "w": 587,
-  "h": 946,
+  "h": 1012,
   "eye": 502,
-  "faceW": 409,
-  "skin": "#af653e"
+  "faceW": 401,
+  "skin": "#b1643b"
  },
  "curry_face": {
   "w": 267,
