@@ -17,7 +17,7 @@ Hook title (big glowing yellow, Anton, frame 1): **4 AIRBALLS / AT 18**
 | 6 | Rise | Eighty-one points in one game. An MVP. Eighteen All-Star games. | Counter "81"; MVP trophy; "18x ALL-STAR". |
 | 7 | Rise | Then his body started breaking. But in his last game ever… he scored sixty. | Kobe #24 limping, then swish, big "60". |
 | 8 | Raw | Then he found a new team: his daughter Gigi's. He became her coach. | Kobe on the sideline, a girl #2 shooting. |
-| 9 | Raw | People told him he needed a son to carry his legacy. Gigi said she'd carry it. | Gigi points at herself, smiling. |
+| 9 | Raw | People told him he needed a son to carry his legacy. Gigi said: "I got this." | Gigi points at herself, smiling. |
 | 10 | Turn | January 26, 2020. Kobe and Gigi got on a helicopter… to go to her basketball game. | Morning fog over hills; a small helicopter in the distance. No crash shown. |
 | 11 | Turn | They never made it. Kobe, Gigi, and seven others. He was forty-one. | Black screen, nine candles light one by one. |
 | 12 | Payoff (loop) | The kid who shot four airballs… became the man the whole world cried for. | Murals, flowers, #8 and #24 jerseys hanging side by side. |
@@ -34,7 +34,7 @@ Word count: ~150 · Clancy credit estimate: ~850 credits (one take).
 - 1997 West semis Game 5 at Utah: the 18-year-old rookie shot four airballs (three in OT) in a 98-93 season-ending loss (SI, NBC LA, theScore).
 - After the team flew home he went to the Palisades High School gym and shot until the sun came up (his own account, reported by SI / Lakers Nation).
 - 5 championships, 2008 MVP, 18 All-Star selections, 81 points vs Toronto (Jan 22, 2006, second-most in one game in NBA history), 60 in his final game (Apr 13, 2016) (NBA.com, ESPN).
-- He coached Gianna's youth team at Mamba Sports Academy. On Jimmy Kimmel Live (2018) he said fans told him he needed a boy to carry the legacy, and Gigi answered that she had it. Paraphrased, no quote marks.
+- He coached Gianna's youth team at Mamba Sports Academy. On Jimmy Kimmel Live (2018) he said fans told him he needed a boy to carry the legacy, and Gigi answered "I got this!" (Yahoo/Business Insider, Heavy, EssentiallySports).
 - Jan 26, 2020: helicopter crash in Calabasas in heavy fog; Kobe (41), Gianna (13) and seven others died; they were headed to a basketball tournament at Mamba Sports Academy (PBS, TIME, NBC Sports, History.com).
 
 Sources: https://www.si.com/nba/lakers/news/lakers-how-four-air-balls-helped-make-kobe-bryant-a-playoff-legend-ee21 · https://www.nbclosangeles.com/news/sports/Kobe-Bryant-reflects-on-air-balls-against-Utah-Jazz-365539921.html · https://www.pbs.org/newshour/nation/retired-nba-star-kobe-bryant-dies-in-helicopter-crash · https://www.nbcsports.com/nba/news/kobe-bryant-dead · https://www.history.com/this-day-in-history/kobe-bryant-dies-helicopter-crash-2020 · https://www.espn.com/nba/recap/_/gameId/400829115
