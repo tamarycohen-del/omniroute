@@ -41,7 +41,7 @@ Dropped from that doc (conflicts or doesn't fit): the Sandcastles plugin and cre
 When the owner says **גורילה**, open and show this reel and use it as THE reference for how the narration should sound (together with the "learn how to speak" reel):
 - Gorilla reel: https://www.instagram.com/reel/Dg_0TWFg6Dx/ (Adley Kinsman, "the duh test", 37 s)
 - Speaking reel: https://www.instagram.com/reel/DdFdFiavMJ0/ (viralrolloutlabs, same sentence 4 ways: rushing = bad, dragging = better, rhythm = good, tone + rhythm = best)
-How she talks: short chunks with a beat of pause between them, the key word in each chunk lands with a pitch rise and extra force ("most", "duh", "things", "immediately", "gap"), energy stays up to the last line, never a flat read. The one-word captions show exactly the stressed word.
+How she talks: short chunks with a beat of pause between them, the key word in each chunk lands with a pitch rise and extra force ("most", "duh", "things", "immediately", "gap"), never a flat read. The opening is said in a way that grabs the viewer (owner: not "high energy to the end", just a grabbing opening). The one-word captions show exactly the stressed word.
 What she says (content, already in our rules): the "duh test": if a viewer could answer your hook with "duh", rewrite it. A hook must make them feel something at once AND open a curiosity gap, and the gap is paid only at the very end.
 
 ## What's out
