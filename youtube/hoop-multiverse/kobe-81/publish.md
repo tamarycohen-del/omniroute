@@ -6,7 +6,7 @@ Plan (owner, Dec 19): owner posts it on Instagram himself on Dec 19. YouTube: up
 They Were Losing by 18… So Kobe Scored 81 🐍 #shorts
 
 ## YouTube description
-January 22, 2006. The Lakers were down 18 to the Raptors, so Kobe Bryant decided to do it alone. 26 at halftime, 27 in the third quarter alone, and two free throws with 43 seconds left for 81 points, the most since Wilt Chamberlain's 100. The Lakers won 122-104, by the same 18 they were losing by.
+January 22, 2006. The Lakers fell behind by 18 against the Raptors, so Kobe Bryant decided to do it alone. 26 at halftime, 27 in the third quarter alone, and two free throws with 43 seconds left for 81 points. At the time, only Wilt Chamberlain's 100 was higher. The Lakers won 122-104, by the same 18 they were losing by.
 
 Will anyone ever break 81? 👇
 
