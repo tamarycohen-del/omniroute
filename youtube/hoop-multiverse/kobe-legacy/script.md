@@ -1,14 +1,14 @@
-# Kobe & Gigi: "I got this" (DRAFT v3, owner said "write it"; script not yet approved, nothing recorded)
+# Kobe & Gigi: "I got this" (DRAFT v3.1, owner said "write it"; script not yet approved, nothing recorded)
 
 Written by SCRIPT_RULES.md. Career + his death, told through his daughter. The hook's question (did she really carry his legacy?) is answered only in the last line.
-Includes the 4 airballs and the 60 in his final game (owner). Narrator: Clancy, eleven_v4, one take. 138 words, about 52 s. No gore: the crash is never shown.
+Includes the 4 airballs and the 60 in his final game (owner). Narrator: Clancy, eleven_v4, one take. 140 words, about 52 s. No gore: the crash is never shown.
 
 Hook title (big glowing yellow, Anton, frame 1): **"YOU NEED A SON" / SHE SAID: "I GOT THIS"**
 
 | # | Beat | Narration | On screen |
 |---|------|-----------|-----------|
 | 1 | Hook | People told Kobe Bryant he needed a son to carry his legacy. His daughter Gigi said: "I got this." | (action open) Fans shouting at Kobe "YOU NEED A SON!"; Gigi (#2) steps in front, points at herself, smiles. Title on top. |
-| 2 | Promise | And she meant it. | Gigi drills a jumper, Kobe's eyebrows go up. |
+| 2 | Promise | But nobody knew how that story would end. | Gigi drills a jumper; Kobe smiles; the frame dims slightly. |
 | 3 | Context | Kobe knew what that would cost. At eighteen, he shot four airballs in the playoffs. That night, he went to a gym and shot until sunrise. | Rookie Kobe #8, airball ×4; cut: empty gym at night, the windows turn orange. |
 | 4 | Escalation 1 | So he became a champion. Five times. And in his last game ever, he scored sixty. | 5 rings drop; big "60". |
 | 5 | Escalation 2 | Then he retired… and found a new team: Gigi's. He became her coach. | Kobe on the sideline with a clipboard, Gigi on the court. |
@@ -22,7 +22,7 @@ Caption / first comment (debate question): "Would Gigi have made the WNBA? 👇"
 
 Deviation from the rules (on purpose): the climax is the crash, so nothing is shown and nothing is replayed. The replay goes to the airball → sunrise gym moment instead.
 
-Check (SCRIPT_RULES): the hook's question fits in one sentence and is answered only in line 10 ✔ · at most 2 different stats in a row ✔ · BUT/SO lines ✔ · facts with sources ✔ · 138 words, under 60 s ✔
+Check (SCRIPT_RULES): the hook's question fits in one sentence and is answered only in line 10 ✔ · at most 2 different stats in a row ✔ · BUT/SO lines ✔ · facts with sources ✔ · 140 words, under 60 s ✔
 Clancy credit estimate: ~800 credits (one take).
 
 ## Facts (checked Dec 19)
