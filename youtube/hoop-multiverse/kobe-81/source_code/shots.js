@@ -15,19 +15,19 @@ const dribble = (u) => (Math.floor(u * 4) % 2 ? P.dribA : P.dribB);
 const S = [
   // 0 "Kobe's team was losing by 18. So he decided… to do it alone."
   (u, d) => { const tA = WT(/^alone/, 0) ?? d * 0.85, al = clamp((u - tA + 0.3) / 0.5); g.save(); cam(zoomIn(u, 1.08, 1.0, d), 540, 1300); celArena(u, { jump: 0.2, flash: 0.4 }); dimAll(0.55 * al);
-    g.globalAlpha = 1 - al; cur(180, 1790, 0.8, LOOK.lal, null, 'sad'); cur(900, 1790, 0.8, LOOK.lal, null, 'sad', { flip: true }); g.globalAlpha = 1; if (al > 0) spot(540, al); cur(540, 1840, 1.0, LOOK.kb, dribble(u), u > tA ? 'neu' : 'sad', { ball: true }); g.restore(); flash(u - tA, 0.5);
+    g.globalAlpha = 1 - al; cur(180, 1790, 0.8, LOOK.lo, null, 'sad'); cur(900, 1790, 0.8, LOOK.sp, null, 'sad', { flip: true }); g.globalAlpha = 1; if (al > 0) spot(540, al); cur(540, 1840, 1.0, LOOK.kb, dribble(u), u > tA ? 'neu' : 'sad', { ball: true }); g.restore(); flash(u - tA, 0.5);
     glowT('DOWN 18', 220, 150, '#ffd23f', u); pop('DOWN 18', 540, 220, 150, '#ffd23f', u + 0.3); if (u > tA - 0.2) { glowT('SO HE WENT ALONE', 370, 96, '#ffffff', u); pop('SO HE WENT ALONE', 540, 370, 96, '#ffffff', u - tA + 0.2); } },
   // 1 "And what happened next had only happened once in NBA history."
   (u, d) => { const tO = WT(/^once/, 1) ?? d * 0.55; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1100); navyBg('#1c1233', '#05030b'); glow(540, 1000, 600, '253,185,39', 0.2 + 0.2 * clamp((u - tO) / 0.4)); g.fillStyle = '#3a2a18'; g.beginPath(); g.roundRect(240, 760, 600, 460, 20); g.fill(); g.fillStyle = '#f3e8cf'; g.fillRect(270, 790, 260, 400); g.fillRect(550, 790, 260, 400); for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(90,70,40,0.35)'; g.fillRect(295, 830 + i * 38, 210, 10); g.fillRect(575, 830 + i * 38, 210, 10); } g.restore();
     pop('NBA HISTORY', 540, 240, 120, '#ffffff', u - 0.02); if (u > tO) stamp(540, 990, 'ONLY ONCE', u - tO, 120, GOLD); },
   // 2 "Not Jordan. Not LeBron. Nobody… except one man."
   (u, d) => { const tJ = WT(/^jordan/, 2) ?? d * 0.1, tL = WT(/^lebron/, 2) ?? d * 0.3, tN = WT(/^nobody/, 2) ?? d * 0.55, tE = WT(/^except/, 2) ?? d * 0.75; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1100); navyBg('#140c1e', '#030205');
-    jerseySil(300, 850, 1.0, '23', '#ce1141', clamp((u - tJ + 0.1) / 0.2)); st1('JORDAN', 300, 1110, 64, '#ffffff', { a: clamp((u - tJ) / 0.2) }); xMark(300, 860, u - tJ - 0.35);
-    jerseySil(780, 850, 1.0, '23', '#860038', clamp((u - tL + 0.1) / 0.2)); st1('LEBRON', 780, 1110, 64, '#ffffff', { a: clamp((u - tL) / 0.2) }); xMark(780, 860, u - tL - 0.35); if (u > tN) dimAll(0.7 * clamp((u - tN) / 0.3));
+    jerseySil(345, 900, 0.85, '23', '#ce1141', clamp((u - tJ + 0.1) / 0.2)); if (u > tJ - 0.1) face('MJ', u > tJ + 0.35 ? 'sad' : 'neu', 345, 680, 170, { a: clamp((u - tJ + 0.1) / 0.2) }); st1('JORDAN', 345, 1120, 64, '#ffffff', { a: clamp((u - tJ) / 0.2) }); xMark(345, 790, u - tJ - 0.35, 1.1);
+    jerseySil(735, 900, 0.85, '23', '#860038', clamp((u - tL + 0.1) / 0.2)); if (u > tL - 0.1) face('LBFACE', 'neu', 735, 680, 170, { a: clamp((u - tL + 0.1) / 0.2) }); st1('LEBRON', 735, 1120, 64, '#ffffff', { a: clamp((u - tL) / 0.2) }); xMark(735, 790, u - tL - 0.35, 1.1); if (u > tN) dimAll(0.7 * clamp((u - tN) / 0.3));
     if (u > tE - 0.1) { spot(540, clamp((u - tE + 0.1) / 0.3)); g.save(); g.globalAlpha = clamp((u - tE) / 0.4); g.fillStyle = '#0d0a14'; g.beginPath(); g.arc(540, 980, 90, 0, 7); g.fill(); g.beginPath(); g.roundRect(420, 1080, 240, 420, 50); g.fill(); g.restore(); st1('?', 540, 990, 120, GOLD, { a: clamp((u - tE) / 0.4) }); } g.restore();
     if (u > tN) pop('NOBODY', 540, 260, 140, '#ffffff', u - tN); },
   // 3 "January 2006. The Lakers, at home, against the Raptors."
-  (u, d) => { const tR = WT(/^raptors/, 3) ?? d * 0.8; g.save(); cam(zoomIn(u, 1.06, 1.0, d), 540, 1300); celArena(u, { jump: 0.4, flash: 0.6 }); cur(380, 1800, 0.95, LOOK.kb, P.hesi, 'neu'); if (u > tR - 0.3) cur(720, 1800, 0.95, LOOK.tor, P.hesi, 'neu', { flip: true }); g.restore();
+  (u, d) => { const tR = WT(/^raptors/, 3) ?? d * 0.8; g.save(); cam(zoomIn(u, 1.06, 1.0, d), 540, 1300); celArena(u, { jump: 0.4, flash: 0.6 }); cur(380, 1800, 0.95, LOOK.kb, P.hesi, 'neu'); if (u > tR - 0.3) cur(720, 1800, 0.95, LOOK.cb, P.hesi, 'neu', { flip: true }); g.restore();
     pop('JANUARY 2006', 540, 230, 120, '#ffffff', u - 0.02); if (u > tR - 0.3) board(500, 'LAKERS', 'RAPTORS', 0, 0, 'STAPLES CENTER', clamp((u - tR + 0.3) / 0.25)); },
   // 4 "At halftime, Kobe had 26 points… and they were still losing."
   (u, d) => { const t26 = WT(/^26/, 4) ?? d * 0.35, tL = WT(/^losing/, 4) ?? d * 0.85; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1300); celArena(u, { jump: 0.1, flash: 0.2 }); cur(540, 1850, 1.0, LOOK.kb, null, u > tL ? 'sad' : 'neu'); g.restore();
@@ -82,7 +82,7 @@ window.renderFrame = (f) => { const t = f / 30; T = t; DRAWN = []; g.setTransfor
   if (!NOCAP.has(i)) caption(t);
   return true; };
 const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
-// HD Kobe heads cut from the owner's Gemini sheet (lin-sanity/assets/ref/kobe_sheet.png) with tools/face_cut.py
-const SPRK = { KB: 'kb_neu', KB_SM: 'kb_hap', KB_SD: 'kb_sad' };
+// HD heads from the owner's Gemini sheets (Kobe: lin-sanity/assets/ref; Jordan, Odom, Parker, Phil Jackson, Bosh: kobe-81/assets/ref; LeBron: curry-cantmiss) cut with tools/face_cut.py
+const SPRK = { KB: 'kb_neu', KB_SM: 'kb_hap', KB_SD: 'kb_sad', MJ: 'mj_neu', MJ_SM: 'mj_hap', MJ_SD: 'mj_sad', LO: 'lo_neu', LO_SM: 'lo_hap', LO_SD: 'lo_sad', SP: 'sp_neu', SP_SM: 'sp_hap', SP_SD: 'sp_sad', PJ: 'pj_neu', PJ_SM: 'pj_hap', PJ_SD: 'pj_sad', CB: 'cb_neu', CB_SM: 'cb_hap', CB_SD: 'cb_sad', LBFACE: 'lebron_face', LBFACE_SM: 'lebron_face_smile' };
 const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
 Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + MONT; makeCuts(); window.ready = true; });

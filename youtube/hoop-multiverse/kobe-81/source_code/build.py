@@ -31,6 +31,10 @@ LOOK.kb = Object.assign({}, LOOK.lal, { spriteKey: 'KB', num: '8', headK: 0.95 }
 LOOK.spg = Object.assign({}, LOOK.sas, { spriteKey: null, num: '' });
 LOOK.tor = Object.assign({}, LOOK.spg, { skin: '#8d5a3a', skinD: '#633e27', jc: '#ce1141', jc2: '#a00d33', trim: '#111111', side: '#111111', name: 'RAPTORS', numc: '#ffffff', numo: '#111111', shoeCol: '#111111', shoeBack: '#ce1141' });
 LOOK.coach = Object.assign({}, LOOK.jts, { spriteKey: null, hair: false, beard: false, skin: '#e0b89a', skinD: '#b88f72', tie: '#552583' });
+LOOK.lo = Object.assign({}, LOOK.lal, { spriteKey: 'LO', num: '7', headK: 0.95 });
+LOOK.sp = Object.assign({}, LOOK.lal, { spriteKey: 'SP', num: '1', headK: 0.95 });
+LOOK.cb = Object.assign({}, LOOK.tor, { spriteKey: 'CB', num: '4', headK: 0.95 });
+LOOK.coach.spriteKey = 'PJ';
 const PUR = '#552583', GOLD = '#fdb927';
 const celArena = (u, o = {}) => { arena(u, o); g.fillStyle = PUR; g.fillRect(-400, 1320, W + 800, 70); g.fillStyle = GOLD; g.fillRect(-400, 1384, W + 800, 10); };
 '''
