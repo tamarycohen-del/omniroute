@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Phoenix flying, 8 s, 1080x1920, every frame a pure function of t (seeded, no timers).
+const W = 1080, H = 1920, DUR = 8, FPS = 30, cv = document.getElementById('c'), g = cv.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+// flight path: rises from lower left in a wide S and climbs out top right
+const path = (t) => { const k = t / DUR; return [lerp(300, 930, k) + Math.sin(k * Math.PI * 1.6) * 170, lerp(1420, 380, k) - Math.sin(k * Math.PI) * 120 + Math.sin(t * 2.2) * 18]; };
+const heading = (t) => { const [a, b] = path(t - 0.03), [c, d] = path(t + 0.03); return Math.atan2(d - b, c - a); };
+const FLAP = 1.45; // wing beats per second
+const flap = (t) => Math.sin(t * Math.PI * 2 * FLAP);
+// background, drawn once into a cache: night sky, stars, ridges
+const bgc = document.createElement('canvas'); bgc.width = W; bgc.height = H; (() => { const b = bgc.getContext('2d');
+  const q = b.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#0b0820'); q.addColorStop(0.55, '#2a1033'); q.addColorStop(0.85, '#5a1d1d'); q.addColorStop(1, '#2a0c0c'); b.fillStyle = q; b.fillRect(0, 0, W, H);
+  for (let i = 0; i < 260; i++) { const x = hash(i) * W, y = hash(i + 900) * H * 0.7, r = 0.6 + hash(i + 40) * 1.8; b.fillStyle = `rgba(255,240,220,${0.25 + hash(i + 7) * 0.6})`; b.beginPath(); b.arc(x, y, r, 0, 7); b.fill(); }
+  const ridge = (base, amp, col, seed) => { b.fillStyle = col; b.beginPath(); b.moveTo(0, H); for (let x = 0; x <= W; x += 12) { const y = base - amp * (0.5 + 0.35 * Math.sin(x * 0.006 + seed) + 0.15 * Math.sin(x * 0.021 + seed * 3)); b.lineTo(x, y); } b.lineTo(W, H); b.fill(); };
+  ridge(1700, 260, '#1a0a14', 1.3); ridge(1810, 200, '#0d050b', 4.1); })();
+// one feather: tapered leaf shape along +x
+const feather = (len, wid, c0, c1) => { const q = g.createLinearGradient(0, 0, len, 0); q.addColorStop(0, c0); q.addColorStop(1, c1); g.fillStyle = q;
+  g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len * 0.45, -wid, len, 0); g.quadraticCurveTo(len * 0.45, wid, 0, 0); g.fill(); };
+// a wing: fan of feathers; f = flap (-1 down .. 1 up); near = brighter
+const wing = (f, near) => { const psi = Math.PI + (Math.PI / 2 - 0.35) * f, n = 10; // wing spine: up-back (f=1) .. straight back .. down-back (f=-1)
+  for (let i = n - 1; i >= 0; i--) { const s = i / (n - 1), bl = s * 140, dir = lerp(Math.PI, psi, 0.35 + 0.65 * s) + Math.sin(f * 1.3 + s * 2) * 0.06;
+    const len = (near ? 1 : 0.85) * (130 + 230 * Math.pow(s, 0.8));
+    g.save(); g.translate(Math.cos(psi) * bl, Math.sin(psi) * bl); g.rotate(dir); feather(len, 20 + 12 * s, near ? '#fff1a8' : '#ffc06a', near ? 'rgba(255,60,20,0.85)' : 'rgba(170,30,20,0.75)'); g.restore(); } };
+const tail = (t) => { for (let i = 0; i < 6; i++) { const ph = t * 5 + i * 0.7, len = 330 + i * 40; g.save(); g.rotate(Math.PI + (i - 2.5) * 0.09); g.strokeStyle = ['#ffe27a', '#ffb347', '#ff7b2e', '#ff4a1c', '#e8331a', '#ff9a3c'][i]; g.lineCap = 'round';
+  g.lineWidth = 14 - i; g.beginPath(); g.moveTo(10, 0); g.bezierCurveTo(len * 0.33, Math.sin(ph) * 34, len * 0.66, Math.sin(ph + 1.4) * 60, len, Math.sin(ph + 2.4) * 90); g.stroke();
+  g.fillStyle = g.strokeStyle; g.beginPath(); g.ellipse(len, Math.sin(ph + 2.4) * 90, 26, 12, 0, 0, 7); g.fill(); g.restore(); } };
+const body = () => { const q = g.createLinearGradient(-90, 0, 120, 0); q.addColorStop(0, '#ff4a1c'); q.addColorStop(0.5, '#ffb347'); q.addColorStop(1, '#fff3b0'); g.fillStyle = q;
+  g.beginPath(); g.ellipse(0, 0, 120, 40, 0, 0, 7); g.fill(); // body
+  g.beginPath(); g.ellipse(118, -22, 40, 30, -0.3, 0, 7); g.fill(); // head
+  g.fillStyle = '#ffde59'; g.beginPath(); g.moveTo(150, -30); g.lineTo(196, -12); g.lineTo(152, -8); g.fill(); // beak
+  g.fillStyle = '#2b0a05'; g.beginPath(); g.arc(128, -30, 6, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(130, -32, 2, 0, 7); g.fill();
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(100 - i * 6, -48); g.rotate(-2.4 + i * 0.22); feather(70 - i * 8, 10, '#ffe27a', 'rgba(255,90,30,0)'); g.restore(); } }; // crest
+// fire trail: particles spawned along the path; each one's state is a closed-form function of its age
+const ember = (t) => { g.save(); g.globalCompositeOperation = 'lighter'; const step = 1 / 160;
+  for (let s = Math.max(0, t - 1.6); s <= t; s += step) { const id = Math.round(s / step), age = t - s, life = 0.6 + hash(id) * 1.0; if (age > life) continue; const k = age / life;
+    const [px, py] = path(s), h = heading(s), sp = 60 + hash(id + 3) * 140, a = h + Math.PI + (hash(id + 5) - 0.5) * 1.3;
+    const x = px + Math.cos(a) * sp * age + (hash(id + 9) - 0.5) * 50, y = py + Math.sin(a) * sp * age - 90 * age * age + (hash(id + 11) - 0.5) * 50, r = (18 + hash(id + 13) * 26) * (1 - k);
+    const col = k < 0.3 ? `255,${Math.round(230 - k * 300)},120` : `255,${Math.round(140 - k * 120)},40`; const q = g.createRadialGradient(x, y, 0, x, y, r * 2.2);
+    q.addColorStop(0, `rgba(${col},${0.55 * (1 - k)})`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4); } g.restore(); };
+window.renderFrame = (f) => { const t = f / FPS; g.setTransform(1, 0, 0, 1, 0, 0);
+  // camera: slow push-in 1.00 -> 1.06, drifting a little toward the bird
+  const [bx, by] = path(t), z = 1 + 0.06 * (t / DUR), cx = lerp(W / 2, bx, 0.12), cy = lerp(H / 2, by, 0.12);
+  g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-cx, -cy); g.drawImage(bgc, -60, -100, W + 120, H + 200);
+  // warm light the bird throws on the sky
+  g.save(); g.globalCompositeOperation = 'lighter'; const L = g.createRadialGradient(bx, by, 0, bx, by, 620); L.addColorStop(0, 'rgba(255,120,40,0.32)'); L.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = L; g.fillRect(bx - 620, by - 620, 1240, 1240); g.restore();
+  ember(t);
+  const fl = flap(t), bob = -fl * 14; g.save(); g.translate(bx, by + bob); g.rotate(heading(t)); g.scale(0.85, 0.85);
+  const bird = () => { g.save(); g.translate(10, -6); g.globalAlpha *= 0.8; wing(flap(t - 0.04), false); g.restore(); tail(t); body(); g.save(); g.translate(20, -10); wing(fl, true); g.restore(); };
+  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.45; g.shadowColor = 'rgba(255,110,30,1)'; g.shadowBlur = 60; bird(); g.restore(); // glow pass
+  g.save(); bird(); g.restore(); g.restore();                                                                                         // colour pass
+  g.restore();
+  // vignette
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.78); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = v; g.fillRect(0, 0, W, H); return true; };
+window.DUR = DUR; window.FPS = FPS; window.ready = true;
+</script></body></html>

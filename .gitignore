@@ -165,3 +165,10 @@ docs/superpowers/
 
 # GitNexus local index
 .gitnexus
+youtube/hoop-multiverse/curry-story/curry_whynotme_preview.mp4
+youtube/hoop-multiverse/curry-story/curry_mvp_preview.mp4
+youtube/hoop-multiverse/curry-story/curry_youtube.mp4
+youtube/hoop-multiverse/curry-story/curry_ig_voice_only.mp4
+
+# reverse-video: downloaded third-party videos stay private
+teardowns/*/work/

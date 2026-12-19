@@ -1,0 +1,56 @@
+[
+ {
+  "emotion": "x",
+  "text": "What if Shaq was on the Jupiter 2011 mission?",
+  "s": 0.03,
+  "e": 3.1
+ },
+ {
+  "emotion": "x",
+  "text": "Odyssey 9. Five astronauts... and one 7'1\" center.",
+  "s": 3.3,
+  "e": 7.6
+ },
+ {
+  "emotion": "x",
+  "text": "Black box audio, 2011. Alarm. The Keys are inside the ship!",
+  "s": 7.8,
+  "e": 12.6
+ },
+ {
+  "emotion": "x",
+  "text": "The crew screams. Shaq doesn't even look up. He is eating a sandwich.",
+  "s": 12.8,
+  "e": 17.8
+ },
+ {
+  "emotion": "x",
+  "text": "The first Key jumps at the captain. Shaq blocks it. Straight into the wall.",
+  "s": 18.0,
+  "e": 23.0
+ },
+ {
+  "emotion": "x",
+  "text": "Ten more Keys. Shaq grabs two... and dunks them through the cargo bay hoop.",
+  "s": 23.2,
+  "e": 30.0
+ },
+ {
+  "emotion": "x",
+  "text": "Mission control: Odyssey 9, report! Shaq: Tell NASA... I'm taking this ship back to Orlando.",
+  "s": 30.2,
+  "e": 37.4
+ },
+ {
+  "emotion": "x",
+  "text": "Then the tape ends. Silence.",
+  "s": 37.6,
+  "e": 42.4
+ },
+ {
+  "emotion": "x",
+  "text": "The real Shaq retired in June 2011. Now we know why.",
+  "s": 42.6,
+  "e": 48.6
+ }
+]

@@ -1,0 +1,7 @@
+# Lonnie Walker — publish log
+Status: PUBLISHED on YouTube Dec 19 09:03 UTC (11:03 Israel), PUBLIC: https://youtube.com/shorts/uvUJPs_JSKQ
+- Audio = the owner's own IG reel mix (Clancy voice + IG library song), taken from the file he sent (IG download was blocked by 429). The IG file's audio ran 0.43 s late vs the picture; shifted back so the voice matches our original sync (checked by cross-correlation: 0 ms off at 30 s and 50 s). Loudnorm −14 LUFS.
+- Watch for a Content ID claim (licensed IG song), like Jaylen.
+- First comment posted: "Candle stay lit." 🕯️ Which player's comeback should we tell next?
+- Instagram: the OWNER posted it himself (https://www.instagram.com/reel/DhG6tU3o3U7/). Do NOT post to Instagram.
+- How the file got to Composio without the public repo: in the workbench, POST {BACKEND_URL}/api/v3/tool_router/internal/presigned_url {"operation":"upload"} → PUT the mp4 from here to the upload_url (r2.cloudflarestorage.com is allowed) → use the returned key as s3key in YOUTUBE_UPLOAD_VIDEO.
