@@ -101,7 +101,11 @@ const overlay = (t, c) => {
     q = g.createLinearGradient(0, 1120, 0, 1320); q.addColorStop(0, 'rgba(13,19,34,0)'); q.addColorStop(1, 'rgba(13,19,34,1)'); g.fillStyle = q; g.fillRect(0, 1120, W, 800); }
   // 1 · hook: what the page is + three doubts
   // hook v2 (Dec 19): the paradox from frame 0 (views vs followers), held until the doubts end
-  say(t, '125,383 VIEWS', 540, 200, 116, C.gold, -1, 4.4); say(t, 'ONLY 125 FOLLOWERS', 540, 335, 104, C.red, -1, 4.4);
+  if (t < 4.4) { const a = 1 - clamp((t - 4.2) / 0.2), pulse = 1 + 0.035 * Math.sin(t * 6.3);   // centre, one glowing yellow
+    g.save(); g.globalAlpha = 0.72 * a; const bq = g.createLinearGradient(0, 700, 0, 1180); bq.addColorStop(0, 'rgba(6,9,18,0)'); bq.addColorStop(0.25, 'rgba(6,9,18,1)'); bq.addColorStop(0.75, 'rgba(6,9,18,1)'); bq.addColorStop(1, 'rgba(6,9,18,0)'); g.fillStyle = bq; g.fillRect(0, 700, W, 480); g.restore();
+    const glow = (s, y, size) => { g.save(); g.translate(540, y); g.scale(pulse, pulse); g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(s).width, sc = w > 1000 ? 1000 / w : 1; g.scale(sc, sc); g.globalAlpha = a;
+      g.shadowColor = 'rgba(255,230,0,0.9)'; g.shadowBlur = 45; g.fillStyle = '#ffe600'; g.fillText(s, 0, 0); g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 14; g.shadowOffsetY = 8; g.fillText(s, 0, 0); g.restore(); };
+    glow('125,383 VIEWS', 870, 170); glow('ONLY 125 FOLLOWERS', 1030, 128); }
   const P = t < K.lin ? ['JAYLEN', 'BOOED.', 0] : t < K.rose ? ['LIN', 'CUT.', K.lin] : ['ROSE', 'HURT.', K.rose];
   if (t < 4.5) { say(t, P[0] + ' GOT', 540, 1210, 104, C.ink, P[2] === 0 ? 0 : P[2], 4.5); stamp(t, P[1], 540, 1360, 140, P[2] === 0 ? 0.55 : P[2] + 0.45, P[2] === K.rose ? 4.5 : P[2] + 1.5); }
   // 2 · nobody believed
