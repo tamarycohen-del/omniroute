@@ -6,7 +6,7 @@ This replaces all the other script rules: the old 7 steps, the "next video" rule
 
 | # | Beat | Time | What it does |
 |---|------|------|--------------|
-| 1 | **Hook** | 0-3 s | Action from frame 1, in our animation style. Opens ONE question the viewer now holds. It has to be specific: a number, a name, or a strange true fact. The big hook title is on screen. |
+| 1 | **Hook** | 0-3 s | Action from frame 1, in our animation style. Does two things at once: makes the viewer FEEL something right away (shock, sadness, awe, anger) and opens ONE question they now hold. It has to be specific: a number, a name, or a strange true fact. The big hook title is on screen. |
 | 2 | **Promise** | 3-6 s | Says that the answer is coming, without giving it ("And what he said next…"). |
 | 3 | **Context** | 1-2 lines | Who, when, and why it matters to HIM (the raw/feeling layer). Only what the story needs. |
 | 4 | **Escalation** | middle | 3 steps, each bigger than the last, often a repeating pattern ("Ten minutes. Fifteen. Twenty."). Every line is BUT or SO, never "and then". |
@@ -52,6 +52,7 @@ What she says (content, already in our rules): the "duh test": if a viewer could
 
 ## Before showing the owner
 1. Can the hook's question be said in one sentence? Is it closed only in the last line?
+1b. **The duh test:** could a viewer answer the hook with "duh, everyone knows that"? Then rewrite it. (From the gorilla reel.)
 2. Does every line make the viewer need the next one?
 3. Are there more than 2 different stats in a row anywhere? Then fix it.
 4. Have all facts been checked, with sources?
