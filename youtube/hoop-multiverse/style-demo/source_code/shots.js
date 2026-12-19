@@ -174,7 +174,16 @@ const footDrop = (p) => { const f = (i) => Math.cos(p.hip[i]) * 215 + Math.cos(p
 // world position of the front (shooting) hand, same maths as player()/arm()
 const handW = (x, y, s, p, jumpPx) => { const tt = [Math.sin(p.lean) * 300, -Math.cos(p.lean) * 300]; const sx = tt[0] + 56 * Math.cos(p.lean), sy = tt[1] + 18 + 56 * Math.sin(p.lean);
   const [ex, ey, hx, hy] = limb(sx, sy, p.sh[1], 205, p.el[1], 195, 0); const a = Math.atan2(hy - ey, hx - ex); const wd = LOOK.kb.wide || 1; return [x + s * wd * (hx + Math.cos(a) * 26), y - jumpPx + s * (-440 + hy + Math.sin(a) * 26)]; };
-const kobe = (t, x, y, s, mood) => { const p = poseAt(t), jp = (jumpAt(t) - footDrop(p)) * s; player(x, y, s, p, { look: LOOK.kb, smile: mood === 'hap', noBall: true, jump: jp }); return handW(x, y, s, p, jp); };
+const ANIME = new URLSearchParams(location.search).get('anime') === '1';
+// anime pass: ink outline around every part (chained hard drop-shadows) + hard-edged cel shadow on the side away from the light
+const kobe = (t, x, y, s, mood) => { const p = poseAt(t), jp = (jumpAt(t) - footDrop(p)) * s, o = { look: LOOK.kb, smile: mood === 'hap', noBall: true, jump: jp };
+  if (!ANIME) { player(x, y, s, p, o); return handW(x, y, s, p, jp); }
+  const k = 5, oi = Object.assign({}, o, { noShadow: true }); player(x, y, s, p, o); g.save(); g.filter = 'brightness(0)'; for (const [dx, dy] of [[k, 0], [-k, 0], [0, k], [0, -k], [k * 0.7, k * 0.7], [-k * 0.7, k * 0.7], [k * 0.7, -k * 0.7], [-k * 0.7, -k * 0.7]]) player(x + dx, y + dy, s, p, oi); g.restore(); player(x, y, s, p, oi);
+  g.save(); g.beginPath(); g.moveTo(x - 400, y - 1400 - jp); g.lineTo(x - 10, y - 1400 - jp); g.lineTo(x - 70, y + 50); g.lineTo(x - 400, y + 50); g.closePath(); g.clip(); g.filter = 'brightness(0.74) saturate(1.15)'; player(x, y, s, p, Object.assign({}, o, { noShadow: true })); g.restore();
+  return handW(x, y, s, p, jp); };
+// anime close-up: eyes before the shot, focus lines (shuchusen) + glint
+const focusLines = (cx, cy, t, a = 1) => { g.save(); g.globalAlpha = a; g.fillStyle = '#ffffff'; for (let i = 0; i < 90; i++) { const an = (i / 90) * Math.PI * 2 + rnd(i + Math.floor(t * 24)) * 0.05, r0 = 300 + rnd(i * 3 + Math.floor(t * 24)) * 260, w = 0.004 + rnd(i + 11) * 0.01; g.beginPath(); g.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); g.lineTo(cx + Math.cos(an - w) * 2200, cy + Math.sin(an - w) * 2200); g.lineTo(cx + Math.cos(an + w) * 2200, cy + Math.sin(an + w) * 2200); g.closePath(); g.fill(); } g.restore(); };
+const glint = (x, y, u) => { if (u <= 0 || u > 1) return; const r = 48 * Math.sin(Math.PI * u); g.save(); g.translate(x, y); g.rotate(u * 1.2); g.fillStyle = '#ffffff'; for (const [a, l] of [[0, 1], [Math.PI / 2, 1], [Math.PI / 4, 0.45], [-Math.PI / 4, 0.45]]) { g.save(); g.rotate(a); g.beginPath(); g.moveTo(-r * l, 0); g.lineTo(0, -6); g.lineTo(r * l, 0); g.lineTo(0, 6); g.closePath(); g.fill(); g.restore(); } g.restore(); };
 const REL = 2.25, ARR = 2.95; let RELP = null;
 const ballAt = (t, hand, KY, CX, CY) => { // dribble (locked to the hand) -> held -> flight from the real release point
   if (t < 1.5) { const c = (t % DPER) / DPER, d = Math.abs(2 * c - 1), top = hand[1] + 40, fl = KY - 32; const y = lerp(fl, top, 1 - (1 - d) * (1 - d)); return [hand[0] + 8 + 14 * (1 - d), y, d < 0.06 ? 0.82 : 1]; }
@@ -187,6 +196,10 @@ window.renderFrame = (fr) => { const t = fr / (30 * SUB); T = t; g.setTransform(
   if (!RELP) { const p = poseAt(REL), jp = (jumpAt(REL) - footDrop(p)) * 1.0, h = handW(KX, KY, 1.0, p, jp); RELP = [h[0] + 6, h[1] - 36]; }
   const flight = (k) => arcPt(RELP[0], RELP[1], CX, CY - 110, 260, k);
   g.save();
+  if (ANIME && t >= 1.35 && t < 1.75) { // anime insert: extreme close-up on his eyes, focus lines, glint -> then the shot
+    const u = (t - 1.35) / 0.4, p0 = poseAt(t), jp0 = (jumpAt(t) - footDrop(p0)); const hy = KY - jp0 - 440 - 330; cam(3.4 + 0.25 * u, KX + 25, hy + 40); const bg = g.createLinearGradient(0, hy - 400, 0, hy + 400); bg.addColorStop(0, '#2a0f4a'); bg.addColorStop(1, '#c0392b'); g.fillStyle = bg; g.fillRect(-2000, -2000, 6000, 6000);
+    kobe(t, KX, KY, 1.0, 'neu'); g.restore(); g.save(); focusLines(540, 900, t, 0.85); glint(792, 588, (u - 0.25) / 0.6); g.restore(); g.save();
+  } else
   if (t < 1.8) { // A: rhythm. full body in frame: knees, ball and floor all move together
     const k = t / 1.8; cam(1.16 + 0.1 * ease(k), KX + 60, 1230); arena(t, { jump: 0, flash: 0.8 }); g.fillStyle = PUR; g.fillRect(-400, 1320, W + 800, 70); dimAll(0.45); spot(KX, 1); dust(KX, t);
     const hd = kobe(t, KX, KY, 1.0, 'neu'); const b = ballAt(t, hd, KY, CX, CY); if (b) { g.save(); g.translate(b[0], b[1]); g.scale(1 / b[2] ** 0.5, b[2]); ball(0, 0, 32, t * 6); g.restore(); }
@@ -203,6 +216,9 @@ window.renderFrame = (fr) => { const t = fr / (30 * SUB); T = t; g.setTransform(
     g.restore(); g.save(); flash(u - 0.18, 0.9, 0.12); const p = 1 + 0.35 * clamp(1 - (u - 0.18) / 0.2); if (u >= 0.18) { g.translate(540, 380); g.scale(p, p); glowT('81', 0, 330, '#ffd23f', t, 0); st1('81', 0, 0, 330, '#ffd23f'); } g.restore(); g.save(); if (u >= 0.25) st1('POINTS', 540, 600, 70, '#ffffff', { a: clamp((u - 0.25) / 0.2) });
   }
   g.restore(); g.setTransform(SC, 0, 0, SC, 0, 0);
+  if (ANIME) { if (!window.BL) { window.BL = document.createElement('canvas'); BL.width = cv.width; BL.height = cv.height; } const bl = BL.getContext('2d'); bl.clearRect(0, 0, BL.width, BL.height); bl.filter = 'brightness(1.3) contrast(1.6) blur(22px)'; bl.drawImage(cv, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.14; g.drawImage(BL, 0, 0); g.restore(); }
   if (!window.GT) { window.GT = document.createElement('canvas'); GT.width = cv.width; GT.height = cv.height; } const gt = GT.getContext('2d'); gt.clearRect(0, 0, GT.width, GT.height); gt.drawImage(cv, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'contrast(1.15) saturate(1.3)'; g.drawImage(GT, 0, 0); g.filter = 'none'; g.restore();
   const vg = g.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  // anime impact frames: 3 high-contrast inverted frames on the release and on the swish
+  if (ANIME && ((t >= REL && t < REL + 0.1))) { const gt2 = GT.getContext('2d'); gt2.clearRect(0, 0, GT.width, GT.height); gt2.drawImage(cv, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'grayscale(1) contrast(4) invert(1)'; g.drawImage(GT, 0, 0); g.filter = 'none'; g.restore(); }
   return true; };
