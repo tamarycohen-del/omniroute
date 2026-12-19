@@ -1,4 +1,4 @@
-# Kobe 81 — script v2 (owner picked the topic and the hook "decided to do it alone", Dec 19)
+# Kobe 81 — script v3 (no line that gives away the win) (owner picked the topic and the hook "decided to do it alone", Dec 19)
 
 Hook question: what happened when Kobe did it alone? Closed only in the last line (81, second only to Wilt).
 
@@ -9,11 +9,10 @@ Hook question: what happened when Kobe did it alone? Closed only in the last lin
 | 3 | January 2006. Lakers against the Raptors. At halftime, Kobe had 26 points… and the Lakers were still losing. | Context |
 | 4 | So he kept shooting. | Escalation |
 | 5 | Thirty points. Forty. Fifty. | Escalation (rising count) |
-| 6 | By the end of the third quarter, the Lakers weren't losing anymore. | Pivot |
-| 7 | But he didn't stop. | Pivot |
-| 8 | Sixty. Seventy. The whole arena was chanting "MVP." | Climax |
-| 9 | With 43 seconds left, he walked to the free-throw line. | Climax |
-| 10 | Two free throws. Eighty-one points. Only Wilt Chamberlain ever scored more. | Payoff |
+| 6 | But he didn't stop. | Pivot |
+| 7 | Sixty. Seventy. The whole arena was chanting "MVP." | Climax |
+| 8 | With 43 seconds left, he walked to the free-throw line. | Climax |
+| 9 | Two free throws. Eighty-one points. Only Wilt Chamberlain ever scored more. | Payoff |
 
 Share line on screen over the last shot: "Send this to someone who thinks LeBron is better". Caption question: "Will anyone ever break 81? 👇"
 
