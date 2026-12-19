@@ -31,7 +31,8 @@ Word count: ~125 · Clancy credit estimate: ~700 credits (one take).
 1 hook: line 1 (0 for 5 in his last game + title) · 2 promise: line 3 (paid off in 13) · 3 cuts every ~2 s, escalating counts in 4 and 7 · 4 proof numbers: 60, 50 shots, 17-65, down 12, 15 of 17 · 5 twist/payoff: the go-ahead shot + "Mamba out" · re-hook line 6 · 6 share line (Shares are our weak spot) · 7 ends on the title line.
 New rules used: replay of the key shot (line 10), share ask with a reason.
 
-## Facts (checked Dec 19)\n- He missed his first five shots (including a layup), then made the next five for 15 in the 1st quarter; 22 at halftime (7-of-20); 37 after three quarters; 23 in the 4th (Yahoo "top 100 games", The Analyst, nba.com/lakers numbers).
+## Facts (checked Dec 19)
+- He missed his first five shots (including a layup), then made the next five for 15 in the 1st quarter; 22 at halftime (7-of-20); 37 after three quarters; 23 in the 4th (Yahoo "top 100 games", The Analyst, nba.com/lakers numbers).
 - Final game April 13, 2016 vs Utah Jazz, Lakers won 101-96. 60 points, 22-of-50 FG (career-high 50 shots), 42 minutes. Jazz led by 12 with ~9 minutes left. He scored 15 of the Lakers' final 17, including the go-ahead jumper with 31.6 s left (ESPN recap, CBC, NBC Sports, nba.com/lakers).
 - Speech at center court ended: "What can I say? Mamba out." (Fox Sports, FanSided).
 - Achilles torn April 12, 2013 vs Golden State; he stayed in and made both free throws (nba.com/lakers "April 12, 2013", theScore).
