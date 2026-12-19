@@ -1,4 +1,4 @@
-# Kobe 81 — script v4 (longer, no line that gives away the win) (owner picked the topic and the hook "decided to do it alone", Dec 19)
+# Kobe 81 — script v5 (the win is said near the end, after the 81) (owner picked the topic and the hook "decided to do it alone", Dec 19)
 
 Hook question: what happened when Kobe did it alone? Closed only in the last line (81, second only to Wilt).
 
@@ -16,7 +16,9 @@ Hook question: what happened when Kobe did it alone? Closed only in the last lin
 | 10 | Sixty. Seventy. The whole arena was chanting "MVP." | Climax |
 | 11 | And his coach still didn't take him out. | Climax |
 | 12 | With 43 seconds left, he walked to the free-throw line. | Climax |
-| 13 | Two free throws. Eighty-one points. Only Wilt Chamberlain ever scored more. | Payoff |
+| 13 | Two free throws. Eighty-one points. | Climax |
+| 14 | The Lakers won by 18… the same 18 they were losing by. | Payoff (the win) |
+| 15 | And only Wilt Chamberlain has ever scored more. | Payoff (closes the hook) |
 
 Share line on screen over the last shot: "Send this to someone who thinks LeBron is better". Caption question: "Will anyone ever break 81? 👇"
 
@@ -26,3 +28,4 @@ Share line on screen over the last shot: "Send this to someone who thinks LeBron
 - 81 = second most in one game, behind Wilt Chamberlain's 100 (the only 80+ game before). CBS: https://www.cbssports.com/nba/news/in-a-career-of-scoring-genius-kobe-bryants-81-point-game-stands-alone
 - 27 points in the 3rd quarter, 28 in the 4th; game at Staples Center (Lakers home). NBA.com link above.
 - Nobody but Wilt had ever scored 80+ in an NBA game (Jordan's best 69, LeBron's best 61).
+- Final score Lakers 122, Raptors 104 = won by 18, the same as the biggest deficit (18). NBA.com link above.
