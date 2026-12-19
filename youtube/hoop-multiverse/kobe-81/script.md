@@ -1,4 +1,4 @@
-# Kobe 81 — script v7 (no Wilt line at the end, owner's call) (owner picked the topic and the hook "decided to do it alone", Dec 19)
+# Kobe 81 — script v8 (owner's follow line at the end) (owner picked the topic and the hook "decided to do it alone", Dec 19)
 
 Hook question: what happened when Kobe did it alone? Closed only in the last line (81, second only to Wilt).
 
@@ -18,6 +18,7 @@ Hook question: what happened when Kobe did it alone? Closed only in the last lin
 | 12 | With 43 seconds left, he walked to the free-throw line. | Climax |
 | 13 | Two free throws. Eighty-one points. | Climax |
 | 14 | The Lakers won by 18… the same 18 they were losing by. | Payoff |
+| 15 | Follow to help us get to 1000 views. | CTA (owner's line) |
 
 Share line on screen over the last shot: "Send this to someone who thinks LeBron is better". Caption question: "Will anyone ever break 81? 👇"
 
