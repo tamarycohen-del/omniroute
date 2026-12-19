@@ -1,4 +1,4 @@
-# Script rules: the one file (draft, waiting for the owner's approval)
+# Script rules: the one file (approved by the owner)
 
 This replaces all the other script rules: the old 7 steps, the "next video" rules in the learning log, and the structures in the skills. When something conflicts, this file wins.
 
@@ -25,6 +25,17 @@ On screen, over the shot of the last line (no extra silent seconds and no end ca
 - **Opening with a question:** allowed, if it's concrete and has a number or name.
 - **Topic:** one story with one question. A career is OK only with one thread that ties it together. Family is OK, but not a series of mom stories.
 - **Title:** a big title at the start, never a bar that stays on screen.
+
+## From the Story Audit doc (owner sent it Dec 19; only what fits story shorts, in our own words)
+- **Short opening:** the first two sentences are at most ~15 words each. Count the words, don't guess.
+- **Concrete by word ~25:** by about word 25 the viewer has something specific: a name, a number, a place. Not "an amazing story".
+- **The turn delivers something new:** after a "But…" line comes a new concrete event or number, never just a bigger adjective ("even crazier").
+- **The reward comes last:** the line that pays off the hook is never spent early. (Same as the Payoff rule above.)
+- **Exact, not vague:** "down 18", "43 seconds left", never "way behind" or "near the end".
+- **Checking what worked (later, with our own videos):** compare winners and losers by views relative to the channel average, not raw views. Ignore videos under 14 days old. Want at least 3 in each group. If two almost identical videos are 10x apart, that's distribution, not the script.
+- **Usually noise, don't chase it:** hashtags, posting time, emoji, a few seconds of length either way.
+
+Dropped from that doc (conflicts or doesn't fit): the Sandcastles plugin and credits (paid, banned); the "frame verb / identity noun" passes (made for tool tutorials, not stories); "length doesn't matter" (conflicts with our 45-60 s rule, which the owner confirmed: short scripts felt too short).
 
 ## What's out
 - The power-word bank as a source (it may only polish a finished script).
