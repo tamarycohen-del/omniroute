@@ -444,3 +444,11 @@ The reel was simple: who I am, what I post, then "go to my page, tell me what to
 1. Replay the key moment: show the big play once, then again slowed or from another angle (the Ja Short is 3 views of one fake).
 2. When a real quote is a back-and-forth, caption it as dialogue with speaker labels ("LEBRON:", "LONNIE:"), not narration.
 3. Shares are our weak spot on Lonnie (5 vs Deni's 184): end with a reason to send it ("send this to someone who needs it").
+
+## Dec 19 — storytelling reels from the owner (jade.got.curious DSlRHlZkXXe, jun_yuh DasZuAEx8my)
+- Structure: Hook → Context → Tension → Pivot → Payoff.
+- Hook needs at least one of: specificity (a date or number), a before/after, an open loop (a promise paid only at the end). The open loop is the strongest.
+- Attention is "borrowed every 5 seconds": pivot every ~5 s, and every sentence is cause→effect ("this happened, SO / BUT…"), never a list of "and then".
+- Depth: ask "why does it matter?" three times (safe → real → raw). The raw layer, why it matters to HIM, is what makes viewers feel. Put it in the context and pay it back at the end.
+- Kept for us: all of the above. Dropped: the guru claims, "comment STORY" lead magnets, and the LIFE life-category wheel (it's for personal creators).
+- Applied first in kobe-mamba-out/script.md v4.
