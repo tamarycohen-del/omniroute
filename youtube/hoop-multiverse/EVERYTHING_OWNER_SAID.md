@@ -231,3 +231,10 @@
 - I suggested turning the mom/family stories into a named series, because Durant and Duncan are our top reels. He said: "לא, אני לא רוצה סדרה על סיפורי אימא." ("No, I don't want a series about mom stories.")
 - So: don't brand videos as a mom series. A single video can still have a mom in it when the story calls for it.
 - Series in general are NOT a rule conflict. He just has not decided if he wants series at all (Dec 17: "אני לא יודע אם בא לעשות סדרות"). Treat series as an open idea: do not push it and do not treat it as banned.
+
+## Keyword "גורילה" (gorilla) — owner, Dec 19
+When the owner says **גורילה**, open and show this reel and use it as THE reference for how the narration should sound (together with the "learn how to speak" reel):
+- Gorilla reel: https://www.instagram.com/reel/Dg_0TWFg6Dx/ (Adley Kinsman, "the duh test", 37 s)
+- Speaking reel: https://www.instagram.com/reel/DdFdFiavMJ0/ (viralrolloutlabs, same sentence 4 ways: rushing = bad, dragging = better, rhythm = good, tone + rhythm = best)
+How she talks: short chunks with a beat of pause between them, the key word in each chunk lands with a pitch rise and extra force ("most", "duh", "things", "immediately", "gap"), energy stays up to the last line, never a flat read. The one-word captions show exactly the stressed word.
+What she says (content, already in our rules): the "duh test": if a viewer could answer your hook with "duh", rewrite it. A hook must make them feel something at once AND open a curiosity gap, and the gap is paid only at the very end.
