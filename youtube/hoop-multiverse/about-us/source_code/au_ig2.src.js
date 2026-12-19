@@ -11,7 +11,7 @@ const eOut = (k) => 1 - Math.pow(1 - clamp(k), 4);                       // entr
 const eIO = (k) => { k = clamp(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }; // moves between states
 const spring = (tau, f = 2.2, z = 0.45) => (tau < 0 ? 0 : Math.exp(-z * 2 * Math.PI * f * tau) * Math.cos(2 * Math.PI * f * Math.sqrt(1 - z * z) * tau));
 // colour tokens: tinted dark page, gold = our numbers, red = the doubters
-const C = { bg: '#0d1322', bg2: '#151d31', ink: '#ffffff', dim: '#9aa6bf', gold: '#ffd23f', red: '#ff4040', blue: '#0095f6', grey: '#2b3347', skin: '#f2c9a0' };
+const C = { bg: '#2a1d47', bg2: '#35255a', ink: '#ffffff', dim: '#9aa6bf', gold: '#ffd23f', red: '#ff4040', blue: '#0095f6', grey: '#4a3d6b', skin: '#f2c9a0' };
 // key times (seconds) from the measured Drew word timings
 const K = { lin: 1.68, rose: 3.12, every: 4.64, here: 5.36, nobody: 6.16, and: 7.76, page: 9.04, same: 9.6, one: 10.56, big: 11.76, views: 12.32,
   but: 14.43, n125: 15.2, followUs: 16.56, night: 17.68, comeback: 19.28, goal: 20.48, thousand: 21.68, ifT: 23.12, doubted: 24.08, follow: 25.08, send: 25.68, friend: 26.32 };
@@ -96,14 +96,14 @@ const hand = (x, y, k) => { g.save(); g.translate(x, y); g.rotate(-0.35); g.fill
 
 const overlay = (t, c) => {
   // top and bottom scrims keep type readable over anything
-  const heavy = t < 7.7 || (t > 11.3 && t < 14.43) || (t > 18.2 && t < 20.5) ? 1 : 0; let q = g.createLinearGradient(0, 0, 0, 560); q.addColorStop(0, 'rgba(6,9,18,0.9)'); q.addColorStop(heavy ? 0.62 : 0.3, `rgba(6,9,18,${heavy ? 0.9 : 0.6})`); q.addColorStop(1, 'rgba(6,9,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 560);
-  const bot = t < 4.6 || (t > 11 && t < 14.43) ? 1 : 0; if (bot) { q = g.createLinearGradient(0, 980, 0, 1560); q.addColorStop(0, 'rgba(6,9,18,0)'); q.addColorStop(0.5, 'rgba(6,9,18,0.7)'); q.addColorStop(1, 'rgba(6,9,18,0.8)'); g.fillStyle = q; g.fillRect(0, 980, W, 580); }
-  if (t >= K.but && t < K.night) { q = g.createLinearGradient(0, 0, 0, 660); q.addColorStop(0, 'rgba(13,19,34,1)'); q.addColorStop(0.75, 'rgba(13,19,34,0.95)'); q.addColorStop(1, 'rgba(13,19,34,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 660);
-    q = g.createLinearGradient(0, 1120, 0, 1320); q.addColorStop(0, 'rgba(13,19,34,0)'); q.addColorStop(1, 'rgba(13,19,34,1)'); g.fillStyle = q; g.fillRect(0, 1120, W, 800); }
+  const heavy = t < 7.7 || (t > 11.3 && t < 14.43) || (t > 18.2 && t < 20.5) ? 1 : 0; let q = g.createLinearGradient(0, 0, 0, 560); q.addColorStop(0, 'rgba(24,14,40,0.9)'); q.addColorStop(heavy ? 0.62 : 0.3, `rgba(24,14,40,${heavy ? 0.9 : 0.6})`); q.addColorStop(1, 'rgba(24,14,40,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 560);
+  const bot = t < 4.6 || (t > 11 && t < 14.43) ? 1 : 0; if (bot) { q = g.createLinearGradient(0, 980, 0, 1560); q.addColorStop(0, 'rgba(24,14,40,0)'); q.addColorStop(0.5, 'rgba(24,14,40,0.7)'); q.addColorStop(1, 'rgba(24,14,40,0.8)'); g.fillStyle = q; g.fillRect(0, 980, W, 580); }
+  if (t >= K.but && t < K.night) { q = g.createLinearGradient(0, 0, 0, 660); q.addColorStop(0, 'rgba(42,29,71,1)'); q.addColorStop(0.75, 'rgba(42,29,71,0.95)'); q.addColorStop(1, 'rgba(42,29,71,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 660);
+    q = g.createLinearGradient(0, 1120, 0, 1320); q.addColorStop(0, 'rgba(42,29,71,0)'); q.addColorStop(1, 'rgba(42,29,71,1)'); g.fillStyle = q; g.fillRect(0, 1120, W, 800); }
   // 1 · hook: what the page is + three doubts
   // hook v2 (Dec 19): the paradox from frame 0 (views vs followers), held until the doubts end
   if (t < 4.4) { const a = 1 - clamp((t - 4.2) / 0.2), pulse = 1 + 0.035 * Math.sin(t * 6.3);   // centre, Kobe-81 gold glow
-    g.save(); g.globalAlpha = 0.72 * a; const bq = g.createLinearGradient(0, 700, 0, 1180); bq.addColorStop(0, 'rgba(6,9,18,0)'); bq.addColorStop(0.25, 'rgba(6,9,18,1)'); bq.addColorStop(0.75, 'rgba(6,9,18,1)'); bq.addColorStop(1, 'rgba(6,9,18,0)'); g.fillStyle = bq; g.fillRect(0, 700, W, 480); g.restore();
+    g.save(); g.globalAlpha = 0.72 * a; const bq = g.createLinearGradient(0, 700, 0, 1180); bq.addColorStop(0, 'rgba(24,14,40,0)'); bq.addColorStop(0.25, 'rgba(24,14,40,1)'); bq.addColorStop(0.75, 'rgba(24,14,40,1)'); bq.addColorStop(1, 'rgba(24,14,40,0)'); g.fillStyle = bq; g.fillRect(0, 700, W, 480); g.restore();
     const glow = (s, y, size) => { g.save(); g.translate(540, y); g.scale(pulse, pulse); g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(s).width, sc = w > 1000 ? 1000 / w : 1; g.scale(sc, sc); g.globalAlpha = a;
       g.fillStyle = '#ffd23f'; g.shadowColor = 'rgba(253,185,39,1)'; for (const b of [110, 80, 55, 35, 18]) { g.shadowBlur = b * (0.85 + 0.15 * Math.sin(t * 5)); g.fillText(s, 0, 0); }   // Kobe 81 glowT
       g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 12; g.shadowOffsetY = 7; g.fillText(s, 0, 0); g.restore(); };
@@ -123,7 +123,7 @@ const overlay = (t, c) => {
   // 6 · every night
   say(t, 'EVERY NIGHT', 540, 200, 104, C.ink, K.night - 0.05, 20.3); say(t, 'A NEW COMEBACK STORY', 540, 330, 92, C.ink, K.comeback - 0.05, 20.3);
   // 7 · goal bar: the 125 flies out of the header and becomes the start of the bar
-  const dimA = clamp((t - 20.85) / 0.3) * (1 - clamp((t - 23.0) / 0.3)); if (dimA > 0) { g.fillStyle = `rgba(6,9,18,${0.82 * dimA})`; g.fillRect(0, 0, W, H); }
+  const dimA = clamp((t - 20.85) / 0.3) * (1 - clamp((t - 23.0) / 0.3)); if (dimA > 0) { g.fillStyle = `rgba(24,14,40,${0.82 * dimA})`; g.fillRect(0, 0, W, H); }
   say(t, 'OUR GOAL', 540, 200, 110, C.ink, K.goal - 0.05, 23.0); say(t, '1,000 FOLLOWERS', 540, 335, 110, C.gold, K.thousand - 0.05, 23.0);
   if (dimA > 0) { const bx = 110, by = 1120, bw = 860, bh = 70, f = 0.125 * eOut((t - 21.35) / 0.6); g.globalAlpha = dimA; g.fillStyle = 'rgba(255,255,255,0.14)'; rr(bx, by, bw, bh, 35); g.fill();
     g.fillStyle = C.gold; if (t > 21.35) { rr(bx, by, Math.max(bw * f, bh), bh, 35); g.fill(); }
@@ -136,7 +136,7 @@ const overlay = (t, c) => {
   const [bxs, bys] = w2s(c, 540, 628);
   if (t > 24.2 && t < K.follow + 0.55) { const inK = eOut((t - 24.2) / 0.45), ant = Math.exp(-Math.pow((t - (K.follow - 0.17)) / 0.09, 2)) * 45, tap = t < K.follow ? 0 : 0, out = clamp((t - K.follow - 0.25) / 0.3);
     hand(lerp(1150, bxs + 120, inK) + ant * 0.5 + out * 400, lerp(1900, bys + 20, inK) + ant + tap + out * 500, 1); }
-  if (t > K.send) { g.fillStyle = `rgba(6,9,18,${0.86 * eOut((t - K.send) / 0.4)})`; g.fillRect(0, 560, W, H); }
+  if (t > K.send) { g.fillStyle = `rgba(24,14,40,${0.86 * eOut((t - K.send) / 0.4)})`; g.fillRect(0, 560, W, H); }
   if (t > K.send) { const v = t - K.send, FX = [330, 540, 750], FC = ['#e76f51', '#2a9d8f', '#8d6cff'], arrive = 0.95;
     FX.forEach((fx, i) => { const k = eOut((v - 0.05 - i * 0.07) / 0.35); if (k <= 0) return; g.save(); g.translate(fx, 1300 + (1 - k) * 30); g.globalAlpha = k; g.beginPath(); g.arc(0, 0, 72, 0, 7); g.fillStyle = FC[i]; g.fill(); g.save(); g.clip(); g.fillStyle = 'rgba(255,255,255,0.92)'; g.beginPath(); g.arc(0, -14, 26, 0, 7); g.fill(); g.beginPath(); g.arc(0, 62, 46, Math.PI, 0); g.fill(); g.restore();
       if (i === 1 && v > arrive) { g.strokeStyle = C.gold; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 82, 0, 7); g.stroke(); } g.restore(); });
@@ -149,7 +149,8 @@ window.renderFrame = (f) => { const t = f / 30; const c = cam(t), cp = cam(Math.
   const sp = Math.hypot((c.x - cp.x) * c.z, (c.y - cp.y) * c.z) + Math.abs(Math.log(c.z / cp.z)) * 900; const bl = clamp((sp - 12) / 4, 0, 14);
   g = G0; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); if (bl > 0.5) g.filter = `blur(${(bl * SC).toFixed(1)}px)`; g.drawImage(off, 0, 0); g.restore();
   g.setTransform(SC, 0, 0, SC, 0, 0); overlay(t, c);
-  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.32, W / 2, H / 2, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.32, W / 2, H / 2, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.18)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  g.save(); g.globalCompositeOperation = 'soft-light'; const wl = g.createRadialGradient(540, -200, 100, 540, 300, 1600); wl.addColorStop(0, 'rgba(255,190,90,0.55)'); wl.addColorStop(1, 'rgba(255,150,60,0.12)'); g.fillStyle = wl; g.fillRect(0, 0, W, H); g.restore();   // warm arena light (Kobe 81 look)
   g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.06; const gr = GRAIN[f % 4], ox = (f * 97) % 256, oy = (f * 61) % 256; g.translate(-ox, -oy); for (let y = 0; y < H + 256; y += 256) for (let x = 0; x < W + 256; x += 256) g.drawImage(gr, x, y); g.restore(); return true; };
 // SFX cues on the same clock: about half the moves silent, silence before the tap, the tap is the loudest non-voice hit
 window.sfx = () => [['hit', 0.55], ['whoosh', K.lin - 0.14], ['hit', K.lin + 0.45], ['hit', K.rose + 0.45], ['whoosh', K.here + 0.05], ['ding', K.views], ['boom', K.but],
