@@ -523,10 +523,50 @@ const dimAll = (a) => { if (a > 0) { g.fillStyle = `rgba(5,3,12,${a})`; g.fillRe
 const jerseySil = (x, y, s, num, col, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.beginPath(); g.moveTo(-110, -190); g.lineTo(-50, -190); g.quadraticCurveTo(0, -150, 50, -190); g.lineTo(110, -190); g.lineTo(150, -110); g.lineTo(110, -90); g.lineTo(110, 190); g.lineTo(-110, 190); g.lineTo(-110, -90); g.lineTo(-150, -110); g.closePath(); g.fill(); g.restore(); st1(num, x, y + 20 * s, 150 * s, '#ffffff', { a }); };
 const xMark = (x, y, u, s = 1) => { if (u <= 0) return; const k = clamp(u / 0.15); g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = '#ff2a2a'; g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); g.moveTo(-120, -120); g.lineTo(-120 + 240 * k, -120 + 240 * k); if (k > 0.5) { const k2 = (k - 0.5) * 2; g.moveTo(120, -120); g.lineTo(120 - 240 * k2, -120 + 240 * k2); } g.stroke(); g.restore(); };
 const dribble = (u) => (Math.floor(u * 4) % 2 ? P.dribA : P.dribB);
+// ---- fluid motion layer (owner: "too robotic"): same rig and look, new motion ----
+// planted feet (pelvis drops when knees bend), dribble locked to the ball, spline shot with dip -> jump -> release -> landing absorb,
+// arms/head lag the body, every standing character breathes and shifts weight on its own phase.
+const fsst = (a, b, x) => { const v = clamp((x - a) / (b - a)); return v * v * (3 - 2 * v); };
+const fPK = (lean, sh, el, hip, kn, head) => [lean, sh[0], sh[1], el[0], el[1], hip[0], hip[1], kn[0], kn[1], head];
+const fTo = (v) => ({ lean: v[0], sh: [v[1], v[2]], el: [v[3], v[4]], hip: [v[5], v[6]], kn: [v[7], v[8]], head: v[9], ball: 0 });
+const fFrom = (p) => fPK(p.lean || 0, p.sh, p.el, p.hip, p.kn, p.head || 0);
+const fSpline = (K, t) => { t = clamp(t, K[0][0], K[K.length - 1][0]); let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const [t0, a] = K[i], [t1, b] = K[i + 1], pa = K[i - 1] || K[i], nb = K[i + 2] || K[i + 1], d = t1 - t0, u = (t - t0) / d;
+  const h00 = 2 * u * u * u - 3 * u * u + 1, h10 = u * u * u - 2 * u * u + u, h01 = -2 * u * u * u + 3 * u * u, h11 = u * u * u - u * u;
+  return a.map((v, k) => { const m0 = ((b[k] - pa[1][k]) / Math.max(1e-6, t1 - pa[0])) * d * 0.9, m1 = ((nb[1][k] - v) / Math.max(1e-6, nb[0] - t0)) * d * 0.9; return h00 * v + h10 * m0 + h01 * b[k] + h11 * m1; }); };
+const fDrop = (p) => { const f = (i) => Math.cos(p.hip[i]) * 215 + Math.cos(p.hip[i] + p.kn[i]) * 215; return 426 - Math.max(f(0), f(1)); };
+const fHand = (p) => { const sx = Math.sin(p.lean) * 300 + 56 * Math.cos(p.lean), sy = -Math.cos(p.lean) * 300 + 18 + 56 * Math.sin(p.lean); const [ex, ey, hx, hy] = limb(sx, sy, p.sh[1], 205, p.el[1], 195, 0); const a = Math.atan2(hy - ey, hx - ex); return [hx + Math.cos(a) * 26, -440 + hy + Math.sin(a) * 26]; };
+const fHandW = (x, y, s, p, jumpPx, flip, look) => { const [hx, hy] = fHand(p); return [x + (flip ? -1 : 1) * s * (look.wide || 1) * hx, y - jumpPx + s * hy]; };
+const FDRIB = fPK(0.16, [0.25, 0.3], [1.35, 0.75], [0.475, -0.325], [-0.675, -0.525], 0.05), FDPER = 0.45;
+const fDribPose = (t, ph) => { const v = FDRIB.slice(), c = ((((t + ph) % FDPER) + FDPER) % FDPER) / FDPER, cs = (q) => Math.cos(2 * Math.PI * (c - q)), push = 0.5 + 0.5 * cs(0.1);
+  v[4] += 0.35 * cs(0.95); v[2] += 0.1 * cs(0); v[7] -= 0.16 * push; v[8] -= 0.12 * push; v[5] += 0.08 * push; v[6] += 0.05 * push; v[0] += 0.035 * cs(0.18); v[9] -= 0.04 * cs(0.3); v[1] += 0.08 * Math.sin(2 * Math.PI * (c - 0.35)); v[3] += 0.1 * Math.sin(2 * Math.PI * (c - 0.4)); return [fTo(v), c]; };
+const fIdle = (t, ph, base, amp = 1) => { const v = fFrom(base), br = Math.sin(2 * Math.PI * 0.55 * t + ph * 7), sw = Math.sin(2 * Math.PI * 0.27 * t + ph * 3);
+  v[0] += amp * 0.012 * br; v[1] -= amp * 0.05 * br; v[2] += amp * 0.05 * br; v[3] += amp * 0.04 * sw; v[4] -= amp * 0.04 * sw; v[5] += amp * 0.05 * sw; v[6] -= amp * 0.03 * sw; v[7] -= amp * (0.05 + 0.04 * sw); v[8] -= amp * (0.05 - 0.04 * sw); v[9] += amp * 0.03 * Math.sin(2 * Math.PI * 0.21 * t + ph * 5); return fTo(v); };
+// drop-in replacement for curF(): same arguments; pose {drib:1} = live dribble; o.jumpH = jump height (design px at s=1)
+const curF = (x, y, s, look, pose, mood = 'neu', o = {}) => { const ph = (x * 0.0131) % 1, flip = o.flip ?? false; let p, c = null;
+  if (pose && pose.drib) [p, c] = fDribPose(T, ph); else if (!pose || pose === P.stand) p = fIdle(T, ph, P.stand); else if (o.live) p = pose; else p = fIdle(T, ph, pose, 0.45);
+  const jp = ((o.jumpH || 0) - fDrop(p)) * s;
+  g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); player(0, 0, s, p, Object.assign({ look, smile: mood === 'hap', sad: mood === 'sad', flip, noBall: true, noShadow: o.noShadow || !!o.rot, jump: jp }, o.extra || {})); g.restore();
+  const hd = fHandW(x, y, s, p, jp, flip, look);
+  if (c !== null && o.ball) { const d = Math.abs(2 * c - 1), top = hd[1] + 40 * s, fl = y - 32 * s, by = lerp(fl, top, 1 - (1 - d) * (1 - d)), sq = d < 0.06 ? 0.82 : 1; g.save(); g.translate(hd[0] + (flip ? -1 : 1) * s * (8 + 14 * (1 - d)), by); g.scale(1 / Math.sqrt(sq), sq); ball(0, 0, 32 * s, T * 6); g.restore(); }
+  return { hand: hd, pose: p, jp }; };
+// the jump shot as one continuous move over k in [0,1]: hold -> dip -> set -> release (0.42) -> follow-through -> land absorb -> hold
+const FSHOT = [[0, fPK(0.12, [0.5, 0.7], [0.9, 0.9], [0.4, 0.2], [-0.6, -0.5], 0.02)], [0.18, fPK(0.18, [0.9, 1.0], [1.4, 1.4], [0.65, 0.4], [-1.15, -1.0], 0)], [0.32, fPK(0.02, [2.2, 2.45], [1.4, 1.25], [0.2, 0.08], [-0.2, -0.12], -0.08)],
+  [0.42, fPK(-0.04, [2.4, 3.05], [0.9, 0.08], [0.15, 0], [-0.35, -0.2], -0.12)], [0.58, fPK(-0.06, [2.2, 2.95], [0.6, 0.75], [0.25, 0.05], [-0.5, -0.3], -0.15)], [0.72, fPK(0.08, [1.6, 2.6], [0.75, 0.9], [0.55, 0.35], [-0.95, -0.8], -0.1)], [1, fPK(0.12, [0.5, 0.7], [0.9, 0.9], [0.4, 0.2], [-0.6, -0.5], 0.02)]];
+const FREL = 0.42;
+const fShotPose = (k, lagK) => { const L = fSpline(FSHOT, k), A = fSpline(FSHOT, k - lagK), Hd = fSpline(FSHOT, k - lagK * 1.5); for (const q of [1, 2, 3, 4]) L[q] = A[q]; L[9] = Hd[9]; return fTo(L); };
+const fShotJump = (k, h) => (k > 0.3 && k < 0.7 ? h * 4 * ((k - 0.3) / 0.4) * (1 - (k - 0.3) / 0.4) : 0);
+// draws the shooter and the ball (held in the hand until release, then a real arc from the release point into the rim)
+const fShot = (x, y, s, look, k, mood, o = {}) => { const lagK = o.lagK ?? 0.09, h = o.jump ?? 150, p = fShotPose(o.hold ? Math.min(k, o.hold) : k, lagK), r = curF(x, y, s, look, p, mood, { live: true, jumpH: fShotJump(k, h) });
+  const pr = fShotPose(FREL, lagK), rel = fHandW(x, y, s, pr, (fShotJump(FREL, h) - fDrop(pr)) * s, false, look); const R = [rel[0] + 6 * s, rel[1] - 36 * s], tgt = o.target || [908, 1000];
+  if (k < FREL) { const off = lerp(40, -36, fsst(0.18, 0.33, k)) * s; ball(r.hand[0] + 6 * s, r.hand[1] + off, 32 * s, 0); }
+  else { const bk = clamp((k - FREL) / (0.95 - FREL)); if (bk < 1) { const [bx, by] = arcPt(R[0], R[1], tgt[0], tgt[1], o.arc ?? 300, bk); ball(bx, by, 32 * s, bk * 10); } } };
+const shootLoopF = (u, look, per, o = {}) => { const k = (u % per) / per; rimAt(950, 1000, 0.85); if (o.def) curF(820, 1770, 1.0, o.def, P.hesi, 'neu', { flip: true }); fShot(380, 1760, 0.95, look, k, 'hap', { lagK: 0.066 / per }); };
+
 const S = [
   // 0 "Kobe's team was losing by 18. So he decided… to do it alone."
   (u, d) => { const tA = WT(/^alone/, 0) ?? d * 0.85, al = clamp((u - tA + 0.3) / 0.5); g.save(); cam(zoomIn(u, 1.08, 1.0, d), 540, 1300); celArena(u, { jump: 0.2, flash: 0.4 }); dimAll(0.55 * al);
-    g.globalAlpha = 1 - al; cur(180, 1790, 0.8, LOOK.lo, null, 'sad'); cur(900, 1790, 0.8, LOOK.sp, null, 'sad', { flip: true }); g.globalAlpha = 1; if (al > 0) spot(540, al); cur(540, 1840, 1.0, LOOK.kb, dribble(u), u > tA ? 'neu' : 'sad', { ball: true }); g.restore(); flash(u - tA, 0.5);
+    g.globalAlpha = 1 - al; curF(180, 1790, 0.8, LOOK.lo, null, 'sad'); curF(900, 1790, 0.8, LOOK.sp, null, 'sad', { flip: true }); g.globalAlpha = 1; if (al > 0) spot(540, al); curF(540, 1840, 1.0, LOOK.kb, { drib: 1 }, u > tA ? 'neu' : 'sad', { ball: true }); g.restore(); flash(u - tA, 0.5);
     glowT('DOWN 18', 220, 150, '#ffd23f', u); pop('DOWN 18', 540, 220, 150, '#ffd23f', u + 0.3); if (u > tA - 0.2) { glowT('SO HE WENT ALONE', 370, 96, '#ffffff', u); pop('SO HE WENT ALONE', 540, 370, 96, '#ffffff', u - tA + 0.2); } },
   // 1 "And what happened next had only happened once in NBA history."
   (u, d) => { const tO = WT(/^once/, 1) ?? d * 0.55; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1100); navyBg('#1c1233', '#05030b');
@@ -545,43 +585,43 @@ const S = [
   // 2 "Not Jordan. Not LeBron. Nobody… except one man."
   (u, d) => { const tJ = WT(/^jordan/, 2) ?? d * 0.1, tL = WT(/^lebron/, 2) ?? d * 0.3, tN = WT(/^nobody/, 2) ?? d * 0.55, tE = WT(/^except/, 2) ?? d * 0.75; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1100); navyBg('#140c1e', '#030205');
     { const aJ = clamp((u - tJ + 0.1) / 0.2), aL = clamp((u - tL + 0.1) / 0.2);
-      if (aJ > 0) { g.save(); g.globalAlpha = aJ; cur(260, 1380, 0.62, LOOK.mjb, P.stand, u > tJ + 0.35 ? 'sad' : 'neu'); g.restore(); st1('JORDAN', 260, 1450, 64, '#ffffff', { a: clamp((u - tJ) / 0.2) }); xMark(260, 960, u - tJ - 0.35, 1.3); }
-      if (aL > 0) { g.save(); g.globalAlpha = aL; cur(820, 1380, 0.62, LOOK.lbc, P.stand, 'neu', { flip: true }); g.restore(); st1('LEBRON', 820, 1450, 64, '#ffffff', { a: clamp((u - tL) / 0.2) }); xMark(820, 960, u - tL - 0.35, 1.3); }
+      if (aJ > 0) { g.save(); g.globalAlpha = aJ; curF(260, 1380, 0.62, LOOK.mjb, P.stand, u > tJ + 0.35 ? 'sad' : 'neu'); g.restore(); st1('JORDAN', 260, 1450, 64, '#ffffff', { a: clamp((u - tJ) / 0.2) }); xMark(260, 960, u - tJ - 0.35, 1.3); }
+      if (aL > 0) { g.save(); g.globalAlpha = aL; curF(820, 1380, 0.62, LOOK.lbc, P.stand, 'neu', { flip: true }); g.restore(); st1('LEBRON', 820, 1450, 64, '#ffffff', { a: clamp((u - tL) / 0.2) }); xMark(820, 960, u - tL - 0.35, 1.3); }
       if (u > tN) dimAll(0.7 * clamp((u - tN) / 0.3)); }
-    if (u > tE - 0.1) { const aK = clamp((u - tE) / 0.4); spot(540, clamp((u - tE + 0.1) / 0.3)); g.save(); g.globalAlpha = aK; cur(540, 1760, 0.72, LOOK.kb, P.stand, 'neu'); g.restore(); } g.restore();
+    if (u > tE - 0.1) { const aK = clamp((u - tE) / 0.4); spot(540, clamp((u - tE + 0.1) / 0.3)); g.save(); g.globalAlpha = aK; curF(540, 1760, 0.72, LOOK.kb, P.stand, 'neu'); g.restore(); } g.restore();
     if (u > tN) pop('NOBODY', 540, 260, 140, '#ffffff', u - tN); },
   // 3 "January 2006. The Lakers, at home, against the Raptors."
-  (u, d) => { const tR = WT(/^raptors/, 3) ?? d * 0.8; g.save(); cam(zoomIn(u, 1.06, 1.0, d), 540, 1300); celArena(u, { jump: 0.4, flash: 0.6 }); cur(380, 1800, 0.95, LOOK.kb, P.hesi, 'neu'); const tA = WT(/^against/, 3) ?? tR - 0.5, aB = clamp((u - tA + 0.1) / 0.25); if (aB > 0) { g.save(); g.translate((1 - ease(aB)) * 500, 0); cur(720, 1800, 0.95, LOOK.cb, P.hesi, 'neu', { flip: true }); g.restore(); } g.restore(); if (aB > 0) st1('CHRIS BOSH', 720, 1250, 60, '#ffffff', { a: aB });
+  (u, d) => { const tR = WT(/^raptors/, 3) ?? d * 0.8; g.save(); cam(zoomIn(u, 1.06, 1.0, d), 540, 1300); celArena(u, { jump: 0.4, flash: 0.6 }); curF(380, 1800, 0.95, LOOK.kb, P.hesi, 'neu'); const tA = WT(/^against/, 3) ?? tR - 0.5, aB = clamp((u - tA + 0.1) / 0.25); if (aB > 0) { g.save(); g.translate((1 - ease(aB)) * 500, 0); curF(720, 1800, 0.95, LOOK.cb, P.hesi, 'neu', { flip: true }); g.restore(); } g.restore(); if (aB > 0) st1('CHRIS BOSH', 720, 1250, 60, '#ffffff', { a: aB });
     pop('JANUARY 2006', 540, 230, 120, '#ffffff', u - 0.02); if (u > tR - 0.3) board(500, 'LAKERS', 'RAPTORS', 0, 0, 'STAPLES CENTER', clamp((u - tR + 0.3) / 0.25)); },
   // 4 "At halftime, Kobe had 26 points… and they were still losing."
-  (u, d) => { const t26 = WT(/^26/, 4) ?? d * 0.35, tL = WT(/^losing/, 4) ?? d * 0.85; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1300); celArena(u, { jump: 0.1, flash: 0.2 }); cur(540, 1850, 1.0, LOOK.kb, null, u > tL ? 'sad' : 'neu'); g.restore();
+  (u, d) => { const t26 = WT(/^26/, 4) ?? d * 0.35, tL = WT(/^losing/, 4) ?? d * 0.85; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1300); celArena(u, { jump: 0.1, flash: 0.2 }); curF(540, 1850, 1.0, LOOK.kb, null, u > tL ? 'sad' : 'neu'); g.restore();
     board(380, 'LAKERS', 'RAPTORS', 49, 63, 'HALFTIME', 1, 'r'); if (u > t26) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(330, 560, 420, 200); st1('KOBE: 26', 540, 660, 110, GOLD); } if (u > tL) stamp(540, 860, 'STILL LOSING', u - tL, 96, '#ff4d4d'); },
   // 5 "So he kept shooting."
-  (u, d) => { g.save(); cam(zoomIn(u, 1.05, 1.12, d), 600, 1250); celArena(u, { jump: 1.2, flash: 1.2 }); shootLoop(u + 0.2, LOOK.kb, 0.7, { def: LOOK.cb }); g.restore(); pop('HE KEPT SHOOTING', 540, 240, 104, '#ffffff', u - 0.02); },
+  (u, d) => { g.save(); cam(zoomIn(u, 1.05, 1.12, d), 600, 1250); celArena(u, { jump: 1.2, flash: 1.2 }); shootLoopF(u + 0.2, LOOK.kb, 0.7, { def: LOOK.cb }); g.restore(); pop('HE KEPT SHOOTING', 540, 240, 104, '#ffffff', u - 0.02); },
   // 6 "Thirty points. Forty. Fifty."
   (u, d) => { const t3 = WT(/^thirty/, 6) ?? 0, t4 = WT(/^forty/, 6) ?? d * 0.4, t5 = WT(/^fifty/, 6) ?? d * 0.7, n = u < t4 ? 30 : u < t5 ? 40 : 50, v = u < t4 ? u - t3 : u < t5 ? u - t4 : u - t5;
-    g.save(); if (v < 0.2) shake(10 * (1 - v / 0.2)); cam(1.0 + 0.05 * clamp(u / d), 540, 1200); celArena(u, { jump: 1.6, flash: 1.6 }); shootLoop(v + 0.25, LOOK.kb, 0.75, { def: LOOK.cb }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 180, W, 500); ptsCount(n, 380, v); flash(v, 0.35, 0.08); },
+    g.save(); if (v < 0.2) shake(10 * (1 - v / 0.2)); cam(1.0 + 0.05 * clamp(u / d), 540, 1200); celArena(u, { jump: 1.6, flash: 1.6 }); shootLoopF(v + 0.25, LOOK.kb, 0.75, { def: LOOK.cb }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 180, W, 500); ptsCount(n, 380, v); flash(v, 0.35, 0.08); },
   // 7 "In the third quarter alone, he scored 27."
-  (u, d) => { const t27 = WT(/^27/, 7) ?? d * 0.75; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1200); celArena(u, { jump: 1.0, flash: 1.0 }); cur(540, 1860, 1.0, LOOK.kb, P.flex, 'hap'); g.restore();
+  (u, d) => { const t27 = WT(/^27/, 7) ?? d * 0.75; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1200); celArena(u, { jump: 1.0, flash: 1.0 }); curF(540, 1860, 1.0, LOOK.kb, P.flex, 'hap'); g.restore();
     pop('3RD QUARTER', 540, 240, 120, '#ffffff', u - 0.02); if (u > t27) { ptsCount(27, 560, u - t27, 230); } },
   // 8 "But he didn't stop."
-  (u, d) => { g.save(); cam(lerp(1.0, 1.25, ease(clamp(u / d))), 540, 1200); celArena(u, { jump: 0.5, flash: 0.8 }); dimAll(0.35); spot(540, 0.8); cur(540, 1850, 1.0, LOOK.kb, P.hesi, 'neu', { ball: true }); g.restore(); pop("HE DIDN'T STOP", 540, 260, 120, GOLD, u - 0.02); },
+  (u, d) => { g.save(); cam(lerp(1.0, 1.25, ease(clamp(u / d))), 540, 1200); celArena(u, { jump: 0.5, flash: 0.8 }); dimAll(0.35); spot(540, 0.8); curF(540, 1850, 1.0, LOOK.kb, P.hesi, 'neu', { ball: true }); g.restore(); pop("HE DIDN'T STOP", 540, 260, 120, GOLD, u - 0.02); },
   // 9 "Sixty. Seventy. The whole arena was chanting MVP."
   (u, d) => { const t6 = WT(/^sixty/, 9) ?? 0, t7 = WT(/^seventy/, 9) ?? d * 0.25, tM = WT(/^mvp/, 9) ?? d * 0.85, n = u < t7 ? 60 : 70, v = u < t7 ? u - t6 : u - t7;
-    g.save(); if (v < 0.2) shake(10 * (1 - v / 0.2)); cam(1.02, 540, 1200); celArena(u, { jump: 2.2, flash: 2.2 }); shootLoop(v + 0.25, LOOK.kb, 0.75, { def: LOOK.cb }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 180, W, 500); ptsCount(n, 380, v);
+    g.save(); if (v < 0.2) shake(10 * (1 - v / 0.2)); cam(1.02, 540, 1200); celArena(u, { jump: 2.2, flash: 2.2 }); shootLoopF(v + 0.25, LOOK.kb, 0.75, { def: LOOK.cb }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 180, W, 500); ptsCount(n, 380, v);
     if (u > tM - 0.6) { const k = Math.floor((u - tM + 0.6) / 0.4); for (let i = 0; i <= Math.min(k, 3); i++) pop('MVP!', [250, 830, 300, 780][i], [760, 830, 980, 1040][i], 110, GOLD, u - tM + 0.6 - i * 0.4, { rot: i % 2 ? 0.08 : -0.08 }); } },
   // 10 "And his coach still didn't take him out."  (the coach on the sideline, arms down, Kobe stays on the floor)
-  (u, d) => { const tO = WT(/^out/, 10) ?? d * 0.9; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1300); celArena(u, { jump: 0.6, flash: 0.6 }); cur(250, 1830, 0.9, LOOK.coach, null, 'neu'); cur(760, 1800, 0.95, LOOK.kb, dribble(u), 'neu', { ball: true, flip: true }); g.restore();
+  (u, d) => { const tO = WT(/^out/, 10) ?? d * 0.9; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1300); celArena(u, { jump: 0.6, flash: 0.6 }); curF(250, 1830, 0.9, LOOK.coach, null, 'neu'); curF(760, 1800, 0.95, LOOK.kb, { drib: 1 }, 'neu', { ball: true, flip: true }); g.restore();
     pop('HIS COACH', 540, 240, 120, '#ffffff', u - 0.02); if (u > tO) stamp(540, 420, 'KEPT HIM IN', u - tO, 100, GOLD); },
   // 11 "With 43 seconds left, he walked to the free-throw line."
-  (u, d) => { const tL = WT(/^line/, 11) ?? d * 0.9, k = clamp(u / d); g.save(); cam(zoomIn(u, 1.0, 1.1, d), 540, 1300); celArena(u, { jump: 0.2, flash: 0.3 }); rimAt(950, 1000, 0.85); g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 8; g.beginPath(); g.moveTo(420, 1840); g.lineTo(760, 1840); g.stroke(); cur(lerp(260, 560, ease(k)), 1840, 0.95, LOOK.kb, null, 'neu'); g.restore();
+  (u, d) => { const tL = WT(/^line/, 11) ?? d * 0.9, k = clamp(u / d); g.save(); cam(zoomIn(u, 1.0, 1.1, d), 540, 1300); celArena(u, { jump: 0.2, flash: 0.3 }); rimAt(950, 1000, 0.85); g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 8; g.beginPath(); g.moveTo(420, 1840); g.lineTo(760, 1840); g.stroke(); curF(lerp(260, 560, ease(k)), 1840, 0.95, LOOK.kb, null, 'neu'); g.restore();
     g.fillStyle = 'rgba(8,10,20,0.9)'; g.beginPath(); g.roundRect(330, 170, 420, 170, 22); g.fill(); st1('4TH · 0:43', 540, 255, 84, '#ff4d4d'); ptsCount(79, 520, 1, 170, '#ffffff'); },
   // 12 "Two free throws. Eighty-one points."  (the second free throw replayed slow, then 81)
   (u, d) => { const t81 = WT(/^eighty/, 12) ?? d * 0.6, f1 = clamp(u / 0.8), sl = u > 0.8 ? clamp((u - 0.8) / Math.max(0.6, t81 - 0.8)) : 0; g.save(); cam(u > 0.8 ? 1.15 : 1.0, 600, 1250); celArena(u, { jump: u > t81 ? 2.4 : 0.3, flash: u > t81 ? 2.4 : 0.3 }); rimAt(950, 1000, 0.85);
-    const k = u < 0.8 ? f1 : sl; cur(470, 1800, 0.95, LOOK.kb, shootPose(Math.min(k, 0.99)), u > t81 ? 'hap' : 'neu'); const bk = clamp((k - 0.35) / 0.6); if (bk > 0 && bk < 1) { const [bx, by] = arcPt(470, 900, 908, 1000, 330, bk); ball(bx, by, 32, bk * 10); } g.restore();
+    const k = u < 0.8 ? f1 : sl; fShot(470, 1800, 0.95, LOOK.kb, Math.min(k, 0.99), u > t81 ? 'hap' : 'neu', { jump: 20, lagK: u < 0.8 ? 0.08 : 0.04, arc: 260, hold: 0.58 }); g.restore();
     if (u > 0.8 && u < t81) st1('SLOW-MO', 540, 1240, 54, '#c9d1e0', { a: 0.8 }); st1(u < 0.8 ? '1 OF 2' : '2 OF 2', 540, 230, 90, '#ffffff'); if (u > t81) { flash(u - t81, 0.8); g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(0, 330, W, 520); ptsCount(81, 560, u - t81, 320); } else ptsCount(u < 0.8 ? 79 : 80, 520, 1, 170, '#ffffff'); },
   // 13 "The Lakers won by 18… the same 18 they were losing by."
-  (u, d) => { const tS = WT(/^same/, 13) ?? d * 0.5; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1300); celArena(u, { jump: 1.6, flash: 1.6 }); cur(540, 1860, 1.0, LOOK.kb, P.flex, 'hap'); g.restore();
+  (u, d) => { const tS = WT(/^same/, 13) ?? d * 0.5; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1300); celArena(u, { jump: 1.6, flash: 1.6 }); curF(540, 1860, 1.0, LOOK.kb, P.flex, 'hap'); g.restore();
     board(380, 'LAKERS', 'RAPTORS', 122, 104, 'FINAL', 1, 'l'); if (u < tS) pop('WON BY 18', 540, 640, 130, GOLD, u - 0.1); else { st1('DOWN 18', 330, 640, 90, '#888', { a: 1 }); g.strokeStyle = '#ff2a2a'; g.lineWidth = 10; g.beginPath(); g.moveTo(170, 640); g.lineTo(490, 640); g.stroke(); pop('UP 18', 790, 640, 110, GOLD, u - tS); } },
   // 14 "Follow to help us get to 1,000 followers."  (Kobe smiles under the 81; share line on screen, no end card)
   (u, d) => { navyBg('#2a1550', '#07030f');
@@ -623,7 +663,8 @@ const SC = cv.width / W;
 const ANG = [{ z: 1.22, fx: 540, fy: 170 }, { z: 1.12, fx: 380, fy: 170 }, { z: 1.12, fx: 700, fy: 170 }, { z: 1.3, fx: 540, fy: 170 }];
 let CUTS = [];
 const makeCuts = () => { CUTS = LINES.map((l, i) => { const a = i === 0 ? 0 : l.s - 0.15, b = LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL, out = []; let last = a; for (const w of WORDS) { if (w.s <= a + 0.85 || w.s >= b - 0.45) continue; if (w.s - last >= 0.85) { out.push(w.s - 0.03); last = w.s; } } return i === 14 ? [] : out; }); };
-window.renderFrame = (f) => { const t = f / 30; T = t; DRAWN = []; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
+const SUBF = +(new URLSearchParams(location.search).get('sub') || 1);
+window.renderFrame = (f) => { const t = f / (30 * SUBF); T = t; DRAWN = []; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
   g.save(); { const uu = t - s0; const pk = i > 0 ? 1 + 0.07 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; g.translate(W / 2 + Math.sin(t * 0.8) * 5, H / 2 + Math.cos(t * 0.65) * 5); g.scale(pk * 1.012, pk * 1.012); g.translate(-W / 2, -H / 2);
     // owner: something new every second -> inside each shot the camera cuts to a new framing about every 1 s, on a word start
     const cs = (CUTS[i] || []).filter((c) => c <= t), j = cs.length; if (j > 0) { const A = ANG[(j + i) % ANG.length], uc = t - cs[j - 1], q = A.z * (1 + 0.05 * Math.pow(clamp(1 - uc / 0.2), 2)); g.translate(A.fx, A.fy); g.scale(q, q); g.translate(-A.fx, -A.fy); } } S[i](t - s0, d); g.restore(); g.setTransform(SC, 0, 0, SC, 0, 0);
