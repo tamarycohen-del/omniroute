@@ -35,10 +35,10 @@ const S = [
   (u, d) => { const t26 = WT(/^26/, 4) ?? d * 0.35, tL = WT(/^losing/, 4) ?? d * 0.85; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1300); celArena(u, { jump: 0.1, flash: 0.2 }); cur(540, 1850, 1.0, LOOK.kb, null, u > tL ? 'sad' : 'neu'); g.restore();
     board(380, 'LAKERS', 'RAPTORS', 49, 63, 'HALFTIME', 1, 'r'); if (u > t26) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(330, 560, 420, 200); st1('KOBE: 26', 540, 660, 110, GOLD); } if (u > tL) stamp(540, 860, 'STILL LOSING', u - tL, 96, '#ff4d4d'); },
   // 5 "So he kept shooting."
-  (u, d) => { g.save(); cam(zoomIn(u, 1.05, 1.12, d), 600, 1250); celArena(u, { jump: 1.2, flash: 1.2 }); shootLoop(u + 0.2, LOOK.kb, 0.7, { def: LOOK.tor }); g.restore(); pop('HE KEPT SHOOTING', 540, 240, 104, '#ffffff', u - 0.02); },
+  (u, d) => { g.save(); cam(zoomIn(u, 1.05, 1.12, d), 600, 1250); celArena(u, { jump: 1.2, flash: 1.2 }); shootLoop(u + 0.2, LOOK.kb, 0.7, { def: LOOK.cb }); g.restore(); pop('HE KEPT SHOOTING', 540, 240, 104, '#ffffff', u - 0.02); },
   // 6 "Thirty points. Forty. Fifty."
   (u, d) => { const t3 = WT(/^thirty/, 6) ?? 0, t4 = WT(/^forty/, 6) ?? d * 0.4, t5 = WT(/^fifty/, 6) ?? d * 0.7, n = u < t4 ? 30 : u < t5 ? 40 : 50, v = u < t4 ? u - t3 : u < t5 ? u - t4 : u - t5;
-    g.save(); if (v < 0.2) shake(10 * (1 - v / 0.2)); cam(1.0 + 0.05 * clamp(u / d), 540, 1200); celArena(u, { jump: 1.6, flash: 1.6 }); shootLoop(v + 0.25, LOOK.kb, 0.75, { def: LOOK.tor }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 180, W, 500); ptsCount(n, 380, v); flash(v, 0.35, 0.08); },
+    g.save(); if (v < 0.2) shake(10 * (1 - v / 0.2)); cam(1.0 + 0.05 * clamp(u / d), 540, 1200); celArena(u, { jump: 1.6, flash: 1.6 }); shootLoop(v + 0.25, LOOK.kb, 0.75, { def: LOOK.cb }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 180, W, 500); ptsCount(n, 380, v); flash(v, 0.35, 0.08); },
   // 7 "In the third quarter alone, he scored 27."
   (u, d) => { const t27 = WT(/^27/, 7) ?? d * 0.75; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1200); celArena(u, { jump: 1.0, flash: 1.0 }); cur(540, 1860, 1.0, LOOK.kb, P.flex, 'hap'); g.restore();
     pop('3RD QUARTER', 540, 240, 120, '#ffffff', u - 0.02); if (u > t27) { ptsCount(27, 560, u - t27, 230); } },
@@ -46,7 +46,7 @@ const S = [
   (u, d) => { g.save(); cam(lerp(1.0, 1.25, ease(clamp(u / d))), 540, 1200); celArena(u, { jump: 0.5, flash: 0.8 }); dimAll(0.35); spot(540, 0.8); cur(540, 1850, 1.0, LOOK.kb, P.hesi, 'neu', { ball: true }); g.restore(); pop("HE DIDN'T STOP", 540, 260, 120, GOLD, u - 0.02); },
   // 9 "Sixty. Seventy. The whole arena was chanting MVP."
   (u, d) => { const t6 = WT(/^sixty/, 9) ?? 0, t7 = WT(/^seventy/, 9) ?? d * 0.25, tM = WT(/^mvp/, 9) ?? d * 0.85, n = u < t7 ? 60 : 70, v = u < t7 ? u - t6 : u - t7;
-    g.save(); if (v < 0.2) shake(10 * (1 - v / 0.2)); cam(1.02, 540, 1200); celArena(u, { jump: 2.2, flash: 2.2 }); shootLoop(v + 0.25, LOOK.kb, 0.75, { def: LOOK.tor }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 180, W, 500); ptsCount(n, 380, v);
+    g.save(); if (v < 0.2) shake(10 * (1 - v / 0.2)); cam(1.02, 540, 1200); celArena(u, { jump: 2.2, flash: 2.2 }); shootLoop(v + 0.25, LOOK.kb, 0.75, { def: LOOK.cb }); g.restore(); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 180, W, 500); ptsCount(n, 380, v);
     if (u > tM - 0.6) { const k = Math.floor((u - tM + 0.6) / 0.4); for (let i = 0; i <= Math.min(k, 3); i++) pop('MVP!', [250, 830, 300, 780][i], [760, 830, 980, 1040][i], 110, GOLD, u - tM + 0.6 - i * 0.4, { rot: i % 2 ? 0.08 : -0.08 }); } },
   // 10 "And his coach still didn't take him out."  (the coach on the sideline, arms down, Kobe stays on the floor)
   (u, d) => { const tO = WT(/^out/, 10) ?? d * 0.9; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1300); celArena(u, { jump: 0.6, flash: 0.6 }); cur(250, 1830, 0.9, LOOK.coach, null, 'neu'); cur(760, 1800, 0.95, LOOK.kb, dribble(u), 'neu', { ball: true, flip: true }); g.restore();

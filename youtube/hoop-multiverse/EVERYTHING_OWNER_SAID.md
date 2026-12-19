@@ -239,3 +239,6 @@ When the owner says **גורילה**, open and show this reel and use it as THE 
 How she talks: short chunks with a beat of pause between them, the key word in each chunk lands with a pitch rise and extra force ("most", "duh", "things", "immediately", "gap"), never a flat read. The opening is said in a way that grabs the viewer (owner: not "high energy to the end", just a grabbing opening). The one-word captions show exactly the stressed word.
 What she says (content, already in our rules): the "duh test": if a viewer could answer your hook with "duh", rewrite it. A hook must make them feel something at once AND open a curiosity gap, and the gap is paid only at the very end.
 - Owner, Dec 19: when the Kobe 81 narration is recorded with ElevenLabs, push the "learn how to speak" delivery as far as ElevenLabs allows (short chunks, a pause between them, tone up on the key word, an opening delivery that grabs the viewer; no rule about energy to the end). Still: show the exact text and a credit estimate first.
+
+## Dec 19: uploads
+- Do NOT ask the owner "should I upload?" when a video is done. He decides the time, and uploads go to YouTube only (he posts IG himself).
