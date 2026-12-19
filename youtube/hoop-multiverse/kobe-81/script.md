@@ -18,7 +18,7 @@ Hook question: what happened when Kobe did it alone? Closed only in the last lin
 | 12 | With 43 seconds left, he walked to the free-throw line. | Climax |
 | 13 | Two free throws. Eighty-one points. | Climax |
 | 14 | The Lakers won by 18… the same 18 they were losing by. | Payoff |
-| 15 | Follow to help us get to 1000 views. | CTA (owner's line) |
+| 15 | Follow to help us get to 1,000 followers. | CTA (owner's line) |
 
 Share line on screen over the last shot: "Send this to someone who thinks LeBron is better". Caption question: "Will anyone ever break 81? 👇"
 
