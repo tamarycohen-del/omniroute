@@ -1,0 +1,16 @@
+# About Us — YouTube version
+
+File: `about_us_youtube.mp4` (27.5 s, 1080x1920, -14 LUFS). Source: `source_code/au_yt.src.js`, voice: `source_code/voice_yt.sh`.
+
+Title: They Doubted Them. We Tell Their Comeback Stories 🏀 #shorts
+
+Description:
+Jaylen got booed. Lin got cut. Rose got hurt. Every story on this channel is about a player nobody believed in, and honestly, this channel is the same. Our videos have over 80,000 views, but only 202 people subscribe. Every night we post a new comeback story. Our goal: 1,000 subscribers.
+
+If you've ever been doubted, subscribe and send this to a friend. 🏀
+
+#nba #basketball #comeback #shorts
+
+First comment: Who should get the next comeback story? 👇
+
+## Log
