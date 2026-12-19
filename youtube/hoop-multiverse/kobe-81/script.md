@@ -1,4 +1,4 @@
-# Kobe 81 — script v6 (payoff fixed: Bam Adebayo scored 83 on Mar 10, 2026) (owner picked the topic and the hook "decided to do it alone", Dec 19)
+# Kobe 81 — script v7 (no Wilt line at the end, owner's call) (owner picked the topic and the hook "decided to do it alone", Dec 19)
 
 Hook question: what happened when Kobe did it alone? Closed only in the last line (81, second only to Wilt).
 
@@ -17,8 +17,7 @@ Hook question: what happened when Kobe did it alone? Closed only in the last lin
 | 11 | And his coach still didn't take him out. | Climax |
 | 12 | With 43 seconds left, he walked to the free-throw line. | Climax |
 | 13 | Two free throws. Eighty-one points. | Climax |
-| 14 | The Lakers won by 18… the same 18 they were losing by. | Payoff (the win) |
-| 15 | Only Wilt Chamberlain had ever scored more… and for 20 years, nobody did it again. | Payoff (closes the hook) |
+| 14 | The Lakers won by 18… the same 18 they were losing by. | Payoff |
 
 Share line on screen over the last shot: "Send this to someone who thinks LeBron is better". Caption question: "Will anyone ever break 81? 👇"
 
