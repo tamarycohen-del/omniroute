@@ -242,3 +242,7 @@ What she says (content, already in our rules): the "duh test": if a viewer could
 
 ## Dec 19: uploads
 - Do NOT ask the owner "should I upload?" when a video is done. He decides the time, and uploads go to YouTube only (he posts IG himself).
+
+## Dec 19: style
+- Owner prefers the regular style over the anime pass (outline / cel shadow / focus lines). Keep the regular look; use the fluid motion layer.
+- Agnes / AI video gens: not the base (clip length, character drift, queue full). Our own rig stays the base.
