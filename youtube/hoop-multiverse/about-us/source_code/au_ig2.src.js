@@ -11,7 +11,7 @@ const eOut = (k) => 1 - Math.pow(1 - clamp(k), 4);                       // entr
 const eIO = (k) => { k = clamp(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }; // moves between states
 const spring = (tau, f = 2.2, z = 0.45) => (tau < 0 ? 0 : Math.exp(-z * 2 * Math.PI * f * tau) * Math.cos(2 * Math.PI * f * Math.sqrt(1 - z * z) * tau));
 // colour tokens: tinted dark page, gold = our numbers, red = the doubters
-const C = { bg: '#0d1322', bg2: '#151d31', ink: '#ffffff', dim: '#9aa6bf', gold: '#ffc83d', red: '#ff4040', blue: '#0095f6', grey: '#2b3347', skin: '#f2c9a0' };
+const C = { bg: '#0d1322', bg2: '#151d31', ink: '#ffffff', dim: '#9aa6bf', gold: '#ffd23f', red: '#ff4040', blue: '#0095f6', grey: '#2b3347', skin: '#f2c9a0' };
 // key times (seconds) from the measured Drew word timings
 const K = { lin: 1.68, rose: 3.12, every: 4.64, here: 5.36, nobody: 6.16, and: 7.76, page: 9.04, same: 9.6, one: 10.56, big: 11.76, views: 12.32,
   but: 14.43, n125: 15.2, followUs: 16.56, night: 17.68, comeback: 19.28, goal: 20.48, thousand: 21.68, ifT: 23.12, doubted: 24.08, follow: 25.08, send: 25.68, friend: 26.32 };
@@ -78,7 +78,8 @@ const w2s = (c, x, y) => [(x - c.x) * c.z + W / 2, (y - c.y) * c.z + H / 2];
 
 // ---------- screen text ----------
 const txt = (s, x, y, size, col = C.ink, a = 1, maxW = 980) => { g.save(); g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(s).width, sc = w > maxW ? maxW / w : 1;
-  g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowOffsetX = size * 0.05; g.shadowOffsetY = size * 0.06; g.shadowBlur = size * 0.12; g.fillStyle = col; g.fillText(s, 0, 0); g.restore(); };
+  g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a; if (size >= 80) { g.fillStyle = col; g.shadowColor = col === C.red ? 'rgba(255,50,50,1)' : 'rgba(253,185,39,1)'; for (const b of [80, 45, 22]) { g.shadowBlur = b; g.fillText(s, 0, 0); } }   // Kobe 81 gold glow on every title
+  g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowOffsetX = size * 0.05; g.shadowOffsetY = size * 0.06; g.shadowBlur = size * 0.12; g.fillStyle = col; g.fillText(s, 0, 0); g.restore(); };
 // entrance: ease-out 0.4 s with 26 px rise; exit: ease-in 0.18 s
 // kinetic-typography mask reveal (iart-ai skill): words rise from behind a baseline mask, 0.06 s stagger, 0.5 s easeOutExpo; exit 0.18 s
 const eExpo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(k)));
@@ -100,10 +101,11 @@ const overlay = (t, c) => {
     q = g.createLinearGradient(0, 1120, 0, 1320); q.addColorStop(0, 'rgba(13,19,34,0)'); q.addColorStop(1, 'rgba(13,19,34,1)'); g.fillStyle = q; g.fillRect(0, 1120, W, 800); }
   // 1 · hook: what the page is + three doubts
   // hook v2 (Dec 19): the paradox from frame 0 (views vs followers), held until the doubts end
-  if (t < 4.4) { const a = 1 - clamp((t - 4.2) / 0.2), pulse = 1 + 0.035 * Math.sin(t * 6.3);   // centre, one glowing yellow
+  if (t < 4.4) { const a = 1 - clamp((t - 4.2) / 0.2), pulse = 1 + 0.035 * Math.sin(t * 6.3);   // centre, Kobe-81 gold glow
     g.save(); g.globalAlpha = 0.72 * a; const bq = g.createLinearGradient(0, 700, 0, 1180); bq.addColorStop(0, 'rgba(6,9,18,0)'); bq.addColorStop(0.25, 'rgba(6,9,18,1)'); bq.addColorStop(0.75, 'rgba(6,9,18,1)'); bq.addColorStop(1, 'rgba(6,9,18,0)'); g.fillStyle = bq; g.fillRect(0, 700, W, 480); g.restore();
     const glow = (s, y, size) => { g.save(); g.translate(540, y); g.scale(pulse, pulse); g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(s).width, sc = w > 1000 ? 1000 / w : 1; g.scale(sc, sc); g.globalAlpha = a;
-      g.shadowColor = 'rgba(255,230,0,0.9)'; g.shadowBlur = 45; g.fillStyle = '#ffe600'; g.fillText(s, 0, 0); g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 14; g.shadowOffsetY = 8; g.fillText(s, 0, 0); g.restore(); };
+      g.fillStyle = '#ffd23f'; g.shadowColor = 'rgba(253,185,39,1)'; for (const b of [110, 80, 55, 35, 18]) { g.shadowBlur = b * (0.85 + 0.15 * Math.sin(t * 5)); g.fillText(s, 0, 0); }   // Kobe 81 glowT
+      g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 12; g.shadowOffsetY = 7; g.fillText(s, 0, 0); g.restore(); };
     glow('125,383 VIEWS', 870, 170); glow('ONLY 125 FOLLOWERS', 1030, 128); }
   const P = t < K.lin ? ['JAYLEN', 'BOOED.', 0] : t < K.rose ? ['LIN', 'CUT.', K.lin] : ['ROSE', 'HURT.', K.rose];
   if (t < 4.5) { say(t, P[0] + ' GOT', 540, 1210, 104, C.ink, P[2] === 0 ? 0 : P[2], 4.5); stamp(t, P[1], 540, 1360, 140, P[2] === 0 ? 0.55 : P[2] + 0.45, P[2] === K.rose ? 4.5 : P[2] + 1.5); }
