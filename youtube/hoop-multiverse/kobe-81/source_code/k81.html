@@ -529,8 +529,19 @@ const S = [
     g.globalAlpha = 1 - al; cur(180, 1790, 0.8, LOOK.lo, null, 'sad'); cur(900, 1790, 0.8, LOOK.sp, null, 'sad', { flip: true }); g.globalAlpha = 1; if (al > 0) spot(540, al); cur(540, 1840, 1.0, LOOK.kb, dribble(u), u > tA ? 'neu' : 'sad', { ball: true }); g.restore(); flash(u - tA, 0.5);
     glowT('DOWN 18', 220, 150, '#ffd23f', u); pop('DOWN 18', 540, 220, 150, '#ffd23f', u + 0.3); if (u > tA - 0.2) { glowT('SO HE WENT ALONE', 370, 96, '#ffffff', u); pop('SO HE WENT ALONE', 540, 370, 96, '#ffffff', u - tA + 0.2); } },
   // 1 "And what happened next had only happened once in NBA history."
-  (u, d) => { const tO = WT(/^once/, 1) ?? d * 0.55; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1100); navyBg('#1c1233', '#05030b'); glow(540, 1000, 600, '253,185,39', 0.2 + 0.2 * clamp((u - tO) / 0.4)); g.fillStyle = '#3a2a18'; g.beginPath(); g.roundRect(240, 760, 600, 460, 20); g.fill(); g.fillStyle = '#f3e8cf'; g.fillRect(270, 790, 260, 400); g.fillRect(550, 790, 260, 400); for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(90,70,40,0.35)'; g.fillRect(295, 830 + i * 38, 210, 10); g.fillRect(575, 830 + i * 38, 210, 10); } g.restore();
-    pop('NBA HISTORY', 540, 240, 120, '#ffffff', u - 0.02); if (u > tO) stamp(540, 990, 'ONLY ONCE', u - tO, 120, GOLD); },
+  (u, d) => { const tO = WT(/^once/, 1) ?? d * 0.55; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1100); navyBg('#1c1233', '#05030b');
+    // owner: the years run through NBA history and stop on 2006 (slot-style roll, fast then slow)
+    const k = clamp(u / Math.max(0.5, tO - 0.15)), yv = 1946 + 60 * (1 - Math.pow(1 - k, 3)), base = Math.floor(yv), fr = yv - base, landed = k >= 1;
+    glow(540, 900, 650, '253,185,39', 0.15 + 0.35 * (landed ? Math.max(0.4, 1 - (u - tO + 0.15) / 0.6) : 0));
+    g.fillStyle = '#0b0714'; g.beginPath(); g.roundRect(150, 730, 780, 340, 30); g.fill(); g.strokeStyle = GOLD; g.lineWidth = landed ? 10 : 6; g.stroke();
+    g.save(); g.beginPath(); g.roundRect(150, 730, 780, 340, 30); g.clip(); const RH = 330;
+    if (landed) { const p = 1 + 0.12 * Math.pow(clamp(1 - (u - tO + 0.15) / 0.25), 2); g.save(); g.translate(540, 905); g.scale(p, p); glowT('2006', 0, 280, GOLD, u, 0); st1('2006', 0, 0, 280, GOLD); g.restore(); }
+    else { const a = 1 - Math.min(1, (1 - k) * 0.4); st1(String(base), 540, 905 - fr * RH, 280, '#ffffff', { a }); st1(String(base + 1), 540, 905 + (1 - fr) * RH, 280, '#ffffff', { a }); }
+    const sh = g.createLinearGradient(0, 730, 0, 1070); sh.addColorStop(0, 'rgba(11,7,20,0.95)'); sh.addColorStop(0.25, 'rgba(11,7,20,0)'); sh.addColorStop(0.75, 'rgba(11,7,20,0)'); sh.addColorStop(1, 'rgba(11,7,20,0.95)'); g.fillStyle = sh; g.fillRect(150, 730, 780, 340); g.restore();
+    // timeline under the board fills 1946 -> 2006
+    g.fillStyle = 'rgba(255,255,255,0.15)'; g.beginPath(); g.roundRect(170, 1120, 740, 18, 9); g.fill(); g.fillStyle = GOLD; g.beginPath(); g.roundRect(170, 1120, 740 * (yv - 1946) / 60, 18, 9); g.fill(); st1('1946', 200, 1180, 44, '#9a9ab0'); st1('2006', 880, 1180, 44, landed ? GOLD : '#9a9ab0');
+    g.restore();
+    pop('NBA HISTORY', 540, 240, 120, '#ffffff', u - 0.02); if (u > tO) stamp(540, 460, 'ONLY ONCE', u - tO, 110, GOLD); },
   // 2 "Not Jordan. Not LeBron. Nobody… except one man."
   (u, d) => { const tJ = WT(/^jordan/, 2) ?? d * 0.1, tL = WT(/^lebron/, 2) ?? d * 0.3, tN = WT(/^nobody/, 2) ?? d * 0.55, tE = WT(/^except/, 2) ?? d * 0.75; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1100); navyBg('#140c1e', '#030205');
     { const aJ = clamp((u - tJ + 0.1) / 0.2), aL = clamp((u - tL + 0.1) / 0.2);
@@ -595,7 +606,7 @@ const S = [
     if (u > tN + 0.2) { const a = clamp((u - tN - 0.2) / 0.3); g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,4,16,0.97)'; g.beginPath(); g.roundRect(90, 1150, 900, 200, 30); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 4; g.stroke(); g.restore(); st1('SEND THIS TO SOMEONE', 540, 1210, 66, '#ffffff', { a }); st1('WHO THINKS LEBRON IS BETTER', 540, 1295, 58, GOLD, { a }); } },
 ];
 // 1-word captions of what the narrator says (y 1460). Lines whose words are already big on screen skip them.
-const NOCAP = new Set([2, 3, 6, 9, 12, 14]);
+const NOCAP = new Set([1, 2, 3, 6, 9, 12, 14]);
 const KEY = /^(KOBE|KOBE'S|18|ALONE|ONCE|NOBODY|26|27|43|SHOOTING|STOP|MVP|LOSING|WON|RAPTORS|LAKERS|JORDAN|LEBRON)$/;
 // owner (edit reel): high-level captions = short phrases (max 3 words) cut at the narrator's pauses, words pop in as spoken, numbers/key words bigger in gold
 let CH = null;
