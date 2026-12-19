@@ -67,8 +67,8 @@ const S = [
     const K = 1080 / 1179, PY = 150, X = (x) => x * K, Y = (y) => PY + y * K, SF = 'Inter, "DejaVu Sans", sans-serif';
     const sl = 1 - Math.pow(1 - clamp(u / 0.3), 3); g.save(); g.translate(0, (1 - sl) * 1500);
     if (window.IGP) g.drawImage(window.IGP, 0, PY, 1080, window.IGP.height * K);
-    const tC = 0.85, clicked = u >= tC, tN = (WT(/^1,000/, 14) ?? 1.5), k = clamp((u - tC - 0.05) / Math.max(0.3, tN - tC - 0.05)), n = Math.round(160 + 840 * (1 - Math.pow(1 - k, 3))), done = k >= 1;
-    const pp = done ? 1 + 0.35 * Math.pow(clamp(1 - (u - tN) / 0.3), 2) : 1;
+    const tN = (WT(/^1,000/, 14) ?? 1.5), tC = tN - 0.05, clicked = u >= tC, n = clicked ? 1000 : 999, done = clicked; /* owner: page sits on 999, the click makes it 1,000, on the spoken "1,000" */
+    const pp = done ? 1 + 0.35 * Math.pow(clamp(1 - (u - tC) / 0.3), 2) : 1;
     g.save(); g.translate(X(597), Y(188)); g.scale(pp, pp); g.font = `bold ${Math.round(44 * K)}px ${SF}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText(n.toLocaleString('en-US'), 0, 0); g.restore();
     // Follow / Message buttons in the visitor layout
     const press = clicked ? 1 - 0.05 * Math.pow(clamp(1 - (u - tC) / 0.15), 2) : 1, bY = Y(605), bH = 95 * K;
