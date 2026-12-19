@@ -570,29 +570,23 @@ const S = [
     board(380, 'LAKERS', 'RAPTORS', 122, 104, 'FINAL', 1, 'l'); if (u < tS) pop('WON BY 18', 540, 640, 130, GOLD, u - 0.1); else { st1('DOWN 18', 330, 640, 90, '#888', { a: 1 }); g.strokeStyle = '#ff2a2a'; g.lineWidth = 10; g.beginPath(); g.moveTo(170, 640); g.lineTo(490, 640); g.stroke(); pop('UP 18', 790, 640, 110, GOLD, u - tS); } },
   // 14 "Follow to help us get to 1,000 followers."  (Kobe smiles under the 81; share line on screen, no end card)
   (u, d) => { navyBg('#2a1550', '#07030f');
-    // owner: the click happens on our channel's main page: the page slides up, the mouse clicks FOLLOW, the count jumps to 1,000 (generic page, no platform logo)
-    const sl = 1 - Math.pow(1 - clamp(u / 0.3), 3), oy = (1 - sl) * 1400; g.save(); g.translate(0, oy);
-    g.fillStyle = '#101018'; g.beginPath(); g.roundRect(60, 110, 960, 1340, 44); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 3; g.stroke();
-    // header: avatar + name + handle
-    g.save(); g.beginPath(); g.arc(230, 300, 120, 0, 7); g.closePath(); g.fillStyle = GOLD; g.fill(); g.beginPath(); g.arc(230, 300, 110, 0, 7); g.clip(); if (window.PROF) g.drawImage(window.PROF, 120, 190, 220, 220); g.restore();
-    g.save(); g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = anton(70); g.fillStyle = '#ffffff'; g.fillText('MULTIVERSE HOOPS', 390, 250); g.font = anton(46); g.fillStyle = '#9a9ab0'; g.fillText('@multiverse_hoops', 390, 330); g.restore();
-    // follower counter 159 -> 1,000, lands on the spoken "1,000"
-    const tC = 0.85, clicked = u >= tC, tN = (WT(/^1,000/, 14) ?? 1.5), k = clamp((u - tC - 0.05) / Math.max(0.3, tN - tC - 0.05)), n = Math.round(159 + 841 * (1 - Math.pow(1 - k, 3))), done = k >= 1;
-    const pp = done ? 1 + 0.3 * Math.pow(clamp(1 - (u - tN) / 0.25), 2) : 1;
-    g.save(); g.translate(540, 500); g.scale(pp, pp); st1(n.toLocaleString('en-US'), 0, 0, 120, done ? GOLD : '#ffffff'); g.restore(); st1('FOLLOWERS', 540, 590, 48, '#9a9ab0');
-    // the FOLLOW button
-    const bx = 540, by = 710, bw = 840, bh = 120, press = clicked ? 1 - 0.06 * Math.pow(clamp(1 - (u - tC) / 0.15), 2) : 1;
-    g.save(); g.translate(bx, by); g.scale(press, press); g.fillStyle = clicked ? '#2b2b36' : GOLD; g.beginPath(); g.roundRect(-bw / 2, -bh / 2, bw, bh, 30); g.fill();
-    if (!clicked) st1('FOLLOW', 0, 0, 80, '#140a24'); else { st1('FOLLOWING', -30, 0, 74, '#ffffff'); g.strokeStyle = GOLD; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(155, 0); g.lineTo(176, 22); g.lineTo(214, -24); g.stroke(); }
-    g.restore();
-    if (clicked && u - tC < 0.35) { const r = (u - tC) / 0.35; g.save(); g.strokeStyle = `rgba(253,185,39,${1 - r})`; g.lineWidth = 8; g.beginPath(); g.ellipse(bx + 60, by + 20, 60 + 380 * r, 40 + 110 * r, 0, 0, 7); g.stroke(); g.restore(); }
-    // posts grid: our own past shorts as tiles
-    const TL = [['81', '#552583'], ['MVP', '#1d428a'], ['38', '#006bb6'], ['50', '#ce1141'], ['#24', '#3a1a5a'], ['UP 18', '#0e2240']];
-    TL.forEach(([tx, c], q) => { const x = 90 + (q % 3) * 303, y = 820 + Math.floor(q / 3) * 310; const gr = g.createLinearGradient(x, y, x, y + 296); gr.addColorStop(0, c); gr.addColorStop(1, '#07030f'); g.fillStyle = gr; g.beginPath(); g.roundRect(x, y, 294, 296, 14); g.fill(); st1(tx, x + 147, y + 150, 96, q === 0 ? GOLD : '#ffffff'); });
+    // owner: the real IG page (his screenshot, owner-only parts removed); a mouse clicks Follow and the count rolls 160 -> 1,000
+    const K = 1080 / 1179, PY = 150, X = (x) => x * K, Y = (y) => PY + y * K, SF = 'Inter, "DejaVu Sans", sans-serif';
+    const sl = 1 - Math.pow(1 - clamp(u / 0.3), 3); g.save(); g.translate(0, (1 - sl) * 1500);
+    if (window.IGP) g.drawImage(window.IGP, 0, PY, 1080, window.IGP.height * K);
+    const tC = 0.85, clicked = u >= tC, tN = (WT(/^1,000/, 14) ?? 1.5), k = clamp((u - tC - 0.05) / Math.max(0.3, tN - tC - 0.05)), n = Math.round(160 + 840 * (1 - Math.pow(1 - k, 3))), done = k >= 1;
+    const pp = done ? 1 + 0.35 * Math.pow(clamp(1 - (u - tN) / 0.3), 2) : 1;
+    g.save(); g.translate(X(597), Y(188)); g.scale(pp, pp); g.font = `bold ${Math.round(44 * K)}px ${SF}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText(n.toLocaleString('en-US'), 0, 0); g.restore();
+    // Follow / Message buttons in the visitor layout
+    const press = clicked ? 1 - 0.05 * Math.pow(clamp(1 - (u - tC) / 0.15), 2) : 1, bY = Y(605), bH = 95 * K;
+    const btn = (x0, x1, col, txt) => { g.fillStyle = col; g.beginPath(); g.roundRect(X(x0), bY, X(x1) - X(x0), bH, 12); g.fill(); g.font = `bold ${Math.round(36 * K)}px ${SF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText(txt, (X(x0) + X(x1)) / 2, bY + bH / 2); };
+    g.save(); const cx = (X(49) + X(583)) / 2, cy = bY + bH / 2; g.translate(cx, cy); g.scale(press, press); g.translate(-cx, -cy); btn(49, 583, clicked ? '#2c3035' : '#0095f6', clicked ? 'Following  \u02c5' : 'Follow'); g.restore();
+    btn(600, 1130, '#2c3035', 'Message');
+    if (clicked && u - tC < 0.35) { const r = (u - tC) / 0.35; g.save(); g.strokeStyle = `rgba(255,255,255,${0.9 * (1 - r)})`; g.lineWidth = 6; g.beginPath(); g.arc(X(330), bY + bH / 2 + 10, 20 + 120 * r, 0, 7); g.stroke(); g.restore(); }
     g.restore();
     // the mouse: glides in from lower right, dips on the click, then drifts away
-    { const m = clamp((u - 0.25) / (tC - 0.25)), e2 = 1 - Math.pow(1 - m, 3), out = clamp((u - tC - 0.35) / 0.5);
-      const mx = 930 + (bx + 60 - 930) * e2 + 260 * out * out, my = 1250 + (by + 20 - 1250) * e2 + 300 * out * out, ms = clicked && u - tC < 0.15 ? 0.85 : 1;
+    { const m = clamp((u - 0.25) / (tC - 0.25)), e2 = 1 - Math.pow(1 - m, 3), out = clamp((u - tC - 0.35) / 0.5), tx = X(330), ty = bY + bH / 2 + 10;
+      const mx = 930 + (tx - 930) * e2 + 260 * out * out, my = 1300 + (ty - 1300) * e2 + 300 * out * out, ms = clicked && u - tC < 0.15 ? 0.85 : 1;
       if (u > 0.25 && out < 1) { g.save(); g.translate(mx, my); g.scale(1.7 * ms, 1.7 * ms); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 12; g.shadowOffsetY = 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 62); g.lineTo(15, 48); g.lineTo(26, 74); g.lineTo(37, 69); g.lineTo(26, 44); g.lineTo(46, 44); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.shadowColor = 'transparent'; g.strokeStyle = '#000000'; g.lineWidth = 4; g.lineJoin = 'round'; g.stroke(); g.restore(); } }
     if (u > tN + 0.2) { const a = clamp((u - tN - 0.2) / 0.3); g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,4,16,0.97)'; g.beginPath(); g.roundRect(90, 1150, 900, 200, 30); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 4; g.stroke(); g.restore(); st1('SEND THIS TO SOMEONE', 540, 1210, 66, '#ffffff', { a }); st1('WHO THINKS LEBRON IS BETTER', 540, 1295, 58, GOLD, { a }); } },
 ];
@@ -617,6 +611,6 @@ const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = (
 // HD heads from the owner's Gemini sheets (Kobe: lin-sanity/assets/ref; Jordan, Odom, Parker, Phil Jackson, Bosh: kobe-81/assets/ref; LeBron: curry-cantmiss) cut with tools/face_cut.py
 const SPRK = { KB: 'kb_neu', KB_SM: 'kb_hap', KB_SD: 'kb_sad', MJ: 'mj_neu', MJ_SM: 'mj_hap', MJ_SD: 'mj_sad', LO: 'lo_neu', LO_SM: 'lo_hap', LO_SD: 'lo_sad', SP: 'sp_neu', SP_SM: 'sp_hap', SP_SD: 'sp_sad', PJ: 'pj_neu', PJ_SM: 'pj_hap', PJ_SD: 'pj_sad', CB: 'cb_neu', CB_SM: 'cb_hap', CB_SD: 'cb_sad', LBFACE: 'lebron_face', LBFACE_SM: 'lebron_face_smile' };
 const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
-Promise.all([imgL('./profile_800.png').then((m) => (window.PROF = m)), new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_p, _f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + MONT; makeCuts(); window.ready = true; });
+Promise.all([imgL('./ig_page.png').then((m) => (window.IGP = m)), new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_p, _f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + MONT; makeCuts(); window.ready = true; });
 
 </script></body></html>
