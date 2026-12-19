@@ -1,43 +1,40 @@
-# Kobe Bryant — career + his death (DRAFT v1, waiting for the owner's approval; nothing recorded)
+# Kobe Bryant: 8, 24 and 2 (DRAFT v2, owner approved writing it; script not yet approved, nothing recorded)
 
-Owner (Dec 19): a story about his whole CAREER and his death, not one game. Must include the 60 in his final game and the airball game. Reference: twebbtakes TikTok 7677290310837275934 (325K views): birthday tribute, airballs → work → titles → 81 → 60 → crash → "legends never die".
-Storytelling rules used (owner's reels): Hook → Context → Tension → Pivot → Payoff, open loop paid at the end, every line BUT/SO, one raw layer (Gigi), callback ending.
-Note: it was FOUR airballs (owner remembered two).
-Narrator: Clancy (eleven_v4, one take) after approval. ~60 s, ~150 words. No gore: the crash is stated plainly, never shown.
+Written by SCRIPT_RULES.md. Career + his death, with ONE thread: his numbers. The hook's question ("why February 24?") is answered only in the last line.
+Includes the 4 airballs and the 60 in his final game (owner). Narrator: Clancy, eleven_v4, one take. 154 words, about 57 s. No gore: the crash is never shown.
 
-Hook title (big glowing yellow, Anton, frame 1): **4 AIRBALLS / AT 18**
+Hook title (big glowing yellow, Anton, frame 1): **WHY FEBRUARY 24?**
 
-| # | Part | Narration | On screen |
+| # | Beat | Narration | On screen |
 |---|------|-----------|-----------|
-| 1 | Hook | Eighteen years old. The playoffs. And Kobe Bryant shot four airballs. | (action open) Rookie Kobe #8 shoots, the ball misses everything ×4, tracker "AIRBALL 1…4". Title on top. |
-| 2 | Tension | People said the kid wasn't ready. | Headlines "NOT READY". |
-| 3 | Pivot (raw) | But that same night, he went to a high school gym… and shot until the sun came up. | Empty gym at night, one kid shooting; the windows turn orange. |
-| 4 | Open loop | And that's why, years later… the whole world would cry for him. | Hold on Kobe's face, music swell. |
-| 5 | Rise | So he worked. Every single day. And the airball kid became a champion. Five times. | Rings drop in 1 → 5. |
-| 6 | Rise | Eighty-one points in one game. An MVP. Eighteen All-Star games. | Counter "81"; MVP trophy; "18x ALL-STAR". |
-| 7 | Rise | Then his body started breaking. But in his last game ever… he scored sixty. | Kobe #24 limping, then swish, big "60". |
-| 8 | Raw | Then he found a new team: his daughter Gigi's. He became her coach. | Kobe on the sideline, a girl #2 shooting. |
-| 9 | Raw | People told him he needed a son to carry his legacy. Gigi said: "I got this." | Gigi points at herself, smiling. |
-| 10 | Turn | January 26, 2020. Kobe and Gigi got on a helicopter… to go to her basketball game. | Morning fog over hills; a small helicopter in the distance. No crash shown. |
-| 11 | Turn | They never made it. Kobe, Gigi, and seven others. He was forty-one. | Black screen, nine candles light one by one. |
-| 12 | Payoff (loop) | The kid who shot four airballs… became the man the whole world cried for. | Murals, flowers, #8 and #24 jerseys hanging side by side. |
-| 13 | Payoff | Mamba forever. | Big caption: MAMBA FOREVER. CUT. |
+| 1 | Hook | Kobe Bryant's memorial was held on February 24th. And that date wasn't random. | (action open) A calendar page rips to "FEB 24" over a packed arena; two jerseys rise to the rafters. Title on top. |
+| 2 | Promise | The answer is hidden in his numbers. | Numbers 8 / 24 / 2 flash and blur, unreadable. |
+| 3 | Context | He came into the NBA at eighteen, wearing number 8. | Rookie Kobe pulls on #8. |
+| 4 | Escalation 1 | In his first playoffs, he shot four airballs. But that night, he went to a gym and shot until sunrise. | Airball ×4 (counter); cut: empty gym at night, the windows turn orange. |
+| 5 | Escalation 2 | So the kid in number 8 became a champion. Three times. Then one night, he scored eighty-one. | 3 rings drop; scoreboard counter races to 81. |
+| 6 | Escalation 3 | Then he switched to 24. Two more titles. And in his last game ever, sixty points. | #8 → #24 morph; 2 rings; big "60". |
+| 7 | Escalation 3 | The Lakers retired both numbers. A first in NBA history. | #8 and #24 rise side by side. |
+| 8 | Pivot | But the number that mattered most… was 2. | Hard cut, music drops; a small #2 jersey. (~33 s) |
+| 9 | Context (raw) | His daughter Gigi wore 2. People told Kobe he needed a son to carry his legacy. Gigi said: "I got this." | Kobe coaching from the sideline; Gigi points at herself, smiling. |
+| 10 | Climax | January 26, 2020. Kobe and Gigi got on a helicopter to go to her game. They never made it. | Morning fog over hills, a helicopter far away; fade to black. Nothing shown. |
+| 11 | Payoff | So the day the world said goodbye… was 2/24. Her number. And his. | The calendar "2/24" from the opening: "2" glows over Gigi's jersey, "24" over Kobe's. Over this shot: "Send this to your #1 💜💛". CUT. |
 
-Last 2 s on screen (no voice): "Send this to someone who never gives up 🐍💜💛"
+Caption / first comment (debate question): "8 or 24: which Kobe was better? 👇"
 
-Word count: ~150 · Clancy credit estimate: ~850 credits (one take).
+Deviation from the rules (on purpose): beat 6 says "show the climax again". Here the climax is the crash, so nothing is shown and nothing is replayed. The replay goes to the 81 / 60 counters instead.
 
-## 7-step map
-1 hook: four airballs at 18 (failure + specific number) · 2 open loop: line 4 "the whole world would cry for him", paid in 12 · 3 cuts every ~2-3 s · 4 proof numbers: 4 airballs, 5 titles, 81, MVP, 18 All-Star, 60, 41 · 5 twist: the crash on the way to Gigi's game · 6 share line · 7 ends on the callback + "Mamba forever".
+Check (SCRIPT_RULES): the hook's question fits in one sentence and is answered only in line 11 ✔ · at most 2 different stats in a row ✔ · BUT/SO lines ✔ · facts with sources ✔ · 154 words, under 60 s ✔
+Clancy credit estimate: ~900 credits (one take).
 
 ## Facts (checked Dec 19)
-- 1997 West semis Game 5 at Utah: the 18-year-old rookie shot four airballs (three in OT) in a 98-93 season-ending loss (SI, NBC LA, theScore).
-- After the team flew home he went to the Palisades High School gym and shot until the sun came up (his own account, reported by SI / Lakers Nation).
-- 5 championships, 2008 MVP, 18 All-Star selections, 81 points vs Toronto (Jan 22, 2006, second-most in one game in NBA history), 60 in his final game (Apr 13, 2016) (NBA.com, ESPN).
-- He coached Gianna's youth team at Mamba Sports Academy. On Jimmy Kimmel Live (2018) he said fans told him he needed a boy to carry the legacy, and Gigi answered "I got this!" (Yahoo/Business Insider, Heavy, EssentiallySports).
-- Jan 26, 2020: helicopter crash in Calabasas in heavy fog; Kobe (41), Gianna (13) and seven others died; they were headed to a basketball tournament at Mamba Sports Academy (PBS, TIME, NBC Sports, History.com).
+- The memorial was Feb 24, 2020 at Staples Center. The date combined Gianna's No. 2 and Kobe's No. 24 (ESPN, ABC7, NBA.com, NPR).
+- Wore No. 8 from 1996 to 2006, then No. 24. The Lakers retired both on Dec 18, 2017, the first time in NBA history one team retired two numbers for one player (NBA.com, CBS Sports).
+- At 18 in the 1997 West semis Game 5 at Utah, he shot four airballs. That night he went to the Palisades High gym and shot until the sun came up (SI, NBC LA).
+- Three titles in No. 8 (2000-02), 81 points on Jan 22, 2006 in No. 8; two titles in No. 24 (2009, 2010); 60 points in his final game, Apr 13, 2016 (NBA.com, ESPN).
+- Gigi's "I got this!" when fans told Kobe he needed a boy to carry the legacy: Jimmy Kimmel Live, 2018 (Yahoo / Business Insider).
+- Jan 26, 2020: helicopter crash in Calabasas, on the way to a basketball tournament at Mamba Sports Academy. Kobe (41), Gianna (13) and seven others died (PBS, NBC Sports, History.com).
 
-Sources: https://www.si.com/nba/lakers/news/lakers-how-four-air-balls-helped-make-kobe-bryant-a-playoff-legend-ee21 · https://www.nbclosangeles.com/news/sports/Kobe-Bryant-reflects-on-air-balls-against-Utah-Jazz-365539921.html · https://www.pbs.org/newshour/nation/retired-nba-star-kobe-bryant-dies-in-helicopter-crash · https://www.nbcsports.com/nba/news/kobe-bryant-dead · https://www.history.com/this-day-in-history/kobe-bryant-dies-helicopter-crash-2020 · https://www.espn.com/nba/recap/_/gameId/400829115
+Sources: https://abc7.com/post/kobe-and-gianna-bryant-memorial-service-set-for-feb-24-at-staples-center/5909123/ · https://www.nba.com/article/2020/02/24/kobe-bryant-memorial-ages · https://www.nba.com/news/los-angeles-lakers-retire-kobe-bryant-jerseys · https://www.si.com/nba/lakers/news/lakers-how-four-air-balls-helped-make-kobe-bryant-a-playoff-legend-ee21 · https://news.yahoo.com/kobe-bryant-told-jimmy-kimmel-105500616.html · https://www.pbs.org/newshour/nation/retired-nba-star-kobe-bryant-dies-in-helicopter-crash · https://www.nbcsports.com/nba/news/kobe-bryant-dead
 
 ## Faces needed (owner, free Gemini, head-only on flat BLUE, neck barely visible)
-Rookie Kobe (18, #8, short hair) · Kobe #24 (neutral / fierce / smiling) · Gigi (about 13, smiling) - respectful, no crash imagery.
+Rookie Kobe (18, #8) · Kobe #24 (neutral / happy / sad) · Gigi (about 13, smiling).
