@@ -1,4 +1,4 @@
-// Kobe 81 — 15 shots, one per narration line (approved script v8, kobe-81/script.md). Free voice: Edge Andrew, chunked delivery.
+// Kobe 81 — 15 shots, one per narration line (approved script v8, kobe-81/script.md). Voice: the approved Clancy take (voice_clancy.py).
 // Owner rules: action from frame 1, big glowing hook title only at the start, no end card. Kobe wears #8 (his number in 2006).
 const MONT = 0.6;
 let DRAWN = []; { const ft = g.fillText.bind(g); g.fillText = (t, x, y, m) => { DRAWN.push(String(t).toUpperCase()); return m === undefined ? ft(t, x, y) : ft(t, x, y, m); }; }
@@ -67,7 +67,7 @@ const S = [
 // 1-word captions of what the narrator says (y 1460). Lines whose words are already big on screen skip them.
 const NOCAP = new Set([6, 9, 12, 14]);
 const KEY = /^(KOBE|KOBE'S|18|ALONE|ONCE|NOBODY|26|27|43|SHOOTING|STOP|MVP|LOSING|WON|RAPTORS|LAKERS|JORDAN|LEBRON)$/;
-const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase(); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(540, 1460); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? GOLD : '#ffffff'); g.restore(); };
+const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase().replace(/^EIGHTEEN$/, '18').replace(/^EIGHTY-ONE$/, '81'); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(540, 1460); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? GOLD : '#ffffff'); g.restore(); };
 const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i + 1].s - 0.15) i++; return i; };
 const SC = cv.width / W;
 window.renderFrame = (f) => { const t = f / 30; T = t; DRAWN = []; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;

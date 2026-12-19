@@ -29,3 +29,22 @@ Share line on screen over the last shot: "Send this to someone who thinks LeBron
 - 27 points in the 3rd quarter, 28 in the 4th; game at Staples Center (Lakers home). NBA.com link above.
 - Nobody but Wilt had ever scored 80+ in an NBA game (Jordan's best 69, LeBron's best 61).
 - Final score Lakers 122, Raptors 104 = won by 18, the same as the biggest deficit (18). NBA.com link above.
+
+## Recording (Dec 19): Clancy, eleven_v4, one take, 862 credits, 52.6 s. Text sent:
+```
+[dramatically] Kobe's team was losing by EIGHTEEN. [short pause] So he decided… to do it ALONE.
+[curious] And what happened next… had only happened ONCE in NBA history.
+Not Jordan. [short pause] Not LeBron. [short pause] NOBODY… except one man.
+January 2006. The Lakers, at home, against the Raptors.
+At halftime, Kobe had 26 points… and they were STILL losing.
+[excited] So he kept shooting.
+Thirty points. [short pause] Forty. [short pause] FIFTY.
+In the third quarter alone, he scored 27.
+[pause] But he didn't stop.
+Sixty. [short pause] SEVENTY. The whole arena was chanting MVP.
+And his coach… still didn't take him out.
+[slowly] With 43 seconds left, he walked to the free-throw line.
+Two free throws. [pause] EIGHTY-ONE points.
+[excited] The Lakers won by eighteen… the same eighteen they were losing by.
+[warmly] Follow to help us get to 1,000 followers.
+```
