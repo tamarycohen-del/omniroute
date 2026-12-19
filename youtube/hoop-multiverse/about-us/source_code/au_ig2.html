@@ -79,15 +79,16 @@ const w2s = (c, x, y) => [(x - c.x) * c.z + W / 2, (y - c.y) * c.z + H / 2];
 
 // ---------- screen text ----------
 const txt = (s, x, y, size, col = C.ink, a = 1, maxW = 980) => { g.save(); g.font = `${size}px "Anton"`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(s).width, sc = w > maxW ? maxW / w : 1;
-  g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a; if (size >= 80) { g.fillStyle = col; g.shadowColor = col === C.red ? 'rgba(255,50,50,1)' : 'rgba(253,185,39,1)'; for (const b of [80, 45, 22]) { g.shadowBlur = b; g.fillText(s, 0, 0); } }   // Kobe 81 gold glow on every title
+  g.translate(x, y); g.scale(sc, sc); g.globalAlpha = a; if (size >= 80 && GA > 0) { g.fillStyle = col; const ga0 = g.globalAlpha; g.globalAlpha = ga0 * GA; g.shadowColor = col === C.red ? 'rgba(255,50,50,1)' : 'rgba(253,185,39,1)'; for (const b of [80, 45, 22]) { g.shadowBlur = b; g.fillText(s, 0, 0); } g.globalAlpha = ga0; }   // Kobe 81 gold glow on every title
   g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowOffsetX = size * 0.05; g.shadowOffsetY = size * 0.06; g.shadowBlur = size * 0.12; g.fillStyle = col; g.fillText(s, 0, 0); g.restore(); };
 // entrance: ease-out 0.4 s with 26 px rise; exit: ease-in 0.18 s
 // kinetic-typography mask reveal (iart-ai skill): words rise from behind a baseline mask, 0.06 s stagger, 0.5 s easeOutExpo; exit 0.18 s
+let GA = 1;   // glow alpha: 0 while a word is still clipped by its reveal mask
 const eExpo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(k)));
 const say = (t, s, x, y, size, col, tin, tout) => { if (t < tin || t > tout) return; const ex = 1 - clamp((t - tout + 0.18) / 0.18);
   g.save(); g.font = `${size}px "Anton"`; const ws = s.split(' '), wd = ws.map((w) => g.measureText(w).width), gap = size * 0.25, tot = wd.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), sc = tot > 980 ? 980 / tot : 1; g.restore();
-  let cx = x - (tot * sc) / 2; ws.forEach((w, i) => { const k = eExpo((t - tin - i * 0.06) / 0.5), ww = wd[i] * sc, sz = size * sc; if (k > 0) { g.save(); g.beginPath(); g.rect(cx - 30, y - sz * 0.72, ww + 60, sz * 1.5); g.clip();
-    txt(w, cx + ww / 2, y + (1 - k) * sz * 1.05, sz, col, ex * clamp(k * 3)); g.restore(); } cx += ww + gap * sc; }); };
+  let cx = x - (tot * sc) / 2; ws.forEach((w, i) => { const k = eExpo((t - tin - i * 0.06) / 0.5), ww = wd[i] * sc, sz = size * sc; if (k > 0) { g.save(); if (k < 0.92) { g.beginPath(); g.rect(cx - 30, y - sz * 0.72, ww + 60, sz * 1.5); g.clip(); GA = 0; } else GA = clamp((k - 0.92) / 0.08);
+    txt(w, cx + ww / 2, y + (1 - k) * sz * 1.05, sz, col, ex * clamp(k * 3)); g.restore(); GA = 1; } cx += ww + gap * sc; }); };
 const stamp = (t, s, x, y, size, tin, tout, col = C.red, rot = -0.06) => { if (t < tin || t > tout) return; const u = t - tin, k = u < 0.16 ? lerp(1.9, 1, eOut(u / 0.16)) : 1, a = clamp(u / 0.08) * (1 - clamp((t - tout + 0.12) / 0.12));
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.font = `${size}px "Anton"`; const w = g.measureText(s).width + 50; g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 10; g.strokeRect(-w / 2, -size * 0.7, w, size * 1.4); g.restore();
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.translate(-x, -y); txt(s, x, y, size, col, a); g.restore(); };
