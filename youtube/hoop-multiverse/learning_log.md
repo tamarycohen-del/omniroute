@@ -424,3 +424,23 @@ The reel was simple: who I am, what I post, then "go to my page, tell me what to
 1. Lonnie fits the rule: the hook (the hair, the secret) is paid off at the end (the candle). Keep that loop in every script.
 2. Deni still leads on shares (0.63 %). Identity/pride stories get shared, so pick the next player with a community that shares (e.g. Israeli or Jewish angle, a hometown).
 3. Faces: ask Gemini for head-only sheets on a flat BLUE background, not white. White ate the eye whites and teeth in the cut.
+
+## Dec 19 (10:17 session)
+**Our numbers (IG, lifetime):**
+- Lonnie (Dec 18 23:20 UTC, ~9 h): 9,342 views / 7,133 reach / 329 likes / 17 saves / 5 shares. Strong start (Jaylen had 1,631 after 1 h). Saves are good, shares low (0.05 %).
+- About-us (Dec 17): 120 / 45 likes / 0 saves / 4 shares.
+- Jaylen (Dec 16): 20,637 / 679 / 34 / 72.
+- Followers **159** (152 last session).
+- YouTube: Lonnie uploaded this morning (uvUJPs_JSKQ), stats next session.
+
+**Winners (new 1M+):**
+- House of Highlights J3DDaKNX0KI "Ja with one of the NASTIEST FAKES EVER😳", 1.2M (https://www.youtube.com/shorts/J3DDaKNX0KI). 15 s. One play shown 3 times (live, then replays from other angles), one text line "JA MORANT'S BAG HAD TEAMMATE SHOOK👀" held the whole time. Payoff = the replay.
+- Ballislife zzwf1jG8ZFE "Nas made a business decision 😂😂😂", 1.2M (https://www.youtube.com/shorts/zzwf1jG8ZFE). 24 s. A real trash-talk exchange; the dialogue is the caption, each line labelled with the speaker ("SCAR TO THE REF:", "NAS:"). Conflict, then a funny back-down.
+- Watched as contact sheets (YouTube downloads work again in the workbench). Claude Eyes skipped for time.
+
+**Insight (vendor blogs, unverified):** replays and loops are a strong Shorts signal; end on a frame that flows back into the first ([vidIQ](https://vidiq.com/blog/post/youtube-shorts-algorithm/), [The Canary](https://www.thecanary.co/?p=1749824)).
+
+**Rules for the next script (suggestions only):**
+1. Replay the key moment: show the big play once, then again slowed or from another angle (the Ja Short is 3 views of one fake).
+2. When a real quote is a back-and-forth, caption it as dialogue with speaker labels ("LEBRON:", "LONNIE:"), not narration.
+3. Shares are our weak spot on Lonnie (5 vs Deni's 184): end with a reason to send it ("send this to someone who needs it").
