@@ -1,20 +1,19 @@
-# Kobe 81 — script v1 (owner picked the topic and hook 1, Dec 19)
+# Kobe 81 — script v2 (owner picked the topic and the hook "decided to do it alone", Dec 19)
 
-Hook question: what did Kobe do after the "boring" 26? Closed only in the last line (81, second only to Wilt).
+Hook question: what happened when Kobe did it alone? Closed only in the last line (81, second only to Wilt).
 
 | # | Narration | Beat |
 |---|-----------|------|
-| 1 | Kobe scored 26 points in the first half… and that was the boring part. | Hook |
-| 2 | Because what he did next had only happened once in NBA history. | Promise |
-| 3 | January 2006. Lakers against the Raptors. At halftime, the Lakers were losing by 14. | Context |
-| 4 | Then it got worse. Down 18. | Escalation |
-| 5 | So Kobe took the game into his own hands. | Escalation |
-| 6 | Thirty points. Forty. Fifty. | Escalation (rising count) |
-| 7 | By the end of the third quarter, the Lakers weren't losing anymore. | Pivot |
-| 8 | But he didn't stop. | Pivot |
-| 9 | Sixty. Seventy. The whole arena was chanting "MVP." | Climax |
-| 10 | With 43 seconds left, he walked to the free-throw line. | Climax |
-| 11 | Two free throws. Eighty-one points. Only Wilt Chamberlain ever scored more. | Payoff |
+| 1 | Kobe's team was losing by 18… so he decided to do it alone. | Hook |
+| 2 | And what happened next had only happened once in NBA history. | Promise |
+| 3 | January 2006. Lakers against the Raptors. At halftime, Kobe had 26 points… and the Lakers were still losing. | Context |
+| 4 | So he kept shooting. | Escalation |
+| 5 | Thirty points. Forty. Fifty. | Escalation (rising count) |
+| 6 | By the end of the third quarter, the Lakers weren't losing anymore. | Pivot |
+| 7 | But he didn't stop. | Pivot |
+| 8 | Sixty. Seventy. The whole arena was chanting "MVP." | Climax |
+| 9 | With 43 seconds left, he walked to the free-throw line. | Climax |
+| 10 | Two free throws. Eighty-one points. Only Wilt Chamberlain ever scored more. | Payoff |
 
 Share line on screen over the last shot: "Send this to someone who thinks LeBron is better". Caption question: "Will anyone ever break 81? 👇"
 
