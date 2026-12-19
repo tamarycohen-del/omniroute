@@ -22,12 +22,14 @@ const S = [
     pop('NBA HISTORY', 540, 240, 120, '#ffffff', u - 0.02); if (u > tO) stamp(540, 990, 'ONLY ONCE', u - tO, 120, GOLD); },
   // 2 "Not Jordan. Not LeBron. Nobody… except one man."
   (u, d) => { const tJ = WT(/^jordan/, 2) ?? d * 0.1, tL = WT(/^lebron/, 2) ?? d * 0.3, tN = WT(/^nobody/, 2) ?? d * 0.55, tE = WT(/^except/, 2) ?? d * 0.75; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1100); navyBg('#140c1e', '#030205');
-    jerseySil(345, 900, 0.85, '23', '#ce1141', clamp((u - tJ + 0.1) / 0.2)); if (u > tJ - 0.1) face('MJ', u > tJ + 0.35 ? 'sad' : 'neu', 345, 680, 170, { a: clamp((u - tJ + 0.1) / 0.2) }); st1('JORDAN', 345, 1120, 64, '#ffffff', { a: clamp((u - tJ) / 0.2) }); xMark(345, 790, u - tJ - 0.35, 1.1);
-    jerseySil(735, 900, 0.85, '23', '#860038', clamp((u - tL + 0.1) / 0.2)); if (u > tL - 0.1) face('LBFACE', 'neu', 735, 680, 170, { a: clamp((u - tL + 0.1) / 0.2) }); st1('LEBRON', 735, 1120, 64, '#ffffff', { a: clamp((u - tL) / 0.2) }); xMark(735, 790, u - tL - 0.35, 1.1); if (u > tN) dimAll(0.7 * clamp((u - tN) / 0.3));
-    if (u > tE - 0.1) { spot(540, clamp((u - tE + 0.1) / 0.3)); g.save(); g.globalAlpha = clamp((u - tE) / 0.4); g.fillStyle = '#0d0a14'; g.beginPath(); g.arc(540, 980, 90, 0, 7); g.fill(); g.beginPath(); g.roundRect(420, 1080, 240, 420, 50); g.fill(); g.restore(); st1('?', 540, 990, 120, GOLD, { a: clamp((u - tE) / 0.4) }); } g.restore();
+    { const aJ = clamp((u - tJ + 0.1) / 0.2), aL = clamp((u - tL + 0.1) / 0.2);
+      if (aJ > 0) { g.save(); g.globalAlpha = aJ; cur(260, 1380, 0.62, LOOK.mjb, P.stand, u > tJ + 0.35 ? 'sad' : 'neu'); g.restore(); st1('JORDAN', 260, 1450, 64, '#ffffff', { a: clamp((u - tJ) / 0.2) }); xMark(260, 960, u - tJ - 0.35, 1.3); }
+      if (aL > 0) { g.save(); g.globalAlpha = aL; cur(820, 1380, 0.62, LOOK.lbc, P.stand, 'neu', { flip: true }); g.restore(); st1('LEBRON', 820, 1450, 64, '#ffffff', { a: clamp((u - tL) / 0.2) }); xMark(820, 960, u - tL - 0.35, 1.3); }
+      if (u > tN) dimAll(0.7 * clamp((u - tN) / 0.3)); }
+    if (u > tE - 0.1) { const aK = clamp((u - tE) / 0.4); spot(540, clamp((u - tE + 0.1) / 0.3)); g.save(); g.globalAlpha = aK; cur(540, 1760, 0.72, LOOK.kb, P.stand, 'neu'); g.restore(); } g.restore();
     if (u > tN) pop('NOBODY', 540, 260, 140, '#ffffff', u - tN); },
   // 3 "January 2006. The Lakers, at home, against the Raptors."
-  (u, d) => { const tR = WT(/^raptors/, 3) ?? d * 0.8; g.save(); cam(zoomIn(u, 1.06, 1.0, d), 540, 1300); celArena(u, { jump: 0.4, flash: 0.6 }); cur(380, 1800, 0.95, LOOK.kb, P.hesi, 'neu'); if (u > tR - 0.3) cur(720, 1800, 0.95, LOOK.cb, P.hesi, 'neu', { flip: true }); g.restore();
+  (u, d) => { const tR = WT(/^raptors/, 3) ?? d * 0.8; g.save(); cam(zoomIn(u, 1.06, 1.0, d), 540, 1300); celArena(u, { jump: 0.4, flash: 0.6 }); cur(380, 1800, 0.95, LOOK.kb, P.hesi, 'neu'); const tA = WT(/^against/, 3) ?? tR - 0.5, aB = clamp((u - tA + 0.1) / 0.25); if (aB > 0) { g.save(); g.translate((1 - ease(aB)) * 500, 0); cur(720, 1800, 0.95, LOOK.cb, P.hesi, 'neu', { flip: true }); g.restore(); } g.restore(); if (aB > 0) st1('CHRIS BOSH', 720, 1250, 60, '#ffffff', { a: aB });
     pop('JANUARY 2006', 540, 230, 120, '#ffffff', u - 0.02); if (u > tR - 0.3) board(500, 'LAKERS', 'RAPTORS', 0, 0, 'STAPLES CENTER', clamp((u - tR + 0.3) / 0.25)); },
   // 4 "At halftime, Kobe had 26 points… and they were still losing."
   (u, d) => { const t26 = WT(/^26/, 4) ?? d * 0.35, tL = WT(/^losing/, 4) ?? d * 0.85; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1300); celArena(u, { jump: 0.1, flash: 0.2 }); cur(540, 1850, 1.0, LOOK.kb, null, u > tL ? 'sad' : 'neu'); g.restore();
@@ -82,7 +84,7 @@ const S = [
     if (u > tN + 0.2) { const a = clamp((u - tN - 0.2) / 0.3); g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,4,16,0.97)'; g.beginPath(); g.roundRect(90, 1150, 900, 200, 30); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 4; g.stroke(); g.restore(); st1('SEND THIS TO SOMEONE', 540, 1210, 66, '#ffffff', { a }); st1('WHO THINKS LEBRON IS BETTER', 540, 1295, 58, GOLD, { a }); } },
 ];
 // 1-word captions of what the narrator says (y 1460). Lines whose words are already big on screen skip them.
-const NOCAP = new Set([6, 9, 12, 14]);
+const NOCAP = new Set([2, 3, 6, 9, 12, 14]);
 const KEY = /^(KOBE|KOBE'S|18|ALONE|ONCE|NOBODY|26|27|43|SHOOTING|STOP|MVP|LOSING|WON|RAPTORS|LAKERS|JORDAN|LEBRON)$/;
 const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase().replace(/^EIGHTEEN$/, '18').replace(/^EIGHTY-ONE$/, '81'); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(540, 1460); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? GOLD : '#ffffff'); g.restore(); };
 const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i + 1].s - 0.15) i++; return i; };

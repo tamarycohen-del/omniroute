@@ -35,6 +35,8 @@ LOOK.lo = Object.assign({}, LOOK.lal, { spriteKey: 'LO', num: '7', headK: 0.95 }
 LOOK.sp = Object.assign({}, LOOK.lal, { spriteKey: 'SP', num: '1', headK: 0.95 });
 LOOK.cb = Object.assign({}, LOOK.tor, { spriteKey: 'CB', num: '4', headK: 0.95 });
 LOOK.coach.spriteKey = 'PJ';
+LOOK.mjb = Object.assign({}, LOOK.tor, { spriteKey: 'MJ', name: 'BULLS', num: '23', headK: 0.95 });
+LOOK.lbc = Object.assign({}, LOOK.lbj, { jc: '#860038', jc2: '#6a002c', trim: '#fdbb30', side: '#fdbb30', name: 'CAVS', num: '23', numc: '#fdbb30', numo: '#041e42', shoeCol: '#860038', shoeBack: '#fdbb30', headK: 0.95 });
 const PUR = '#552583', GOLD = '#fdb927';
 const celArena = (u, o = {}) => { arena(u, o); g.fillStyle = PUR; g.fillRect(-400, 1320, W + 800, 70); g.fillStyle = GOLD; g.fillRect(-400, 1384, W + 800, 10); };
 '''
