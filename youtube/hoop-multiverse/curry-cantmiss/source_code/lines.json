@@ -1,0 +1,50 @@
+[
+ {
+  "emotion": "x",
+  "text": "Steph Curry woke up today... and he cannot miss. Not one shot.",
+  "s": 0.05,
+  "e": 4.657
+ },
+ {
+  "emotion": "x",
+  "text": "That night in Oklahoma City. Tied game. Three seconds left.",
+  "s": 4.957,
+  "e": 8.879
+ },
+ {
+  "emotion": "x",
+  "text": "CLIP",
+  "s": 9.029,
+  "e": 16.878
+ },
+ {
+  "emotion": "x",
+  "text": "And if he had never missed in his whole career? Fifty points a game. Over fifty three thousand points. Way more than LeBron's all time record.",
+  "s": 17.078,
+  "e": 25.721
+ },
+ {
+  "emotion": "x",
+  "text": "But never missing has one problem. One second left, down two, one free throw. If he makes it, they lose. He has to miss.",
+  "s": 26.071,
+  "e": 34.615
+ },
+ {
+  "emotion": "x",
+  "text": "He shoots it backwards. The ball turns around... and goes in. Warriors lose by one.",
+  "s": 34.915,
+  "e": 40.395
+ },
+ {
+  "emotion": "x",
+  "text": "At midnight, the curse moves on. To the worst free throw shooter in history.",
+  "s": 40.995,
+  "e": 45.937
+ },
+ {
+  "emotion": "x",
+  "text": "Shaq. Ten for ten.",
+  "s": 46.337,
+  "e": 48.009
+ }
+]

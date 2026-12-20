@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07030f}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Example drill as an animated top-down court diagram (generic 5-spot shooting drill, not attributed to any player)
+const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1080, H = 1920, GOLD = '#fdb927';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = (k) => 1 - Math.pow(1 - k, 3), eio = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const A = (s) => `${s}px Anton`;
+const txt = (s, x, y, sz, col, a = 1) => { g.save(); g.globalAlpha = a; g.font = A(sz); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowOffsetY = 6; g.shadowBlur = 10; g.lineWidth = sz * 0.12; g.strokeStyle = '#000'; g.strokeText(s, x, y); g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(s, x, y); g.restore(); };
+// court geometry (px): hoop at top
+const HX = 540, HY = 560, R3 = 420; const S = 0.0; // 3pt radius
+const SPOTS = [[-1, 0.02], [-0.72, 0.72], [0, 1], [0.72, 0.72], [1, 0.02]].map(([sx, sy]) => [HX + sx * (R3 - 30), HY + 60 + sy * (R3 - 30)]);
+const NAMES = ['CORNER', 'WING', 'TOP', 'WING', 'CORNER'];
+const T0 = 1.2, PER = 1.5, DUR = T0 + PER * 5 + 1.8; window.DUR = DUR;
+function court() {
+  g.fillStyle = '#120a22'; g.beginPath(); g.roundRect(70, 400, 940, 1040, 36); g.fill();
+  g.save(); g.beginPath(); g.roundRect(70, 400, 940, 1040, 36); g.clip();
+  const wood = g.createLinearGradient(0, 400, 0, 1440); wood.addColorStop(0, '#3a2414'); wood.addColorStop(1, '#22150c'); g.fillStyle = wood; g.fillRect(70, 400, 940, 1040);
+  for (let x = 70; x < 1010; x += 47) { g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(x, 400, 2, 1040); }
+  g.strokeStyle = 'rgba(253,185,39,0.85)'; g.lineWidth = 6;
+  g.beginPath(); g.moveTo(70, 420); g.lineTo(1010, 420); g.stroke(); // baseline
+  g.strokeRect(HX - 160, 420, 320, 480); // paint
+  g.beginPath(); g.arc(HX, 900, 160, 0, Math.PI); g.stroke(); // FT circle
+  g.beginPath(); g.moveTo(HX - R3, 420); g.lineTo(HX - R3, HY + 60); g.arc(HX, HY + 60, R3, Math.PI, 0, true); g.lineTo(HX + R3, 420); g.stroke(); // 3pt
+  g.beginPath(); g.arc(HX, 1440, 160, Math.PI, 0); g.stroke(); // half court circle
+  g.restore();
+  g.fillStyle = '#ffffff'; g.fillRect(HX - 90, 470, 180, 8); g.strokeStyle = '#ff6a2a'; g.lineWidth = 7; g.beginPath(); g.arc(HX, HY - 40, 30, 0, 7); g.stroke(); // board + rim
+}
+window.seek = (t) => {
+  g.clearRect(0, 0, W, H); const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2a1550'); bg.addColorStop(1, '#07030f'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  txt('5-SPOT SHOOTING', 540, 150, 120, '#ffffff', clamp(t / 0.3)); txt('EXAMPLE DRILL', 540, 255, 56, GOLD, clamp((t - 0.15) / 0.3));
+  court();
+  // spot markers
+  const cur = clamp(Math.floor((t - T0) / PER), -1, 5);
+  SPOTS.forEach(([x, y], i) => { const a = clamp((t - 0.4 - i * 0.08) / 0.25), done = i < cur || (i === cur && (t - T0) % PER > 1.05) || cur >= 5; g.save(); g.globalAlpha = a; g.fillStyle = done ? GOLD : 'rgba(255,255,255,0.15)'; g.strokeStyle = done ? GOLD : '#ffffff'; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 36, 0, 7); g.fill(); g.stroke(); g.restore(); txt(String(i + 1), x, y + 2, 44, done ? '#140a24' : '#ffffff', a); });
+  // path drawn so far
+  g.save(); g.setLineDash([18, 16]); g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 5; g.beginPath();
+  for (let i = 0; i < 5; i++) { const ts = T0 + i * PER; if (t < ts) break; const k = eio(clamp((t - ts) / 0.45)); const [x0, y0] = i === 0 ? [HX, 1330] : SPOTS[i - 1], [x1, y1] = SPOTS[i]; if (i === 0) g.moveTo(x0, y0); g.lineTo(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k); }
+  g.stroke(); g.restore();
+  // player + ball
+  let px = HX, py = 1330; if (t >= T0) { const i = Math.min(4, cur), ts = T0 + i * PER, k = eio(clamp((t - ts) / 0.45)); const [x0, y0] = i === 0 ? [HX, 1330] : SPOTS[i - 1]; const [x1, y1] = SPOTS[i]; px = x0 + (x1 - x0) * k; py = y0 + (y1 - y0) * k;
+    const sk = clamp((t - ts - 0.5) / 0.55); if (sk > 0 && sk < 1 && cur < 5) { const bx = px + (HX - px) * sk, by = py + (HY - 40 - py) * sk, sc = 1 + 0.8 * Math.sin(sk * Math.PI); g.fillStyle = '#ff7a2a'; g.beginPath(); g.arc(bx, by, 18 * sc, 0, 7); g.fill(); g.strokeStyle = '#3a1500'; g.lineWidth = 3; g.stroke(); }
+    const sw = (t - ts - 1.05) / 0.4; if (sw > 0 && sw < 1 && cur < 5) { g.strokeStyle = `rgba(253,185,39,${1 - sw})`; g.lineWidth = 8; g.beginPath(); g.arc(HX, HY - 40, 30 + 70 * sw, 0, 7); g.stroke(); txt('SWISH', HX + 150, HY - 60, 54, GOLD, 1 - sw); } }
+  g.save(); g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(253,185,39,0.9)'; g.shadowBlur = 25; g.beginPath(); g.arc(px, py, 26, 0, 7); g.fill(); g.restore(); txt('YOU', px, py + 58, 36, '#ffffff', clamp(t / 0.5));
+  // spot label while moving
+  if (t >= T0 && cur < 5) { const i = cur, lt = t - (T0 + i * PER); txt(`SPOT ${i + 1} · ${NAMES[i]}`, 540, 1350, 60, '#ffffff', clamp(lt / 0.2) * clamp((PER - lt) / 0.2)); }
+  // instruction card (above IG bottom zone)
+  g.fillStyle = 'rgba(8,4,16,0.9)'; g.beginPath(); g.roundRect(90, 1470 - 10, 900, 0, 0); g.fill();
+  const done = Math.max(0, Math.min(5, cur >= 5 ? 5 : cur + ((t - T0) % PER > 1.05 ? 1 : 0)));
+  txt(`5 MAKES EACH SPOT  ·  SPOTS DONE ${t < T0 ? 0 : done}/5`, 540, 1495, 52, done === 5 ? GOLD : '#ffffff');
+  if (t > T0 + PER * 5) { const a = clamp((t - T0 - PER * 5) / 0.3); g.save(); g.globalAlpha = a * 0.92; g.fillStyle = '#07030f'; g.beginPath(); g.roundRect(150, 820, 780, 170, 28); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 5; g.stroke(); g.restore(); txt('REST 30s · REPEAT x3', 540, 905, 86, GOLD, a); }
+};
+window.READY = Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f))]);
+</script></body></html>

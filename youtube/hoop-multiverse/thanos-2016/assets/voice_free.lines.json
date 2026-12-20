@@ -1,0 +1,68 @@
+[
+ {
+  "emotion": "curious",
+  "text": "What if Thanos invaded Earth in twenty sixteen?",
+  "s": 0.0,
+  "e": 2.56
+ },
+ {
+  "emotion": "tense",
+  "text": "June nineteenth. Game seven of the NBA Finals. Cleveland against the seventy three win Warriors. Tied at eighty nine.",
+  "s": 2.91,
+  "e": 9.71
+ },
+ {
+  "emotion": "dread",
+  "text": "Then the roof cracks open. Thanos lands at center court... wearing the Infinity Gauntlet.",
+  "s": 10.06,
+  "e": 16.12
+ },
+ {
+  "emotion": "dread",
+  "text": "He raises his hand. Half the arena is about to disappear.",
+  "s": 16.52,
+  "e": 20.4
+ },
+ {
+  "emotion": "urgent",
+  "text": "But one man walks right up to him. LeBron James. You want this court? Go through me.",
+  "s": 20.8,
+  "e": 25.79
+ },
+ {
+  "emotion": "curious",
+  "text": "Thanos laughs. He uses the Power Stone. LeBron just... posts him up.",
+  "s": 26.14,
+  "e": 29.7
+ },
+ {
+  "emotion": "urgent",
+  "text": "He tries the Time Stone, to rewind the game. Bad idea. LeBron just came back from three to one down.",
+  "s": 30.05,
+  "e": 35.96
+ },
+ {
+  "emotion": "tense",
+  "text": "So Thanos goes for the snap. LeBron sprints the length of the floor... and blocks it.",
+  "s": 36.31,
+  "e": 41.35
+ },
+ {
+  "emotion": "urgent",
+  "text": "The gauntlet flies into the crowd. Kyrie hits the three. Cleveland wins.",
+  "s": 41.75,
+  "e": 46.17
+ },
+ {
+  "emotion": "warm",
+  "text": "And Thanos? He sits on the bench... and asks for an autograph.",
+  "s": 46.52,
+  "e": 50.36
+ },
+ {
+  "emotion": "curious",
+  "text": "Turns out, the Infinity Stones were no match... for the Chosen One.",
+  "s": 50.76,
+  "e": 54.44
+ }
+]
