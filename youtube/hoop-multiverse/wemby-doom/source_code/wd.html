@@ -619,6 +619,47 @@ const xray = (x, y, s, u, clot) => { g.save(); g.translate(x, y); g.scale(s, s);
   g.restore(); };
 const spursArena = (u, o = {}) => { arena(u, o); g.fillStyle = '#0d0d0f'; g.fillRect(-400, 1320, W + 800, 70); g.fillStyle = SIL; g.fillRect(-400, 1384, W + 800, 10); };
 const okcArena = (u, o = {}) => { arena(u, o); g.fillStyle = '#007ac1'; g.fillRect(-400, 1320, W + 800, 70); g.fillStyle = '#ef3b24'; g.fillRect(-400, 1384, W + 800, 10); };
+// ---- owner refs (Dec 20): our own drawn versions of the film's looks, no frames copied ----
+// 1) battlefield: smoky ruined field, broken statue on a pedestal, wreckage, golden light breaking through dark clouds. o.court = cracked court + rim (the game is played here)
+const battleBg = (u, o = {}) => { const sk = g.createLinearGradient(0, 0, 0, 1200); sk.addColorStop(0, '#15181d'); sk.addColorStop(0.6, '#2c2c2a'); sk.addColorStop(1, '#3d3a33'); g.fillStyle = sk; g.fillRect(-400, -400, W + 800, 1700);
+  glow(230, 560, 520, '255,185,90', 0.42); glow(880, 360, 460, '255,200,110', 0.32); glow(560, 980, 700, '255,170,80', 0.12);
+  for (let k = 0; k < 14; k++) { const cx = ((hash(k * 1.7) * 1500 + u * (8 + hash(k) * 14)) % 1700) - 300, cy = 120 + hash(k * 3.9) * 820, r = 180 + hash(k * 2.3) * 260; const cg = g.createRadialGradient(cx, cy, 0, cx, cy, r); cg.addColorStop(0, `rgba(12,13,16,${0.55 + 0.3 * hash(k * 5)})`); cg.addColorStop(1, 'rgba(12,13,16,0)'); g.fillStyle = cg; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  // horizon wreckage
+  g.fillStyle = '#1a1b1c'; g.beginPath(); g.moveTo(-400, 1220); for (let k = 0; k <= 16; k++) { const x = -400 + k * 118; g.lineTo(x, 1150 - hash(k * 7.1) * (k % 4 === 1 ? 190 : 70)); g.lineTo(x + 50, 1170 - hash(k * 3.3) * 60); } g.lineTo(W + 400, 1240); g.lineTo(-400, 1240); g.fill();
+  g.strokeStyle = '#2a2b2c'; g.lineWidth = 10; for (let k = 0; k < 6; k++) { const x = 60 + hash(k * 9.2) * 960, y = 1120 + hash(k * 4.4) * 60; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 70 * (hash(k) - 0.5) * 2, y - 90 - hash(k * 2) * 60); g.stroke(); }
+  // ruined statue on its pedestal (legs and cape only, the top broken off)
+  g.save(); g.translate(330, 0); g.fillStyle = '#4a4a46'; g.fillRect(-90, 820, 180, 360); g.fillStyle = '#56564f'; g.fillRect(-110, 800, 220, 40); g.fillStyle = '#5e5d56'; g.beginPath(); g.moveTo(-60, 800); g.lineTo(-50, 520); g.lineTo(-10, 520); g.lineTo(-5, 800); g.fill(); g.beginPath(); g.moveTo(10, 800); g.lineTo(20, 520); g.lineTo(60, 520); g.lineTo(60, 800); g.fill();
+  g.beginPath(); g.moveTo(-70, 530); g.lineTo(80, 530); g.lineTo(95, 430); g.lineTo(40, 410); g.lineTo(0, 445); g.lineTo(-50, 400); g.lineTo(-85, 440); g.fill(); g.fillStyle = 'rgba(255,190,110,0.18)'; g.fillRect(-90, 820, 30, 360); g.restore();
+  const gr = g.createLinearGradient(0, 1180, 0, 1920); gr.addColorStop(0, '#2b2924'); gr.addColorStop(1, '#0e0d0b'); g.fillStyle = gr; g.fillRect(-400, 1180, W + 800, 1100);
+  for (let k = 0; k < 40; k++) { const x = hash(k * 2.9) * 1300 - 110, y = 1220 + hash(k * 6.1) * 700, r = 6 + hash(k) * 16; g.fillStyle = `rgba(${20 + hash(k * 3) * 30},${18 + hash(k * 3) * 26},16,0.9)`; g.beginPath(); g.ellipse(x, y, r * 1.6, r, 0, 0, 7); g.fill(); }
+  if (o.court) { g.save(); g.strokeStyle = 'rgba(225,210,180,0.35)'; g.lineWidth = 8; g.beginPath(); g.moveTo(-200, 1420); g.lineTo(1280, 1420); g.stroke(); g.beginPath(); g.moveTo(540, 1420); g.lineTo(540, 1980); g.stroke(); g.beginPath(); g.ellipse(540, 1700, 260, 90, 0, 0, 7); g.stroke();
+    g.strokeStyle = 'rgba(10,9,8,0.8)'; g.lineWidth = 5; for (let k = 0; k < 5; k++) { let x = 100 + k * 220, y = 1430; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += (hash(k * 9 + j) - 0.5) * 90; y += 90; g.lineTo(x, y); } g.stroke(); } g.restore(); if (o.rim !== false) rimAt(950, 1000, 0.85); }
+  for (let k = 0; k < 4; k++) { const y = 1250 + k * 170, a = 0.16 + 0.06 * Math.sin(u * 0.7 + k), x0 = ((u * (25 + k * 9)) % 600) - 600; const fg = g.createLinearGradient(0, y - 120, 0, y + 120); fg.addColorStop(0, 'rgba(150,145,135,0)'); fg.addColorStop(0.5, `rgba(150,145,135,${a})`); fg.addColorStop(1, 'rgba(150,145,135,0)'); g.fillStyle = fg; g.fillRect(-400 + x0 * 0, y - 120, W + 800, 240); }
+  for (let k = 0; k < 40; k++) { const sx = hash(k * 3.1) * 1080, sp = 40 + hash(k * 7.7) * 90, yy = 1900 - ((u * sp + hash(k * 5.3) * 1900) % 2100); g.fillStyle = k % 3 ? `rgba(255,170,80,${0.3 + 0.4 * hash(k)})` : 'rgba(200,200,200,0.35)'; g.fillRect(sx + Math.sin(u + k) * 24, yy, 4, 4); }
+  if (o.storm) { const q = u * 2.6, sd = Math.floor(q); if (hash(sd * 9.1) > 0.45 && q % 1 < 0.14) { g.fillStyle = 'rgba(190,255,210,0.14)'; g.fillRect(-400, -400, W + 800, H + 800); bolt(hash(sd) * 1080, -80, hash(sd + 3) * 1080, 900, sd, 0.85, 8); } } };
+// 2) his castle: the great hall, tall stained-glass windows, light shafts, stairs up to the throne, green glowing pools on the floor
+const throneBg = (u, o = {}) => { navyBg('#07130e', '#020604');
+  for (let k = 0; k < 5; k++) { const x = 70 + k * 235, w = 120, top = 140, bot = 1180; g.fillStyle = '#0a1410'; g.fillRect(x - 85, -400, 50, 1700);
+    const wg = g.createLinearGradient(x, top, x + w, bot); wg.addColorStop(0, '#d6b54a'); wg.addColorStop(0.35, '#3fa37a'); wg.addColorStop(0.7, '#1d6f74'); wg.addColorStop(1, '#c79a3a'); g.fillStyle = wg; g.globalAlpha = 0.55 + 0.1 * Math.sin(u * 2 + k); g.beginPath(); g.moveTo(x, bot); g.lineTo(x, top + 60); g.quadraticCurveTo(x + w / 2, top - 40, x + w, top + 60); g.lineTo(x + w, bot); g.fill(); g.globalAlpha = 1;
+    g.strokeStyle = '#0a1410'; g.lineWidth = 8; for (let j = 1; j < 7; j++) { g.beginPath(); g.moveTo(x, top + j * 150); g.lineTo(x + w, top + j * 150); g.stroke(); } g.beginPath(); g.moveTo(x + w / 2, top); g.lineTo(x + w / 2, bot); g.stroke(); }
+  g.save(); g.globalCompositeOperation = 'screen'; for (let k = 0; k < 4; k++) { const x = 160 + k * 260, a = 0.07 + 0.03 * Math.sin(u * 1.3 + k); g.fillStyle = `rgba(150,255,190,${a})`; g.beginPath(); g.moveTo(x, 200); g.lineTo(x + 90, 200); g.lineTo(x + 420, 1700); g.lineTo(x + 150, 1700); g.fill(); } g.restore();
+  // stairs + throne
+  for (let k = 0; k < 7; k++) { const y = 1080 + k * 48, hw = 200 + k * 55; g.fillStyle = k % 2 ? '#13231b' : '#182c22'; g.fillRect(540 - hw, y, hw * 2, 48); g.fillStyle = 'rgba(200,255,220,0.08)'; g.fillRect(540 - hw, y, hw * 2, 5); }
+  g.fillStyle = '#0c1612'; g.beginPath(); g.moveTo(450, 1080); g.lineTo(450, 820); g.lineTo(480, 760); g.lineTo(540, 720); g.lineTo(600, 760); g.lineTo(630, 820); g.lineTo(630, 1080); g.fill(); g.fillStyle = '#c9a43a'; g.beginPath(); g.arc(540, 790, 16, 0, 7); g.fill(); g.fillStyle = '#0f1d17'; g.fillRect(420, 960, 240, 30); glow(540, 820, 260, '255,210,120', 0.18);
+  const fl = g.createLinearGradient(0, 1400, 0, 1920); fl.addColorStop(0, '#0e1b15'); fl.addColorStop(1, '#030806'); g.fillStyle = fl; g.fillRect(-400, 1416, W + 800, 900);
+  for (let k = 0; k < 16; k++) { const x = hash(k * 4.7) * 1200 - 60, y = 1460 + hash(k * 8.3) * 420, rw = 50 + hash(k) * 110; glow(x, y, rw * 1.4, GRN_RGB, 0.25 + 0.1 * Math.sin(u * 3 + k)); g.fillStyle = 'rgba(80,255,140,0.55)'; g.beginPath(); g.ellipse(x, y, rw, rw * 0.22, 0, 0, 7); g.fill(); } };
+// 3) incursion: two Earths pressed together in space with a burning seam (o.boom = the contact explodes into debris)
+const earth = (x, y, r, u, sd) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); const eg = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); eg.addColorStop(0, '#6aa8e8'); eg.addColorStop(0.6, '#2a5d9a'); eg.addColorStop(1, '#0b1a30'); g.fillStyle = eg; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  g.fillStyle = 'rgba(60,90,55,0.7)'; for (let k = 0; k < 6; k++) { g.beginPath(); g.ellipse(x + (hash(sd + k) - 0.5) * r * 1.3, y + (hash(sd + k * 3) - 0.5) * r * 1.3, r * (0.12 + hash(sd + k * 5) * 0.2), r * (0.08 + hash(sd + k * 7) * 0.14), hash(k) * 3, 0, 7); g.fill(); }
+  g.strokeStyle = 'rgba(240,245,255,0.45)'; g.lineCap = 'round'; for (let k = 0; k < 16; k++) { const cy = y + (hash(sd * 2 + k) - 0.5) * r * 1.8, cx = x + (hash(sd * 5 + k) - 0.5) * r * 1.6 + u * 6; g.lineWidth = 6 + hash(k) * 14; g.beginPath(); g.moveTo(cx - r * 0.25, cy); g.quadraticCurveTo(cx, cy - 18, cx + r * 0.3, cy + 6); g.stroke(); }
+  const sh = g.createRadialGradient(x - r * 0.5, y - r * 0.5, r * 0.4, x, y, r * 1.1); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = sh; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
+const incursionBg = (u, o = {}) => { g.save(); g.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); /* drawn without the shot's zoom so both Earths and the seam stay in frame */ g.fillStyle = '#010103'; g.fillRect(-400, -400, W + 800, H + 800); for (let k = 0; k < 120; k++) { g.fillStyle = `rgba(255,255,255,${0.2 + 0.6 * hash(k * 1.3)})`; g.fillRect(hash(k * 7.7) * 1400 - 160, hash(k * 3.1) * 2100 - 90, 2.5, 2.5); }
+  const R = 300, push = 8 * Math.sin(u * 2), cy = 720; earth(540 - 300 + push, cy, R, u, 3); earth(540 + 300 - push, cy, R, u, 11);
+  g.save(); g.globalCompositeOperation = 'lighter'; glow(540, cy, 260, '255,110,40', 0.55 + 0.15 * Math.sin(u * 9)); g.strokeStyle = 'rgba(255,140,60,0.95)'; g.shadowColor = '#ff5a1a'; g.shadowBlur = 30; g.lineWidth = 9; g.beginPath(); g.moveTo(540, cy - 300); for (let k = 1; k <= 12; k++) g.lineTo(540 + (hash(k * 3.3) - 0.5) * 26, cy - 300 + k * 50); g.stroke();
+  g.lineWidth = 4; for (let k = 0; k < 3; k++) { const y0 = cy - 120 + k * 110; g.beginPath(); g.moveTo(540, y0); g.lineTo(540 + (k % 2 ? 1 : -1) * (60 + 30 * k), y0 + 20); g.stroke(); }
+  if (o.boom > 0) { const b = o.boom; for (let k = 0; k < 140; k++) { const a = hash(k * 2.1) * Math.PI * 2, sp = 200 + hash(k * 4.3) * 700, d = sp * b, x = 540 + Math.cos(a) * d * 1.4, y = cy + Math.sin(a) * d * 0.45; g.fillStyle = `rgba(255,${120 + hash(k) * 110},50,${clamp(1 - b * 0.7)})`; g.fillRect(x, y, 6 + hash(k * 9) * 12, 6 + hash(k * 9) * 12); } glow(540, cy, 500 * b + 100, '255,150,60', 0.6 * clamp(1 - b * 0.6)); }
+  g.restore(); g.restore(); };
+
 const shk = (v, amp = 14, len = 0.35) => { if (v >= 0 && v < len) { const k = 1 - v / len; g.translate((hash(Math.floor(T * 60)) - 0.5) * amp * 2 * k, (hash(Math.floor(T * 60) + 9) - 0.5) * amp * 2 * k); } };
 const check = (x, y, u, s = 1) => { if (u <= 0) return; const k = clamp(u / 0.25); g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = GRN; g.shadowColor = GRN; g.shadowBlur = 30; g.lineWidth = 34; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-110, 0); if (k < 0.4) g.lineTo(-110 + 70 * k / 0.4, 70 * k / 0.4); else { g.lineTo(-40, 70); g.lineTo(-40 + 170 * (k - 0.4) / 0.6, 70 - 200 * (k - 0.4) / 0.6); } g.stroke(); g.restore(); };
 const qMarks = (u, n = 7) => { for (let k = 0; k < n; k++) { const t0 = 0.25 + k * 0.28; if (u < t0) continue; const x = 120 + hash(k * 3.3) * 840, y = 1000 + hash(k * 5.1) * 380 - (u - t0) * 40, p = back(clamp((u - t0) / 0.2)); g.save(); g.translate(x, y); g.scale(p, p); g.rotate((hash(k) - 0.5) * 0.5); st1('?', 0, 0, 110, k % 2 ? '#ffffff' : '#ffd23f'); g.restore(); } };
@@ -631,15 +672,15 @@ const S_A = [
   // 0 trailer: "Victor, did you do this? Answer me, Victor! Did you do this?"  (SGA, stretching arm, asks; Wemby silent in the cloak)
   (u, d) => { const t2 = WT(/^Answer/, 0) ?? 1.45, t3 = WT(/^Did/, 0) ?? 2.9, sh = u < t2 - 0.08 ? 0 : u < t3 - 0.08 ? 1 : 2, sgx = 270, sgy = 1800, wx = 790, wy = 1815;
     g.save(); if (sh === 0) cam(zoomIn(u, 1.04, 1.12, t2), 540, 1200); else if (sh === 1) cam(1.7 + 0.08 * (u - t2), 320, 1020); else cam(1.65 + 0.1 * (u - t3), 760, 1010);
-    shk(u - t2 + 0.08, 10); doomBg(u, { storm: true });
+    shk(u - t2 + 0.08, 10); battleBg(u, { storm: true });
     cloak(wx, wy, 1.12, { flare: 0.15 }); aura(wx, wy, 1.12, 0.45); curF(wx, wy, 1.12, LOOK.wb, null, 'neu', { flip: true }); capeFront(wx, wy, 1.12);
     const r = curF(sgx, sgy, 0.98, LOOK.sga, POINT, 'hap'); stretch(r.hand[0], r.hand[1], wx - 70, wy - 760, ease(clamp((u - 0.15) / 0.7)) * (0.82 + 0.05 * Math.sin(u * 6)), 0.98);
     g.restore(); flash(u - t2 + 0.08, 0.35); flash(u - t3 + 0.08, 0.35);
     if (VER === 2) gT('ALWAYS 2ND', 540, 225, 150, '#ffffff', u, 'rgba(255,59,48,1)'); else gT("WEMBY'S DOOMSDAY", 540, 225, 128, '#ffffff', u); },
   // 1 "Yeah. Absolutely."  (Wemby's real clips) -> on "Absolutely" the shout face, lightning, cloak flares
-  (u, d) => { const tA = WT(/^Absolutely/, 1) ?? 0.95, on = u >= tA - 0.04, v = u - tA + 0.04; g.save(); cam(on ? 1.32 + 0.12 * clamp(v / 1.2) : 1.22 + 0.06 * u, 540, 1080); shk(v, 22, 0.5);
-    doomBg(u, { storm: on }); if (on) { shock(540, 1060, v, 900, '120,255,160'); aura(540, 1820, 1.15, 1, 5); }
-    wemby(540, 1820, 1.15, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 0.9 : 0.1 });
+  (u, d) => { const tA = WT(/^Absolutely/, 1) ?? 0.95, on = u >= tA - 0.04, v = u - tA + 0.04; const inc = on && VER === 1, wy = inc ? 1900 : 1820, ws = inc ? 0.85 : 1.15; g.save(); cam(inc ? 1.0 + 0.04 * clamp(v / 1.2) : on ? 1.32 + 0.12 * clamp(v / 1.2) : 1.22 + 0.06 * u, 540, 1080); shk(v, 22, 0.5);
+    if (on && VER === 1) incursionBg(u, { boom: clamp(v / 1.0) }); else throneBg(u); if (on) { shock(540, 1060, v, 900, '120,255,160'); aura(540, wy, ws, 1, 5); }
+    wemby(540, wy, ws, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 0.9 : 0.1 });
     if (!on) { const r = curF(150, 1880, 0.8, LOOK.sga, null, 'sad'); }
     g.restore(); flash(v, 0.8, 0.16);
     if (!on) gPop('YEAH.', 540, 290, 150, '#ffffff', u - 0.02, u); else gPop('ABSOLUTELY.', 540, 290, 170, GRN, v, u); },
@@ -663,11 +704,11 @@ const S_A = [
     curF(250, 1830, 0.86, LOOK.doc, u > tC - 0.2 ? THUMB : null, u > tC ? 'hap' : 'neu'); wemby(720, 1830, 0.95, u > tC ? P.flex : null, u > tC ? 'hap' : 'neu', { flip: true });
     g.restore(); gPop('JULY 2025', 540, 250, 130, '#ffffff', u + 0.05, u); if (u > tC - 0.1) { check(540, 640, u - tC + 0.1, 1.6); stamp(540, 900, 'CLEARED', u - tC + 0.05, 130, GRN); } },
   // 6 "And he comes back angrier."
-  (u, d) => { const tA = WT(/^angrier/, 6) ?? 0.8, v = u - tA + 0.05; g.save(); cam(1.12 + 0.18 * clamp(u / d), 540, 1150); shk(v, 24, 0.45); doomBg(u, { storm: true });
+  (u, d) => { const tA = WT(/^angrier/, 6) ?? 0.8, v = u - tA + 0.05; g.save(); cam(1.12 + 0.18 * clamp(u / d), 540, 1150); shk(v, 24, 0.45); throneBg(u);
     if (v > 0) { shock(540, 1500, v, 1000, '120,255,160'); crack(540, 1500, v, 700); } aura(540, 1840, 1.1, v > 0 ? 1 : 0.5, v > 0 ? 6 : 2); wemby(540, 1840, 1.1, v > 0 ? P.flex : null, v > 0 ? 'sad' : 'neu', { flare: v > 0 ? 1 : 0.3 });
     g.restore(); flash(v, 0.7, 0.15); pop('HE COMES BACK', 540, 240, 110, '#ffffff', u + 0.15); if (v > 0) gPop('ANGRIER', 540, 420, 220, GRN, v, u); },
   // 7 "He leads the league in blocks. Again."
-  (u, d) => { const tB = WT(/^blocks/, 7) ?? 1.0, tG = WT(/^Again/, 7) ?? 1.9, k = clamp(u / Math.max(0.6, tB)), hit = u >= tB; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1250); spursArena(u, { flash: hit ? 0.3 : 0 }); crowd(1120, 14, 1, 1, hit ? 1 : 0);
+  (u, d) => { const tB = WT(/^blocks/, 7) ?? 1.0, tG = WT(/^Again/, 7) ?? 1.9, k = clamp(u / Math.max(0.6, tB)), hit = u >= tB; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1250); battleBg(u, { court: true, rim: false });
     curF(330, 1830, 0.92, LOOK.okc, hit ? P.follow : P.shoot, hit ? 'sad' : 'neu', { jumpH: hit ? 0 : 120 * Math.sin(Math.PI * k) });
     const jh = 320 * Math.sin(Math.PI * clamp((u - tB + 0.45) / 0.9)); cloak(700, 1830, 1.0, { flip: true, jumpH: jh, flare: 0.6 }); const r = curF(700, 1830, 1.0, LOOK.wb, UP, hit ? 'sad' : 'neu', { flip: true, live: true, jumpH: jh }); capeFront(700, 1830, 1.0, { jumpH: jh });
     const bh = [r.hand[0], r.hand[1] - 20]; if (!hit) { const [bx, by] = arcPt(390, 1050, bh[0], bh[1], 160, k); ball(bx, by, 30, u * 8); } else { const q = (u - tB) / 0.55; if (q < 1) ball(lerp(bh[0], -150, q), lerp(bh[1], bh[1] + 500, q * q), 30, u * 20); burst(bh[0], bh[1], u - tB, 40, '57,255,122', 600); }
@@ -678,25 +719,25 @@ const S_A = [
     wemby(560, 1840, 1.0, u > tE ? P.flex : null, u > tD ? 'hap' : 'neu'); if (u > tD) trophy(860, 1500, 0.95 * back(clamp((u - tD) / 0.3)), 'DPOY');
     g.restore(); pop('FIRST EVER', 540, 230, 130, '#ffffff', u - tF + 0.2); if (u > tD - 0.2) gT(`${nV} / 100 VOTES`, 540, 400, 110, nV >= 100 ? GRN : '#ffffff', u); if (u > tE) stamp(540, 560, 'UNANIMOUS', u - tE, 120, GRN); },
   // 9 "He beats the champs in a Game 7, on their floor."  (Spurs 111, OKC 103, May 30 2026, at OKC)
-  (u, d) => { const tC = WT(/^champs/, 9) ?? 0.6, t7 = WT(/^7/, 9) ?? 1.3, tF = WT(/^floor/, 9) ?? 2.1, sc = clamp((u - t7) / 0.8); g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1250); okcArena(u, { flash: u > tF ? 0.4 : 0 }); crowd(1120, 14, 1, 0);
+  (u, d) => { const tC = WT(/^champs/, 9) ?? 0.6, t7 = WT(/^7/, 9) ?? 1.3, tF = WT(/^floor/, 9) ?? 2.1, sc = clamp((u - t7) / 0.8); g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1250); battleBg(u, { court: true, rim: false, storm: u > tF });
     curF(170, 1830, 0.86, LOOK.okc, null, 'sad'); curF(920, 1830, 0.86, LOOK.okc2, null, 'sad', { flip: true }); aura(540, 1840, 1.0, u > tF ? 1 : 0.4); wemby(540, 1840, 1.0, u > tF ? P.flex : null, u > tF ? 'sad' : 'neu', { flare: u > tF ? 0.8 : 0.2 });
     g.restore(); pop('THE CHAMPS', 540, 230, 120, '#ffffff', u - tC + 0.2); if (u > t7 - 0.1) board(560, 'SPURS', 'OKC', Math.round(lerp(90, 111, sc)), Math.round(lerp(90, 103, sc)), 'GAME 7', clamp((u - t7 + 0.1) / 0.2), sc >= 1 ? 'l' : '');
     if (u > tF - 0.05) stamp(540, 1150, 'IN OKC', u - tF + 0.05, 110, GRN); },
   // 10 "All the way to the NBA Finals."
-  (u, d) => { const tF = WT(/^Finals/, 10) ?? 1.2, steps = ['ROUND 1', 'ROUND 2', 'WEST FINALS']; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1250); doomBg(u); speedLines(540, 1000, 0.35, 60, GRN_RGB);
+  (u, d) => { const tF = WT(/^Finals/, 10) ?? 1.2, steps = ['ROUND 1', 'ROUND 2', 'WEST FINALS']; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1250); battleBg(u, { court: true, rim: false }); speedLines(540, 1000, 0.35, 60, GRN_RGB);
     wemby(540, 1840, 1.0, { drib: 1 }, 'neu', { ball: true, flare: 0.7 }); g.restore();
     steps.forEach((s, k) => { const t0 = 0.05 + k * Math.max(0.2, (tF - 0.15) / 3); if (u > t0) { st1(s, 540, 760 - k * 150, 80, '#9aa3b8', { a: clamp((u - t0) / 0.1) }); if (u > t0 + 0.12) st1('✓', 860, 760 - k * 150, 70, GRN); } });
     if (u > tF - 0.1) { glowT('NBA FINALS', 250, 170, '#ffd23f', u); pop('NBA FINALS', 540, 250, 170, '#ffd23f', u - tF + 0.1); } },
   // 11 "He lost to the Knicks. Now he wants it back."  (Knicks won the 2026 Finals 4-1)
   (u, d) => { const tK = WT(/^Knicks/, 11) ?? 0.6, tN = WT(/^Now/, 11) ?? 1.4, tB = WT(/^back/, 11) ?? 2.3, two = u >= tN - 0.06; g.save();
-    if (!two) { cam(zoomIn(u, 1.0, 1.05, tN), 540, 1250); arena(u); confetti(u, 50); curF(200, 1830, 0.86, LOOK.nyk, P.flex, 'neu'); curF(900, 1830, 0.86, LOOK.nyk2, P.flex, 'neu', { flip: true }); wemby(560, 1840, 0.98, null, 'neu', { noFront: false }); dimAll(0.15); }
-    else { const v = u - tN + 0.06; cam(1.45 + 0.25 * clamp(v / 1.4), 540, 1000); doomBg(u, { storm: true }); aura(540, 1840, 1.1, 0.8); wemby(540, 1840, 1.1, null, u > tB - 0.1 ? 'sad' : 'neu', { flare: 0.5 }); }
+    if (!two) { cam(zoomIn(u, 1.0, 1.05, tN), 540, 1250); battleBg(u, { court: true, rim: false }); confetti(u, 50); curF(200, 1830, 0.86, LOOK.nyk, P.flex, 'neu'); curF(900, 1830, 0.86, LOOK.nyk2, P.flex, 'neu', { flip: true }); wemby(560, 1840, 0.98, null, 'neu', { noFront: false }); dimAll(0.15); }
+    else { const v = u - tN + 0.06; cam(1.45 + 0.25 * clamp(v / 1.4), 540, 1000); throneBg(u); aura(540, 1840, 1.1, 0.8); wemby(540, 1840, 1.1, null, u > tB - 0.1 ? 'sad' : 'neu', { flare: 0.5 }); }
     g.restore(); if (!two) { if (u > tK - 0.1) board(520, 'KNICKS', 'SPURS', 4, 1, '2026 NBA FINALS', clamp((u - tK + 0.1) / 0.2), 'l'); pop('HE LOST', 540, 230, 130, '#ffffff', u + 0.15); }
     else { flash(u - tN + 0.06, 0.5); gPop('NOW HE WANTS', 540, 240, 120, '#ffffff', u - tN + 0.06, u); if (u > tB - 0.1) gPop('IT BACK', 540, 400, 190, GRN, u - tB + 0.1, u); } },
   // 12 "So... who's stopping Victor now?"  (SGA steps back, shocked; Wemby roars; no end card)
-  (u, d) => { const tW = WT(/^who/, 12) ?? 0.6, tV = WT(/^Victor/, 12) ?? 1.1, on = u > tV - 0.05; g.save(); cam(1.06 + 0.1 * clamp(u / d), 600, 1200); shk(u - tV + 0.05, 20, 0.5); doomBg(u, { storm: true });
-    if (on) shock(700, 1500, u - tV + 0.05, 1000, '120,255,160'); aura(700, 1830, 1.12, on ? 1 : 0.5, on ? 6 : 3); wemby(700, 1830, 1.12, on ? P.flex : null, on ? 'sad' : 'neu', { flip: true, flare: on ? 1 : 0.4 });
-    curF(300 - 40 * clamp(u / 0.8), 1840, 0.92, LOOK.sga, BACKSTEP, 'sad');
+  (u, d) => { const tW = WT(/^who/, 12) ?? 0.6, tV = WT(/^Victor/, 12) ?? 1.1, on = u > tV - 0.05; g.save(); cam(1.0 + 0.04 * clamp(u / d), 540, 1200); shk(u - tV + 0.05, 20, 0.5); incursionBg(u, { boom: on ? clamp((u - tV + 0.05) / 1.2) : 0 });
+    if (on) shock(700, 1500, u - tV + 0.05, 1000, '120,255,160'); aura(700, 1900, 0.85, on ? 1 : 0.5, on ? 6 : 3); wemby(700, 1900, 0.85, on ? P.flex : null, on ? 'sad' : 'neu', { flip: true, flare: on ? 1 : 0.4 });
+    curF(300 - 40 * clamp(u / 0.8), 1900, 0.78, LOOK.sga, BACKSTEP, 'sad');
     g.restore(); flash(u - tV + 0.05, 0.6, 0.15); pop("WHO'S STOPPING", 540, 240, 130, '#ffffff', u - tW + 0.1); if (on) gPop('VICTOR NOW?', 540, 420, 190, GRN, u - tV + 0.05, u); },
 ];
 // version 2, "always second": lines 2-11 new, 0/1/12 shared
@@ -723,20 +764,20 @@ const S_B = [
     wemby(560, 1840, 1.0, u > tE ? P.flex : null, u > tD ? 'hap' : 'neu'); if (u > tD) trophy(860, 1500, 0.95 * back(clamp((u - tD) / 0.3)), 'DPOY');
     g.restore(); pop('HE COMES BACK', 540, 230, 120, '#ffffff', u + 0.1); if (u > tD - 0.2) gT(`${nV} / 100 VOTES`, 540, 400, 110, nV >= 100 ? GRN : '#ffffff', u); if (u > tE) stamp(540, 580, 'UNANIMOUS', u - tE, 120, GRN); },
   // 6 "He drags the Spurs all the way to the Finals..."
-  (u, d) => { const tF = WT(/^Finals/, 6) ?? 1.6, steps = ['ROUND 1', 'ROUND 2', 'WEST FINALS']; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1250); doomBg(u); speedLines(540, 1000, 0.35, 60, GRN_RGB);
+  (u, d) => { const tF = WT(/^Finals/, 6) ?? 1.6, steps = ['ROUND 1', 'ROUND 2', 'WEST FINALS']; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1250); battleBg(u, { court: true, rim: false }); speedLines(540, 1000, 0.35, 60, GRN_RGB);
     wemby(540, 1840, 1.0, { drib: 1 }, 'neu', { ball: true, flare: 0.7 }); g.restore();
     steps.forEach((s, k) => { const t0 = 0.05 + k * Math.max(0.2, (tF - 0.15) / 3); if (u > t0) { st1(s, 540, 760 - k * 150, 80, '#9aa3b8', { a: clamp((u - t0) / 0.1) }); if (u > t0 + 0.12) st1('✓', 860, 760 - k * 150, 70, GRN); } });
     if (u > tF - 0.1) { glowT('NBA FINALS', 250, 170, '#ffd23f', u); pop('NBA FINALS', 540, 250, 170, '#ffd23f', u - tF + 0.1); } },
   // 7 "and loses to the Knicks. Second. Again."
-  (u, d) => { const tK = WT(/^Knicks/, 7) ?? 0.6, tS = WT(/^Second/, 7) ?? 1.6, tA = WT(/^Again/, 7) ?? 2.6; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); arena(u); confetti(u, 50);
+  (u, d) => { const tK = WT(/^Knicks/, 7) ?? 0.6, tS = WT(/^Second/, 7) ?? 1.6, tA = WT(/^Again/, 7) ?? 2.6; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); battleBg(u, { court: true, rim: false }); confetti(u, 50);
     curF(200, 1830, 0.86, LOOK.nyk, P.flex, 'neu'); curF(900, 1830, 0.86, LOOK.nyk2, P.flex, 'neu', { flip: true }); wemby(560, 1840, 0.98, null, 'neu'); dimAll(0.15 + (u > tS ? 0.2 : 0));
     g.restore(); pop('NBA FINALS', 540, 230, 120, '#ffffff', u + 0.15); if (u > tK - 0.1) board(470, 'KNICKS', 'SPURS', 4, 1, '2026', clamp((u - tK + 0.1) / 0.2), 'l'); red2(540, 760, u - tS + 0.05, 190); if (u > tA - 0.05) stamp(540, 950, 'AGAIN', u - tA + 0.05, 120, RED); },
   // 8 "So this season, Victor decided he's done being second."
-  (u, d) => { const tV = WT(/^Victor/, 8) ?? 1.0, tD = WT(/^done/, 8) ?? 1.9, on = u > tD - 0.05, v = u - tD + 0.05; g.save(); cam(1.1 + 0.15 * clamp(u / d), 540, 1150); shk(v, 20, 0.4); doomBg(u, { storm: on });
+  (u, d) => { const tV = WT(/^Victor/, 8) ?? 1.0, tD = WT(/^done/, 8) ?? 1.9, on = u > tD - 0.05, v = u - tD + 0.05; g.save(); cam(1.1 + 0.15 * clamp(u / d), 540, 1150); shk(v, 20, 0.4); throneBg(u);
     aura(540, 1840, 1.1, on ? 1 : 0.4, on ? 6 : 2); wemby(540, 1840, 1.1, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 1 : 0.3 });
     g.restore(); flash(v, 0.6, 0.15); pop('THIS SEASON', 540, 230, 120, '#ffffff', u + 0.1); red2(540, 470, u - 0.2, 200); if (on) { xMark(540, 470, v, 1.3); gPop('DONE BEING 2ND', 540, 700, 120, GRN, v - 0.15, u); } },
   // 9 "32 points a night. 12 rebounds."  (2026-27 through Dec 18: 32.0 PPG, 12.6 RPG — ESPN / Basketball-Reference)
-  (u, d) => { const tR = WT(/^12/, 9) ?? 1.6, k1 = clamp(u / 0.8), k2 = clamp((u - tR + 0.1) / 0.6); g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); spursArena(u, { flash: 0.2 }); crowd(1120, 14, 1, 1, 1);
+  (u, d) => { const tR = WT(/^12/, 9) ?? 1.6, k1 = clamp(u / 0.8), k2 = clamp((u - tR + 0.1) / 0.6); g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); battleBg(u, { court: true, rim: false });
     cloak(380, 1760, 0.95); fShot(380, 1760, 0.95, LOOK.wb, (u % 1.1) / 1.1, 'hap', { lagK: 0.06 }); capeFront(380, 1760, 0.95); rimAt(950, 1000, 0.85);
     g.restore(); gT(String(Math.round(32 * k1)), 300, 330, 230, GRN, u); st1('POINTS', 300, 480, 66, '#ffffff'); if (u > tR - 0.1) { gT((12.6 * k2).toFixed(1), 780, 330, 230, '#ffffff', u); st1('REBOUNDS', 780, 480, 66, '#ffffff'); } st1('PER GAME', 540, 580, 56, '#c9d1e0'); },
   // 10 "Even in scoring, he's only second in the league."  (ESPN lists his 32.0 PPG as 2nd; the leader is not named on screen)
@@ -745,7 +786,7 @@ const S_B = [
     const rows = [['1.', '???', '#9aa3b8'], ['2.', 'WEMBANYAMA  32.0', '#ffffff'], ['3.', '...', '#9aa3b8']]; rows.forEach(([n, t, c], k) => { const a = clamp((u - 0.15 - k * 0.2) / 0.15); if (a > 0) { st1(n, 190, 490 + k * 95, 70, c, { a }); st1(t, 560, 490 + k * 95, 70, k === 1 && u > tS ? '#ff3b30' : c, { a, maxW: 660 }); } });
     red2(800, 900, u - tS + 0.05, 170); },
   // 11 "For now."
-  (u, d) => { g.save(); cam(1.35 + 0.15 * clamp(u / Math.max(0.5, d)), 540, 1000); shk(u, 22, 0.4); doomBg(u, { storm: true }); shock(540, 1300, u, 900, '120,255,160'); aura(540, 1840, 1.1, 1, 6); wemby(540, 1840, 1.1, P.flex, 'sad', { flare: 1 }); g.restore(); flash(u, 0.6, 0.12); gPop('FOR NOW.', 540, 300, 200, GRN, u, u); },
+  (u, d) => { g.save(); cam(1.0 + 0.04 * clamp(u / Math.max(0.5, d)), 540, 1000); shk(u, 22, 0.4); incursionBg(u, { boom: clamp(u / 0.8) }); shock(540, 1300, u, 900, '120,255,160'); aura(540, 1900, 0.85, 1, 6); wemby(540, 1900, 0.85, P.flex, 'sad', { flare: 1 }); g.restore(); flash(u, 0.6, 0.12); gPop('FOR NOW.', 540, 300, 200, GRN, u, u); },
   S_A[12],
 ];
 const S = VER === 2 ? S_B : S_A;
