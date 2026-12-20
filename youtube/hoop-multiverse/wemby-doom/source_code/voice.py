@@ -3,7 +3,7 @@ Opening = the owner's clips with the music removed (UVR-MDX vocals, kept in the 
   trailer question lines, then Wemby's real "Yeah." + "Absolutely." Gaps tightened so there is no dead air.
 Then the story is narrated with a FREE generic voice (edge-tts en-US-GuyNeural, no voice cloning), one take per line.
 usage: python voice.py <scratchpad_dir> [2]   -> <scratchpad>/wd/voice[2].wav, source_code/words[2].json, lines[2].json
-Version 2 = the "always second" script (owner idea, Dec 20)."""
+Version 2 = the "always second" script (owner idea, Dec 20). Version 3 = the story rewrite (promise, Battleworld, throne)."""
 import asyncio, json, os, re, subprocess, sys
 import numpy as np, edge_tts, edge_tts.communicate as ec
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000
@@ -45,6 +45,22 @@ if VER == '2':  # owner (Dec 20): four finals, four times second -> Doom-style r
              "The Knicks. The Celtics. He remembers every one.",
              "And this time... there is no second."]
     GAP = [0.30, 0.28, 0.28, 0.28, 0.30, 0.35, 0.25, 0.28, 0.22, 0.22, 0.30, 0.30, 0.0]
+if VER == '3':  # owner (Dec 20, v3): story structure: promise -> 4 finals -> the decision -> Battleworld -> both ends -> twist (Luka first) -> throne
+    LINES = ["Victor Wembanyama has played four finals in his career. And what happened made him decide to do something no one expected him to do.",
+             "Paris. The Olympic final, at home. Silver.",
+             "The NBA Cup. The Knicks score 35 in the fourth. Second.",
+             "The NBA Finals. The Knicks. Again.",
+             "Nine days ago, 30 points and 14 rebounds... and the Celtics win.",
+             "Four finals. Four times second. So here's what no one expected:",
+             "If he can't win their finals... he'll take their whole league.",
+             "Two worlds collided. Only one was left standing. His.",
+             "Now he blocks almost four shots a game.",
+             "Grabs 13 rebounds. Scores 32. Both ends of the floor.",
+             "Number one on the MVP ladder.",
+             "But one list still says second. Scoring.",
+             "And the man in first... is Luka Donchich. The one who asked.",
+             "So Victor is coming for him. And this time... there is no second."]
+    GAP = [0.30, 0.25, 0.25, 0.28, 0.30, 0.25, 0.28, 0.28, 0.22, 0.25, 0.25, 0.25, 0.30, 0.0]
 def pcm_of(path, a=None, b=None):
     cut = ['-ss', str(a), '-t', str(b - a)] if a is not None else []
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
@@ -65,7 +81,7 @@ def squeeze(x, wb, keep=0.24, minsil=0.32):
 def norm(x, rms=0.12):
     r = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9; x = x * rms / r; f = int(0.015 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); return x
 async def synth(text):
-    c = edge_tts.Communicate(text, NAR, rate=('+14%' if VER == '2' else '+6%'), pitch='-4Hz', boundary='WordBoundary'); audio = bytearray(); wb = []
+    c = edge_tts.Communicate(text, NAR, rate=('+14%' if VER in ('2', '3') else '+6%'), pitch='-4Hz', boundary='WordBoundary'); audio = bytearray(); wb = []
     async for ch in c.stream():
         if ch['type'] == 'audio': audio += ch['data']
         elif ch['type'] == 'WordBoundary': wb.append((ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7))
@@ -82,7 +98,7 @@ async def main():
     for k, (txt, gap) in enumerate(zip(LINES, GAP)):
         x, wb = await synth(txt); nz = np.where(np.abs(x) > 0.008)[0]; a0, a1 = nz[0], nz[-1] + 1; lead = a0 / SR
         x = x[a0:a1]; wb = [(w, s - lead, e - lead) for w, s, e in wb]
-        if VER == '2': x, wb = squeeze(x, wb)
+        if VER in ('2', '3'): x, wb = squeeze(x, wb)
         x = norm(x, 0.12); parts.append(x); s0 = t
         for w, s, e in wb: words.append({'w': w, 's': round(t + s, 3), 'e': round(t + e, 3), 'br': False})
         toks = txt.split(); ws_ = [w for w in words if w['s'] >= s0 - 0.01]
