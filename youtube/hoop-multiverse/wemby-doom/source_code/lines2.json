@@ -10,58 +10,68 @@
   "e": 7.18
  },
  {
-  "text": "It started in Paris, 2024. The Olympic final. Silver.",
+  "text": "Victor Wembanyama has played four finals. He lost all four.",
   "s": 7.5,
-  "e": 11.618
+  "e": 10.804
  },
  {
-  "text": "Then, December 2025... the NBA Cup final. The Knicks come back in the fourth. Second.",
-  "s": 11.818,
-  "e": 17.638
+  "text": "Paris, 2024. The Olympic final, at home. Silver.",
+  "s": 11.024,
+  "e": 15.08
  },
  {
-  "text": "Six months later, the NBA Finals. The Knicks again. Second.",
-  "s": 17.838,
-  "e": 21.691
+  "text": "Then, December 2025. The NBA Cup final. The Spurs led after three... and the Knicks scored 35 in the fourth.",
+  "s": 15.28,
+  "e": 22.018
  },
  {
-  "text": "And six months after that... another NBA Cup final. The Celtics. Second.",
-  "s": 21.891,
-  "e": 26.192
+  "text": "Six months later, the NBA Finals. The Knicks. Again.",
+  "s": 22.218,
+  "e": 25.757
+ },
+ {
+  "text": "And nine days ago, another Cup final. 30 points, 14 rebounds... and the Celtics win.",
+  "s": 25.957,
+  "e": 30.781
  },
  {
   "text": "Four finals. Four times second.",
-  "s": 26.412,
-  "e": 28.379
+  "s": 31.001,
+  "e": 32.962
  },
  {
-  "text": "So Victor stopped playing by their rules.",
-  "s": 28.649,
-  "e": 30.511
+  "text": "So Victor did what Doctor Doom does.",
+  "s": 33.232,
+  "e": 35.039
  },
  {
-  "text": "Because when Doom's worlds collided, he built his own from the pieces.",
-  "s": 30.711,
-  "e": 33.742
+  "text": "When Doom's worlds collided, he didn't save them. He rebuilt them, in his name.",
+  "s": 35.209,
+  "e": 39.068
  },
  {
-  "text": "And now, Victor wants to break the NBA... and rebuild it in his name.",
-  "s": 33.912,
-  "e": 37.363
+  "text": "Now, he's doing it to the NBA.",
+  "s": 39.268,
+  "e": 41.047
  },
  {
-  "text": "This season? 32 points a night. 12 rebounds.",
-  "s": 37.563,
-  "e": 40.662
+  "text": "32 points a night. 12 rebounds.",
+  "s": 41.187,
+  "e": 43.494
+ },
+ {
+  "text": "Second in the league in scoring... for now.",
+  "s": 43.634,
+  "e": 45.695
  },
  {
   "text": "The Knicks. The Celtics. He remembers every one.",
-  "s": 40.832,
-  "e": 43.785
+  "s": 45.915,
+  "e": 48.869
  },
  {
-  "text": "And he's coming back for them.",
-  "s": 44.005,
-  "e": 45.242
+  "text": "And this time... there is no second.",
+  "s": 49.089,
+  "e": 50.821
  }
 ]

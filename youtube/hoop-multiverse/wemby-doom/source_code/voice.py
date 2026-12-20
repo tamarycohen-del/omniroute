@@ -31,18 +31,20 @@ LINES = ["February 2025. Doctors find a blood clot in his shoulder.",
 GAP = [0.22, 0.30, 0.22, 0.22, 0.30, 0.22, 0.28, 0.22, 0.30, 0.35, 0.0]
 VER = sys.argv[2] if len(sys.argv) > 2 else ''
 if VER == '2':  # owner (Dec 20): four finals, four times second -> Doom-style revenge on the NBA
-    LINES = ["It started in Paris, 2024. The Olympic final. Silver.",
-             "Then, December 2025... the NBA Cup final. The Knicks come back in the fourth. Second.",
-             "Six months later, the NBA Finals. The Knicks again. Second.",
-             "And six months after that... another NBA Cup final. The Celtics. Second.",
+    LINES = ["Victor Wembanyama has played four finals. He lost all four.",
+             "Paris, 2024. The Olympic final, at home. Silver.",
+             "Then, December 2025. The NBA Cup final. The Spurs led after three... and the Knicks scored 35 in the fourth.",
+             "Six months later, the NBA Finals. The Knicks. Again.",
+             "And nine days ago, another Cup final. 30 points, 14 rebounds... and the Celtics win.",
              "Four finals. Four times second.",
-             "So Victor stopped playing by their rules.",
-             "Because when Doom's worlds collided, he built his own from the pieces.",
-             "And now, Victor wants to break the NBA... and rebuild it in his name.",
-             "This season? 32 points a night. 12 rebounds.",
+             "So Victor did what Doctor Doom does.",
+             "When Doom's worlds collided, he didn't save them. He rebuilt them, in his name.",
+             "Now, he's doing it to the NBA.",
+             "32 points a night. 12 rebounds.",
+             "Second in the league in scoring... for now.",
              "The Knicks. The Celtics. He remembers every one.",
-             "And he's coming back for them."]
-    GAP = [0.28, 0.28, 0.28, 0.30, 0.35, 0.28, 0.25, 0.28, 0.25, 0.30, 0.0]
+             "And this time... there is no second."]
+    GAP = [0.30, 0.28, 0.28, 0.28, 0.30, 0.35, 0.25, 0.28, 0.22, 0.22, 0.30, 0.30, 0.0]
 def pcm_of(path, a=None, b=None):
     cut = ['-ss', str(a), '-t', str(b - a)] if a is not None else []
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
