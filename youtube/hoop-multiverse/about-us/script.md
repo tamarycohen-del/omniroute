@@ -46,3 +46,14 @@ The free voice is 29.1 s. Output: about_us_v3_principles.mp4. v2 is still about_
 - Owner picked #46 from the free 52-voice preview reel. The text is exactly the 8 v3 lines.
 - `assets/el/drew_v1.mp3` (26.9 s) + `drew_v1_words.json`. `source_code/drew_timing.py` times the video to the take's own pauses.
 - Output: `about_us_drew.mp4` (28.4 s) uses the current v3 edit. The owner's plan for Dec 18 is to redo the editing and animation together, properly.
+
+## v7 (Dec 21): new numbers + Kobe / KD / Duncan
+IG on Dec 20: 184 followers, 43 posts, 390,322 total views (top: KD 142,288).
+New Drew take (eleven_v4, 1 take, 203 credits) for lines 1-3; lines 4-6 reuse drew_v1 (17.55 s on), placed 0.95 s later.
+1. 390,000 views. Less than 200 followers. Something's wrong here.
+2. Kobe was down 18. KD's mom went to bed hungry. Tim Duncan said no to the NBA… twice.
+3. Every story here? They didn't quit. And neither do we.
+4. Every night, we post a new comeback story.
+5. Our goal: one thousand followers.
+6. If you've ever been doubted… follow, and send this to a friend.
+On screen: 390,322 VIEWS / ONLY 184 FOLLOWERS (glowing from frame 0), header 43 posts / 184 → 185. Source: source_code/au_ig7.src.js. 29.2 s.
