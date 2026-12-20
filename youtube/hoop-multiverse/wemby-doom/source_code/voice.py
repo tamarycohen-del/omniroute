@@ -2,7 +2,8 @@
 Opening = the owner's clips with the music removed (UVR-MDX vocals, kept in the scratchpad only, never committed):
   trailer question lines, then Wemby's real "Yeah." + "Absolutely." Gaps tightened so there is no dead air.
 Then the story is narrated with a FREE generic voice (edge-tts en-US-GuyNeural, no voice cloning), one take per line.
-usage: python voice.py <scratchpad_dir>   -> <scratchpad>/wd/voice.wav, source_code/words.json, lines.json"""
+usage: python voice.py <scratchpad_dir> [2]   -> <scratchpad>/wd/voice[2].wav, source_code/words[2].json, lines[2].json
+Version 2 = the "always second" script (owner idea, Dec 20)."""
 import asyncio, json, os, re, subprocess, sys
 import numpy as np, edge_tts, edge_tts.communicate as ec
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000
@@ -28,6 +29,20 @@ LINES = ["February 2025. Doctors find a blood clot in his shoulder.",
          "He lost to the Knicks. Now he wants it back.",
          "So... who's stopping Victor now?"]
 GAP = [0.22, 0.30, 0.22, 0.22, 0.30, 0.22, 0.28, 0.22, 0.30, 0.35, 0.0]
+VER = sys.argv[2] if len(sys.argv) > 2 else ''
+if VER == '2':
+    LINES = ["2024. Defensive Player of the Year? Second.",
+             "The Olympic final in Paris? Silver. Second.",
+             "Then a blood clot takes his whole season.",
+             "He comes back and wins Defensive Player of the Year with every single vote.",
+             "He drags the Spurs all the way to the Finals...",
+             "and loses to the Knicks. Second. Again.",
+             "So this season, Victor decided he's done being second.",
+             "32 points a night. 12 rebounds.",
+             "Even in scoring, he's only second in the league.",
+             "For now.",
+             "So... who's stopping Victor now?"]
+    GAP = [0.28, 0.28, 0.22, 0.22, 0.12, 0.35, 0.25, 0.22, 0.30, 0.40, 0.0]
 def pcm_of(path, a=None, b=None):
     cut = ['-ss', str(a), '-t', str(b - a)] if a is not None else []
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
@@ -59,8 +74,8 @@ async def main():
         t += len(x) / SR; lines.append({'text': txt, 's': round(s0 - 0.08, 3), 'e': round(t, 3)})
         parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
     V = np.concatenate(parts + [np.zeros(int(0.5 * SR), np.float32)]); V = V / max(1, np.abs(V).max() / 0.9)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', os.path.join(OUT, 'voice.wav')], input=V.astype(np.float32).tobytes(), check=True)
-    json.dump(words, open(os.path.join(HERE, 'words.json'), 'w')); json.dump(lines, open(os.path.join(HERE, 'lines.json'), 'w'), indent=1)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', os.path.join(OUT, f'voice{VER}.wav')], input=V.astype(np.float32).tobytes(), check=True)
+    json.dump(words, open(os.path.join(HERE, f'words{VER}.json'), 'w')); json.dump(lines, open(os.path.join(HERE, f'lines{VER}.json'), 'w'), indent=1)
     for i, l in enumerate(lines): print(i, l['s'], l['e'], l['text'][:50])
     print('total', round(len(V) / SR, 2))
 asyncio.run(main())
