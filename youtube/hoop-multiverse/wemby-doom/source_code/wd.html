@@ -963,7 +963,7 @@ const S_C = [
     g.restore(); gT((12.6 * k2).toFixed(1), 300, 300, 180, '#ffffff', u); st1('REBOUNDS', 300, 420, 56, '#ffffff'); if (u > tS - 0.1) { gT((32 * k3).toFixed(1), 780, 300, 180, GRN, u); st1('POINTS', 780, 420, 56, '#ffffff'); } if (on) { st1('DEFENSE', 250, 1300, 70, '#8fb8ff'); st1('OFFENSE', 830, 1300, 70, GRN); } },
   // 12 "Number one on the MVP ladder."  (NBA.com Kia MVP Ladder, Dec 4 2026: 1 Wembanyama, 2 Doncic, 3 Antetokounmpo)
   (u, d) => { const tO = WT(/^one/, 12) ?? 0.3; g.save(); cam(zoomIn(u, 1.0, 1.04, d), 540, 1250); throneBg(u); aura(540, 1880, 0.9, 0.8, 3); wemby(540, 1880, 0.9, P.flex, 'neu', { flare: 0.4 }); g.restore();
-    rankCard(u, 'MVP LADDER', [['1', 'WEMBANYAMA', '', true], ['2', 'DONČIĆ', ''], ['3', 'GIANNIS', '']], { y: 420, t0: tO - 0.1 }); },
+    rankCard(u, 'MVP LADDER', [['1', 'WEMBANYAMA', '', true], ['2', 'DONČIĆ', ''], ['3', 'GIANNIS', '']], { y: 420, t0: 0.05 }); },
   // 13 "But one list still says second. Scoring."  (mid-Dec 2026: Doncic 35.9, Wembanyama 32.2 — the first name is hidden until the next line)
   (u, d) => { const tS = WT(/^Scoring/, 13) ?? 1.4; g.save(); cam(zoomIn(u, 1.04, 1.0, d), 540, 1250); battleBg(u); dimAll(0.45); wemby(540, 1880, 0.9, null, 'neu', { flare: 0.2 }); g.restore();
     if (u > tS - 0.1) rankCard(u, 'SCORING', [['1', '???', '35.9'], ['2', 'WEMBANYAMA', '32.2', true]], { y: 420, c: '#ff3b30', t0: tS - 0.1 }); if (u > tS + 0.3) red2(860, 760, u - tS - 0.3, 120); if (u < tS - 0.1) gPop('ONE LIST SAYS', 540, 380, 110, '#ffffff', u + 0.1, u); },
