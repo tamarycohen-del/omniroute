@@ -678,10 +678,10 @@ LOOK.wbStare = Object.assign({}, LOOK.wb, { spriteKey: 'WBS' });   // owner's fa
 const THUMB = { lean: 0.02, sh: [-0.12, 1.2], el: [0.12, 1.4], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.05 };
 
 // plain Earth (no basketball seams) + far-away sky incursion: two hazy Earths overlap, a burning crack where they meet, chunks breaking off (owner's photo + clip, Dec 20)
-const plainEarth = (x, y, r, u, sd) => { const tex = earthTex(sd); g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); const sc = (2 * r) / tex.height, off = ((u * 10 + sd * 97) % (tex.width * sc));
-  g.drawImage(tex, x - r - off, y - r, tex.width * sc, 2 * r); g.drawImage(tex, x - r - off + tex.width * sc, y - r, tex.width * sc, 2 * r);
+const plainEarth = (x, y, r, u, sd) => { const tex = earthTex(sd); g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); const sc = (2.3 * r) / tex.height, span = tex.width * sc - 2 * r, off = (hash(sd * 1.7) * 0.7 + 0.1) * span + 0.04 * r * Math.sin(u * 0.4);   // one piece of the map, no wrap seam, no polar bands (owner: a regular Earth)
+  g.drawImage(tex, x - r - off, y - 1.15 * r, tex.width * sc, 2.3 * r);
   const sh = g.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.25, x, y, r * 1.05); sh.addColorStop(0, 'rgba(255,255,255,0.15)'); sh.addColorStop(0.6, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.65)'); g.fillStyle = sh; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
-  g.save(); g.strokeStyle = 'rgba(170,210,255,0.35)'; g.lineWidth = r * 0.05; g.beginPath(); g.arc(x, y, r * 1.01, 0, 7); g.stroke(); g.restore(); };
+  g.save(); const at = g.createRadialGradient(x, y, r * 0.92, x, y, r * 1.12); at.addColorStop(0, 'rgba(120,180,255,0)'); at.addColorStop(0.45, 'rgba(120,180,255,0.45)'); at.addColorStop(1, 'rgba(120,180,255,0)'); g.fillStyle = at; g.beginPath(); g.arc(x, y, r * 1.12, 0, 7); g.fill(); g.restore(); };
 const skyIncursion = (u, d, cx, cy, layer = 0) => { const k = clamp(u / d), R1 = 340, R2 = 280, x1 = cx - 230, y1 = cy, x2 = cx + 330 - 60 * k, y2 = cy + 80;
   if (!layer) { g.save(); g.globalAlpha = 0.5; plainEarth(x1, y1, R1, u, 2); plainEarth(x2, y2, R2, u, 13); g.restore();
   g.save(); g.fillStyle = 'rgba(120,118,110,0.35)'; g.beginPath(); g.arc(x1, y1, R1 + 3, 0, 7); g.fill(); g.beginPath(); g.arc(x2, y2, R2 + 3, 0, 7); g.fill(); g.restore(); }   // haze: far away
@@ -924,9 +924,9 @@ const battleBall = (x, y, r, u, k = 1) => { g.save(); g.translate(x, y); g.save(
 const starBg = (n = 110) => { g.fillStyle = '#010103'; g.fillRect(-400, -400, W + 800, H + 800); for (let k = 0; k < n; k++) { g.fillStyle = `rgba(255,255,255,${0.2 + 0.6 * hash(k * 1.3)})`; g.fillRect(hash(k * 7.7) * 1400 - 160, hash(k * 3.1) * 2100 - 90, 2.5, 2.5); } };
 // two Earth-balls approach (k 0..1), press with a burning seam, then shatter (br 0..1)
 const ballIncursion = (u, k, br) => { const R = 250, cy = 820, gap = R * (1 - ease(k)) * 1.7;
-  for (const sd of [-1, 1]) { const bx = 540 + sd * (R + gap - 8); if (br <= 0) { earthBall(bx, cy, R, u, sd > 0 ? 11 : 3); continue; }
+  for (const sd of [-1, 1]) { const bx = 540 + sd * (R + gap - 8); if (br <= 0) { plainEarth(bx, cy, R, u, sd > 0 ? 11 : 3); continue; }
     for (let w = 0; w < 7; w++) { const a0 = (w / 7) * Math.PI * 2 + sd, a1 = ((w + 1) / 7) * Math.PI * 2 + sd, am = (a0 + a1) / 2, dist = br * (260 + 260 * hash(w * 3 + sd)), dx = Math.cos(am) * dist + sd * br * 180, dy = Math.sin(am) * dist + br * br * 300;
-      g.save(); g.globalAlpha = clamp(1.4 - br); g.translate(bx + dx, cy + dy); g.rotate(br * (hash(w * 7 + sd) - 0.5) * 2.4); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R + 2, a0, a1); g.closePath(); g.clip(); earthBall(0, 0, R, u, sd > 0 ? 11 : 3); g.restore(); } }
+      g.save(); g.globalAlpha = clamp(1.4 - br); g.translate(bx + dx, cy + dy); g.rotate(br * (hash(w * 7 + sd) - 0.5) * 2.4); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R + 2, a0, a1); g.closePath(); g.clip(); plainEarth(0, 0, R, u, sd > 0 ? 11 : 3); g.restore(); } }
   g.save(); g.globalCompositeOperation = 'lighter'; if (br <= 0 && k > 0.97) { glow(540, cy, 230, '255,110,40', 0.55 + 0.15 * Math.sin(u * 9)); g.strokeStyle = 'rgba(255,140,60,0.95)'; g.shadowColor = '#ff5a1a'; g.shadowBlur = 30; g.lineWidth = 9; g.beginPath(); g.moveTo(540, cy - 210); for (let q = 1; q <= 8; q++) g.lineTo(540 + (hash(q * 3.3) - 0.5) * 26, cy - 210 + q * 52); g.stroke(); }
   if (br > 0) { glow(540, cy, 300 + 500 * br, '255,150,60', 0.9 * clamp(1 - br * 0.8)); for (let q = 0; q < 120; q++) { const a = hash(q * 2.1) * Math.PI * 2, d = (200 + hash(q * 4.3) * 800) * br, xx = 540 + Math.cos(a) * d, yy = cy + Math.sin(a) * d * 0.8; g.fillStyle = 'rgba(255,' + (120 + hash(q) * 110 | 0) + ',50,' + clamp(1 - br * 0.8) + ')'; g.fillRect(xx, yy, 6 + hash(q * 9) * 12, 6 + hash(q * 9) * 12); } } g.restore(); };
 // white Doom look: white armour suit with SPURS 1, white hood face (wbw_*), white fur-trimmed cape
