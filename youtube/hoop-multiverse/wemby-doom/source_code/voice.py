@@ -10,8 +10,8 @@ if os.path.exists('/root/.ccr/ca-bundle.crt'): (getattr(ec, '_SSL_CTX', None) or
 SP = sys.argv[1]; SEP = os.path.join(SP, 'wemby_ref', 'up', 'sepout'); OUT = os.path.join(SP, 'wd'); os.makedirs(OUT, exist_ok=True)
 TR, YE, AB = [os.path.join(SEP, f'{n}_(Vocals)_UVR-MDX-NET-Voc_FT.wav') for n in ('trailer', 'yeah', 'absolutely')]
 # (file, from, to, words, gap after)
-OPEN = [(TR, 3.62, 4.80, [('Victor,', 0.06, 0.45), ('did', 0.5, 0.62), ('you', 0.62, 0.76), ('do', 0.76, 0.92), ('this?', 0.92, 1.12)], 0.30),
-        (TR, 6.82, 7.98, [('Answer', 0.06, 0.4), ('me,', 0.4, 0.6), ('Victor!', 0.6, 1.1)], 0.30),
+OPEN = [(TR, 3.55, 4.80, [('Victor,', 0.07, 0.45), ('did', 0.5, 0.67), ('you', 0.67, 0.81), ('do', 0.81, 0.97), ('this?', 0.97, 1.19)], 0.30),
+        (TR, 6.70, 8.32, [('Answer', 0.04, 0.34), ('me,', 0.42, 0.62), ('Victor!', 0.9, 1.52)], 0.30),  # full 'Victor!' (ends 8.22 in the stem)
         (TR, 9.54, 10.64, [('Did', 0.06, 0.26), ('you', 0.26, 0.42), ('do', 0.42, 0.62), ('this?', 0.62, 1.04)], 0.45),
         (YE, 0.12, 0.76, [('Yeah.', 0.04, 0.6)], 0.28),
         (AB, 0.08, 1.32, [('Absolutely.', 0.04, 1.1)], 0.40)]
