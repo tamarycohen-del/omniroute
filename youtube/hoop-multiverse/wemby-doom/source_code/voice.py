@@ -30,26 +30,40 @@ LINES = ["February 2025. Doctors find a blood clot in his shoulder.",
          "So... who's stopping Victor now?"]
 GAP = [0.22, 0.30, 0.22, 0.22, 0.30, 0.22, 0.28, 0.22, 0.30, 0.35, 0.0]
 VER = sys.argv[2] if len(sys.argv) > 2 else ''
-if VER == '2':
-    LINES = ["2024. Defensive Player of the Year? Second.",
-             "The Olympic final in Paris? Silver. Second.",
-             "Then a blood clot takes his whole season.",
-             "He comes back and wins Defensive Player of the Year with every single vote.",
-             "He drags the Spurs all the way to the Finals...",
-             "and loses to the Knicks. Second. Again.",
-             "So this season, Victor decided he's done being second.",
+if VER == '2':  # owner (Dec 20): four finals, four times second -> Doom-style revenge on the NBA
+    LINES = ["Paris, 2024. The Olympic final. Silver.",
+             "December 2025. The NBA Cup final. The Knicks come back in the fourth. Second.",
+             "June 2026. The NBA Finals. The Knicks again. Second.",
+             "This December. Another NBA Cup final. The Celtics. Second.",
+             "Four finals. Four times second.",
+             "So Victor stopped playing by their rules.",
+             "When Doom's worlds collided, he built his own from the pieces.",
+             "Now Victor wants to break the NBA... and rebuild it in his name.",
              "32 points a night. 12 rebounds.",
-             "Even in scoring, he's only second in the league.",
-             "For now.",
-             "So... who's stopping Victor now?"]
-    GAP = [0.28, 0.28, 0.22, 0.22, 0.12, 0.35, 0.25, 0.22, 0.30, 0.40, 0.0]
+             "The Knicks. The Celtics. He remembers every one.",
+             "And he's coming back for them."]
+    GAP = [0.28, 0.28, 0.28, 0.30, 0.35, 0.28, 0.25, 0.28, 0.25, 0.30, 0.0]
 def pcm_of(path, a=None, b=None):
     cut = ['-ss', str(a), '-t', str(b - a)] if a is not None else []
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
+def squeeze(x, wb, keep=0.24, minsil=0.32):
+    """v2: shorten the long pauses edge-tts puts between sentences (no dead air), and shift the word times to match"""
+    env = np.convolve(np.abs(x) > 0.006, np.ones(int(0.01 * SR)), 'same') > 0; cuts = []; i = 0; n = len(x)
+    while i < n:
+        if not env[i]:
+            j = i
+            while j < n and not env[j]: j += 1
+            if (j - i) / SR > minsil: cuts.append((i + int(keep * SR / 2), j - int(keep * SR / 2)))
+            i = j
+        else: i += 1
+    out, last, shift = [], 0, []
+    for a, b in cuts: out.append(x[last:a]); shift.append((b / SR, (b - a) / SR)); last = b
+    out.append(x[last:]); f = lambda tt: tt - sum(d for at, d in shift if at <= tt + 1e-4)
+    return np.concatenate(out), [(w, f(s), f(e)) for w, s, e in wb]
 def norm(x, rms=0.12):
     r = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9; x = x * rms / r; f = int(0.015 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); return x
 async def synth(text):
-    c = edge_tts.Communicate(text, NAR, rate='+6%', pitch='-4Hz', boundary='WordBoundary'); audio = bytearray(); wb = []
+    c = edge_tts.Communicate(text, NAR, rate=('+14%' if VER == '2' else '+6%'), pitch='-4Hz', boundary='WordBoundary'); audio = bytearray(); wb = []
     async for ch in c.stream():
         if ch['type'] == 'audio': audio += ch['data']
         elif ch['type'] == 'WordBoundary': wb.append((ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7))
@@ -65,8 +79,10 @@ async def main():
     lines[0]['text'] = 'Victor, did you do this? Answer me, Victor! Did you do this?'; lines[1]['text'] = 'Yeah. Absolutely.'
     for k, (txt, gap) in enumerate(zip(LINES, GAP)):
         x, wb = await synth(txt); nz = np.where(np.abs(x) > 0.008)[0]; a0, a1 = nz[0], nz[-1] + 1; lead = a0 / SR
-        x = norm(x[a0:a1], 0.12); parts.append(x); s0 = t
-        for w, s, e in wb: words.append({'w': w, 's': round(t + s - lead, 3), 'e': round(t + e - lead, 3), 'br': False})
+        x = x[a0:a1]; wb = [(w, s - lead, e - lead) for w, s, e in wb]
+        if VER == '2': x, wb = squeeze(x, wb)
+        x = norm(x, 0.12); parts.append(x); s0 = t
+        for w, s, e in wb: words.append({'w': w, 's': round(t + s, 3), 'e': round(t + e, 3), 'br': False})
         toks = txt.split(); ws_ = [w for w in words if w['s'] >= s0 - 0.01]
         for w in ws_:  # punctuation from the script for pauses / caption breaks
             m = next((tk for tk in toks if re.sub(r"[^\w'-]", '', tk).lower() == re.sub(r"[^\w'-]", '', w['w']).lower()), None)

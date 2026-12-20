@@ -567,7 +567,8 @@ const shootLoopF = (u, look, per, o = {}) => { const k = (u % per) / per; rimAt(
 // Wemby Doomsday — 13 shots, one per voice line (voice.py). Wemby wears the green hooded cloak for the whole video (Doom-style homage, no mask, no logos).
 // Opening = the owner's trailer dialogue (music removed) + Wemby's real "Yeah. Absolutely." Then the free narration.
 // Owner rules: action + big text from frame 1, something new every second, no end card, text above y 1500 and off the right rail.
-const VER = +(new URLSearchParams(location.search).get('v') || 1); // 1 = comeback story, 2 = "always second"
+const VER = +(new URLSearchParams(location.search).get('v') || 1);
+const CLEAN = new URLSearchParams(location.search).has('clean'); // ?clean = no text at all (first frames for the Agnes test clip) // 1 = comeback story, 2 = "always second"
 const GRN = '#39ff7a', GRN_RGB = '57,255,122', SIL = '#c4ced4';
 LOOK.wb = Object.assign({}, LOOK.sas, { spriteKey: 'WB', headK: 1.0, skin: '#c47f4f', skinD: '#8f5a36', jc: '#c4ced4', jc2: '#a7b1b8', trim: '#111111', side: '#111111', name: 'SPURS', num: '1', numc: '#111111', numo: '#ffffff', shoeCol: '#111111', shoeBack: '#e8e8e8' });
 LOOK.sga = { spriteKey: 'SG', headK: 1.0, skin: '#a35e38', skinD: '#74402a', name: '', num: '', numc: '#2147a0', numo: '#2147a0', jc: '#2147a0', jc2: '#183578', trim: '#0d0f14', side: '#0d0f14', sole: '#111111', shoeCol: '#111111', shoeBack: '#111111', longSleeve: true, glove: '#111111', pants: true, pantsCol: '#1c3d8a', noV: true, beard: false, band: null, hair: false };
@@ -589,7 +590,7 @@ const aura = (x, y, s, a = 1, n = 3) => { if (a <= 0) return; glow(x, y - 520 * 
 // the floor-length cloak, drawn behind the body (the hood is part of the face sprite); flare = wind (0..1)
 const cloak = (x, y, s, o = {}) => { const fl = o.flare || 0, w = T * 2.4 + x * 0.013, jp = (o.jumpH || 0) * s; g.save(); g.translate(x, y - jp); g.scale(s, s);
   const sw = Math.sin(w) * 16 + fl * 70, top = -760, L = -200 - fl * 190 + sw, R = 200 + fl * 120 + sw * 0.6;
-  const gr = g.createLinearGradient(0, top, 0, -20); gr.addColorStop(0, '#1d6040'); gr.addColorStop(1, '#0b2a1b'); g.fillStyle = gr;
+  const gr = g.createLinearGradient(0, top, 0, -20); gr.addColorStop(0, o.c1 || '#1d6040'); gr.addColorStop(1, o.c2 || '#0b2a1b'); g.fillStyle = gr;
   g.beginPath(); g.moveTo(-105, top); g.quadraticCurveTo(-165 - fl * 90, -400, L, -36 + Math.sin(w * 1.3) * 10);
   for (let k = 1; k <= 6; k++) { const xx = lerp(L, R, k / 6); g.quadraticCurveTo(xx - (R - L) / 12, -26 + (k % 2 ? 22 : -8) + Math.sin(w * 1.7 + k) * 9, xx, -36 + Math.sin(w * 1.3 + k) * 10); }
   g.quadraticCurveTo(165 + fl * 60, -400, 105, top); g.closePath(); g.fill(); g.strokeStyle = 'rgba(212,175,55,0.6)'; g.lineWidth = 5; g.stroke();
@@ -744,56 +745,72 @@ const S_A = [
 const LOOK_FRA = () => Object.assign({}, LOOK.wb, { jc: '#1d3f8f', jc2: '#16306d', trim: '#ffffff', side: '#e4002b', name: 'FRANCE', num: '32', numc: '#ffffff', numo: '#e4002b' });
 const red2 = (x, y, u, sz = 200) => { if (u <= 0) return; const k = back(clamp(u / 0.22)); g.save(); g.translate(x, y); g.rotate(-0.12); g.scale(lerp(2, 1, k), lerp(2, 1, k)); gT('2ND', 0, 0, sz, '#ff3b30', u, 'rgba(255,59,48,1)', clamp(u / 0.08)); g.restore(); };
 const medal = (x, y, s, col, u) => { g.save(); g.translate(x, y + Math.sin(u * 3) * 6); g.scale(s, s); g.fillStyle = '#1d3f8f'; g.fillRect(-26, -170, 22, 120); g.fillStyle = '#e4002b'; g.fillRect(4, -170, 22, 120); glow(0, 0, 160, '220,225,235', 0.35); g.fillStyle = col; g.beginPath(); g.arc(0, 0, 70, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 52, 0, 7); g.stroke(); st1('2', 0, 4, 70, '#6b7280'); g.restore(); };
+// Chet Holmgren as a thunder-god warrior (owner, Dec 20): dark armor vest with six silver discs, red cape, hammer on the belt. Face 'CH' when the owner's sheet arrives; until then the rig's default head.
+LOOK.thor = { spriteKey: 'CH', headK: 1.0, skin: '#e8c4a6', skinD: '#b8937a', hair: true, beard: false, band: null, jc: '#2b2d33', jc2: '#1f2126', trim: '#8a8f99', side: '#1f2126', name: '', num: '', numc: '#2b2d33', numo: '#2b2d33', sole: '#111111', shoeCol: '#111111', shoeBack: '#111111', pants: true, pantsCol: '#3a3c42', noV: true, wide: 0.92 };
+LOOK.bos = Object.assign({}, LOOK.okc, { jc: '#007a33', jc2: '#005c26', trim: '#ffffff', side: '#ba9653', name: 'CELTICS', numo: '#ba9653', shoeCol: '#007a33', shoeBack: '#ffffff' });
+LOOK.bos2 = Object.assign({}, LOOK.bos, { skin: '#c68258', skinD: '#86583b' });
+const thor = (x, y, s, pose, mood, o = {}) => { cloak(x, y, s, Object.assign({ c1: '#9e1b1b', c2: '#4a0b0b' }, o)); const r = curF(x, y, s, LOOK.thor, pose, mood, o); const jp = (o.jumpH || 0) * s;
+  g.save(); g.translate(x, y - jp); g.scale(s, s); g.fillStyle = '#c9ced6'; for (let k = 0; k < 6; k++) { g.beginPath(); g.arc((k % 2 ? 26 : -26), -640 + Math.floor(k / 2) * 52, 14, 0, 7); g.fill(); }
+  g.fillStyle = '#7d7f86'; g.fillRect(40, -470, 46, 30); g.fillStyle = '#5a3a22'; g.fillRect(58, -440, 10, 70); g.restore(); return r; };
+// a final: battlefield court, the winners celebrate, scoreboard, then the red 2ND on "Second"
+const finalShot = (u, d, i, o) => { const tW = WT(o.wre, i) ?? 1.2, tS = WT(/^Second/, i) ?? d - 0.7; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); battleBg(u, { court: true, rim: false }); if (u > tW) confetti(u - tW, 50);
+  curF(190, 1830, 0.86, o.l1, u > tW ? P.flex : null, 'neu'); curF(910, 1830, 0.86, o.l2, u > tW ? P.flex : null, 'neu', { flip: true }); wemby(560, 1880, 0.86, null, 'neu'); dimAll(u > tS ? 0.3 : 0.1);
+  g.restore(); gPop(o.when, 540, 220, 130, '#ffffff', u + 0.2, u); if (u < tS - 0.05) pop(o.what, 540, 360, 90, '#ffd23f', u - (WT(o.whatre, i) ?? 0.6) + 0.1);
+  if (u > tW - 0.1) board(600, o.a, 'SPURS', o.as, o.bs, o.tag, clamp((u - tW + 0.1) / 0.2), 'l'); red2(540, 370, u - tS + 0.05, 170); };
+// the NBA incursion: two courts pressed together with a burning seam, team names cracking off
+const TEAMS = ['KNICKS', 'CELTICS', 'OKC', 'LAKERS', 'NUGGETS', 'WARRIORS', 'HEAT', 'BUCKS', 'SUNS', 'CAVS'];
+const nbaIncursion = (u, br) => { g.fillStyle = '#010103'; g.fillRect(-400, -400, W + 800, H + 800); for (let k = 0; k < 90; k++) { g.fillStyle = `rgba(255,255,255,${0.2 + 0.6 * hash(k * 1.3)})`; g.fillRect(hash(k * 7.7) * 1400 - 160, hash(k * 3.1) * 2100 - 90, 2.5, 2.5); }
+  const push = 6 * Math.sin(u * 2.4); for (const sd of [-1, 1]) { g.save(); g.translate(540 + sd * (250 - push), 760); g.rotate(sd * 0.08); g.fillStyle = '#c8884a'; g.beginPath(); g.roundRect(-250, -330, 500, 660, 20); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 7; g.strokeRect(-230, -310, 460, 620); g.beginPath(); g.moveTo(-230, 0); g.lineTo(230, 0); g.stroke(); g.beginPath(); g.arc(0, 0, 70, 0, 7); g.stroke(); g.strokeRect(-80, -310, 160, 170); g.strokeRect(-80, 140, 160, 170);
+    g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(-250, -330, 500, 660); g.restore(); }
+  g.save(); g.globalCompositeOperation = 'lighter'; glow(540, 760, 280, '255,110,40', 0.6 + 0.15 * Math.sin(u * 9)); g.strokeStyle = 'rgba(255,140,60,0.95)'; g.shadowColor = '#ff5a1a'; g.shadowBlur = 30; g.lineWidth = 10; g.beginPath(); g.moveTo(540, 420); for (let k = 1; k <= 12; k++) g.lineTo(540 + (hash(k * 3.3) - 0.5) * 30, 420 + k * 57); g.stroke(); g.restore();
+  TEAMS.forEach((t, k) => { const x = 170 + (k % 2) * 740, y = 360 + Math.floor(k / 2) * 170, b = clamp((br - k * 0.06) / 0.3), fall = b * b * 900; g.save(); g.translate(x + (k % 2 ? 1 : -1) * b * 80, y + fall); g.rotate((k % 2 ? 1 : -1) * b * 0.6); st1(t, 0, 0, 58, '#ffffff', { a: 1 - b * 0.6 }); if (b > 0) { g.strokeStyle = `rgba(255,140,60,${1 - b})`; g.lineWidth = 4; g.beginPath(); g.moveTo(-60, -20); g.lineTo(0, 10); g.lineTo(50, -15); g.stroke(); } g.restore(); }); };
 const S_B = [
   S_A[0], S_A[1],
-  // 2 "2024. Defensive Player of the Year? Second."
-  (u, d) => { const tD = WT(/^Defensive/, 2) ?? 0.9, tS = WT(/^Second/, 2) ?? 2.6, on = u > tS - 0.05; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1200); spursArena(u); crowd(1120, 14, 1, 0);
-    if (u > tD) trophy(260, 1480, 0.9 * back(clamp((u - tD) / 0.3)), 'DPOY'); wemby(640, 1840, 1.0, null, on ? 'sad' : 'neu', { flare: 0.2 }); if (on) dimAll(0.25);
-    g.restore(); gPop('2024', 540, 230, 150, '#ffffff', u + 0.2, u); if (u > tD - 0.1) pop('DEFENSIVE PLAYER', 540, 400, 90, '#ffd23f', u - tD + 0.1); if (u > tD + 0.25) pop('OF THE YEAR?', 540, 500, 90, '#ffd23f', u - tD - 0.25); red2(540, 760, u - tS + 0.05); },
-  // 3 "The Olympic final in Paris? Silver. Second."  (Paris 2024 final: USA beat France; Wemby wore 32 for France)
-  (u, d) => { const tP = WT(/^Paris/, 3) ?? 1.0, tSi = WT(/^Silver/, 3) ?? 2.0, tS = WT(/^Second/, 3) ?? 3.0; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1200); navyBg('#1d2a52', '#070b18'); glow(540, 700, 800, '255,255,255', 0.08);
-    g.fillStyle = '#2b3550'; g.fillRect(140, 1640, 280, 260); g.fillStyle = '#3a4566'; g.fillRect(400, 1560, 280, 340); g.fillStyle = '#2b3550'; g.fillRect(660, 1700, 280, 200); st1('2', 280, 1740, 110, '#c4ced4'); st1('1', 540, 1680, 120, '#ffd23f'); st1('3', 800, 1790, 100, '#cd7f32');
-    cloak(280, 1640, 0.82); curF(280, 1640, 0.82, LOOK_FRA(), null, u > tS ? 'neu' : 'neu'); capeFront(280, 1640, 0.82); if (u > tSi - 0.1) medal(280, 1190, 0.55, '#d9dee6', u);
-    g.restore(); gPop('PARIS 2024', 540, 230, 140, '#ffffff', u - tP + 0.3, u); if (u > tP) pop('OLYMPIC FINAL', 540, 390, 90, '#ffffff', u - tP); if (u > tSi - 0.1) gPop('SILVER', 700, 640, 150, '#d9dee6', u - tSi + 0.1, u, ); red2(700, 860, u - tS + 0.05, 170); },
-  // 4 "Then a blood clot takes his whole season."
-  (u, d) => { const tC = WT(/^clot/, 4) ?? 0.6, tS = WT(/^season/, 4) ?? 1.5; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1200); hospBg(); xray(540, 640, 0.95, u, clamp((u - tC + 0.1) / 0.2)); wemby(540, 1830, 0.95, null, 'neu'); if (u > tS) dimAll(0.35);
-    g.restore(); if (u > tC - 0.1) stamp(540, 1040, 'BLOOD CLOT', u - tC + 0.1, 120, RED); if (u > tS - 0.05) stamp(540, 230, 'SEASON OVER', u - tS + 0.05, 120, RED); },
-  // 5 "He comes back and wins Defensive Player of the Year with every single vote."
-  (u, d) => { const tD = WT(/^Defensive/, 5) ?? 1.0, tE = WT(/^every/, 5) ?? 2.6; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1150); navyBg('#14301f', '#040a06'); glow(540, 900, 700, GRN_RGB, 0.18);
-    const nV = Math.round(100 * clamp((u - tD + 0.2) / Math.max(0.5, tE - tD + 0.6))); for (let k = 0; k < Math.min(14, nV / 7); k++) { g.save(); g.translate(80 + hash(k * 2.7) * 920, 1000 + hash(k * 4.9) * 400); g.scale(0.55, 0.55); card(0, 0, (hash(k) - 0.5) * 0.7, 'DPOY', 0.9); g.restore(); }
-    wemby(560, 1840, 1.0, u > tE ? P.flex : null, u > tD ? 'hap' : 'neu'); if (u > tD) trophy(860, 1500, 0.95 * back(clamp((u - tD) / 0.3)), 'DPOY');
-    g.restore(); pop('HE COMES BACK', 540, 230, 120, '#ffffff', u + 0.1); if (u > tD - 0.2) gT(`${nV} / 100 VOTES`, 540, 400, 110, nV >= 100 ? GRN : '#ffffff', u); if (u > tE) stamp(540, 580, 'UNANIMOUS', u - tE, 120, GRN); },
-  // 6 "He drags the Spurs all the way to the Finals..."
-  (u, d) => { const tF = WT(/^Finals/, 6) ?? 1.6, steps = ['ROUND 1', 'ROUND 2', 'WEST FINALS']; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1250); battleBg(u, { court: true, rim: false }); speedLines(540, 1000, 0.35, 60, GRN_RGB);
-    wemby(540, 1840, 1.0, { drib: 1 }, 'neu', { ball: true, flare: 0.7 }); g.restore();
-    steps.forEach((s, k) => { const t0 = 0.05 + k * Math.max(0.2, (tF - 0.15) / 3); if (u > t0) { st1(s, 540, 760 - k * 150, 80, '#9aa3b8', { a: clamp((u - t0) / 0.1) }); if (u > t0 + 0.12) st1('✓', 860, 760 - k * 150, 70, GRN); } });
-    if (u > tF - 0.1) { glowT('NBA FINALS', 250, 170, '#ffd23f', u); pop('NBA FINALS', 540, 250, 170, '#ffd23f', u - tF + 0.1); } },
-  // 7 "and loses to the Knicks. Second. Again."
-  (u, d) => { const tK = WT(/^Knicks/, 7) ?? 0.6, tS = WT(/^Second/, 7) ?? 1.6, tA = WT(/^Again/, 7) ?? 2.6; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); battleBg(u, { court: true, rim: false }); confetti(u, 50);
-    curF(200, 1830, 0.86, LOOK.nyk, P.flex, 'neu'); curF(900, 1830, 0.86, LOOK.nyk2, P.flex, 'neu', { flip: true }); wemby(560, 1840, 0.98, null, 'neu'); dimAll(0.15 + (u > tS ? 0.2 : 0));
-    g.restore(); pop('NBA FINALS', 540, 230, 120, '#ffffff', u + 0.15); if (u > tK - 0.1) board(470, 'KNICKS', 'SPURS', 4, 1, '2026', clamp((u - tK + 0.1) / 0.2), 'l'); red2(540, 760, u - tS + 0.05, 190); if (u > tA - 0.05) stamp(540, 950, 'AGAIN', u - tA + 0.05, 120, RED); },
-  // 8 "So this season, Victor decided he's done being second."
-  (u, d) => { const tV = WT(/^Victor/, 8) ?? 1.0, tD = WT(/^done/, 8) ?? 1.9, on = u > tD - 0.05, v = u - tD + 0.05; g.save(); cam(1.1 + 0.15 * clamp(u / d), 540, 1150); shk(v, 20, 0.4); throneBg(u);
-    aura(540, 1840, 1.1, on ? 1 : 0.4, on ? 6 : 2); wemby(540, 1840, 1.1, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 1 : 0.3 });
-    g.restore(); flash(v, 0.6, 0.15); pop('THIS SEASON', 540, 230, 120, '#ffffff', u + 0.1); red2(540, 470, u - 0.2, 200); if (on) { xMark(540, 470, v, 1.3); gPop('DONE BEING 2ND', 540, 700, 120, GRN, v - 0.15, u); } },
-  // 9 "32 points a night. 12 rebounds."  (2026-27 through Dec 18: 32.0 PPG, 12.6 RPG — ESPN / Basketball-Reference)
-  (u, d) => { const tR = WT(/^12/, 9) ?? 1.6, k1 = clamp(u / 0.8), k2 = clamp((u - tR + 0.1) / 0.6); g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); battleBg(u, { court: true, rim: false });
-    cloak(380, 1760, 0.95); fShot(380, 1760, 0.95, LOOK.wb, (u % 1.1) / 1.1, 'hap', { lagK: 0.06 }); capeFront(380, 1760, 0.95); rimAt(950, 1000, 0.85);
-    g.restore(); gT(String(Math.round(32 * k1)), 300, 330, 230, GRN, u); st1('POINTS', 300, 480, 66, '#ffffff'); if (u > tR - 0.1) { gT((12.6 * k2).toFixed(1), 780, 330, 230, '#ffffff', u); st1('REBOUNDS', 780, 480, 66, '#ffffff'); } st1('PER GAME', 540, 580, 56, '#c9d1e0'); },
-  // 10 "Even in scoring, he's only second in the league."  (ESPN lists his 32.0 PPG as 2nd; the leader is not named on screen)
-  (u, d) => { const tS = WT(/^second/, 10) ?? 1.6; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1200); navyBg('#1b2236', '#06080f'); wemby(780, 1840, 0.9, null, 'neu', { flip: true }); g.restore();
-    g.fillStyle = 'rgba(8,10,20,0.9)'; g.beginPath(); g.roundRect(110, 330, 860, 420, 26); g.fill(); g.strokeStyle = '#c4ced4'; g.lineWidth = 5; g.stroke(); st1('NBA SCORING', 540, 395, 64, '#c9d1e0');
-    const rows = [['1.', '???', '#9aa3b8'], ['2.', 'WEMBANYAMA  32.0', '#ffffff'], ['3.', '...', '#9aa3b8']]; rows.forEach(([n, t, c], k) => { const a = clamp((u - 0.15 - k * 0.2) / 0.15); if (a > 0) { st1(n, 190, 490 + k * 95, 70, c, { a }); st1(t, 560, 490 + k * 95, 70, k === 1 && u > tS ? '#ff3b30' : c, { a, maxW: 660 }); } });
-    red2(800, 900, u - tS + 0.05, 170); },
-  // 11 "For now."
-  (u, d) => { g.save(); cam(1.0 + 0.04 * clamp(u / Math.max(0.5, d)), 540, 1000); shk(u, 22, 0.4); incursionBg(u, { boom: clamp(u / 0.8) }); shock(540, 1300, u, 900, '120,255,160'); aura(540, 1900, 0.85, 1, 6); wemby(540, 1900, 0.85, P.flex, 'sad', { flare: 1 }); g.restore(); flash(u, 0.6, 0.12); gPop('FOR NOW.', 540, 300, 200, GRN, u, u); },
-  S_A[12],
+  // 2 "Paris, 2024. The Olympic final. Silver."  (Paris 2024 final: USA beat France; Wemby wore 32 for France)
+  (u, d) => { const tF = WT(/^Olympic/, 2) ?? 1.0, tSi = WT(/^Silver/, 2) ?? 2.4; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1200); battleBg(u);
+    g.fillStyle = '#3a3833'; g.fillRect(140, 1640, 280, 260); g.fillStyle = '#48453f'; g.fillRect(400, 1560, 280, 340); g.fillStyle = '#3a3833'; g.fillRect(660, 1700, 280, 200); st1('2', 280, 1740, 110, '#c4ced4'); st1('1', 540, 1680, 120, '#ffd23f'); st1('3', 800, 1790, 100, '#cd7f32');
+    cloak(280, 1640, 0.82); curF(280, 1640, 0.82, LOOK_FRA(), null, 'neu'); capeFront(280, 1640, 0.82); if (u > tSi - 0.1) medal(280, 1190, 0.55, '#d9dee6', u);
+    g.restore(); gPop('PARIS 2024', 540, 220, 140, '#ffffff', u + 0.2, u); if (u > tF - 0.1) pop('OLYMPIC FINAL', 540, 370, 90, '#ffd23f', u - tF + 0.1); if (u > tSi - 0.1) gPop('SILVER', 700, 640, 150, '#d9dee6', u - tSi + 0.1, u); red2(700, 860, u - tSi - 0.35, 170); },
+  // 3 "December 2025. The NBA Cup final. The Knicks come back in the fourth. Second."  (Dec 16 2025: Knicks 124, Spurs 113; Knicks won the 4th 35-19)
+  (u, d) => finalShot(u, d, 3, { wre: /^Knicks/, whatre: /^NBA/, when: 'DEC 2025', what: 'NBA CUP FINAL', l1: LOOK.nyk, l2: LOOK.nyk2, a: 'KNICKS', as: 124, bs: 113, tag: 'NBA CUP' }),
+  // 4 "June 2026. The NBA Finals. The Knicks again. Second."  (Knicks won the 2026 Finals 4-1)
+  (u, d) => finalShot(u, d, 4, { wre: /^Knicks/, whatre: /^NBA/, when: 'JUNE 2026', what: 'NBA FINALS', l1: LOOK.nyk, l2: LOOK.nyk2, a: 'KNICKS', as: 4, bs: 1, tag: 'NBA FINALS' }),
+  // 5 "This December. Another NBA Cup final. The Celtics. Second."  (Dec 11 2026: Celtics 94, Spurs 84)
+  (u, d) => finalShot(u, d, 5, { wre: /^Celtics/, whatre: /^NBA/, when: 'DEC 2026', what: 'NBA CUP FINAL', l1: LOOK.bos, l2: LOOK.bos2, a: 'CELTICS', as: 94, bs: 84, tag: 'NBA CUP' }),
+  // 6 "Four finals. Four times second."
+  (u, d) => { const tT = WT(/^times/, 6) ?? 1.0; g.save(); cam(zoomIn(u, 1.05, 1.0, d), 540, 1250); battleBg(u); dimAll(0.35); wemby(540, 1840, 1.0, null, 'neu', { flare: 0.2 }); g.restore();
+    const L4 = ['PARIS 24', 'CUP 25', 'FINALS 26', 'CUP 26']; L4.forEach((t, k) => { const t0 = 0.1 + k * Math.max(0.15, (tT - 0.1) / 4), x = 160 + k * 253; if (u > t0) { red2(x, 560, u - t0, 110); st1(t, x, 680, 46, '#ffffff', { a: clamp((u - t0) / 0.15) }); } });
+    gPop('4 FINALS', 540, 230, 150, '#ffffff', u + 0.2, u); if (u > tT - 0.1) gPop('4 TIMES 2ND', 540, 380, 110, '#ff3b30', u - tT + 0.1, u); },
+  // 7 "So Victor stopped playing by their rules."  (his castle)
+  (u, d) => { const tR = WT(/^rules/, 7) ?? 1.3, on = u > tR - 0.05; g.save(); cam(1.0 + 0.12 * clamp(u / d), 540, 1250); shk(u - tR + 0.05, 16, 0.35); throneBg(u); aura(540, 1840, 1.0, on ? 1 : 0.4, on ? 5 : 2); wemby(540, 1840, 1.0, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 0.9 : 0.2 }); g.restore();
+    pop('STOPPED PLAYING', 540, 230, 120, '#ffffff', u + 0.1); if (on) gPop('BY THEIR RULES', 540, 390, 120, GRN, u - tR + 0.05, u); },
+  // 8 "When Doom's worlds collided, he built his own from the pieces."
+  (u, d) => { const tC = WT(/^collided/, 8) ?? 0.8, tB = WT(/^built/, 8) ?? 1.5; incursionBg(u, { boom: u > tC ? clamp((u - tC) / 1.6) : 0 }); g.save(); g.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); if (u > tB) { glow(540, 1500, 500, GRN_RGB, 0.3 * clamp((u - tB) / 0.4)); wemby(540, 1900, 0.72, null, 'neu', { flare: 0.5 }); } g.restore();
+    if (u > tC - 0.1) gPop('WORLDS COLLIDED', 540, 230, 120, '#ffffff', u - tC + 0.1, u); if (u > tB - 0.05) gPop('HE BUILT HIS OWN', 540, 1300, 110, GRN, u - tB + 0.05, u); },
+  // 9 "Now Victor wants to break the NBA... and rebuild it in his name."  (the NBA incursion)
+  (u, d) => { const tB = WT(/^break/, 9) ?? 0.8, tN = WT(/^name/, 9) ?? 2.6; g.save(); cam(1.0 + 0.04 * clamp(u / d), 540, 1000); shk(u - tB, 14, 0.4); nbaIncursion(u, u > tB ? (u - tB) / 1.2 : 0); aura(540, 1900, 0.8, 0.9, 4); wemby(540, 1900, 0.8, u > tB ? P.flex : null, u > tB ? 'sad' : 'neu', { flare: 0.8 }); g.restore();
+    gPop('BREAK THE NBA', 540, 220, 130, '#ffffff', u - tB + 0.1, u); if (u > tN - 0.1) gPop('IN HIS NAME', 540, 1300, 120, GRN, u - tN + 0.1, u); },
+  // 10 "32 points a night. 12 rebounds."  (2026-27 through Dec 18: 32.0 PPG, 12.6 RPG — ESPN / Basketball-Reference) + he blocks Chet (thunder-god look)
+  (u, d) => { const tR = WT(/^12/, 10) ?? 1.4, tB = Math.max(0.6, tR - 0.35), k = clamp(u / tB), hit = u >= tB, k1 = clamp(u / 0.8), k2 = clamp((u - tR + 0.1) / 0.6); g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); battleBg(u, { court: true, rim: false, storm: hit });
+    thor(330, 1830, 0.92, hit ? P.follow : P.shoot, hit ? 'sad' : 'neu', { jumpH: hit ? 0 : 120 * Math.sin(Math.PI * k) });
+    const jh = 320 * Math.sin(Math.PI * clamp((u - tB + 0.45) / 0.9)); cloak(700, 1830, 1.0, { jumpH: jh, flare: 0.6 }); const r = curF(700, 1830, 1.0, LOOK.wb, UP, hit ? 'sad' : 'neu', { flip: true, live: true, jumpH: jh }); capeFront(700, 1830, 1.0, { jumpH: jh });
+    const bh = [r.hand[0], r.hand[1] - 20]; if (!hit) { const [bx, by] = arcPt(390, 1050, bh[0], bh[1], 160, k); ball(bx, by, 30, u * 8); } else { const q = (u - tB) / 0.55; if (q < 1) ball(lerp(bh[0], -150, q), lerp(bh[1], bh[1] + 500, q * q), 30, u * 20); burst(bh[0], bh[1], u - tB, 40, '57,255,122', 600); }
+    g.restore(); flash(u - tB, 0.5); gT(String(Math.round(32 * k1)), 300, 300, 200, GRN, u); st1('POINTS', 300, 430, 60, '#ffffff'); if (u > tR - 0.1) { gT((12.6 * k2).toFixed(1), 780, 300, 200, '#ffffff', u); st1('REBOUNDS', 780, 430, 60, '#ffffff'); } st1('PER GAME', 540, 520, 52, '#c9d1e0'); },
+  // 11 "The Knicks. The Celtics. He remembers every one."  (his castle: the two cards get a green X)
+  (u, d) => { const tK = WT(/^Knicks/, 11) ?? 0.2, tC = WT(/^Celtics/, 11) ?? 0.9, tR = WT(/^remembers/, 11) ?? 1.7; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1250); throneBg(u); wemby(540, 1840, 1.0, null, u > tR ? 'sad' : 'neu', { flare: 0.3 }); g.restore();
+    const cardT = (x, t, c, t0, sc) => { if (u < t0) return; const a = clamp((u - t0) / 0.15); g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,10,20,0.92)'; g.beginPath(); g.roundRect(x - 210, 290, 420, 300, 24); g.fill(); g.strokeStyle = c; g.lineWidth = 8; g.stroke(); g.restore(); st1(t, x, 390, 90, c, { a }); st1(sc, x, 500, 60, '#ffffff', { a });
+      if (u > tR) { g.save(); g.translate(x, 440); g.strokeStyle = GRN; g.shadowColor = GRN; g.shadowBlur = 30; g.lineWidth = 22; g.lineCap = 'round'; const q = clamp((u - tR) / 0.25); g.beginPath(); g.moveTo(-150, -110); g.lineTo(-150 + 300 * q, -110 + 220 * q); if (q > 0.5) { g.moveTo(150, -110); g.lineTo(150 - 300 * (q - 0.5) * 2, -110 + 220 * (q - 0.5) * 2); } g.stroke(); g.restore(); } };
+    cardT(300, 'KNICKS', '#f58426', tK - 0.1, 'x2'); cardT(780, 'CELTICS', '#2fbf5f', tC - 0.1, 'x1'); if (u > tR - 0.1) gPop('HE REMEMBERS', 540, 760, 120, GRN, u - tR + 0.1, u); },
+  // 12 "And he's coming back for them."  (battlefield storm, no end card)
+  (u, d) => { const tB = WT(/^back/, 12) ?? 0.5, on = u > tB - 0.05; g.save(); cam(1.04 + 0.1 * clamp(u / Math.max(0.6, d)), 540, 1150); shk(u - tB + 0.05, 22, 0.5); battleBg(u, { storm: true }); if (on) { shock(540, 1500, u - tB + 0.05, 1000, '120,255,160'); crack(540, 1500, u - tB + 0.05, 700); }
+    aura(540, 1840, 1.1, on ? 1 : 0.6, on ? 6 : 3); wemby(540, 1840, 1.1, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 1 : 0.5 }); g.restore(); flash(u - tB + 0.05, 0.6, 0.15);
+    pop("HE'S COMING BACK", 540, 230, 120, '#ffffff', u + 0.1); if (on) gPop('FOR THEM.', 540, 410, 200, GRN, u - tB + 0.05, u); },
 ];
 const S = VER === 2 ? S_B : S_A;
 
 // captions: short phrases (max 3 words) cut at pauses, words pop as spoken, key words bigger in green. Lines with their own big words skip them.
-const NOCAP = new Set(VER === 2 ? [1, 11] : [1]);
-const KEY = /^(SECOND|SILVER|PARIS|2024|32|12|DONE|SCORING|VICTOR|CLOT|BLOOD|SHOULDER|OVER|SEVEN-FOOT-FOUR|SAME|CLEAR|ANGRIER|BLOCKS|AGAIN|EVERY|CHAMPS|7|FLOOR|FINALS|KNICKS|BACK|NOW|ABSOLUTELY)$/;
+const NOCAP = new Set(VER === 2 ? [1, 6, 8, 9] : [1]);
+const KEY = /^(CELTICS|SILVER|COLLIDED|BREAK|NAME|REMEMBERS|RULES|SECOND|SILVER|PARIS|2024|32|12|DONE|SCORING|VICTOR|CLOT|BLOOD|SHOULDER|OVER|SEVEN-FOOT-FOUR|SAME|CLEAR|ANGRIER|BLOCKS|AGAIN|EVERY|CHAMPS|7|FLOOR|FINALS|KNICKS|BACK|NOW|ABSOLUTELY)$/;
 let CH = null;
 const buildCH = () => { CH = []; let cur = []; WORDS.forEach((w, k) => { cur.push(k); if (w.br || cur.length === 3 || (WORDS[k + 1] && WORDS[k + 1].s - w.e > 0.22)) { CH.push(cur); cur = []; } }); if (cur.length) CH.push(cur); };
 const capW = (w) => w.toUpperCase().replace(/[.,!?…]+$/, '');
@@ -806,19 +823,19 @@ const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i +
 const SC = cv.width / W;
 const ANG = [{ z: 1.18, fx: 540, fy: 170 }, { z: 1.1, fx: 400, fy: 170 }, { z: 1.1, fx: 680, fy: 170 }, { z: 1.26, fx: 540, fy: 170 }];
 let CUTS = [];
-const makeCuts = () => { CUTS = LINES.map((l, i) => { const a = i === 0 ? 0 : l.s - 0.15, b = LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL, out = []; let last = a; for (const w of WORDS) { if (w.s <= a + 0.85 || w.s >= b - 0.45) continue; if (w.s - last >= 0.85) { out.push(w.s - 0.03); last = w.s; } } return (VER === 2 ? [0, 1, 3, 8, 9, 10, 11, 12] : [0, 1, 6, 11, 12]).includes(i) ? [] : out; }); };
+const makeCuts = () => { CUTS = LINES.map((l, i) => { const a = i === 0 ? 0 : l.s - 0.15, b = LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL, out = []; let last = a; for (const w of WORDS) { if (w.s <= a + 0.85 || w.s >= b - 0.45) continue; if (w.s - last >= 0.85) { out.push(w.s - 0.03); last = w.s; } } return (VER === 2 ? [0, 1, 2, 6, 7, 8, 9, 10, 11, 12] : [0, 1, 6, 11, 12]).includes(i) ? [] : out; }); };
 const SUBF = +(new URLSearchParams(location.search).get('sub') || 1);
-window.renderFrame = (f) => { const t = f / (30 * SUBF); T = t; DRAWN = []; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
+window.renderFrame = (f) => { if (CLEAN && !window.__nt) { window.__nt = 1; g.fillText = () => {}; g.strokeText = () => {}; } const t = f / (30 * SUBF); T = t; DRAWN = []; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
   g.save(); { const uu = t - s0; const pk = i > 0 ? 1 + 0.07 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; g.translate(W / 2 + Math.sin(t * 0.8) * 5, H / 2 + Math.cos(t * 0.65) * 5); g.scale(pk * 1.012, pk * 1.012); g.translate(-W / 2, -H / 2);
     const cs = (CUTS[i] || []).filter((c) => c <= t), j = cs.length; if (j > 0) { const A = ANG[(j + i) % ANG.length], uc = t - cs[j - 1], q = A.z * (1 + 0.05 * Math.pow(clamp(1 - uc / 0.2), 2)); g.translate(A.fx, A.fy); g.scale(q, q); g.translate(-A.fx, -A.fy); } } S[i](t - s0, d); g.restore(); g.setTransform(SC, 0, 0, SC, 0, 0);
   if (!window.GT) { window.GT = document.createElement('canvas'); GT.width = cv.width; GT.height = cv.height; } const gt = GT.getContext('2d'); gt.clearRect(0, 0, GT.width, GT.height); gt.drawImage(cv, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'contrast(1.12) saturate(1.25)'; g.drawImage(GT, 0, 0); g.filter = 'none'; g.restore();
   g.save(); g.globalCompositeOperation = 'soft-light'; const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(210,255,225,0.4)'); gr.addColorStop(0.55, 'rgba(160,230,190,0.18)'); gr.addColorStop(1, 'rgba(10,40,30,0.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
   const vg = g.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-  if (!NOCAP.has(i)) caption(t);
+  if (!NOCAP.has(i) && !CLEAN) caption(t);
   return true; };
 const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
 // HD heads from the owner's Gemini sheets (wemby-doom/assets) cut with tools/face_cut.py; SG "smile" slot = his angry face, "sad" slot = shocked; WB "sad" slot = the shout
-const SPRK = { WB: 'wb_neu', WB_SM: 'wb_hap', WB_SD: 'wb_sad', SG: 'sg_neu', SG_SM: 'sg_hap', SG_SD: 'sg_sad' };
+const SPRK = { CH: 'ch_neu', CH_SM: 'ch_hap', CH_SD: 'ch_sad', WB: 'wb_neu', WB_SM: 'wb_hap', WB_SD: 'wb_sad', SG: 'sg_neu', SG_SM: 'sg_hap', SG_SD: 'sg_sad' };
 const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
 Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch(VER === 2 ? './words2.json' : './words.json').then((r) => r.json()), fetch(VER === 2 ? './lines2.json' : './lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + MONT; makeCuts(); window.ready = true; });
 
