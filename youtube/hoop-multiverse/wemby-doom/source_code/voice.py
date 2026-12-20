@@ -31,15 +31,15 @@ LINES = ["February 2025. Doctors find a blood clot in his shoulder.",
 GAP = [0.22, 0.30, 0.22, 0.22, 0.30, 0.22, 0.28, 0.22, 0.30, 0.35, 0.0]
 VER = sys.argv[2] if len(sys.argv) > 2 else ''
 if VER == '2':  # owner (Dec 20): four finals, four times second -> Doom-style revenge on the NBA
-    LINES = ["Paris, 2024. The Olympic final. Silver.",
-             "December 2025. The NBA Cup final. The Knicks come back in the fourth. Second.",
-             "June 2026. The NBA Finals. The Knicks again. Second.",
-             "This December. Another NBA Cup final. The Celtics. Second.",
+    LINES = ["It started in Paris, 2024. The Olympic final. Silver.",
+             "Then, December 2025... the NBA Cup final. The Knicks come back in the fourth. Second.",
+             "Six months later, the NBA Finals. The Knicks again. Second.",
+             "And six months after that... another NBA Cup final. The Celtics. Second.",
              "Four finals. Four times second.",
              "So Victor stopped playing by their rules.",
-             "When Doom's worlds collided, he built his own from the pieces.",
-             "Now Victor wants to break the NBA... and rebuild it in his name.",
-             "32 points a night. 12 rebounds.",
+             "Because when Doom's worlds collided, he built his own from the pieces.",
+             "And now, Victor wants to break the NBA... and rebuild it in his name.",
+             "This season? 32 points a night. 12 rebounds.",
              "The Knicks. The Celtics. He remembers every one.",
              "And he's coming back for them."]
     GAP = [0.28, 0.28, 0.28, 0.30, 0.35, 0.28, 0.25, 0.28, 0.25, 0.30, 0.0]
