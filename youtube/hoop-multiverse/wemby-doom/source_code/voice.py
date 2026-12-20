@@ -50,7 +50,7 @@ if VER == '3':  # owner (Dec 20, v3): story structure: promise -> 4 finals -> th
              "Paris. The Olympic final, at home. Silver.",
              "The NBA Cup. The Knicks score 35 in the fourth. Second.",
              "The NBA Finals. The Knicks. Again.",
-             "Nine days ago, 30 points and 14 rebounds... and the Celtics win.",
+             "December 11th. 30 points and 14 rebounds... and the Celtics win.",
              "Four finals. Four times second. So here's what no one expected:",
              "If he can't win their finals... he'll take their whole league.",
              "So he caused the incursions. Every NBA world, in every universe, crashing into each other... until only one was left. His.",
