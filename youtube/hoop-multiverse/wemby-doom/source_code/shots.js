@@ -200,8 +200,14 @@ const mark = (x, y, s, kind, jp = 0) => { g.save(); g.translate(x, y - jp * s); 
   const star = (cx, cy, r, c) => { g.fillStyle = c; g.beginPath(); for (let k = 0; k < 10; k++) { const an = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.42 : r; g.lineTo(cx + rr * Math.cos(an), cy + rr * Math.sin(an)); } g.fill(); };
   if (kind === 'cyc') { g.fillStyle = '#111'; g.fillRect(-22, -712, 44, 26); g.strokeStyle = '#e0b440'; g.lineWidth = 16; g.lineCap = 'butt'; g.beginPath(); g.moveTo(-62, -700); g.lineTo(0, -610); g.lineTo(62, -700); g.moveTo(0, -610); g.lineTo(0, -470); g.stroke();
     g.fillStyle = '#b9bec6'; g.beginPath(); g.arc(0, -610, 26, 0, 7); g.fill(); g.fillStyle = '#2a2d33'; g.beginPath(); g.arc(0, -610, 18, 0, 7); g.fill(); g.strokeStyle = '#c0242c'; g.lineWidth = 7; g.beginPath(); g.moveTo(-10, -620); g.lineTo(10, -600); g.moveTo(10, -620); g.lineTo(-10, -600); g.stroke(); }
-  if (kind === 'fant') { g.fillStyle = '#256a88'; g.fillRect(-30, -712, 60, 230); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(-30, -712, 8, 230); g.fillStyle = '#e4e2da'; g.beginPath(); g.arc(0, -640, 22, 0, 7); g.fill(); g.fillStyle = '#256a88'; g.font = anton(32); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('4', 0, -638);
-    g.fillStyle = '#e4e2da'; g.fillRect(-64, -494, 128, 16); g.fillStyle = '#9aa0a8'; g.fillRect(-12, -496, 24, 20); }
+  if (kind === 'fant') { // teal suit underneath, open off-white jacket on top (teal collar, side panels, hem band, zip pocket)
+    g.fillStyle = '#256a88'; g.fillRect(-28, -716, 56, 246); g.fillStyle = '#1f5b75'; g.fillRect(-20, -716, 40, 22);
+    g.fillStyle = '#e4e2da'; g.beginPath(); g.arc(0, -640, 21, 0, 7); g.fill(); g.fillStyle = '#256a88'; g.font = anton(30); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('4', 0, -638);
+    g.fillStyle = '#256a88'; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * 28, -712); g.lineTo(sd * 62, -706); g.lineTo(sd * 50, -668); g.lineTo(sd * 28, -676); g.fill(); g.fillRect(sd * 66 - (sd > 0 ? 14 : 0), -660, 14, 186); }
+    g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-28, -676); g.lineTo(-28, -474); g.moveTo(28, -676); g.lineTo(28, -474); g.stroke();
+    g.strokeStyle = '#6b7078'; g.lineWidth = 3; g.beginPath(); g.moveTo(-50, -600); g.lineTo(-40, -560); g.stroke(); g.fillStyle = '#9aa0a8'; g.fillRect(-52, -604, 6, 10);
+    g.fillStyle = '#256a88'; g.fillRect(-70, -474, 42, 18); g.fillRect(28, -474, 42, 18); g.fillRect(-72, -442, 144, 22);
+    g.fillStyle = '#e4e2da'; g.fillRect(-72, -456, 144, 14); g.fillStyle = '#9aa0a8'; g.fillRect(-11, -458, 22, 18); }
   if (kind === 'cap') { const tg = g.createLinearGradient(-66, 0, 66, 0); tg.addColorStop(0, 'rgba(0,0,0,0.28)'); tg.addColorStop(0.5, 'rgba(255,255,255,0.06)'); tg.addColorStop(1, 'rgba(0,0,0,0.28)'); g.fillStyle = tg; g.fillRect(-66, -712, 132, 240);
     g.fillStyle = '#8e1f2b'; g.beginPath(); g.moveTo(-66, -700); g.lineTo(-24, -690); g.lineTo(-30, -660); g.lineTo(-66, -650); g.fill(); g.beginPath(); g.moveTo(66, -700); g.lineTo(24, -690); g.lineTo(30, -660); g.lineTo(66, -650); g.fill();
     g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-60, -655); g.quadraticCurveTo(0, -615, 60, -655); g.stroke();
