@@ -105,6 +105,7 @@ const qMarks = (u, n = 7) => { for (let k = 0; k < n; k++) { const t0 = 0.25 + k
 const UP = { lean: -0.05, sh: [-0.2, 3.05], el: [0.1, 0.0], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: -0.35 };
 const POINT = { lean: 0.02, sh: [-0.12, 1.5], el: [0.12, 0.05], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.02 };
 const BACKSTEP = { lean: -0.12, sh: [-0.6, 0.7], el: [-0.9, 0.9], hip: [-0.25, 0.3], kn: [-0.3, -0.1], head: -0.08 };
+LOOK.wbStare = Object.assign({}, LOOK.wb, { spriteKey: 'WBS' });   // owner's face (Dec 20): calm stare at Luka during the question
 const THUMB = { lean: 0.02, sh: [-0.12, 1.2], el: [0.12, 1.4], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.05 };
 
 const S_A = [
@@ -112,7 +113,7 @@ const S_A = [
   (u, d) => { const t2 = WT(/^Answer/, 0) ?? 1.45, t3 = WT(/^Did/, 0) ?? 2.9, sh = u < t2 - 0.08 ? 0 : u < t3 - 0.08 ? 1 : 2, sgx = 270, sgy = 1800, wx = 790, wy = 1815;
     g.save(); if (sh === 0) cam(zoomIn(u, 1.04, 1.12, t2), 540, 1200); else if (sh === 1) cam(1.7 + 0.08 * (u - t2), 320, 1020); else cam(1.65 + 0.1 * (u - t3), 760, 1010);
     shk(u - t2 + 0.08, 10); battleBg(u, { storm: true });
-    cloak(wx, wy, 1.12, { flare: 0.15 }); aura(wx, wy, 1.12, 0.45); curF(wx, wy, 1.12, LOOK.wb, null, 'neu', { flip: true }); capeFront(wx, wy, 1.12);
+    cloak(wx, wy, 1.12, { flare: 0.15 }); aura(wx, wy, 1.12, 0.45); curF(wx, wy, 1.12, VER === 2 ? LOOK.wbStare : LOOK.wb, null, 'neu', { flip: true }); capeFront(wx, wy, 1.12);
     const r = curF(sgx, sgy, 0.98, VER === 2 ? LOOK.luka : LOOK.sga, POINT, 'hap'); if (VER === 2) mark(sgx, sgy, 0.98, 'fant', r.jp / 0.98); stretch(r.hand[0], r.hand[1], wx - 70, wy - 760, ease(clamp((u - 0.15) / 0.7)) * (0.82 + 0.05 * Math.sin(u * 6)), 0.98);
     g.restore(); flash(u - t2 + 0.08, 0.35); flash(u - t3 + 0.08, 0.35);
     if (VER === 2) gT('ALWAYS 2ND', 540, 225, 150, '#ffffff', u, 'rgba(255,59,48,1)'); else gT("WEMBY'S DOOMSDAY", 540, 225, 128, '#ffffff', u); },
@@ -197,7 +198,7 @@ LOOK.usaCap = Object.assign({}, LOOK.okc, { spriteKey: 'C18', headK: 1.0, skin: 
 LOOK.iron = Object.assign({}, LOOK.nyk, { jc: '#b3121b', jc2: '#8e0e15', trim: '#e0b23a', side: '#e0b23a', longSleeve: true, glove: '#e0b23a', pants: true, pantsCol: '#8e0e15', noV: true, name: '', num: '', shoeCol: '#e0b23a', shoeBack: '#b3121b' });   // Brunson
 LOOK.spidey = Object.assign({}, LOOK.nyk2, { jc: '#c8161d', jc2: '#a31218', trim: '#1b3f9c', side: '#1b3f9c', longSleeve: true, glove: '#c8161d', pants: true, pantsCol: '#1b3f9c', noV: true, name: '', num: '', shoeCol: '#c8161d', shoeBack: '#1b3f9c' , spriteKey: 'DM', headK: 1.0, skin: '#8d5a3a', skinD: '#633e27' });   // Towns
 LOOK.bosRed = Object.assign({}, LOOK.bosHk2, { spriteKey: 'JBR', skin: '#c83a2c', skinD: '#8f2419', jc: '#c83a2c', jc2: '#a8301f', trim: '#8f2419', side: '#8f2419', pantsCol: '#1a1a1a', shoeCol: '#8f2419', shoeBack: '#8f2419' });   // Brown (Red Hulk)
-LOOK.luka = Object.assign({}, LOOK.sga, { jc: '#eceae4', jc2: '#d2d0c9', pantsCol: '#41618f', side: '#41618f', trim: '#41618f', glove: '#eceae4', shoeCol: '#d9dde2', shoeBack: '#9aa3ad', spriteKey: 'LK2', skin: '#f1bb99', skinD: '#c99878' });   // Mister Fantastic (owner's still): white jacket over a blue ribbed suit, silver boots
+LOOK.luka = Object.assign({}, LOOK.sga, { jc: '#eceae4', jc2: '#d2d0c9', pantsCol: '#41618f', side: '#41618f', trim: '#41618f', glove: '#eceae4', shoeCol: '#d9dde2', shoeBack: '#9aa3ad', spriteKey: 'LK2F', skin: '#f1bb99', skinD: '#c99878' });   // Mister Fantastic (owner's still): white jacket over a blue ribbed suit, silver boots
 LOOK.sgaThor = Object.assign({}, LOOK.thor, { spriteKey: 'SG', skin: LOOK.sga.skin, skinD: LOOK.sga.skinD, hair: false, jc: '#1a1a1c', jc2: '#111113', trim: '#2a2a2e', side: '#111113', pantsCol: '#1a1a1c', glove: '#111111', wide: 1.08 });   // Thor: black sleeveless armour, bare arms
 LOOK.cyc = Object.assign({}, LOOK.nyk, { jc: '#1f5577', jc2: '#183f59', trim: '#163b53', side: '#163b53', longSleeve: true, glove: '#111111', pants: true, pantsCol: '#1f5577', noV: true, name: '', num: '', shoeCol: '#111111', shoeBack: '#163b53' , spriteKey: 'JBN', headK: 1.0, skin: '#8d5a3a', skinD: '#633e27' });   // Cyclops: teal-blue suit, black gloves
 const mark = (x, y, s, kind, jp = 0) => { g.save(); g.translate(x, y - jp * s); g.scale(s, s);
@@ -331,6 +332,6 @@ window.renderFrame = (f) => { if (CLEAN && !window.__nt) { window.__nt = 1; g.fi
   return true; };
 const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
 // HD heads from the owner's Gemini sheets (wemby-doom/assets) cut with tools/face_cut.py; SG "smile" slot = his angry face, "sad" slot = shocked; WB "sad" slot = the shout
-const SPRK = { CH: 'ch_neu', CH_SM: 'ch_hap', CH_SD: 'ch_sad', WB: 'wb_neu', WB_SM: 'wb_hap', WB_SD: 'wb_sad', SG: 'sg_neu', SG_SM: 'sg_hap', SG_SD: 'sg_sad', JT: 'jt_neu', JT_SM: 'jt_hap', JT_SD: 'jt_sad', JB: 'jb_neu', JB_SM: 'jb_hap', JB_SD: 'jb_sad', C18: 'c18_neu', C18_SM: 'c18_hap', JTG: 'jtg_neu', JTG_SM: 'jtg_hap', JTG_SD: 'jtg_sad', JBR: 'jbr_neu', JBR_SM: 'jbr_hap', JBR_SD: 'jbr_sad', LK: 'lk_neu', LK_SM: 'lk_hap', LK_SD: 'lk_sad', LK2: 'lk2_neu', LK2_SM: 'lk2_hap', LK2_SD: 'lk2_sad', DM: 'dm_neu', DM_SM: 'dm_hap', DM_SD: 'dm_sad', JBN: 'jbn_neu', JBN_SM: 'jbn_hap', JBN_SD: 'jbn_sad' };
+const SPRK = { CH: 'ch_neu', CH_SM: 'ch_hap', CH_SD: 'ch_sad', WB: 'wb_neu', WB_SM: 'wb_hap', WB_SD: 'wb_sad', SG: 'sg_neu', SG_SM: 'sg_hap', SG_SD: 'sg_sad', JT: 'jt_neu', JT_SM: 'jt_hap', JT_SD: 'jt_sad', JB: 'jb_neu', JB_SM: 'jb_hap', JB_SD: 'jb_sad', C18: 'c18_neu', C18_SM: 'c18_hap', JTG: 'jtg_neu', JTG_SM: 'jtg_hap', JTG_SD: 'jtg_sad', JBR: 'jbr_neu', JBR_SM: 'jbr_hap', JBR_SD: 'jbr_sad', LK: 'lk_neu', LK_SM: 'lk_hap', LK_SD: 'lk_sad', LK2: 'lk2_neu', LK2_SM: 'lk2_hap', LK2_SD: 'lk2_sad', WBS: 'wbs_neu', WBS_SM: 'wbs_neu', WBS_SD: 'wbs_neu', LK2F: 'lk2f_neu', LK2F_SM: 'lk2f_hap', LK2F_SD: 'lk2f_sad', DM: 'dm_neu', DM_SM: 'dm_hap', DM_SD: 'dm_sad', JBN: 'jbn_neu', JBN_SM: 'jbn_hap', JBN_SD: 'jbn_sad' };
 const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
 Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch(VER === 2 ? './words2.json' : './words.json').then((r) => r.json()), fetch(VER === 2 ? './lines2.json' : './lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + MONT; makeCuts(); window.ready = true; });
