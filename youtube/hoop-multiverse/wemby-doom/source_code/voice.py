@@ -32,10 +32,10 @@ GAP = [0.22, 0.30, 0.22, 0.22, 0.30, 0.22, 0.28, 0.22, 0.30, 0.35, 0.0]
 VER = sys.argv[2] if len(sys.argv) > 2 else ''
 if VER == '2':  # owner (Dec 20): four finals, four times second -> Doom-style revenge on the NBA
     LINES = ["Victor Wembanyama has played four finals. He lost all four.",
-             "Paris, 2024. The Olympic final, at home. Silver.",
-             "Then, December 2025. The NBA Cup final. The Spurs led after three... and the Knicks scored 35 in the fourth.",
-             "Six months later, the NBA Finals. The Knicks. Again.",
-             "And nine days ago, another Cup final. 30 points, 14 rebounds... and the Celtics win.",
+             "Paris, 2024. The Olympic final, at home, against Team USA. Silver.",
+             "Then, December 2025. The NBA Cup final. The Spurs led after three... and the Mighty New York Knicks scored 35 in the fourth.",
+             "Six months later, the NBA Finals. The Mighty Knicks. Again.",
+             "And nine days ago, another Cup final. 30 points, 14 rebounds... and the Incredible Boston Celtics win.",
              "Four finals. Four times second.",
              "So Victor did what Doctor Doom does.",
              "When Doom's worlds collided, he didn't save them. He rebuilt them, in his name.",
