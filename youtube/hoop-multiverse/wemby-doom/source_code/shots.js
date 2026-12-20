@@ -425,10 +425,29 @@ const S_C = [
     g.restore(); g.restore(); flash(u - tB + 0.05, 0.5, 0.12);
     if (u > tC - 0.1 && !on) gT('COMING FOR #1', 540, 230, 110, '#ffffff', u, 'rgba(185,151,90,1)'); if (on) gPop('NO 2ND.', 540, 300, 220, GRN, u - tB + 0.05, u); },
 ];
-const S = VER === 3 ? S_C : VER === 2 ? S_B : S_A;
+// ===================== VERSION 4 (my own pass on v3, same voice): name on frame 1 of the promise, more incursions with shock rings, rivals kneel before the white throne =====================
+const KNEEL_BOW = { lean: 0.22, sh: [0.2, -0.1], el: [0.5, 0.4], hip: [0.05, -0.12], kn: [-1.6, -1.5], head: 0.35 };
+const PAIRS4 = PAIRS.concat([[300, 1520, 100, 0.2], [800, 1600, 115, 0.4], [540, 1330, 80, 0.58], [150, 1700, 70, 0.7], [930, 1250, 70, 0.85]]);
+const multiIncursion4 = (u, k, kd) => { PAIRS4.forEach(([cx, cy, R, t0], i) => { const kk = clamp((k - t0) / 0.18), br = clamp((k - t0 - 0.18) / 0.2); if (br < 1) pairInc(cx, cy, R, u, kk, br, i * 5); if (br > 0) shock(cx, cy, (k - t0 - 0.18) * kd, R * 4, '255,150,60'); }); };
+const S_D = S_C.slice();
+// 2: the name is on screen before "four finals" lands (no empty second)
+S_D[2] = (u, d) => { const tF = WT(/^four/, 2) ?? 0.9; S_C[2](u, d); if (u < tF - 0.1) { gPop('WEMBANYAMA', 540, 230, 150, '#ffffff', u + 0.15, u); st1('SPURS · 7\'4"', 540, 360, 60, '#c9d1e0'); } };
+// 8: bigger question
+S_D[8] = (u, d) => { const tT = WT(/^take/, 8) ?? 1.4; g.save(); cam(1.0 + 0.06 * clamp(u / d), 540, 1000); starBg(); ballIncursion(u, clamp(u / d) * 0.98, 0); g.restore();
+  gPop("CAN'T WIN", 540, 220, 130, '#ffffff', u + 0.1, u); pop('THEIR FINALS?', 540, 360, 100, '#ffffff', u); if (u > tT - 0.1) gPop('TAKE THE LEAGUE.', 540, 1350, 130, GRN, u - tT + 0.1, u); };
+// 9: worlds crash all over the frame, each break throws a ring; INCURSION hands over to ONLY ONE LEFT
+S_D[9] = (u, d) => { const tI = WT(/^incursions/, 9) ?? 0.6, tU = WT(/^until/, 9) ?? 3.6, tH = WT(/^His/, 9) ?? d - 0.6, span = Math.max(0.8, tU - tI + 0.3), k = clamp((u - tI + 0.3) / span); g.save(); cam(1.0 + 0.05 * clamp(u / d), 540, 1000); if (u < tU) shk((u * 3) % 1, 8, 0.3); starBg();
+  if (u < tU) multiIncursion4(u, k, span); else { const kb = clamp((u - tU) / 0.6); shock(540, 820, u - tU, 1100, '120,255,160'); g.save(); g.globalAlpha = kb; battleBall(540, 820, 260 * (0.6 + 0.4 * ease(kb)), u, kb); g.restore(); }
+  if (u > tH - 0.05) { aura(540, 1900, 0.72, 1, 5); wemby(540, 1900, 0.72, P.flex, 'sad', { flare: 0.8 }); } g.restore(); flash(u - tU, 0.35, 0.1);
+  if (u > tI - 0.1 && u < tU - 0.1) gPop('INCURSION', 540, 220, 140, '#ff8a3a', u - tI + 0.1, u); if (u > tU - 0.1) gPop('ONLY ONE LEFT', 540, 220, 120, '#ffffff', u - tU + 0.1, u); if (u > tH - 0.05) gPop('HIS.', 540, 1190, 160, GRN, u - tH + 0.05, u); };
+// 15: on "this time" the rivals drop to their knees in front of the throne (Luka, Cyclops, Hulk, Thor)
+S_D[15] = (u, d) => { const tT = WT(/^time/, 15) ?? 1.2; S_C[15](u, d); if (u < tT - 0.05) return; g.save(); cam(1.12 - 0.1 * clamp(u / d), 540, 1250);
+  [[120, LOOK.luka, 'fant', false], [300, LOOK.cyc, 'cyc', false], [760, LOOK.bosHk, 'hulk', true], [965, LOOK.sgaThor, null, true]].forEach(([x, lk, mk, fl], i) => { const t0 = tT - 0.05 + i * 0.07, q = clamp((u - t0) / 0.25); if (q <= 0) return; g.save(); g.globalAlpha = q; g.translate(0, -60 * (1 - ease(q))); const r = curF(x, 1960, 0.6, lk, KNEEL_BOW, 'sad', { flip: fl }); if (mk) mark(x, 1960, 0.6, mk, r.jp / 0.6); g.restore(); });
+  g.restore(); };
+const S = VER === 4 ? S_D : VER === 3 ? S_C : VER === 2 ? S_B : S_A;
 
 // captions: short phrases (max 3 words) cut at pauses, words pop as spoken, key words bigger in green. Lines with their own big words skip them.
-const NOCAP = new Set(VER === 3 ? [1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15] : VER === 2 ? [1, 2, 3, 7, 8, 9, 10, 11, 12, 14] : [1]);
+const NOCAP = new Set(VER >= 3 ? [1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15] : VER === 2 ? [1, 2, 3, 7, 8, 9, 10, 11, 12, 14] : [1]);
 const KEY = /^(FOUR|LOST|DOOM|DOCTOR|35|30|14|SPURS|NINE|THIS|CELTICS|SILVER|COLLIDED|BREAK|NAME|REMEMBERS|RULES|SECOND|SILVER|PARIS|2024|32|12|DONE|SCORING|VICTOR|CLOT|BLOOD|SHOULDER|OVER|SEVEN-FOOT-FOUR|SAME|CLEAR|ANGRIER|BLOCKS|AGAIN|EVERY|CHAMPS|7|FLOOR|FINALS|KNICKS|BACK|NOW|ABSOLUTELY)$/;
 let CH = null;
 const buildCH = () => { CH = []; let cur = []; WORDS.forEach((w, k) => { cur.push(k); if (w.br || cur.length === 3 || (WORDS[k + 1] && WORDS[k + 1].s - w.e > 0.22)) { CH.push(cur); cur = []; } }); if (cur.length) CH.push(cur); };
@@ -442,7 +461,7 @@ const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i +
 const SC = cv.width / W;
 const ANG = [{ z: 1.18, fx: 540, fy: 170 }, { z: 1.1, fx: 400, fy: 170 }, { z: 1.1, fx: 680, fy: 170 }, { z: 1.26, fx: 540, fy: 170 }];
 let CUTS = [];
-const makeCuts = () => { CUTS = LINES.map((l, i) => { const a = i === 0 ? 0 : l.s - 0.15, b = LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL, out = []; let last = a; for (const w of WORDS) { if (w.s <= a + 0.85 || w.s >= b - 0.45) continue; if (w.s - last >= 0.85) { out.push(w.s - 0.03); last = w.s; } } return (VER === 3 ? [0, 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15] : VER === 2 ? [0, 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14] : [0, 1, 6, 11, 12]).includes(i) ? [] : out; }); };
+const makeCuts = () => { CUTS = LINES.map((l, i) => { const a = i === 0 ? 0 : l.s - 0.15, b = LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL, out = []; let last = a; for (const w of WORDS) { if (w.s <= a + 0.85 || w.s >= b - 0.45) continue; if (w.s - last >= 0.85) { out.push(w.s - 0.03); last = w.s; } } return (VER >= 3 ? [0, 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15] : VER === 2 ? [0, 1, 2, 3, 7, 8, 9, 10, 11, 12, 13, 14] : [0, 1, 6, 11, 12]).includes(i) ? [] : out; }); };
 const SUBF = +(new URLSearchParams(location.search).get('sub') || 1);
 window.renderFrame = (f) => { if (CLEAN && !window.__nt) { window.__nt = 1; g.fillText = () => {}; g.strokeText = () => {}; } const t = f / (30 * SUBF); T = t; DRAWN = []; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
   g.save(); { const uu = t - s0; const pk = i > 0 ? 1 + 0.07 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; g.translate(W / 2 + Math.sin(t * 0.8) * 5, H / 2 + Math.cos(t * 0.65) * 5); g.scale(pk * 1.012, pk * 1.012); g.translate(-W / 2, -H / 2);
