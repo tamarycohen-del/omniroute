@@ -755,13 +755,22 @@ LOOK.nykAv2 = Object.assign({}, LOOK.nykAv, { skin: '#c68258', skinD: '#86583b' 
 LOOK.bosHk = Object.assign({}, LOOK.bos, { skin: '#5fa83f', skinD: '#3d7a28', jc: '#5fa83f', jc2: '#4e9034', trim: '#3d7a28', side: '#3d7a28', name: '', num: '', numc: '#2d5a1d', numo: '#2d5a1d', pants: true, pantsCol: '#5b2a86', noV: true, wide: 1.12, shoeCol: '#3d7a28', shoeBack: '#3d7a28' });   // "the Incredible Boston Celtics" (Hulk)
 LOOK.bosHk2 = Object.assign({}, LOOK.bosHk, { skin: '#56993a', skinD: '#386f25' });
 LOOK.usaCap = Object.assign({}, LOOK.okc, { skin: '#8d5a3a', skinD: '#633e27', jc: '#1f3f9a', jc2: '#173178', trim: '#ffffff', side: '#d62828', name: '', num: '', numc: '#ffffff', numo: '#d62828', longSleeve: true, glove: '#d62828', pants: true, pantsCol: '#173178', noV: true, shoeCol: '#d62828', shoeBack: '#173178' });   // Team USA (Captain homage)
-const shield = (x, y, r) => { [['#d62828', 1], ['#ffffff', 0.78], ['#d62828', 0.56], ['#1f3f9a', 0.36]].forEach(([c, k]) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r * k, 0, 7); g.fill(); }); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); };
+// owner (Dec 20): each player in his hero's own colours, with the hero's mark kept small (not pushed)
+LOOK.iron = Object.assign({}, LOOK.nyk, { jc: '#b3121b', jc2: '#8e0e15', trim: '#e0b23a', side: '#e0b23a', longSleeve: true, glove: '#e0b23a', pants: true, pantsCol: '#8e0e15', noV: true, name: '', num: '', shoeCol: '#e0b23a', shoeBack: '#b3121b' });   // Brunson
+LOOK.spidey = Object.assign({}, LOOK.nyk2, { jc: '#c8161d', jc2: '#a31218', trim: '#1b3f9c', side: '#1b3f9c', longSleeve: true, glove: '#c8161d', pants: true, pantsCol: '#1b3f9c', noV: true, name: '', num: '', shoeCol: '#c8161d', shoeBack: '#1b3f9c' });   // Towns
+LOOK.bosRed = Object.assign({}, LOOK.bosHk2, { skin: '#c83a2c', skinD: '#8f2419', jc: '#c83a2c', jc2: '#a8301f', trim: '#8f2419', side: '#8f2419', pantsCol: '#1a1a1a', shoeCol: '#8f2419', shoeBack: '#8f2419' });   // Brown (Red Hulk)
+const mark = (x, y, s, kind, jp = 0) => { g.save(); g.translate(x, y - jp * s); g.scale(s, s);
+  if (kind === 'iron') { glow(0, -600, 60, '170,230,255', 0.8); g.fillStyle = '#dff6ff'; g.beginPath(); g.arc(0, -600, 16, 0, 7); g.fill(); }
+  if (kind === 'spidey') { g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2; for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(k * 22, -690); g.lineTo(k * 34, -520); g.stroke(); } for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(-70, -660 + k * 40); g.quadraticCurveTo(0, -650 + k * 40, 70, -660 + k * 40); g.stroke(); }
+    g.fillStyle = '#111'; g.beginPath(); g.ellipse(0, -612, 7, 13, 0, 0, 7); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 3; for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(0, -618 + k * 6); g.lineTo(sd * 18, -632 + k * 12); g.lineTo(sd * 22, -622 + k * 14); g.stroke(); } }
+  g.restore(); };
+const shield = (x, y, r) => { [['#d62828', 1], ['#ffffff', 0.78], ['#d62828', 0.56], ['#1f3f9a', 0.36]].forEach(([c, k]) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r * k, 0, 7); g.fill(); }); g.fillStyle = '#ffffff'; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = r * (k % 2 ? 0.13 : 0.31); g.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } g.fill(); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); };
 const thor = (x, y, s, pose, mood, o = {}) => { cloak(x, y, s, Object.assign({ c1: '#9e1b1b', c2: '#4a0b0b' }, o)); const r = curF(x, y, s, LOOK.thor, pose, mood, o); const jp = (o.jumpH || 0) * s;
   g.save(); g.translate(x, y - jp); g.scale(s, s); g.fillStyle = '#c9ced6'; for (let k = 0; k < 6; k++) { g.beginPath(); g.arc((k % 2 ? 26 : -26), -640 + Math.floor(k / 2) * 52, 14, 0, 7); g.fill(); }
   g.fillStyle = '#7d7f86'; g.fillRect(40, -470, 46, 30); g.fillStyle = '#5a3a22'; g.fillRect(58, -440, 10, 70); g.restore(); return r; };
 // a final: battlefield court, the winners celebrate, scoreboard, then the red 2ND on "Second"
 const finalShot = (u, d, i, o) => { const tW = WT(o.wre, i) ?? 1.2, tS = WT(/^Second/, i) ?? d - 0.7; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1250); battleBg(u, { court: true, rim: false }); if (u > tW) confetti(u - tW, 50);
-  curF(190, 1830, 0.86, o.l1, u > tW ? P.flex : null, 'neu'); curF(910, 1830, 0.86, o.l2, u > tW ? P.flex : null, 'neu', { flip: true }); wemby(560, 1880, 0.86, null, 'neu'); dimAll(u > tS ? 0.3 : 0.1);
+  curF(190, 1830, 0.86, o.l1, u > tW ? P.flex : null, 'neu'); curF(910, 1830, 0.86, o.l2, u > tW ? P.flex : null, 'neu', { flip: true }); if (o.m1) mark(190, 1830, 0.86, o.m1); if (o.m2) mark(910, 1830, 0.86, o.m2); wemby(560, 1880, 0.86, null, 'neu'); dimAll(u > tS ? 0.3 : 0.1);
   g.restore(); gPop(o.when, 540, 220, 130, '#ffffff', u + 0.2, u); if (u < tS - 0.05) pop(o.what, 540, 360, 90, '#ffd23f', u - (WT(o.whatre, i) ?? 0.6) + 0.1);
   if (u > tW - 0.1) board(600, o.a, 'SPURS', o.as, o.bs, o.tag, clamp((u - tW + 0.1) / 0.2), 'l'); red2(540, 370, u - tS + 0.05, 170); };
 // the NBA incursion: two courts pressed together with a burning seam, team names cracking off
@@ -783,11 +792,11 @@ const S_B = [
     { const r1 = curF(540, 1560, 0.78, LOOK.usaCap, P.flex, 'neu'); shield(r1.hand[0] - 10, r1.hand[1] + 40, 95); } cloak(280, 1640, 0.82); curF(280, 1640, 0.82, LOOK_FRA(), null, 'neu'); capeFront(280, 1640, 0.82); if (u > tSi - 0.1) medal(280, 1190, 0.55, '#d9dee6', u);
     g.restore(); gPop('PARIS 2024', 540, 220, 140, '#ffffff', u + 0.2, u); if (u > tF - 0.1) pop('OLYMPIC FINAL', 540, 370, 90, '#ffd23f', u - tF + 0.1); if (u > tSi - 0.1) gPop('SILVER', 830, 900, 140, '#d9dee6', u - tSi + 0.1, u); red2(830, 1090, u - tSi - 0.35, 150); },
   // 3 "December 2025. The NBA Cup final. The Knicks come back in the fourth. Second."  (Dec 16 2025: Knicks 124, Spurs 113; Knicks won the 4th 35-19)
-  (u, d) => finalShot(u, d, 4, { wre: /^Knicks/, whatre: /^NBA/, when: 'DEC 2025', what: 'NBA CUP FINAL', l1: LOOK.nykAv, l2: LOOK.nykAv2, a: 'KNICKS', as: 124, bs: 113, tag: 'NBA CUP' }),
+  (u, d) => finalShot(u, d, 4, { wre: /^Knicks/, whatre: /^NBA/, when: 'DEC 2025', what: 'NBA CUP FINAL', l1: LOOK.iron, l2: LOOK.spidey, m1: 'iron', m2: 'spidey', a: 'KNICKS', as: 124, bs: 113, tag: 'NBA CUP' }),
   // 4 "June 2026. The NBA Finals. The Knicks again. Second."  (Knicks won the 2026 Finals 4-1)
-  (u, d) => finalShot(u, d, 5, { wre: /^Knicks/, whatre: /^NBA/, when: 'JUNE 2026', what: 'NBA FINALS', l1: LOOK.nykAv, l2: LOOK.nykAv2, a: 'KNICKS', as: 4, bs: 1, tag: 'NBA FINALS' }),
+  (u, d) => finalShot(u, d, 5, { wre: /^Knicks/, whatre: /^NBA/, when: 'JUNE 2026', what: 'NBA FINALS', l1: LOOK.iron, l2: LOOK.spidey, m1: 'iron', m2: 'spidey', a: 'KNICKS', as: 4, bs: 1, tag: 'NBA FINALS' }),
   // 5 "This December. Another NBA Cup final. The Celtics. Second."  (Dec 11 2026: Celtics 94, Spurs 84)
-  (u, d) => finalShot(u, d, 6, { wre: /^Celtics/, whatre: /^Cup/, when: 'DEC 11, 2026', what: 'NBA CUP FINAL', l1: LOOK.bosHk, l2: LOOK.bosHk2, a: 'CELTICS', as: 94, bs: 84, tag: 'NBA CUP' }),
+  (u, d) => finalShot(u, d, 6, { wre: /^Celtics/, whatre: /^Cup/, when: 'DEC 11, 2026', what: 'NBA CUP FINAL', l1: LOOK.bosHk, l2: LOOK.bosRed, a: 'CELTICS', as: 94, bs: 84, tag: 'NBA CUP' }),
   // 6 "Four finals. Four times second."
   (u, d) => { const tT = WT(/^times/, 7) ?? 1.0; g.save(); cam(zoomIn(u, 1.05, 1.0, d), 540, 1250); battleBg(u); dimAll(0.35); wemby(540, 1840, 1.0, null, 'neu', { flare: 0.2 }); g.restore();
     const L4 = ['PARIS 24', 'CUP 25', 'FINALS 26', 'CUP 26']; L4.forEach((t, k) => { const t0 = 0.1 + k * Math.max(0.15, (tT - 0.1) / 4), x = 160 + k * 253; if (u > t0) { red2(x, 560, u - t0, 110); st1(t, x, 680, 46, '#ffffff', { a: clamp((u - t0) / 0.15) }); } });
