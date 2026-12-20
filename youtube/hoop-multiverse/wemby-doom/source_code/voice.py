@@ -53,7 +53,7 @@ if VER == '3':  # owner (Dec 20, v3): story structure: promise -> 4 finals -> th
              "Nine days ago, 30 points and 14 rebounds... and the Celtics win.",
              "Four finals. Four times second. So here's what no one expected:",
              "If he can't win their finals... he'll take their whole league.",
-             "Two worlds collided. Only one was left standing. His.",
+             "So he caused the incursions. Every NBA world, in every universe, crashing into each other... until only one was left. His.",
              "Now he blocks almost four shots a game.",
              "Grabs 13 rebounds. Scores 32. Both ends of the floor.",
              "Number one on the MVP ladder.",
