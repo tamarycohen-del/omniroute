@@ -624,6 +624,7 @@ const okcArena = (u, o = {}) => { arena(u, o); g.fillStyle = '#007ac1'; g.fillRe
 // 1) battlefield: smoky ruined field, broken statue on a pedestal, wreckage, golden light breaking through dark clouds. o.court = cracked court + rim (the game is played here)
 const battleBg = (u, o = {}) => { const sk = g.createLinearGradient(0, 0, 0, 1200); sk.addColorStop(0, '#15181d'); sk.addColorStop(0.6, '#2c2c2a'); sk.addColorStop(1, '#3d3a33'); g.fillStyle = sk; g.fillRect(-400, -400, W + 800, 1700);
   glow(230, 560, 520, '255,185,90', 0.42); glow(880, 360, 460, '255,200,110', 0.32); glow(560, 980, 700, '255,170,80', 0.12);
+  if (o.inc) o.inc(0);   // far-away layer in the sky (behind the clouds, the horizon and the statue)
   for (let k = 0; k < 14; k++) { const cx = ((hash(k * 1.7) * 1500 + u * (8 + hash(k) * 14)) % 1700) - 300, cy = 120 + hash(k * 3.9) * 820, r = 180 + hash(k * 2.3) * 260; const cg = g.createRadialGradient(cx, cy, 0, cx, cy, r); cg.addColorStop(0, `rgba(12,13,16,${0.55 + 0.3 * hash(k * 5)})`); cg.addColorStop(1, 'rgba(12,13,16,0)'); g.fillStyle = cg; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
   // horizon wreckage
   g.fillStyle = '#1a1b1c'; g.beginPath(); g.moveTo(-400, 1220); for (let k = 0; k <= 16; k++) { const x = -400 + k * 118; g.lineTo(x, 1150 - hash(k * 7.1) * (k % 4 === 1 ? 190 : 70)); g.lineTo(x + 50, 1170 - hash(k * 3.3) * 60); } g.lineTo(W + 400, 1240); g.lineTo(-400, 1240); g.fill();
@@ -631,6 +632,7 @@ const battleBg = (u, o = {}) => { const sk = g.createLinearGradient(0, 0, 0, 120
   // ruined statue on its pedestal (legs and cape only, the top broken off)
   g.save(); g.translate(330, 0); g.fillStyle = '#4a4a46'; g.fillRect(-90, 820, 180, 360); g.fillStyle = '#56564f'; g.fillRect(-110, 800, 220, 40); g.fillStyle = '#5e5d56'; g.beginPath(); g.moveTo(-60, 800); g.lineTo(-50, 520); g.lineTo(-10, 520); g.lineTo(-5, 800); g.fill(); g.beginPath(); g.moveTo(10, 800); g.lineTo(20, 520); g.lineTo(60, 520); g.lineTo(60, 800); g.fill();
   g.beginPath(); g.moveTo(-70, 530); g.lineTo(80, 530); g.lineTo(95, 430); g.lineTo(40, 410); g.lineTo(0, 445); g.lineTo(-50, 400); g.lineTo(-85, 440); g.fill(); g.fillStyle = 'rgba(255,190,110,0.18)'; g.fillRect(-90, 820, 30, 360); g.restore();
+  if (o.inc) o.inc(1);   // the burning crack + chunks, in front of the statue
   const gr = g.createLinearGradient(0, 1180, 0, 1920); gr.addColorStop(0, '#2b2924'); gr.addColorStop(1, '#0e0d0b'); g.fillStyle = gr; g.fillRect(-400, 1180, W + 800, 1100);
   for (let k = 0; k < 40; k++) { const x = hash(k * 2.9) * 1300 - 110, y = 1220 + hash(k * 6.1) * 700, r = 6 + hash(k) * 16; g.fillStyle = `rgba(${20 + hash(k * 3) * 30},${18 + hash(k * 3) * 26},16,0.9)`; g.beginPath(); g.ellipse(x, y, r * 1.6, r, 0, 0, 7); g.fill(); }
   if (o.court) { g.save(); g.strokeStyle = 'rgba(225,210,180,0.35)'; g.lineWidth = 8; g.beginPath(); g.moveTo(-200, 1420); g.lineTo(1280, 1420); g.stroke(); g.beginPath(); g.moveTo(540, 1420); g.lineTo(540, 1980); g.stroke(); g.beginPath(); g.ellipse(540, 1700, 260, 90, 0, 0, 7); g.stroke();
@@ -675,11 +677,27 @@ const BACKSTEP = { lean: -0.12, sh: [-0.6, 0.7], el: [-0.9, 0.9], hip: [-0.25, 0
 LOOK.wbStare = Object.assign({}, LOOK.wb, { spriteKey: 'WBS' });   // owner's face (Dec 20): calm stare at Luka during the question
 const THUMB = { lean: 0.02, sh: [-0.12, 1.2], el: [0.12, 1.4], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.05 };
 
+// plain Earth (no basketball seams) + far-away sky incursion: two hazy Earths overlap, a burning crack where they meet, chunks breaking off (owner's photo + clip, Dec 20)
+const plainEarth = (x, y, r, u, sd) => { const tex = earthTex(sd); g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); const sc = (2 * r) / tex.height, off = ((u * 10 + sd * 97) % (tex.width * sc));
+  g.drawImage(tex, x - r - off, y - r, tex.width * sc, 2 * r); g.drawImage(tex, x - r - off + tex.width * sc, y - r, tex.width * sc, 2 * r);
+  const sh = g.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.25, x, y, r * 1.05); sh.addColorStop(0, 'rgba(255,255,255,0.15)'); sh.addColorStop(0.6, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.65)'); g.fillStyle = sh; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
+  g.save(); g.strokeStyle = 'rgba(170,210,255,0.35)'; g.lineWidth = r * 0.05; g.beginPath(); g.arc(x, y, r * 1.01, 0, 7); g.stroke(); g.restore(); };
+const skyIncursion = (u, d, cx, cy, layer = 0) => { const k = clamp(u / d), R1 = 340, R2 = 280, x1 = cx - 230, y1 = cy, x2 = cx + 330 - 60 * k, y2 = cy + 80;
+  if (!layer) { g.save(); g.globalAlpha = 0.5; plainEarth(x1, y1, R1, u, 2); plainEarth(x2, y2, R2, u, 13); g.restore();
+  g.save(); g.fillStyle = 'rgba(120,118,110,0.35)'; g.beginPath(); g.arc(x1, y1, R1 + 3, 0, 7); g.fill(); g.beginPath(); g.arc(x2, y2, R2 + 3, 0, 7); g.fill(); g.restore(); }   // haze: far away
+  const dx = x2 - x1, dy = y2 - y1, dd = Math.hypot(dx, dy), a = (dd * dd + R1 * R1 - R2 * R2) / (2 * dd), h = Math.sqrt(Math.max(0, R1 * R1 - a * a)), ux = dx / dd, uy = dy / dd, mx = x1 + ux * a, my = y1 + uy * a;
+  const pA = [mx - uy * h, my + ux * h], pB = [mx + uy * h, my - ux * h], fr = Math.floor(u * 12); if (!layer) return;
+  g.save(); g.globalCompositeOperation = 'lighter'; glow(mx, my, 200 + 30 * Math.sin(u * 7), '255,110,40', 0.6); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const [w, c] of [[34, 'rgba(255,80,30,0.35)'], [16, 'rgba(255,150,60,0.8)'], [6, 'rgba(255,240,200,1)']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); for (let j = 0; j <= 14; j++) { const q = j / 14, jit = (hash(j * 3.7 + fr) - 0.5) * 26 * Math.sin(Math.PI * q); g.lineTo(lerp(pA[0], pB[0], q) + ux * jit, lerp(pA[1], pB[1], q) + uy * jit); } g.stroke(); }
+  g.restore();
+  for (let i = 0; i < 22; i++) { const t0 = i * 0.14, age = u - t0; if (age <= 0) continue; const q = hash(i * 5.1), sx = lerp(pA[0], pB[0], q), sy = lerp(pA[1], pB[1], q), side = hash(i * 2.3) < 0.5 ? -1 : 1, sp = 60 + 120 * hash(i * 7.7), vx = (side * ux * 0.8 + (hash(i * 9.3) - 0.5)) * sp, vy = (side * uy * 0.8 + (hash(i * 4.1) - 0.6)) * sp, px = sx + vx * age, py = sy + vy * age + 20 * age * age, rr = 5 + 12 * hash(i * 1.9);
+    g.save(); g.globalAlpha = clamp(1.6 - age * 0.35) * 0.9; g.translate(px, py); g.rotate(age * (hash(i) - 0.5) * 4); g.fillStyle = '#2a211c'; g.beginPath(); for (let v = 0; v < 6; v++) { const an = v / 6 * 6.283, rv = rr * (0.7 + 0.5 * hash(i * 11 + v)); g.lineTo(Math.cos(an) * rv, Math.sin(an) * rv); } g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,140,50,0.9)'; g.lineWidth = 2.5; g.stroke(); g.restore(); }
+  for (let b = 0; b < 3; b++) { const sd = fr * 7 + b * 31; if (hash(sd + 5) < 0.55) { const an = hash(sd) * 6.283, L = 160 + 180 * hash(sd + 3); bolt(mx, my, mx + Math.cos(an) * L, my + Math.sin(an) * L * 0.6, sd, 0.6, 5); } } };
 const S_A = [
   // 0 trailer: "Victor, did you do this? Answer me, Victor! Did you do this?"  (SGA, stretching arm, asks; Wemby silent in the cloak)
   (u, d) => { const t2 = WT(/^Answer/, 0) ?? 1.45, t3 = WT(/^Did/, 0) ?? 2.9, sh = u < t2 - 0.08 ? 0 : u < t3 - 0.08 ? 1 : 2, sgx = 270, sgy = 1800, wx = 790, wy = 1815;
     g.save(); if (sh === 0) cam(zoomIn(u, 1.04, 1.12, t2), 540, 1200); else if (sh === 1) cam(1.7 + 0.08 * (u - t2), 320, 1020); else cam(1.65 + 0.1 * (u - t3), 760, 1010);
-    shk(u - t2 + 0.08, 10); battleBg(u, { storm: true });
+    shk(u - t2 + 0.08, 10); battleBg(u, { storm: true, inc: VER >= 3 ? (ly) => { g.save(); g.setTransform(SC, 0, 0, SC, 0, 0); skyIncursion(u, d, 520, 420, ly); g.restore(); } : null });   // owner: the incursion far away in the sky with lightning while Luka asks
     cloak(wx, wy, 1.12, { flare: 0.15 }); aura(wx, wy, 1.12, 0.45); curF(wx, wy, 1.12, VER >= 2 ? LOOK.wbStare : LOOK.wb, null, 'neu', { flip: true }); capeFront(wx, wy, 1.12);
     const r = curF(sgx, sgy, 0.98, VER >= 2 ? LOOK.luka : LOOK.sga, VER >= 2 ? KNEEL_POINT : POINT, VER >= 2 && sh === 0 ? 'sad' : 'hap');   // owner: 1st "did you do this" = hurt, from "Answer me" on = angry if (VER >= 2) mark(sgx, sgy, 0.98, 'fant', r.jp / 0.98); stretch(r.hand[0], r.hand[1], wx - 70, wy - 760, ease(clamp((u - 0.15) / 0.7)) * (0.82 + 0.05 * Math.sin(u * 6)), 0.98);
     g.restore(); flash(u - t2 + 0.08, 0.35); flash(u - t3 + 0.08, 0.35);
