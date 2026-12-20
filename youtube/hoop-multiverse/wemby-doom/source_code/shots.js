@@ -114,7 +114,7 @@ const S_A = [
     g.save(); if (sh === 0) cam(zoomIn(u, 1.04, 1.12, t2), 540, 1200); else if (sh === 1) cam(1.7 + 0.08 * (u - t2), 320, 1020); else cam(1.65 + 0.1 * (u - t3), 760, 1010);
     shk(u - t2 + 0.08, 10); battleBg(u, { storm: true });
     cloak(wx, wy, 1.12, { flare: 0.15 }); aura(wx, wy, 1.12, 0.45); curF(wx, wy, 1.12, VER === 2 ? LOOK.wbStare : LOOK.wb, null, 'neu', { flip: true }); capeFront(wx, wy, 1.12);
-    const r = curF(sgx, sgy, 0.98, VER === 2 ? LOOK.luka : LOOK.sga, POINT, 'hap'); if (VER === 2) mark(sgx, sgy, 0.98, 'fant', r.jp / 0.98); stretch(r.hand[0], r.hand[1], wx - 70, wy - 760, ease(clamp((u - 0.15) / 0.7)) * (0.82 + 0.05 * Math.sin(u * 6)), 0.98);
+    const r = curF(sgx, sgy, 0.98, VER === 2 ? LOOK.luka : LOOK.sga, POINT, VER === 2 && sh === 0 ? 'sad' : 'hap');   // owner: 1st "did you do this" = hurt, from "Answer me" on = angry if (VER === 2) mark(sgx, sgy, 0.98, 'fant', r.jp / 0.98); stretch(r.hand[0], r.hand[1], wx - 70, wy - 760, ease(clamp((u - 0.15) / 0.7)) * (0.82 + 0.05 * Math.sin(u * 6)), 0.98);
     g.restore(); flash(u - t2 + 0.08, 0.35); flash(u - t3 + 0.08, 0.35);
     if (VER === 2) gT('ALWAYS 2ND', 540, 225, 150, '#ffffff', u, 'rgba(255,59,48,1)'); else gT("WEMBY'S DOOMSDAY", 540, 225, 128, '#ffffff', u); },
   // 1 "Yeah. Absolutely."  (Wemby's real clips) -> on "Absolutely" the shout face, lightning, cloak flares
