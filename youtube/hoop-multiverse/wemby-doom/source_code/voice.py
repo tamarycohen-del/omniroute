@@ -1,0 +1,66 @@
+"""Wemby Doomsday: builds the voice track + words.json + lines.json.
+Opening = the owner's clips with the music removed (UVR-MDX vocals, kept in the scratchpad only, never committed):
+  trailer question lines, then Wemby's real "Yeah." + "Absolutely." Gaps tightened so there is no dead air.
+Then the story is narrated with a FREE generic voice (edge-tts en-US-GuyNeural, no voice cloning), one take per line.
+usage: python voice.py <scratchpad_dir>   -> <scratchpad>/wd/voice.wav, source_code/words.json, lines.json"""
+import asyncio, json, os, re, subprocess, sys
+import numpy as np, edge_tts, edge_tts.communicate as ec
+HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000
+if os.path.exists('/root/.ccr/ca-bundle.crt'): (getattr(ec, '_SSL_CTX', None) or ec.SSL_CTX).load_verify_locations('/root/.ccr/ca-bundle.crt')
+SP = sys.argv[1]; SEP = os.path.join(SP, 'wemby_ref', 'up', 'sepout'); OUT = os.path.join(SP, 'wd'); os.makedirs(OUT, exist_ok=True)
+TR, YE, AB = [os.path.join(SEP, f'{n}_(Vocals)_UVR-MDX-NET-Voc_FT.wav') for n in ('trailer', 'yeah', 'absolutely')]
+# (file, from, to, words, gap after)
+OPEN = [(TR, 3.62, 4.80, [('Victor,', 0.06, 0.45), ('did', 0.5, 0.62), ('you', 0.62, 0.76), ('do', 0.76, 0.92), ('this?', 0.92, 1.12)], 0.30),
+        (TR, 6.82, 7.98, [('Answer', 0.06, 0.4), ('me,', 0.4, 0.6), ('Victor!', 0.6, 1.1)], 0.30),
+        (TR, 9.54, 10.64, [('Did', 0.06, 0.26), ('you', 0.26, 0.42), ('do', 0.42, 0.62), ('this?', 0.62, 1.04)], 0.45),
+        (YE, 0.12, 0.76, [('Yeah.', 0.04, 0.6)], 0.28),
+        (AB, 0.08, 1.32, [('Absolutely.', 0.04, 1.1)], 0.40)]
+NAR = 'en-US-GuyNeural'
+LINES = ["February 2025. Doctors find a blood clot in his shoulder.",
+         "Season over. Just like that.",
+         "People asked if the seven-foot-four kid would ever be the same.",
+         "July. The doctors clear him.",
+         "And he comes back angrier.",
+         "He leads the league in blocks. Again.",
+         "The first player ever voted Defensive Player of the Year by every single voter.",
+         "He beats the champs in a Game 7, on their floor.",
+         "All the way to the NBA Finals.",
+         "He lost to the Knicks. Now he wants it back.",
+         "So... who's stopping Victor now?"]
+GAP = [0.22, 0.30, 0.22, 0.22, 0.30, 0.22, 0.28, 0.22, 0.30, 0.35, 0.0]
+def pcm_of(path, a=None, b=None):
+    cut = ['-ss', str(a), '-t', str(b - a)] if a is not None else []
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
+def norm(x, rms=0.12):
+    r = np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9; x = x * rms / r; f = int(0.015 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); return x
+async def synth(text):
+    c = edge_tts.Communicate(text, NAR, rate='+6%', pitch='-4Hz', boundary='WordBoundary'); audio = bytearray(); wb = []
+    async for ch in c.stream():
+        if ch['type'] == 'audio': audio += ch['data']
+        elif ch['type'] == 'WordBoundary': wb.append((ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7))
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], input=bytes(audio), capture_output=True, check=True).stdout, np.float32).copy()
+    return x, wb
+async def main():
+    parts, words, lines, t = [], [], [], 0.0
+    for i, (f, a, b, ws, gap) in enumerate(OPEN):
+        x = norm(pcm_of(f, a, b), 0.13); parts.append(x)
+        if i in (0, 3): lines.append({'text': '', 's': 0.0 if i == 0 else round(t - 0.05, 3), 'e': 0})
+        for w, s, e in ws: words.append({'w': w, 's': round(t + s, 3), 'e': round(t + e, 3), 'br': w[-1] in '.,!?', 'open': True})
+        t += len(x) / SR; lines[-1]['e'] = round(t, 3); parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
+    lines[0]['text'] = 'Victor, did you do this? Answer me, Victor! Did you do this?'; lines[1]['text'] = 'Yeah. Absolutely.'
+    for k, (txt, gap) in enumerate(zip(LINES, GAP)):
+        x, wb = await synth(txt); nz = np.where(np.abs(x) > 0.008)[0]; a0, a1 = nz[0], nz[-1] + 1; lead = a0 / SR
+        x = norm(x[a0:a1], 0.12); parts.append(x); s0 = t
+        for w, s, e in wb: words.append({'w': w, 's': round(t + s - lead, 3), 'e': round(t + e - lead, 3), 'br': False})
+        toks = txt.split(); ws_ = [w for w in words if w['s'] >= s0 - 0.01]
+        for w in ws_:  # punctuation from the script for pauses / caption breaks
+            m = next((tk for tk in toks if re.sub(r"[^\w'-]", '', tk).lower() == re.sub(r"[^\w'-]", '', w['w']).lower()), None)
+            if m: w['br'] = m[-1] in '.,!?…'; toks.remove(m)
+        t += len(x) / SR; lines.append({'text': txt, 's': round(s0 - 0.08, 3), 'e': round(t, 3)})
+        parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
+    V = np.concatenate(parts + [np.zeros(int(0.5 * SR), np.float32)]); V = V / max(1, np.abs(V).max() / 0.9)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', os.path.join(OUT, 'voice.wav')], input=V.astype(np.float32).tobytes(), check=True)
+    json.dump(words, open(os.path.join(HERE, 'words.json'), 'w')); json.dump(lines, open(os.path.join(HERE, 'lines.json'), 'w'), indent=1)
+    for i, l in enumerate(lines): print(i, l['s'], l['e'], l['text'][:50])
+    print('total', round(len(V) / SR, 2))
+asyncio.run(main())

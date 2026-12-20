@@ -1,0 +1,164 @@
+// Wemby Doomsday — 13 shots, one per voice line (voice.py). Wemby wears the green hooded cloak for the whole video (Doom-style homage, no mask, no logos).
+// Opening = the owner's trailer dialogue (music removed) + Wemby's real "Yeah. Absolutely." Then the free narration.
+// Owner rules: action + big text from frame 1, something new every second, no end card, text above y 1500 and off the right rail.
+const GRN = '#39ff7a', GRN_RGB = '57,255,122', SIL = '#c4ced4';
+LOOK.wb = Object.assign({}, LOOK.sas, { spriteKey: 'WB', headK: 1.0, skin: '#c47f4f', skinD: '#8f5a36', jc: '#c4ced4', jc2: '#a7b1b8', trim: '#111111', side: '#111111', name: 'SPURS', num: '1', numc: '#111111', numo: '#ffffff', shoeCol: '#111111', shoeBack: '#e8e8e8' });
+LOOK.sga = { spriteKey: 'SG', headK: 1.0, skin: '#a35e38', skinD: '#74402a', name: '', num: '', numc: '#2147a0', numo: '#2147a0', jc: '#2147a0', jc2: '#183578', trim: '#0d0f14', side: '#0d0f14', sole: '#111111', shoeCol: '#111111', shoeBack: '#111111', longSleeve: true, glove: '#111111', pants: true, pantsCol: '#1c3d8a', noV: true, beard: false, band: null, hair: false };
+LOOK.doc = Object.assign({}, LOOK.sga, { spriteKey: null, skin: '#e0b89a', skinD: '#b88f72', jc: '#f4f6fa', jc2: '#dde2ea', pantsCol: '#6f7d96', glove: null, hair: true, shoeCol: '#333333', shoeBack: '#333333' });
+LOOK.okc = Object.assign({}, LOOK.sas, { spriteKey: null, num: '', skin: '#8d5a3a', skinD: '#633e27', jc: '#007ac1', jc2: '#005f96', trim: '#ef3b24', side: '#ef3b24', name: 'OKC', numc: '#ffffff', numo: '#ef3b24', shoeCol: '#007ac1', shoeBack: '#ef3b24' });
+LOOK.okc2 = Object.assign({}, LOOK.okc, { skin: '#c68258', skinD: '#86583b' });
+LOOK.nyk = Object.assign({}, LOOK.okc, { jc: '#006bb6', jc2: '#00559a', trim: '#f58426', side: '#f58426', name: 'KNICKS', numo: '#f58426', shoeBack: '#f58426' });
+LOOK.nyk2 = Object.assign({}, LOOK.nyk, { skin: '#c68258', skinD: '#86583b' });
+// green-glow title (Anton + drop shadow from st1); shrinks like st1 so the glow matches the text
+const gT = (t, x, y, sz, col = '#ffffff', u = 0, glc = `rgba(${GRN_RGB},1)`, a = 1) => { if (!t || a <= 0) return; g.save(); g.globalAlpha = a; let fs = sz; g.font = anton(fs); while (g.measureText(t).width > 860 && fs > 20) { fs -= 4; g.font = anton(fs); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.shadowColor = glc; for (const b of [90, 55, 30, 14]) { g.shadowBlur = b * (0.85 + 0.15 * Math.sin(u * 5)); g.fillText(t, x, y); } g.restore(); st1(t, x, y, fs, col, { a }); };
+const gPop = (t, x, y, sz, col, u, au = 0) => { if (u <= 0) return; const k = back(clamp(u / 0.22)); g.save(); g.translate(x, y); g.scale(lerp(1.7, 1, k), lerp(1.7, 1, k)); gT(t, 0, 0, sz, col, au, undefined, clamp(u / 0.1)); g.restore(); };
+const bolt = (x0, y0, x1, y1, seed, a = 1, wd = 6) => { if (a <= 0) return; g.save(); g.globalCompositeOperation = 'lighter'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x0, y0); const n = 9;
+  for (let k = 1; k <= n; k++) { const t = k / n, j = k < n ? (hash(seed * 31 + k) - 0.5) * 110 : 0; g.lineTo(lerp(x0, x1, t) + j, lerp(y0, y1, t) + (k < n ? (hash(seed * 17 + k) - 0.5) * 40 : 0)); }
+  g.shadowColor = GRN; g.shadowBlur = 30; g.strokeStyle = `rgba(110,255,150,${a})`; g.lineWidth = wd; g.stroke(); g.shadowBlur = 0; g.strokeStyle = `rgba(235,255,240,${a})`; g.lineWidth = wd * 0.35; g.stroke(); g.restore(); };
+// green energy around Wemby: soft glow + short bolts that flicker 12x a second
+const aura = (x, y, s, a = 1, n = 3) => { if (a <= 0) return; glow(x, y - 520 * s, 560 * s, GRN_RGB, 0.32 * a);
+  for (let k = 0; k < n; k++) { const sd = Math.floor(T * 12) * 7 + k * 13; if (hash(sd) > 0.35) { const side = k % 2 ? 1 : -1; bolt(x + side * (150 + hash(sd + 1) * 170) * s, y - (1000 - hash(sd + 4) * 150) * s, x + side * (90 + hash(sd + 2) * 140) * s, y - (420 + hash(sd + 5) * 300) * s, sd, a * 0.95, 5); } } };
+// the floor-length cloak, drawn behind the body (the hood is part of the face sprite); flare = wind (0..1)
+const cloak = (x, y, s, o = {}) => { const fl = o.flare || 0, w = T * 2.4 + x * 0.013, jp = (o.jumpH || 0) * s; g.save(); g.translate(x, y - jp); g.scale(s, s);
+  const sw = Math.sin(w) * 16 + fl * 70, top = -760, L = -200 - fl * 190 + sw, R = 200 + fl * 120 + sw * 0.6;
+  const gr = g.createLinearGradient(0, top, 0, -20); gr.addColorStop(0, '#1d6040'); gr.addColorStop(1, '#0b2a1b'); g.fillStyle = gr;
+  g.beginPath(); g.moveTo(-105, top); g.quadraticCurveTo(-165 - fl * 90, -400, L, -36 + Math.sin(w * 1.3) * 10);
+  for (let k = 1; k <= 6; k++) { const xx = lerp(L, R, k / 6); g.quadraticCurveTo(xx - (R - L) / 12, -26 + (k % 2 ? 22 : -8) + Math.sin(w * 1.7 + k) * 9, xx, -36 + Math.sin(w * 1.3 + k) * 10); }
+  g.quadraticCurveTo(165 + fl * 60, -400, 105, top); g.closePath(); g.fill(); g.strokeStyle = 'rgba(212,175,55,0.6)'; g.lineWidth = 5; g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 10; for (const fx of [-0.45, 0, 0.45]) { g.beginPath(); g.moveTo(fx * 120, top + 120); g.quadraticCurveTo(fx * 170 + sw * 0.5, -360, fx * 210 + sw, -60); g.stroke(); } g.restore(); };
+// shoulder drape + silver medallions + chain, drawn over the body
+const capeFront = (x, y, s, o = {}) => { const jp = (o.jumpH || 0) * s; g.save(); g.translate(x, y - jp); g.scale(s, s);
+  for (const sd of [-1, 1]) { g.fillStyle = '#1b5a3c'; g.beginPath(); g.ellipse(sd * 74, -722, 62, 30, sd * 0.25, 0, 7); g.fill(); g.strokeStyle = 'rgba(212,175,55,0.6)'; g.lineWidth = 4; g.stroke();
+    g.fillStyle = '#d8dde2'; g.beginPath(); g.arc(sd * 62, -700, 20, 0, 7); g.fill(); g.strokeStyle = '#8a939b'; g.lineWidth = 4; g.stroke(); }
+  g.strokeStyle = '#b9c0c7'; g.lineWidth = 5; g.setLineDash([9, 6]); g.beginPath(); g.moveTo(-50, -694); g.quadraticCurveTo(0, -650, 50, -694); g.stroke(); g.setLineDash([]); g.restore(); };
+const wemby = (x, y, s, pose, mood = 'neu', o = {}) => { cloak(x, y, s, o); const r = curF(x, y, s, LOOK.wb, pose, mood, o); if (!o.noFront) capeFront(x, y, s, o); return r; };
+// SGA's stretching arm (Mister-Fantastic-style homage): a blue tube from his hand to the target, black glove at the end
+const stretch = (hx, hy, tx, ty, k, s = 1) => { if (k <= 0) return; const ex = lerp(hx, tx, k), ey = lerp(hy, ty, k), mx = (hx + ex) / 2, my = (hy + ey) / 2 - 60 * Math.sin(k * Math.PI) - 18 * Math.sin(T * 9);
+  g.save(); g.lineCap = 'round'; g.strokeStyle = '#183578'; g.lineWidth = 46 * s; g.beginPath(); g.moveTo(hx, hy); g.quadraticCurveTo(mx, my, ex, ey); g.stroke(); g.strokeStyle = '#2a56b8'; g.lineWidth = 30 * s; g.stroke();
+  g.fillStyle = '#111111'; g.beginPath(); g.arc(ex, ey, 34 * s, 0, 7); g.fill(); g.restore(); };
+const doomBg = (u, o = {}) => { navyBg('#0d2419', '#020604'); glow(540, 650, 950, GRN_RGB, 0.1 + 0.04 * Math.sin(u * 3));
+  g.fillStyle = 'rgba(5,14,10,0.9)'; g.beginPath(); g.moveTo(-400, 1080); for (let k = 0; k <= 12; k++) g.lineTo(-400 + k * 157, 1000 - hash(k * 4.3) * 260 - (k % 3 === 0 ? 120 : 0)); g.lineTo(W + 400, 1500); g.lineTo(-400, 1500); g.fill();
+  for (let k = 0; k < 46; k++) { const sx = hash(k * 3.1) * 1080, sp = 60 + hash(k * 7.7) * 140, yy = 1900 - ((u * sp + hash(k * 5.3) * 1900) % 2100); g.fillStyle = `rgba(140,255,170,${0.25 + 0.45 * hash(k)})`; g.fillRect(sx + Math.sin(u + k) * 20, yy, 5, 5); }
+  const fl = g.createLinearGradient(0, 1480, 0, 1920); fl.addColorStop(0, '#12291e'); fl.addColorStop(1, '#030806'); g.fillStyle = fl; g.fillRect(-400, 1480, W + 800, 900); g.strokeStyle = `rgba(${GRN_RGB},0.3)`; g.lineWidth = 4; g.beginPath(); g.moveTo(-400, 1480); g.lineTo(W + 400, 1480); g.stroke();
+  if (o.storm) { const q = u * 2.6, sd = Math.floor(q); if (hash(sd * 9.1) > 0.4 && q % 1 < 0.16) { g.fillStyle = 'rgba(170,255,195,0.16)'; g.fillRect(-400, -400, W + 800, H + 800); bolt(hash(sd) * 1080, -80, hash(sd + 3) * 1080, 900, sd, 0.9, 8); } } };
+const hospBg = () => { navyBg('#25415a', '#0e1a28'); g.fillStyle = '#1a2d40'; g.fillRect(-400, 1480, W + 800, 900); g.fillStyle = 'rgba(255,255,255,0.06)'; for (let k = 0; k < 9; k++) g.fillRect(-400 + k * 220, 1480, 6, 900); };
+// X-ray light box: chest + right shoulder bones, a red clot that pulses
+const xray = (x, y, s, u, clot) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#0a1622'; g.beginPath(); g.roundRect(-330, -260, 660, 520, 24); g.fill(); g.strokeStyle = '#8fb6d9'; g.lineWidth = 8; g.stroke();
+  glow(0, 0, 420, '120,180,255', 0.18); g.strokeStyle = 'rgba(230,240,255,0.9)'; g.lineCap = 'round'; g.lineWidth = 16; g.beginPath(); g.moveTo(-40, -220); g.lineTo(-40, 240); g.stroke();
+  for (let k = 0; k < 5; k++) { g.lineWidth = 11; g.beginPath(); g.moveTo(-40, -150 + k * 75); g.quadraticCurveTo(-200, -170 + k * 75, -250, -60 + k * 75); g.stroke(); g.beginPath(); g.moveTo(-40, -150 + k * 75); g.quadraticCurveTo(110, -170 + k * 75, 160, -60 + k * 75); g.stroke(); }
+  g.lineWidth = 18; g.beginPath(); g.moveTo(-40, -200); g.lineTo(180, -195); g.stroke(); g.beginPath(); g.arc(215, -170, 42, 0, 7); g.stroke(); g.beginPath(); g.moveTo(230, -130); g.lineTo(270, 230); g.stroke();
+  if (clot > 0) { const p = 1 + 0.25 * Math.sin(u * 12); glow(190, -150, 150 * p, '255,40,40', 0.6 * clot); g.fillStyle = `rgba(255,50,50,${clot})`; g.beginPath(); g.arc(190, -150, 26 * p, 0, 7); g.fill(); g.strokeStyle = `rgba(255,80,80,${clot})`; g.lineWidth = 6; g.beginPath(); g.arc(190, -150, 70 + 30 * ((u * 2) % 1), 0, 7); g.stroke(); }
+  g.restore(); };
+const spursArena = (u, o = {}) => { arena(u, o); g.fillStyle = '#0d0d0f'; g.fillRect(-400, 1320, W + 800, 70); g.fillStyle = SIL; g.fillRect(-400, 1384, W + 800, 10); };
+const okcArena = (u, o = {}) => { arena(u, o); g.fillStyle = '#007ac1'; g.fillRect(-400, 1320, W + 800, 70); g.fillStyle = '#ef3b24'; g.fillRect(-400, 1384, W + 800, 10); };
+const shk = (v, amp = 14, len = 0.35) => { if (v >= 0 && v < len) { const k = 1 - v / len; g.translate((hash(Math.floor(T * 60)) - 0.5) * amp * 2 * k, (hash(Math.floor(T * 60) + 9) - 0.5) * amp * 2 * k); } };
+const check = (x, y, u, s = 1) => { if (u <= 0) return; const k = clamp(u / 0.25); g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = GRN; g.shadowColor = GRN; g.shadowBlur = 30; g.lineWidth = 34; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-110, 0); if (k < 0.4) g.lineTo(-110 + 70 * k / 0.4, 70 * k / 0.4); else { g.lineTo(-40, 70); g.lineTo(-40 + 170 * (k - 0.4) / 0.6, 70 - 200 * (k - 0.4) / 0.6); } g.stroke(); g.restore(); };
+const qMarks = (u, n = 7) => { for (let k = 0; k < n; k++) { const t0 = 0.25 + k * 0.28; if (u < t0) continue; const x = 120 + hash(k * 3.3) * 840, y = 1000 + hash(k * 5.1) * 380 - (u - t0) * 40, p = back(clamp((u - t0) / 0.2)); g.save(); g.translate(x, y); g.scale(p, p); g.rotate((hash(k) - 0.5) * 0.5); st1('?', 0, 0, 110, k % 2 ? '#ffffff' : '#ffd23f'); g.restore(); } };
+const UP = { lean: -0.05, sh: [-0.2, 3.05], el: [0.1, 0.0], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: -0.35 };
+const POINT = { lean: 0.02, sh: [-0.12, 1.5], el: [0.12, 0.05], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.02 };
+const BACKSTEP = { lean: -0.12, sh: [-0.6, 0.7], el: [-0.9, 0.9], hip: [-0.25, 0.3], kn: [-0.3, -0.1], head: -0.08 };
+const THUMB = { lean: 0.02, sh: [-0.12, 1.2], el: [0.12, 1.4], hip: [-0.1, 0.1], kn: [-0.06, -0.04], head: 0.05 };
+
+const S = [
+  // 0 trailer: "Victor, did you do this? Answer me, Victor! Did you do this?"  (SGA, stretching arm, asks; Wemby silent in the cloak)
+  (u, d) => { const t2 = WT(/^Answer/, 0) ?? 1.45, t3 = WT(/^Did/, 0) ?? 2.9, sh = u < t2 - 0.08 ? 0 : u < t3 - 0.08 ? 1 : 2, sgx = 270, sgy = 1800, wx = 790, wy = 1815;
+    g.save(); if (sh === 0) cam(zoomIn(u, 1.04, 1.12, t2), 540, 1200); else if (sh === 1) cam(1.7 + 0.08 * (u - t2), 320, 1020); else cam(1.65 + 0.1 * (u - t3), 760, 1010);
+    shk(u - t2 + 0.08, 10); doomBg(u, { storm: true });
+    cloak(wx, wy, 1.12, { flare: 0.15 }); aura(wx, wy, 1.12, 0.45); curF(wx, wy, 1.12, LOOK.wb, null, 'neu', { flip: true }); capeFront(wx, wy, 1.12);
+    const r = curF(sgx, sgy, 0.98, LOOK.sga, POINT, 'hap'); stretch(r.hand[0], r.hand[1], wx - 70, wy - 760, ease(clamp((u - 0.15) / 0.7)) * (0.82 + 0.05 * Math.sin(u * 6)), 0.98);
+    g.restore(); flash(u - t2 + 0.08, 0.35); flash(u - t3 + 0.08, 0.35);
+    gT("WEMBY'S DOOMSDAY", 540, 225, 128, '#ffffff', u); },
+  // 1 "Yeah. Absolutely."  (Wemby's real clips) -> on "Absolutely" the shout face, lightning, cloak flares
+  (u, d) => { const tA = WT(/^Absolutely/, 1) ?? 0.95, on = u >= tA - 0.04, v = u - tA + 0.04; g.save(); cam(on ? 1.32 + 0.12 * clamp(v / 1.2) : 1.22 + 0.06 * u, 540, 1080); shk(v, 22, 0.5);
+    doomBg(u, { storm: on }); if (on) { shock(540, 1060, v, 900, '120,255,160'); aura(540, 1820, 1.15, 1, 5); }
+    wemby(540, 1820, 1.15, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 0.9 : 0.1 });
+    if (!on) { const r = curF(150, 1880, 0.8, LOOK.sga, null, 'sad'); }
+    g.restore(); flash(v, 0.8, 0.16);
+    if (!on) gPop('YEAH.', 540, 290, 150, '#ffffff', u - 0.02, u); else gPop('ABSOLUTELY.', 540, 290, 170, GRN, v, u); },
+  // 2 "February 2025. Doctors find a blood clot in his shoulder."
+  (u, d) => { const tD = WT(/^Doctors/, 2) ?? 1.3, tC = WT(/^clot/, 2) ?? 2.6, xr = ease(clamp((u - tD + 0.1) / 0.35)); g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1200); hospBg();
+    if (xr > 0) { g.globalAlpha = xr; xray(540, 640, 0.95, u, clamp((u - tC + 0.1) / 0.2)); g.globalAlpha = 1; }
+    curF(230, 1830, 0.86, LOOK.doc, u > tD ? POINT : null, 'neu'); wemby(720, 1830, 0.95, null, 'neu', { flip: true });
+    g.restore(); if (u < tD - 0.1) gPop('FEB 2025', 540, 640, 190, '#ffffff', u + 0.25, u); else gT('FEB 2025', 540, 240, 96, '#ffffff', u);
+    if (u > tC - 0.1) stamp(540, 1040, 'BLOOD CLOT', u - tC + 0.1, 120, RED); },
+  // 3 "Season over. Just like that."
+  (u, d) => { const tO = WT(/^over/, 3) ?? 0.55, tJ = WT(/^Just/, 3) ?? 1.1; g.save(); cam(zoomIn(u, 1.08, 1.0, d), 540, 1250); spursArena(u); crowd(1120, 14, 1, 0);
+    wemby(540, 1840, 1.0, null, 'neu'); const lights = clamp(Math.floor((u - tJ) / 0.3 + 1) / 4); dimAll(0.25 + 0.6 * (u > tJ ? lights : 0)); if (u > tJ) spot(540, 0.5 * (1 - lights * 0.5));
+    g.restore(); pop('SEASON', 540, 300, 170, '#ffffff', u + 0.2); if (u > tO - 0.05) stamp(540, 480, 'OVER', u - tO + 0.05, 160, RED);
+    if (u > tJ) xMark(540, 1000, u - tJ, 1.4); },
+  // 4 "People asked if the seven-foot-four kid would ever be the same."
+  (u, d) => { const t7 = WT(/^seven/, 4) ?? 0.9, tS = WT(/^same/, 4) ?? 2.4; g.save(); cam(zoomIn(u, 1.0, 1.07, d), 540, 1200); navyBg('#1b2236', '#06080f');
+    wemby(560, 1830, 1.0, null, 'neu'); if (u > t7 - 0.1) ruler(860, 1830, 1.0, "7'4\"", u - t7 + 0.1); crowd(1640, 14, 0.95, 1); qMarks(u);
+    g.restore(); pop('PEOPLE ASKED', 540, 240, 110, '#ffffff', u + 0.1); if (u > tS - 0.15) gPop('EVER THE SAME?', 540, 400, 120, '#ffd23f', u - tS + 0.15, u); },
+  // 5 "July. The doctors clear him."
+  (u, d) => { const tC = WT(/^clear/, 5) ?? 1.4; g.save(); cam(zoomIn(u, 1.06, 1.0, d), 540, 1200); hospBg(); if (u > tC) glow(540, 900, 700, GRN_RGB, 0.25);
+    curF(250, 1830, 0.86, LOOK.doc, u > tC - 0.2 ? THUMB : null, u > tC ? 'hap' : 'neu'); wemby(720, 1830, 0.95, u > tC ? P.flex : null, u > tC ? 'hap' : 'neu', { flip: true });
+    g.restore(); gPop('JULY 2025', 540, 250, 130, '#ffffff', u + 0.05, u); if (u > tC - 0.1) { check(540, 640, u - tC + 0.1, 1.6); stamp(540, 900, 'CLEARED', u - tC + 0.05, 130, GRN); } },
+  // 6 "And he comes back angrier."
+  (u, d) => { const tA = WT(/^angrier/, 6) ?? 0.8, v = u - tA + 0.05; g.save(); cam(1.12 + 0.18 * clamp(u / d), 540, 1150); shk(v, 24, 0.45); doomBg(u, { storm: true });
+    if (v > 0) { shock(540, 1500, v, 1000, '120,255,160'); crack(540, 1500, v, 700); } aura(540, 1840, 1.1, v > 0 ? 1 : 0.5, v > 0 ? 6 : 2); wemby(540, 1840, 1.1, v > 0 ? P.flex : null, v > 0 ? 'sad' : 'neu', { flare: v > 0 ? 1 : 0.3 });
+    g.restore(); flash(v, 0.7, 0.15); pop('HE COMES BACK', 540, 240, 110, '#ffffff', u + 0.15); if (v > 0) gPop('ANGRIER', 540, 420, 220, GRN, v, u); },
+  // 7 "He leads the league in blocks. Again."
+  (u, d) => { const tB = WT(/^blocks/, 7) ?? 1.0, tG = WT(/^Again/, 7) ?? 1.9, k = clamp(u / Math.max(0.6, tB)), hit = u >= tB; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1250); spursArena(u, { flash: hit ? 0.3 : 0 }); crowd(1120, 14, 1, 1, hit ? 1 : 0);
+    curF(330, 1830, 0.92, LOOK.okc, hit ? P.follow : P.shoot, hit ? 'sad' : 'neu', { jumpH: hit ? 0 : 120 * Math.sin(Math.PI * k) });
+    const jh = 320 * Math.sin(Math.PI * clamp((u - tB + 0.45) / 0.9)); cloak(700, 1830, 1.0, { flip: true, jumpH: jh, flare: 0.6 }); const r = curF(700, 1830, 1.0, LOOK.wb, UP, hit ? 'sad' : 'neu', { flip: true, live: true, jumpH: jh }); capeFront(700, 1830, 1.0, { jumpH: jh });
+    const bh = [r.hand[0], r.hand[1] - 20]; if (!hit) { const [bx, by] = arcPt(390, 1050, bh[0], bh[1], 160, k); ball(bx, by, 30, u * 8); } else { const q = (u - tB) / 0.55; if (q < 1) ball(lerp(bh[0], -150, q), lerp(bh[1], bh[1] + 500, q * q), 30, u * 20); burst(bh[0], bh[1], u - tB, 40, '57,255,122', 600); }
+    g.restore(); flash(u - tB, 0.5); pop('#1 IN BLOCKS', 540, 240, 130, '#ffffff', u + 0.1); if (hit) gPop('3.1 PER GAME', 540, 400, 100, GRN, u - tB, u); if (u > tG - 0.05) stamp(290, 640, 'AGAIN', u - tG + 0.05, 140, GRN); },
+  // 8 "The first player ever voted Defensive Player of the Year by every single voter."
+  (u, d) => { const tF = WT(/^first/, 8) ?? 0.2, tD = WT(/^Defensive/, 8) ?? 1.2, tE = WT(/^every/, 8) ?? 2.6; g.save(); cam(zoomIn(u, 1.0, 1.05, d), 540, 1150); navyBg('#14301f', '#040a06'); glow(540, 900, 700, GRN_RGB, 0.18);
+    const nV = Math.round(100 * clamp((u - tD + 0.2) / Math.max(0.5, tE - tD + 0.6))); for (let k = 0; k < Math.min(18, nV / 5.5); k++) { const fx = 80 + hash(k * 2.7) * 920, fy = 980 + hash(k * 4.9) * 420; card(fx, fy, (hash(k) - 0.5) * 0.7, 'DPOY ✓', 0.9); }
+    wemby(560, 1840, 1.0, u > tE ? P.flex : null, u > tD ? 'hap' : 'neu'); if (u > tD) trophy(860, 1500, 0.95 * back(clamp((u - tD) / 0.3)), 'DPOY');
+    g.restore(); pop('FIRST EVER', 540, 230, 130, '#ffffff', u - tF + 0.2); if (u > tD - 0.2) gT(`${nV} / 100 VOTES`, 540, 400, 110, nV >= 100 ? GRN : '#ffffff', u); if (u > tE) stamp(540, 560, 'UNANIMOUS', u - tE, 120, GRN); },
+  // 9 "He beats the champs in a Game 7, on their floor."  (Spurs 111, OKC 103, May 30 2026, at OKC)
+  (u, d) => { const tC = WT(/^champs/, 9) ?? 0.6, t7 = WT(/^7/, 9) ?? 1.3, tF = WT(/^floor/, 9) ?? 2.1, sc = clamp((u - t7) / 0.8); g.save(); cam(zoomIn(u, 1.0, 1.06, d), 540, 1250); okcArena(u, { flash: u > tF ? 0.4 : 0 }); crowd(1120, 14, 1, 0);
+    curF(170, 1830, 0.86, LOOK.okc, null, 'sad'); curF(920, 1830, 0.86, LOOK.okc2, null, 'sad', { flip: true }); aura(540, 1840, 1.0, u > tF ? 1 : 0.4); wemby(540, 1840, 1.0, u > tF ? P.flex : null, u > tF ? 'sad' : 'neu', { flare: u > tF ? 0.8 : 0.2 });
+    g.restore(); pop('THE CHAMPS', 540, 230, 120, '#ffffff', u - tC + 0.2); if (u > t7 - 0.1) board(560, 'SPURS', 'OKC', Math.round(lerp(90, 111, sc)), Math.round(lerp(90, 103, sc)), 'GAME 7', clamp((u - t7 + 0.1) / 0.2), sc >= 1 ? 'l' : '');
+    if (u > tF - 0.05) stamp(540, 1150, 'IN OKC', u - tF + 0.05, 110, GRN); },
+  // 10 "All the way to the NBA Finals."
+  (u, d) => { const tF = WT(/^Finals/, 10) ?? 1.2, steps = ['ROUND 1', 'ROUND 2', 'WEST FINALS']; g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1250); doomBg(u); speedLines(540, 1000, 0.35, 60, GRN_RGB);
+    wemby(540, 1840, 1.0, { drib: 1 }, 'neu', { ball: true, flare: 0.7 }); g.restore();
+    steps.forEach((s, k) => { const t0 = 0.05 + k * Math.max(0.2, (tF - 0.15) / 3); if (u > t0) { st1(s, 540, 760 - k * 150, 80, '#9aa3b8', { a: clamp((u - t0) / 0.1) }); if (u > t0 + 0.12) st1('✓', 860, 760 - k * 150, 70, GRN); } });
+    if (u > tF - 0.1) { glowT('NBA FINALS', 250, 170, '#ffd23f', u); pop('NBA FINALS', 540, 250, 170, '#ffd23f', u - tF + 0.1); } },
+  // 11 "He lost to the Knicks. Now he wants it back."  (Knicks won the 2026 Finals 4-1)
+  (u, d) => { const tK = WT(/^Knicks/, 11) ?? 0.6, tN = WT(/^Now/, 11) ?? 1.4, tB = WT(/^back/, 11) ?? 2.3, two = u >= tN - 0.06; g.save();
+    if (!two) { cam(zoomIn(u, 1.0, 1.05, tN), 540, 1250); arena(u); confetti(u, 50); curF(200, 1830, 0.86, LOOK.nyk, P.flex, 'neu'); curF(900, 1830, 0.86, LOOK.nyk2, P.flex, 'neu', { flip: true }); wemby(560, 1840, 0.98, null, 'neu', { noFront: false }); dimAll(0.15); }
+    else { const v = u - tN + 0.06; cam(1.45 + 0.25 * clamp(v / 1.4), 540, 1000); doomBg(u, { storm: true }); aura(540, 1840, 1.1, 0.8); wemby(540, 1840, 1.1, null, u > tB - 0.1 ? 'sad' : 'neu', { flare: 0.5 }); }
+    g.restore(); if (!two) { if (u > tK - 0.1) board(520, 'KNICKS', 'SPURS', 4, 1, '2026 NBA FINALS', clamp((u - tK + 0.1) / 0.2), 'l'); pop('HE LOST', 540, 230, 130, '#ffffff', u + 0.15); }
+    else { flash(u - tN + 0.06, 0.5); gPop('NOW HE WANTS', 540, 240, 120, '#ffffff', u - tN + 0.06, u); if (u > tB - 0.1) gPop('IT BACK', 540, 400, 190, GRN, u - tB + 0.1, u); } },
+  // 12 "So... who's stopping Victor now?"  (SGA steps back, shocked; Wemby roars; no end card)
+  (u, d) => { const tW = WT(/^who/, 12) ?? 0.6, tV = WT(/^Victor/, 12) ?? 1.1, on = u > tV - 0.05; g.save(); cam(1.06 + 0.1 * clamp(u / d), 600, 1200); shk(u - tV + 0.05, 20, 0.5); doomBg(u, { storm: true });
+    if (on) shock(700, 1500, u - tV + 0.05, 1000, '120,255,160'); aura(700, 1830, 1.12, on ? 1 : 0.5, on ? 6 : 3); wemby(700, 1830, 1.12, on ? P.flex : null, on ? 'sad' : 'neu', { flip: true, flare: on ? 1 : 0.4 });
+    curF(300 - 40 * clamp(u / 0.8), 1840, 0.92, LOOK.sga, BACKSTEP, 'sad');
+    g.restore(); flash(u - tV + 0.05, 0.6, 0.15); pop("WHO'S STOPPING", 540, 240, 130, '#ffffff', u - tW + 0.1); if (on) gPop('VICTOR NOW?', 540, 420, 190, GRN, u - tV + 0.05, u); },
+];
+// captions: short phrases (max 3 words) cut at pauses, words pop as spoken, key words bigger in green. Lines with their own big words skip them.
+const NOCAP = new Set([1]);
+const KEY = /^(VICTOR|CLOT|BLOOD|SHOULDER|OVER|SEVEN-FOOT-FOUR|SAME|CLEAR|ANGRIER|BLOCKS|AGAIN|EVERY|CHAMPS|7|FLOOR|FINALS|KNICKS|BACK|NOW|ABSOLUTELY)$/;
+let CH = null;
+const buildCH = () => { CH = []; let cur = []; WORDS.forEach((w, k) => { cur.push(k); if (w.br || cur.length === 3 || (WORDS[k + 1] && WORDS[k + 1].s - w.e > 0.22)) { CH.push(cur); cur = []; } }); if (cur.length) CH.push(cur); };
+const capW = (w) => w.toUpperCase().replace(/[.,!?…]+$/, '');
+const caption = (t) => { if (!CH) buildCH(); const c = CH.findIndex((ch, q) => { const a = WORDS[ch[0]].s - 0.05, b = CH[q + 1] ? Math.min(WORDS[CH[q + 1][0]].s - 0.05, WORDS[ch[ch.length - 1]].e + 0.45) : WORDS[ch[ch.length - 1]].e + 0.45; return t >= a && t < b; }); if (c < 0) return;
+  const ws = CH[c].filter((k) => t >= WORDS[k].s - 0.05).map((k) => ({ w: capW(WORDS[k].w), s: WORDS[k].s })); if (!ws.length) return;
+  const isK = (w) => KEY.test(w) || /^\d/.test(w); const all = CH[c].map((k) => capW(WORDS[k].w)); const sz = (w) => (isK(w) ? 124 : 104);
+  let tot = 0; const gap = 40; all.forEach((w) => { g.font = anton(sz(w)); tot += g.measureText(w).width + gap; }); tot -= gap; const fit = Math.min(1, 940 / tot);
+  g.save(); g.translate(540, 1420); g.scale(fit, fit); let x = -tot / 2; all.forEach((w, q) => { g.font = anton(sz(w)); const ww = g.measureText(w).width; if (q < ws.length) { const p = 1 + 0.22 * clamp(1 - (t - ws[q].s) / 0.12); g.save(); g.translate(x + ww / 2, 0); g.scale(p, p); if (isK(w)) gT(w, 0, 0, sz(w), GRN, t); else st1(w, 0, 0, sz(w), '#ffffff'); g.restore(); } x += ww + gap; }); g.restore(); };
+const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i + 1].s - 0.15) i++; return i; };
+const SC = cv.width / W;
+const ANG = [{ z: 1.18, fx: 540, fy: 170 }, { z: 1.1, fx: 400, fy: 170 }, { z: 1.1, fx: 680, fy: 170 }, { z: 1.26, fx: 540, fy: 170 }];
+let CUTS = [];
+const makeCuts = () => { CUTS = LINES.map((l, i) => { const a = i === 0 ? 0 : l.s - 0.15, b = LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL, out = []; let last = a; for (const w of WORDS) { if (w.s <= a + 0.85 || w.s >= b - 0.45) continue; if (w.s - last >= 0.85) { out.push(w.s - 0.03); last = w.s; } } return [0, 1, 6, 11, 12].includes(i) ? [] : out; }); };
+const SUBF = +(new URLSearchParams(location.search).get('sub') || 1);
+window.renderFrame = (f) => { const t = f / (30 * SUBF); T = t; DRAWN = []; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
+  g.save(); { const uu = t - s0; const pk = i > 0 ? 1 + 0.07 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; g.translate(W / 2 + Math.sin(t * 0.8) * 5, H / 2 + Math.cos(t * 0.65) * 5); g.scale(pk * 1.012, pk * 1.012); g.translate(-W / 2, -H / 2);
+    const cs = (CUTS[i] || []).filter((c) => c <= t), j = cs.length; if (j > 0) { const A = ANG[(j + i) % ANG.length], uc = t - cs[j - 1], q = A.z * (1 + 0.05 * Math.pow(clamp(1 - uc / 0.2), 2)); g.translate(A.fx, A.fy); g.scale(q, q); g.translate(-A.fx, -A.fy); } } S[i](t - s0, d); g.restore(); g.setTransform(SC, 0, 0, SC, 0, 0);
+  if (!window.GT) { window.GT = document.createElement('canvas'); GT.width = cv.width; GT.height = cv.height; } const gt = GT.getContext('2d'); gt.clearRect(0, 0, GT.width, GT.height); gt.drawImage(cv, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'contrast(1.12) saturate(1.25)'; g.drawImage(GT, 0, 0); g.filter = 'none'; g.restore();
+  g.save(); g.globalCompositeOperation = 'soft-light'; const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(210,255,225,0.4)'); gr.addColorStop(0.55, 'rgba(160,230,190,0.18)'); gr.addColorStop(1, 'rgba(10,40,30,0.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
+  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  if (!NOCAP.has(i)) caption(t);
+  return true; };
+const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
+// HD heads from the owner's Gemini sheets (wemby-doom/assets) cut with tools/face_cut.py; SG "smile" slot = his angry face, "sad" slot = shocked; WB "sad" slot = the shout
+const SPRK = { WB: 'wb_neu', WB_SM: 'wb_hap', WB_SD: 'wb_sad', SG: 'sg_neu', SG_SM: 'sg_hap', SG_SD: 'sg_sad' };
+const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
+Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + MONT; makeCuts(); window.ready = true; });
