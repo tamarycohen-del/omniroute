@@ -15,3 +15,4 @@ First comment: Who should get the next comeback story? 👇
 
 ## Log
 - 2026-12-19 18:09Z: uploaded PUBLIC as https://youtube.com/shorts/DBmlFDouSoM (youtube_hoist-rumble). First comment failed: YouTube API daily quota exceeded (resets at midnight Pacific). Post the comment after the reset.
+- 2026-12-20 08:30Z: first comment posted after the quota reset (comment id Ugwhc88MkKIkFuG9NJN4AaABAg): "Who should get the next comeback story? 👇"
