@@ -227,8 +227,8 @@ const S_B = [
     const L4 = ['PARIS 24', 'CUP 25', 'FINALS 26', 'CUP 26']; L4.forEach((t, k) => { const t0 = 0.1 + k * Math.max(0.15, (tT - 0.1) / 4), x = 160 + k * 253; if (u > t0) { red2(x, 560, u - t0, 110); st1(t, x, 680, 46, '#ffffff', { a: clamp((u - t0) / 0.15) }); } });
     gPop('4 FINALS', 540, 230, 150, '#ffffff', u + 0.2, u); if (u > tT - 0.1) gPop('4 TIMES 2ND', 540, 380, 110, '#ff3b30', u - tT + 0.1, u); },
   // 7 "So Victor stopped playing by their rules."  (his castle)
-  (u, d) => { const tR = WT(/^Doom/, 8) ?? 1.3, on = u > tR - 0.05; g.save(); cam(1.0 + 0.12 * clamp(u / d), 540, 1250); shk(u - tR + 0.05, 16, 0.35); throneBg(u); aura(540, 1840, 1.0, on ? 1 : 0.4, on ? 5 : 2); wemby(540, 1840, 1.0, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 0.9 : 0.2 }); g.restore();
-    pop('SO VICTOR DID', 540, 230, 120, '#ffffff', u + 0.1); if (on) gPop('WHAT DOOM DOES', 540, 390, 120, GRN, u - tR + 0.05, u); },
+  (u, d) => { const tR = WT(/^it/, 8) ?? 0.8, on = u > tR - 0.05; g.save(); cam(1.0 + 0.12 * clamp(u / d), 540, 1250); shk(u - tR + 0.05, 16, 0.35); throneBg(u); aura(540, 1840, 1.0, on ? 1 : 0.4, on ? 5 : 2); wemby(540, 1840, 1.0, on ? P.flex : null, on ? 'sad' : 'neu', { flare: on ? 0.9 : 0.2 }); g.restore();
+    pop('SO VICTOR', 540, 230, 120, '#ffffff', u + 0.1); if (on) gPop('DID IT.', 540, 400, 170, GRN, u - tR + 0.05, u); },
   // 8 "When Doom's worlds collided, he built his own from the pieces."
   (u, d) => { const tC = WT(/^collided/, 9) ?? 0.8, tB = WT(/^rebuilt/, 9) ?? 1.5; incursionBg(u, { boom: u > tC ? clamp((u - tC) / 1.6) : 0 }); g.save(); g.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); if (u > tB) { glow(540, 1500, 500, GRN_RGB, 0.3 * clamp((u - tB) / 0.4)); wemby(540, 1900, 0.72, null, 'neu', { flare: 0.5 }); } g.restore();
     if (u > tC - 0.1) gPop('WORLDS COLLIDED', 540, 230, 120, '#ffffff', u - tC + 0.1, u); if (u > tB - 0.05) gPop('IN HIS NAME', 540, 1300, 110, GRN, u - tB + 0.05, u); },
