@@ -951,10 +951,19 @@ const rankCard = (u, title, rows, o = {}) => { const x0 = 140, w = 800, y0 = o.y
     st1(r[0], x0 + 90, y, 80, hi ? GRN : '#ffffff', { a }); st1(r[1], x0 + 400, y, 62, '#ffffff', { a }); st1(r[2], x0 + w - 120, y, 62, '#ffd23f', { a }); }); };
 // many incursions at once: pairs of Earth-balls all over space crash and shatter one after another (k = 0..1 over the line)
 const PAIRS = [[540, 820, 150, 0.0], [230, 420, 90, 0.15], [850, 460, 100, 0.3], [250, 1180, 105, 0.45], [840, 1200, 95, 0.6], [540, 300, 70, 0.72], [130, 800, 60, 0.82], [960, 850, 65, 0.9]];
-const pairInc = (cx, cy, R, u, k, br, sd) => { const gap = R * (1 - ease(k)) * 1.7; for (const s2 of [-1, 1]) { const bx = cx + s2 * (R + gap - 4); if (br <= 0) { earthBall(bx, cy, R, u, sd + (s2 > 0 ? 11 : 3)); continue; }
-    for (let w = 0; w < 6; w++) { const a0 = (w / 6) * Math.PI * 2 + s2, a1 = ((w + 1) / 6) * Math.PI * 2 + s2, am = (a0 + a1) / 2, dist = br * R * (1.4 + hash(w * 3 + sd)); g.save(); g.globalAlpha = clamp(1.3 - br); g.translate(bx + Math.cos(am) * dist + s2 * br * R * 0.8, cy + Math.sin(am) * dist); g.rotate(br * (hash(w * 7 + sd) - 0.5) * 2.4); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R + 2, a0, a1); g.closePath(); g.clip(); earthBall(0, 0, R, u, sd + (s2 > 0 ? 11 : 3)); g.restore(); } }
-  g.save(); g.globalCompositeOperation = 'lighter'; if (br <= 0 && k > 0.95) glow(cx, cy, R, '255,110,40', 0.6); if (br > 0) glow(cx, cy, R * (1.2 + 3 * br), '255,150,60', 0.9 * clamp(1 - br)); g.restore(); };
-const multiIncursion = (u, k) => { PAIRS.forEach(([cx, cy, R, t0], i) => { const kk = clamp((k - t0) / 0.18), br = clamp((k - t0 - 0.18) / 0.2); if (br < 1) pairInc(cx, cy, R, u, kk, br, i * 5); }); };
+// owner's clip (Dec 20): the worlds don't shatter like glass — where they meet they crumble into a burning band of glowing rock, then fall apart into a debris field
+const pairInc = (cx, cy, R, u, k, br, sd) => { const gap = R * (1 - ease(k)) * 1.7, x1 = cx - R - gap + 4 + R * 0.12 * br, x2 = cx + R + gap - 4 - R * 0.12 * br, ux = 1, uy = 0, tx = 0, ty = 1, Lh = R * 0.95;
+  g.save(); g.globalAlpha = clamp(1 - br * 1.25); plainEarth(x1, cy, R, u, sd + 3); plainEarth(x2, cy, R, u, sd + 11); g.restore();
+  const heat = k > 0.92 ? clamp((k - 0.92) / 0.08) : 0, e = Math.max(heat * 0.35, br); if (e <= 0) return; const bw = R * (0.25 + 1.1 * br);
+  g.save(); g.globalCompositeOperation = 'lighter'; for (let j = 0; j < 5; j++) { const s0 = (j / 4 * 2 - 1) * Lh * 0.8; glow(cx + tx * s0, cy + ty * s0, bw + R * 0.45, '255,95,25', 0.55 * e * (1 - 0.4 * br)); } glow(cx, cy, R * (0.5 + 1.2 * br), '255,170,80', 0.6 * e * (1 - 0.7 * br));
+  const n = 300; for (let i = 0; i < n; i++) { const h1 = hash(i * 3.1 + sd), s = (h1 * 2 - 1) * Lh * Math.sqrt(1 - (h1 * 2 - 1) ** 2 * 0.6), c = (hash(i * 5.7 + sd) + hash(i * 8.3 + sd) - 1) * bw * 0.6, dir = hash(i * 2.2 + sd) < 0.5 ? -1 : 1, fly = br * R * (0.4 + 1.6 * hash(i * 4.4 + sd)), hot = clamp(1 - br * (0.5 + hash(i * 6.1)));
+    const px = cx + tx * s * (1 + br * 0.8) + ux * (c + dir * fly), py = cy + ty * s * (1 + br * 0.8) + uy * (c + dir * fly) + 0.3 * fly * (hash(i * 9.1 + sd) - 0.5), r = R * (hash(i * 9.9) < 0.15 ? 0.05 + 0.04 * hash(i) : 0.015 + 0.025 * hash(i * 7.1));
+    g.fillStyle = `rgba(255,${Math.round(60 + 170 * hot * hash(i * 1.1))},${Math.round(40 * hot * hot)},${(e * (0.3 + 0.7 * hot)).toFixed(2)})`; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); }
+  g.restore(); if (br <= 0) return;
+  for (let i = 0; i < 34; i++) { const side = i % 2 ? 1 : -1, pcx = side < 0 ? x1 : x2, ox = -side * R * (0.05 + 0.85 * hash(i * 1.3 + sd)), oy = (hash(i * 2.9 + sd) * 2 - 1) * R * 0.75, an = Math.atan2(oy, -side * R * 0.6), fly = br * R * (0.3 + 1.4 * hash(i * 3.7 + sd)) * (1 + 0.6 * (1 - Math.abs(ox) / R)), rr = R * (0.12 + 0.16 * hash(i * 5.3 + sd));   // pieces of the planet itself: cut from its own surface, burning edges
+    g.save(); g.globalAlpha = clamp(1.4 - br * 1.2); g.translate(pcx + ox + Math.cos(an) * fly * side * -1 * -1, cy + oy + Math.sin(an) * fly); g.rotate(br * (hash(i * 7.7) - 0.5) * 2.5); const pp = new Path2D(); for (let v = 0; v < 7; v++) { const a2 = v / 7 * 6.283, rv = rr * (0.65 + 0.5 * hash(i * 11 + v + sd)); pp.lineTo(Math.cos(a2) * rv, Math.sin(a2) * rv); } pp.closePath();
+    g.save(); g.clip(pp); plainEarth(-ox, -oy, R, u, sd + (side < 0 ? 3 : 11)); g.restore(); g.strokeStyle = 'rgba(255,110,30,0.95)'; g.lineWidth = Math.max(2, rr * 0.1); g.shadowColor = '#ff6a1a'; g.shadowBlur = rr * 0.5; g.stroke(pp); g.restore(); } };
+const multiIncursion = (u, k) => { PAIRS.forEach(([cx, cy, R, t0], i) => { const kk = clamp((k - t0) / 0.18), br = clamp((k - t0 - 0.18) / 0.35); if (br < 1) pairInc(cx, cy, R, u, kk, br, i * 5); }); };
 const S_C = [
   S_A[0], S_A[1],
   // 2 "Victor Wembanyama has played four finals in his career. And what happened made him decide to do something no one expected him to do."  (promise; the losses are NOT revealed yet)
@@ -1012,7 +1021,7 @@ const S_C = [
 // ===================== VERSION 4 (my own pass on v3, same voice): name on frame 1 of the promise, more incursions with shock rings, rivals kneel before the white throne =====================
 const KNEEL_BOW = { lean: 0.22, sh: [0.2, -0.1], el: [0.5, 0.4], hip: [0.05, -0.12], kn: [-1.6, -1.5], head: 0.35 };
 const PAIRS4 = PAIRS.concat([[300, 1520, 100, 0.2], [800, 1600, 115, 0.4], [540, 1330, 80, 0.58], [150, 1700, 70, 0.7], [930, 1250, 70, 0.85]]);
-const multiIncursion4 = (u, k, kd) => { PAIRS4.forEach(([cx, cy, R, t0], i) => { const kk = clamp((k - t0) / 0.18), br = clamp((k - t0 - 0.18) / 0.2); if (br < 1) pairInc(cx, cy, R, u, kk, br, i * 5); if (br > 0) shock(cx, cy, (k - t0 - 0.18) * kd, R * 4, '255,150,60'); }); };
+const multiIncursion4 = (u, k, kd) => { PAIRS4.forEach(([cx, cy, R, t0], i) => { const kk = clamp((k - t0) / 0.18), br = clamp((k - t0 - 0.18) / 0.35); if (br < 1) pairInc(cx, cy, R, u, kk, br, i * 5); if (br > 0) shock(cx, cy, (k - t0 - 0.18) * kd, R * 4, '255,150,60'); }); };
 const S_D = S_C.slice();
 // 2: the name is on screen before "four finals" lands (no empty second)
 S_D[2] = (u, d) => { const tF = WT(/^four/, 2) ?? 0.9; S_C[2](u, d); if (u < tF - 0.1) { gPop('WEMBANYAMA', 540, 230, 150, '#ffffff', u + 0.15, u); st1('SPURS · 7\'4"', 540, 360, 60, '#c9d1e0'); } };
