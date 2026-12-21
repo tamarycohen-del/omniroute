@@ -44,3 +44,24 @@ Discarded: one search result claimed Game 7 was "95-93 at Boston Garden". That i
 - At most 2 different stats in a row: yes (five / 42 / 108-106 are separated by story).
 - Every line BUT or SO, a new thing about every 5 s. One pause before the payoff.
 - Not done: duh test by the owner, director review of the edit, ElevenLabs credit estimate.
+
+---
+
+# v2 (rewrite: start inside Game 7 with the balloons, cut the logo detour, one loop per line)
+
+| # | Time | Narration (English) | On screen |
+|---|------|---------------------|-----------|
+| 1 | 0-3 | Game 7, 1969. The balloons are already hanging in the ceiling. | Frame 0: net of balloons above the Forum, West limping through it. Title: BALLOONS READY. |
+| 2 | 3-7 | They're for the Lakers' win. Jerry West has been waiting his whole career for this night. | Five Celtics banners drop, one by one |
+| 3 | 7-11 | Five Finals. Five times, Boston ended his season. | 1962 / 63 / 65 / 66 / 68 stamps |
+| 4 | 11-17 | Tonight he plays on a bad leg. And he doesn't stop. Forty-two points. Thirteen rebounds. Twelve assists. | Drive, "42" pops, then 13, 12 |
+| 5 | 17-22 | He drags them back to within two. But Boston holds on. 108-106. | Scoreboard 108-106 |
+| 6 | 22-25 | The balloons never drop. | Balloons stuck, camera pushes in. One breath of silence |
+| 7 | 25-31 | After the buzzer, Boston's John Havlicek finds him. "Jerry, I love you." | Two figures at center court |
+| 8 | 31-36 | West: "It doesn't really matter, does it, because we lost." | West alone, head down |
+| 9 | 36-42 | Then the voters do something nobody has done since. They hand the first Finals MVP to the man on the losing team. | Trophy slides to West. Title: ONLY TIME EVER |
+| 10 | 42-48 | And Bill Russell, the man who beat him, says: "Jerry West is a champion." | Russell quote caption |
+| 11 | 48-51 | Would you have given it to him? | Loop back to frame 0 (balloons) |
+
+~115 words, about 51 s. Changes from v1: opens inside the game instead of the paradox; the logo line is gone (digression, and the weakest-sourced claim); the line "Here's why" is replaced by a real promise (the balloons and the trophy); the question at the end loops to the first frame.
+Still unverified before recording: the 3 quotes, "the balloons were hung by the Lakers' owner" (v2 does not claim it), "twelve assists / thirteen rebounds" (Basketball-Reference, OK).
