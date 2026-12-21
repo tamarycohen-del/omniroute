@@ -22,7 +22,7 @@ def main(sheet, pre, out, boxes):
     ses = new_session('isnet-general-use')
     lm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=mpt.BaseOptions(model_asset_path=os.environ.get('FACE_TASK', 'face_landmarker.task')), num_faces=1))
     im = Image.open(sheet).convert('RGB'); SP = {}
-    for nm, box in zip(['neu', 'hap', 'sad'], boxes):
+    for nm, box in zip(os.environ.get('NAMES', 'neu,hap,sad').split(','), boxes):
         a = cv2.cvtColor(sr.upsample(cv2.cvtColor(np.array(im.crop(box)), cv2.COLOR_RGB2BGR)), cv2.COLOR_BGR2RGB); h, w = a.shape[:2]
         al = np.array(remove(Image.fromarray(a), session=ses, only_mask=True)).astype(np.float32) / 255
         # white sheets: eye whites / teeth can be matted out as "background" -> fill every hole inside the silhouette
@@ -60,7 +60,12 @@ def main(sheet, pre, out, boxes):
             mask = np.maximum(mask, side * skinish * ((yy > chin[1] - 0.3 * faceW) & (yy < col)))
         else:
             mask = np.maximum(mask, side * fade * skinish)
-        A = np.clip(al * mask, 0, 1); A[A < 0.04] = 0
+        A = np.clip(al * mask, 0, 1)
+        # sheet-background colour (e.g. light blue) trapped between ear/hair and head: key it out, never inside the face oval
+        bgl = cv2.cvtColor(np.uint8([[a[3, 3]]]), cv2.COLOR_RGB2LAB)[0, 0].astype(np.float32)
+        bgk = (np.linalg.norm(lab - bgl, axis=2) < 26) & (ov == 0); A[bgk] = 0
+        A = cv2.GaussianBlur(A, (3, 3), 0) * (A > 0) if bgk.any() else A
+        A[A < 0.04] = 0
         # edge colour clean-up (no grey halo): refill half-transparent pixels from the solid inside
         inner = (A > 0.95).astype(np.uint8); edge = ((A > 0) & (A <= 0.95)).astype(np.uint8)
         a2 = cv2.inpaint(a, (1 - inner).astype(np.uint8), 7, cv2.INPAINT_TELEA) if edge.any() else a  # only solid-inside colours spread out

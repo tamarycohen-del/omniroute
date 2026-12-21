@@ -151,3 +151,7 @@ Facts: 37.9 ppg in the series (Basketball-Reference / Sportskeeda, "almost 38"),
 | 10 | So they gave the Finals MVP to the man who lost. It has never happened since. | Payoff (last line) |
 
 ~115 words, about 44 s (a short script felt too short per the rules: if the owner wants 50 s, add one more escalation beat before line 5, e.g. a second verified Game 7 fact).
+
+
+## v6 + opening clock (owner, Dec 21)
+Narration unchanged. Visual added to lines 1-2: a game clock counts down 0:07 -> 0:00 from frame 0, buzzer exactly at the end of line 2 ("This is the night it did."), final score flash 106-108, then rewind into line 3. Why: the viewer waits for the clock to stop (same trick as the opening moving number in the Cade-style video the owner mentioned).
