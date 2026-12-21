@@ -159,3 +159,8 @@ Narration unchanged. Visual added to lines 1-2: a game clock counts down 0:07 ->
 ## Recording (Dec 21): Clancy (FLpz0UhC9a7CIfUSBo6S), eleven_v4, one take, 806 credits, 45.04 s. Owner said "תקליט" after seeing v6 text and the estimate.
 Text sent = v6 narration with tags ([dramatically] [curious] [short pause] [excited] [slowly] [pause] [warmly]); "Nineteen sixty-nine" spelled out. Word times: source_code/west_words.json (tags removed). Audio stays in the scratchpad (not in the repo): /tmp/claude-0/s/799467672445/scratchpad/jw/west_clancy.mp3
 Opening clock: the hook + promise end at 8.48 s, so the clock runs 0:08 -> 0:00 and the buzzer lands at ~8.5 s.
+
+## Build v1 (Dec 21)
+Rig: Lonnie Walker template (build.py -> jw.html). Voice: Clancy take (806 credits), SFX at half voice level, loudnorm -14.
+Opening: game clock 0:08 -> 0:00 under the hook from frame 0, buzzer at 8.48 s with LAKERS 106 / CELTICS 108 flash and FINAL stamp, then a short REWIND wipe into the story.
+Director review (self, contact sheet): frame 0 4, message 4, specificity 5, rhythm 3 (West stands in most shots, needs more pose variety), hierarchy 4, craft 4, motion 4, sound 4 (measured, not heard), tells 4. Weakest: rhythm.
