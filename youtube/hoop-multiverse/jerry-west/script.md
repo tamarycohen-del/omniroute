@@ -155,3 +155,7 @@ Facts: 37.9 ppg in the series (Basketball-Reference / Sportskeeda, "almost 38"),
 
 ## v6 + opening clock (owner, Dec 21)
 Narration unchanged. Visual added to lines 1-2: a game clock counts down 0:07 -> 0:00 from frame 0, buzzer exactly at the end of line 2 ("This is the night it did."), final score flash 106-108, then rewind into line 3. Why: the viewer waits for the clock to stop (same trick as the opening moving number in the Cade-style video the owner mentioned).
+
+## Recording (Dec 21): Clancy (FLpz0UhC9a7CIfUSBo6S), eleven_v4, one take, 806 credits, 45.04 s. Owner said "תקליט" after seeing v6 text and the estimate.
+Text sent = v6 narration with tags ([dramatically] [curious] [short pause] [excited] [slowly] [pause] [warmly]); "Nineteen sixty-nine" spelled out. Word times: source_code/west_words.json (tags removed). Audio stays in the scratchpad (not in the repo): /tmp/claude-0/s/799467672445/scratchpad/jw/west_clancy.mp3
+Opening clock: the hook + promise end at 8.48 s, so the clock runs 0:08 -> 0:00 and the buzzer lands at ~8.5 s.
