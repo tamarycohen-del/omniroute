@@ -8,7 +8,7 @@ const off = document.createElement('canvas'); off.width = cv.width; off.height =
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const GRAIN = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), d = x.createImageData(256, 256);
   for (let i = 0; i < d.data.length; i += 4) { const v = rnd() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return c; });
-let CL = {}, IM = {}; const DUR = 28.85; const O = 0.45;
+let CL = {}, IM = {}; const DUR = 29.66; const O = 1.26;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
 const eOut = (k) => 1 - Math.pow(1 - clamp(k), 4);                       // entrances
 const eIO = (k) => { k = clamp(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }; // moves between states
@@ -17,8 +17,8 @@ const spring = (tau, f = 2.2, z = 0.45) => (tau < 0 ? 0 : Math.exp(-z * 2 * Math
 const C = { bg: '#000000', bg2: '#121212', ink: '#ffffff', dim: '#a8a8a8', gold: '#ffd23f', red: '#ff4040', blue: '#0095f6', grey: '#363636', skin: '#f2c9a0' };
 const CAPC = { red: ['#ff4a4a', '255,30,30'], yellow: ['#ffe45c', '255,205,0'] }[new URLSearchParams(location.search).get('cap')] || null; const cc = (c) => (CAPC ? CAPC[0] : c);   // ?cap= recolours every caption
 // key times (seconds) from the measured Drew word timings
-const K = { lin: 1.68, rose: 3.12, every: 4.64, here: 5.36, nobody: 6.16, and: 7.76, page: 9.04, same: 9.6, one: 10.45, big: 11.81, views: 13.82,
-  but: 15.0, n125: 15.8, followUs: 16.76, night: 17.68 + O, comeback: 19.28 + O, goal: 20.48 + O, thousand: 21.68 + O, ifT: 23.12 + O, doubted: 24.08 + O, follow: 25.08 + O, send: 25.68 + O, friend: 26.32 + O };
+const K = { lin: 1.68, rose: 3.12, every: 4.64, here: 5.36, nobody: 6.16, and: 7.76, page: 9.04, same: 9.6, one: 10.45, big: 11.81, views: 12.45,
+  but: 15.41, n125: 16.29, followUs: 17.57, night: 17.68 + O, comeback: 19.28 + O, goal: 20.48 + O, thousand: 21.68 + O, ifT: 23.12 + O, doubted: 24.08 + O, follow: 25.08 + O, send: 25.68 + O, friend: 26.32 + O };
 window.DUR = DUR; window.FPS = 30;
 
 // ---------- the world: our profile page, reels tab ----------
