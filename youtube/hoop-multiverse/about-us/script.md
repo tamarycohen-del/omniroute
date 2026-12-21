@@ -68,3 +68,7 @@ Followers passed 200 (204 at 12:21), so "less than 200" was no longer true. Owne
 "One of our videos got 145,000 views. But barely 200 people follow us." (replaces lines 4-5; the rest reuses the drew_v1 take, placed 0.45 s later as in v8).
 On screen: 145,000 views, 204 followers → 205 after the tap, 43 posts, goal bar from 204, caption "BUT BARELY 200 PEOPLE".
 Three versions from one source (source_code/au_ig9.src.js): original colours (white/gold), ?cap=red, ?cap=yellow. Only the caption colour differs. Black IG dark mode, 4K, 28.83 s.
+
+## v10 (Dec 21): v9 with the Wemby/Victor reel and the new numbers (owner: "exactly the same as the one we uploaded, new numbers, the other video")
+Same edit as v6/v8/v9; only: the Durant tiles are the Wemby reel ("4 FINALS", frames in the scratchpad, never committed), 275,000 views, 249 followers (250 after the tap), goal bar from 249, caption "BUT BARELY 250 PEOPLE", 43 posts.
+New Drew line (needs the owner's go on the exact text, ~70 credits): "One of our videos got 275,000 views. But barely 250 people follow us." Source: source_code/au_ig10.src.js (?cap=red|yellow as in v9). Test frames checked; no voice yet, so no render.
