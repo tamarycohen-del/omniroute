@@ -104,3 +104,26 @@ Facts added (basketball-reference / Sportskeeda / Wikipedia "nearly 38"): 1969 F
 | 5 | 19-24 | He drags them back. But Boston holds on. 108-106. |
 | 6 | 24-28 | And the balloons the Lakers hung in the ceiling never drop. |
 | 7-11 | | unchanged from v3 (Havlicek, West quote, voters, Russell, question) |
+
+---
+
+# v5 (full rewrite to SCRIPT_RULES.md: 7 beats, rising count, BUT/SO lines, payoff answers the hook in the last lines)
+
+Hook question (one sentence): how does a man who lost win the MVP? Closed in lines 10-11.
+
+| # | Narration (English) | Beat |
+|---|---------------------|------|
+| 1 | He lost the NBA Finals but won the Finals MVP anyway. | Hook (owner's words) |
+| 2 | It has never happened again. This is the night it did. | Promise |
+| 3 | Jerry West. 1969. Boston had already beaten him in five Finals. | Context |
+| 4 | He averaged almost thirty-eight points a game… and the series still came down to one night. | Escalation 1 (series average) |
+| 5 | Game 7. He plays on a bad leg. Forty-two points. A triple-double. | Escalation 2 (the game) |
+| 6 | He drags the Lakers back. But Boston holds on. One-oh-eight to one-oh-six. | Pivot |
+| 7 | And the balloons the Lakers hung in the ceiling… never drop. | Climax (half-second pause after) |
+| 8 | After the buzzer, Boston's John Havlicek walks over. "Jerry, I love you." | Climax |
+| 9 | West just says: "It doesn't really matter, does it, because we lost." | Climax |
+| 10 | So the voters do what nobody has done since. They give the Finals MVP to the man who lost. | Payoff 1 |
+| 11 | And Bill Russell, the man who beat him, says: "Jerry West is a champion." | Payoff 2 (last line) |
+
+~140 words, about 52 s. Share line on screen over the last shot: "Send this to a friend who lost a Game 7". Caption question: "Was West's 1969 MVP the right call?"
+Facts: 37.9 ppg in the series (Basketball-Reference / Sportskeeda, "almost 38"), 42 pts / 13 reb / 12 ast in G7, 108-106, five prior Finals losses to Boston (1962, 63, 65, 66, 68). Still to verify before recording: the 3 quotes (Havlicek, West, Russell); the balloons line says "the Lakers hung" (no owner claim).
