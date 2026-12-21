@@ -5,10 +5,13 @@ const VER = +(new URLSearchParams(location.search).get('v') || 1);
 const HOOK = new URLSearchParams(location.search).get('hook') || '';
 // Trial Reels (owner, Dec 21): ?cap=red|green|yellow|blue|orange paints ALL on-screen text in one glowing neon colour (style of the owner's reference reel)
 const NEON = { red: ['#ff5a5a', '255,30,30'], green: ['#5cff7e', '40,255,90'], yellow: ['#ffe45c', '255,205,0'], blue: ['#5ce4ff', '0,190,255'], orange: ['#ffa94d', '255,130,0'] }[new URLSearchParams(location.search).get('cap')] || null;
-const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!NEON || !s || size < 56) return st1_base(s, x, y, size, col, o);
+const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!NEON || !s) return st1_base(s, x, y, size, col, o);
   const a = o.a == null ? 1 : o.a; g.save(); g.globalAlpha = a; let fs = size; g.font = anton(fs); while (g.measureText(s).width > (o.maxW || 860) && fs > 20) { fs -= 4; g.font = anton(fs); }
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = NEON[0]; g.shadowColor = `rgba(${NEON[1]},1)`; for (const b of [130, 80, 42, 18]) { g.shadowBlur = b * fs / 130; g.fillText(s, x, y); } g.restore();
   st1_base(s, x, y, size, NEON[0], o); };
+const board = (y, l, r, ls, rs, tag, a = 1, hi = '') => { if (!NEON) return board_base(y, l, r, ls, rs, tag, a, hi);
+  g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,10,20,0.9)'; g.beginPath(); g.roundRect(120, y - 120, 840, 240, 26); g.fill(); g.shadowColor = `rgba(${NEON[1]},1)`; g.shadowBlur = 24; g.strokeStyle = NEON[0]; g.lineWidth = 6; g.stroke(); g.restore();
+  st1(tag, 540, y - 70, 44, '#fff', { a }); st1(l, 300, y - 5, 54, '#fff', { a }); st1(r, 780, y - 5, 54, '#fff', { a }); st1(String(ls), 300, y + 70, 90, '#fff', { a }); st1(String(rs), 780, y + 70, 90, '#fff', { a }); st1('—', 540, y + 70, 70, '#fff', { a }); };
 const stamp = (x, y, txt0, u, size = 120, col = RED) => stamp_base(x, y, txt0, u, size, NEON ? NEON[0] : col);
 const CLEAN = new URLSearchParams(location.search).has('clean'); // ?clean = no text at all (first frames for the Agnes test clip) // 1 = comeback story, 2 = "always second"
 const GRN = '#39ff7a', GRN_RGB = '57,255,122', SIL = '#c4ced4';
