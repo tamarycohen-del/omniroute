@@ -62,3 +62,9 @@ On screen: 390,322 VIEWS / ONLY 184 FOLLOWERS (glowing from frame 0), header 43 
 Owner: v7 (Kobe/KD/Duncan) got more views but 0 follows vs 22 for v6, deleted. Back to v6, same words, same edit.
 New Drew take (eleven_v4, 1 take, 72 credits) replaces lines 4-5: "One of our videos got 142,000 views. But less than 200 people follow us."
 On screen: 142,288 views (KD reel), 184 followers → 185, 43 posts, goal bar from 184. Black IG dark mode, no tint/grain, 4K. Source: source_code/au_ig8.src.js.
+
+## v9 (Dec 21): v8 + new numbers, 3 caption-colour versions for Trial Reels
+Followers passed 200 (204 at 12:21), so "less than 200" was no longer true. Owner approved the exact lines, new Drew take (eleven_v4, 1 take, 69 credits):
+"One of our videos got 145,000 views. But barely 200 people follow us." (replaces lines 4-5; the rest reuses the drew_v1 take, placed 0.45 s later as in v8).
+On screen: 145,000 views, 204 followers → 205 after the tap, 43 posts, goal bar from 204, caption "BUT BARELY 200 PEOPLE".
+Three versions from one source (source_code/au_ig9.src.js): original colours (white/gold), ?cap=red, ?cap=yellow. Only the caption colour differs. Black IG dark mode, 4K, 28.83 s.
