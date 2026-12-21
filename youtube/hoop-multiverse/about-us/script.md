@@ -57,3 +57,8 @@ New Drew take (eleven_v4, 1 take, 203 credits) for lines 1-3; lines 4-6 reuse dr
 5. Our goal: one thousand followers.
 6. If you've ever been doubted… follow, and send this to a friend.
 On screen: 390,322 VIEWS / ONLY 184 FOLLOWERS (glowing from frame 0), header 43 posts / 184 → 185. Source: source_code/au_ig7.src.js. 29.2 s.
+
+## v8 (Dec 21): the first About Us (v6) again, only new numbers
+Owner: v7 (Kobe/KD/Duncan) got more views but 0 follows vs 22 for v6, deleted. Back to v6, same words, same edit.
+New Drew take (eleven_v4, 1 take, 72 credits) replaces lines 4-5: "One of our videos got 142,000 views. But less than 200 people follow us."
+On screen: 142,288 views (KD reel), 184 followers → 185, 43 posts, goal bar from 184. Black IG dark mode, no tint/grain, 4K. Source: source_code/au_ig8.src.js.
