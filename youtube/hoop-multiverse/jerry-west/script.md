@@ -65,3 +65,26 @@ Discarded: one search result claimed Game 7 was "95-93 at Boston Garden". That i
 
 ~115 words, about 51 s. Changes from v1: opens inside the game instead of the paradox; the logo line is gone (digression, and the weakest-sourced claim); the line "Here's why" is replaced by a real promise (the balloons and the trophy); the question at the end loops to the first frame.
 Still unverified before recording: the 3 quotes, "the balloons were hung by the Lakers' owner" (v2 does not claim it), "twelve assists / thirteen rebounds" (Basketball-Reference, OK).
+
+---
+
+# v3 (owner's hook, continuation written to our rules)
+
+Hook (owner's words, locked): "He lost the NBA Finals but won the Finals MVP anyway."
+
+| # | Time | Narration (English) | On screen |
+|---|------|---------------------|-----------|
+| 1 | 0-4 | He lost the NBA Finals but won the Finals MVP anyway. | Frame 0: West limping under a net of balloons. Title: LOST. WON MVP. |
+| 2 | 4-8 | Game 7, 1969. The Lakers have balloons hanging in the ceiling, ready to drop. | Forum, "GAME 7 / MAY 5, 1969", balloons packed up high |
+| 3 | 8-12 | West has lost to Boston in the Finals five times. This is his night. | 1962 / 63 / 65 / 66 / 68 stamps, Celtics banners |
+| 4 | 12-18 | He plays on a bad leg. And he doesn't stop. Forty-two points. A triple-double. | Limping drive, "42" pops, "TRIPLE-DOUBLE" |
+| 5 | 18-23 | He drags them back. But Boston holds on. 108-106. | Scoreboard 108-106 |
+| 6 | 23-26 | The balloons never drop. | Balloons stuck, push-in, one breath of silence |
+| 7 | 26-32 | After the buzzer, Boston's John Havlicek finds him. "Jerry, I love you." | Two figures at center court |
+| 8 | 32-37 | West says: "It doesn't really matter, does it, because we lost." | West alone, head down |
+| 9 | 37-44 | So the voters do what nobody has done since. They give the first Finals MVP ever to a player on the losing team. | Trophy slides to West, "ONLY TIME EVER" |
+| 10 | 44-50 | And Bill Russell, the man who beat him, says: "Jerry West is a champion." | Russell quote caption |
+| 11 | 50-53 | Would you have given it to him? | Cut back to frame 0 (balloons) for the loop |
+
+~120 words, about 53 s (under 60). Every line is a BUT or SO; the question opened in line 1 is paid in line 9; the loop reopens in line 11.
+Facts unchanged from the table above. Still unverified before recording: the Havlicek, West and Russell quotes. No ElevenLabs until the owner approves the exact text and the credit estimate.
