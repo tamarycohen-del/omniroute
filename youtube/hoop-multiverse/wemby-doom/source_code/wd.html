@@ -376,7 +376,7 @@ let LINES = [];
 const GB = '#1d428a', GG = '#fdb927', RED = '#ff3b30';
 const anton = (s) => `${s}px Anton, Impact, sans-serif`;
 // style-1 on-screen text: Anton + hard drop shadow
-const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!s) return; g.save(); g.font = anton(size); g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = size; while (g.measureText(s).width > (o.maxW || 860) && fs > 20) { fs -= 4; g.font = anton(fs); }
+const st1_base = (s, x, y, size, col = '#ffffff', o = {}) => { if (!s) return; g.save(); g.font = anton(size); g.textAlign = 'center'; g.textBaseline = 'middle'; let fs = size; while (g.measureText(s).width > (o.maxW || 860) && fs > 20) { fs -= 4; g.font = anton(fs); }
   g.globalAlpha = o.a ?? 1; g.fillStyle = 'rgba(0,0,0,0.85)'; g.fillText(s, x + fs * 0.06, y + fs * 0.07); g.lineJoin = 'round'; g.lineWidth = fs * 0.09; g.strokeStyle = '#000'; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); };
 const pop = (s, x, y, size, col, u, o = {}) => { if (u <= 0) return; const k = back(clamp(u / 0.22)); g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); st1(s, 0, 0, size, col, { ...o, a: clamp(u / 0.1) }); g.restore(); };
 const zoomIn = (u, a = 1, b = 1.08, d = 4) => lerp(a, b, clamp(u / d));
@@ -411,7 +411,7 @@ const shootPose = (k) => k < 0.3 ? mixP(P.dribA, P.load, ease(k / 0.3)) : k < 0.
 const crutches = (x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = '#b9c2cf'; g.lineWidth = 16; g.lineCap = 'round'; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * 135, -640); g.lineTo(sd * 175, 0); g.stroke(); g.beginPath(); g.moveTo(sd * 105, -650); g.lineTo(sd * 165, -650); g.stroke(); g.beginPath(); g.moveTo(sd * 145, -400); g.lineTo(sd * 175, -400); g.stroke(); } g.restore(); };
 const bandage = (x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#f7f7f2'; g.fillRect(-36, -120, 72, 110); g.strokeStyle = '#d6d6cf'; g.lineWidth = 4; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-36, -110 + i * 22); g.lineTo(36, -96 + i * 22); g.stroke(); } g.restore(); };
 const letter = (x, y, rot, top, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.fillStyle = '#f6f1e6'; g.fillRect(-250, -170, 500, 340); g.strokeStyle = '#c9bfa8'; g.lineWidth = 6; g.strokeRect(-235, -155, 470, 310); g.fillStyle = '#b8ae98'; for (let i = 0; i < 5; i++) g.fillRect(-200, -40 + i * 38, 400 - (i % 2) * 120, 12); g.restore(); g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); st1(top, 0, -100, 52, '#1c2a5a', { maxW: 440 }); g.restore(); };
-const stamp = (x, y, txt0, u, size = 120, col = RED) => { if (u <= 0) return; const k = clamp(u / 0.18); g.save(); g.translate(x, y); g.rotate(-0.18); g.scale(lerp(2.2, 1, ease(k)), lerp(2.2, 1, ease(k))); g.globalAlpha = k; g.font = anton(size); const w = g.measureText(txt0).width; g.strokeStyle = col; g.lineWidth = 12; g.strokeRect(-w / 2 - 30, -size * 0.72, w + 60, size * 1.35); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt0, 0, 4); g.restore(); };
+const stamp_base = (x, y, txt0, u, size = 120, col = RED) => { if (u <= 0) return; const k = clamp(u / 0.18); g.save(); g.translate(x, y); g.rotate(-0.18); g.scale(lerp(2.2, 1, ease(k)), lerp(2.2, 1, ease(k))); g.globalAlpha = k; g.font = anton(size); const w = g.measureText(txt0).width; g.strokeStyle = col; g.lineWidth = 12; g.strokeRect(-w / 2 - 30, -size * 0.72, w + 60, size * 1.35); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt0, 0, 4); g.restore(); };
 const phone = (x, y, rot, head, sub, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.fillStyle = '#0d0d10'; g.fillRect(-170, -300, 340, 600); g.fillStyle = '#f4f4f6'; g.fillRect(-150, -270, 300, 540); g.fillStyle = RED; g.fillRect(-150, -270, 300, 70); g.fillStyle = '#c9ccd4'; for (let i = 0; i < 6; i++) g.fillRect(-120, 90 + i * 28, 240 - (i % 3) * 50, 12); g.restore(); g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); st1('BREAKING', 0, -236, 40, '#ffffff', { maxW: 260 }); st1(head, 0, -100, 62, '#111111', { maxW: 270 }); st1(sub, 0, 10, 40, RED, { maxW: 270 }); g.restore(); };
 const ruler = (x, yFeet, s, hFt, u) => { const top = yFeet - 900 * s; g.save(); g.globalAlpha = clamp(u / 0.3); g.fillStyle = '#f2d36b'; g.fillRect(x - 10, top, 20, yFeet - top); for (let i = 0; i <= 8; i++) g.fillRect(x - 24, lerp(yFeet, top, i / 8) - 3, 48, 6); g.restore(); pop(hFt, x + 10, top - 70, 90, '#ffd23f', u - 0.2); };
 
@@ -569,6 +569,13 @@ const shootLoopF = (u, look, per, o = {}) => { const k = (u % per) / per; rimAt(
 // Owner rules: action + big text from frame 1, something new every second, no end card, text above y 1500 and off the right rail.
 const VER = +(new URLSearchParams(location.search).get('v') || 1);
 const HOOK = new URLSearchParams(location.search).get('hook') || '';
+// Trial Reels (owner, Dec 21): ?cap=red|green|yellow|blue|orange paints ALL on-screen text in one glowing neon colour (style of the owner's reference reel)
+const NEON = { red: ['#ff5a5a', '255,30,30'], green: ['#5cff7e', '40,255,90'], yellow: ['#ffe45c', '255,205,0'], blue: ['#5ce4ff', '0,190,255'], orange: ['#ffa94d', '255,130,0'] }[new URLSearchParams(location.search).get('cap')] || null;
+const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!NEON || !s || size < 56) return st1_base(s, x, y, size, col, o);
+  const a = o.a == null ? 1 : o.a; g.save(); g.globalAlpha = a; let fs = size; g.font = anton(fs); while (g.measureText(s).width > (o.maxW || 860) && fs > 20) { fs -= 4; g.font = anton(fs); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = NEON[0]; g.shadowColor = `rgba(${NEON[1]},1)`; for (const b of [130, 80, 42, 18]) { g.shadowBlur = b * fs / 130; g.fillText(s, x, y); } g.restore();
+  st1_base(s, x, y, size, NEON[0], o); };
+const stamp = (x, y, txt0, u, size = 120, col = RED) => stamp_base(x, y, txt0, u, size, NEON ? NEON[0] : col);
 const CLEAN = new URLSearchParams(location.search).has('clean'); // ?clean = no text at all (first frames for the Agnes test clip) // 1 = comeback story, 2 = "always second"
 const GRN = '#39ff7a', GRN_RGB = '57,255,122', SIL = '#c4ced4';
 LOOK.wb = Object.assign({}, LOOK.sas, { spriteKey: 'WB', headK: 1.0, skin: '#c47f4f', skinD: '#8f5a36', jc: '#c4ced4', jc2: '#a7b1b8', trim: '#111111', side: '#111111', name: 'SPURS', num: '1', numc: '#111111', numo: '#ffffff', shoeCol: '#111111', shoeBack: '#e8e8e8' });
@@ -580,6 +587,7 @@ LOOK.nyk = Object.assign({}, LOOK.okc, { jc: '#006bb6', jc2: '#00559a', trim: '#
 LOOK.nyk2 = Object.assign({}, LOOK.nyk, { skin: '#c68258', skinD: '#86583b' });
 // green-glow title (Anton + drop shadow from st1); shrinks like st1 so the glow matches the text
 const gT = (t, x, y, sz, col = '#ffffff', u = 0, glc = `rgba(${GRN_RGB},1)`, a = 1) => { if (!t || a <= 0) return; g.save(); g.globalAlpha = a; let fs = sz; g.font = anton(fs); while (g.measureText(t).width > 860 && fs > 20) { fs -= 4; g.font = anton(fs); }
+  if (NEON) { col = NEON[0]; glc = `rgba(${NEON[1]},1)`; }
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.shadowColor = glc; for (const b of [90, 55, 30, 14]) { g.shadowBlur = b * (0.85 + 0.15 * Math.sin(u * 5)); g.fillText(t, x, y); } g.restore(); st1(t, x, y, fs, col, { a }); };
 const gPop = (t, x, y, sz, col, u, au = 0) => { if (u <= 0) return; const k = back(clamp(u / 0.22)); g.save(); g.translate(x, y); g.scale(lerp(1.7, 1, k), lerp(1.7, 1, k)); gT(t, 0, 0, sz, col, au, undefined, clamp(u / 0.1)); g.restore(); };
 const bolt = (x0, y0, x1, y1, seed, a = 1, wd = 6) => { if (a <= 0) return; g.save(); g.globalCompositeOperation = 'lighter'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x0, y0); const n = 9;
