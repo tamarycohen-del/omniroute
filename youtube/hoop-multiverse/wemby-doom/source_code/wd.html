@@ -568,6 +568,7 @@ const shootLoopF = (u, look, per, o = {}) => { const k = (u % per) / per; rimAt(
 // Opening = the owner's trailer dialogue (music removed) + Wemby's real "Yeah. Absolutely." Then the free narration.
 // Owner rules: action + big text from frame 1, something new every second, no end card, text above y 1500 and off the right rail.
 const VER = +(new URLSearchParams(location.search).get('v') || 1);
+const HOOK = new URLSearchParams(location.search).get('hook') || '';
 const CLEAN = new URLSearchParams(location.search).has('clean'); // ?clean = no text at all (first frames for the Agnes test clip) // 1 = comeback story, 2 = "always second"
 const GRN = '#39ff7a', GRN_RGB = '57,255,122', SIL = '#c4ced4';
 LOOK.wb = Object.assign({}, LOOK.sas, { spriteKey: 'WB', headK: 1.0, skin: '#c47f4f', skinD: '#8f5a36', jc: '#c4ced4', jc2: '#a7b1b8', trim: '#111111', side: '#111111', name: 'SPURS', num: '1', numc: '#111111', numo: '#ffffff', shoeCol: '#111111', shoeBack: '#e8e8e8' });
@@ -701,7 +702,8 @@ const S_A = [
     cloak(wx, wy, 1.12, { flare: 0.15 }); aura(wx, wy, 1.12, 0.45); curF(wx, wy, 1.12, VER >= 2 ? LOOK.wbStare : LOOK.wb, null, 'neu', { flip: true }); capeFront(wx, wy, 1.12);
     const r = curF(sgx, sgy, 0.98, VER >= 2 ? LOOK.luka : LOOK.sga, VER >= 2 ? KNEEL_POINT : POINT, VER >= 2 && sh === 0 ? 'sad' : 'hap');   // owner: 1st "did you do this" = hurt, from "Answer me" on = angry if (VER >= 2) mark(sgx, sgy, 0.98, 'fant', r.jp / 0.98); stretch(r.hand[0], r.hand[1], wx - 70, wy - 760, ease(clamp((u - 0.15) / 0.7)) * (0.82 + 0.05 * Math.sin(u * 6)), 0.98);
     g.restore(); flash(u - t2 + 0.08, 0.35); flash(u - t3 + 0.08, 0.35);
-    if (VER >= 2) gT('ALWAYS 2ND', 540, 225, 150, '#ffffff', u, 'rgba(255,59,48,1)'); else gT("WEMBY'S DOOMSDAY", 540, 225, 128, '#ffffff', u); },
+    if (HOOK) { const [h1, h2] = HOOK.split('|'); gT(h1, 540, 215, 140, '#ffffff', u, 'rgba(255,59,48,1)'); if (h2) gT(h2, 540, 370, 120, '#ffd23f', u, 'rgba(255,59,48,1)'); }   // Trial Reels: same video, only the text hook changes (owner's reels, learning_log Dec 18)
+    else if (VER >= 2) gT('ALWAYS 2ND', 540, 225, 150, '#ffffff', u, 'rgba(255,59,48,1)'); else gT("WEMBY'S DOOMSDAY", 540, 225, 128, '#ffffff', u); },
   // 1 "Yeah. Absolutely."  (Wemby's real clips) -> on "Absolutely" the shout face, lightning, cloak flares
   (u, d) => { const tA = WT(/^Absolutely/, 1) ?? 0.95, on = u >= tA - 0.04, v = u - tA + 0.04; const inc = on && VER === 1, wy = inc ? 1900 : 1820, ws = inc ? 0.85 : 1.15; g.save(); cam(inc ? 1.0 + 0.04 * clamp(v / 1.2) : on ? 1.32 + 0.12 * clamp(v / 1.2) : 1.22 + 0.06 * u, 540, 1080); shk(v, 22, 0.5);
     if (on && VER === 1) incursionBg(u, { boom: clamp(v / 1.0) }); else if (VER >= 2) battleBg(u, { storm: true }); else throneBg(u); if (on) { shock(540, 1060, v, 900, '120,255,160'); aura(540, wy, ws, 1, 5); }
