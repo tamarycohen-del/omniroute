@@ -88,3 +88,19 @@ Hook (owner's words, locked): "He lost the NBA Finals but won the Finals MVP any
 
 ~120 words, about 53 s (under 60). Every line is a BUT or SO; the question opened in line 1 is paid in line 9; the loop reopens in line 11.
 Facts unchanged from the table above. Still unverified before recording: the Havlicek, West and Russell quotes. No ElevenLabs until the owner approves the exact text and the credit estimate.
+
+---
+
+# v4 (owner: drop the balloons-in-ceiling setup and "this is his night"; keep the 5 Finals losses; add how well he played)
+
+Facts added (basketball-reference / Sportskeeda / Wikipedia "nearly 38"): 1969 Finals West 37.9 ppg, 7.4 apg (rebounds 4.7). Say "almost 38 points" or "37.9".
+
+| # | Time | Narration (English) |
+|---|------|---------------------|
+| 1 | 0-4 | He lost the NBA Finals but won the Finals MVP anyway. |
+| 2 | 4-8 | Jerry West. 1969. Boston had already beaten him in the Finals five times. |
+| 3 | 8-13 | This time he averaged 37.9 points and 7.4 assists a game. And it still wasn't enough. |
+| 4 | 13-19 | Game 7. He plays on a bad leg. Forty-two points. A triple-double. |
+| 5 | 19-24 | He drags them back. But Boston holds on. 108-106. |
+| 6 | 24-28 | And the balloons the Lakers hung in the ceiling never drop. |
+| 7-11 | | unchanged from v3 (Havlicek, West quote, voters, Russell, question) |
