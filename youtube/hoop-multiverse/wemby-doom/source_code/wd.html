@@ -573,8 +573,8 @@ const HOOK = new URLSearchParams(location.search).get('hook') || '';
 const NEON = { red: ['#ff5a5a', '255,30,30'], green: ['#5cff7e', '40,255,90'], yellow: ['#ffe45c', '255,205,0'], blue: ['#5ce4ff', '0,190,255'], orange: ['#ffa94d', '255,130,0'], pink: ['#ff6ee0', '255,30,200'], gold: ['#ffd54a', '255,190,40'] }[new URLSearchParams(location.search).get('cap')] || null;
 // ?cap=gold is three-tone: big text gold, mid text white, small labels grey (the white/gold throne look)
 const GOLDMODE = new URLSearchParams(location.search).get('cap') === 'gold';
-// gold mode: captions glow only in the opening (hook + YEAH. ABSOLUTELY., first 8.5 s); after that every caption is a plain bold colour (no halo)
-const GLOWTXT = () => !GOLDMODE || T < 8.5;
+// every ?cap= colour: captions glow only in the opening (hook + YEAH. ABSOLUTELY., first 8.5 s); after that every caption is a plain bold colour (no halo)
+const GLOWTXT = () => !NEON || T < 8.5;
 const tone = (size) => !GOLDMODE ? NEON : size >= 100 ? NEON : size >= 56 ? ['#ffffff', '255,240,200'] : ['#c9ccd3', '190,195,210'];
 const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!NEON || !s) return st1_base(s, x, y, size, col, o);
   if (!GLOWTXT()) return st1_base(s, x, y, size, tone(size)[0], o);
@@ -582,7 +582,7 @@ const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!NEON || !s) retur
   g.textAlign = 'center'; g.textBaseline = 'middle'; const tn = tone(size); g.fillStyle = tn[0]; g.shadowColor = `rgba(${tn[1]},1)`; for (const b of [130, 80, 42, 18]) { g.shadowBlur = b * fs / 130; g.fillText(s, x, y); } g.restore();
   st1_base(s, x, y, size, tone(size)[0], o); };
 const board = (y, l, r, ls, rs, tag, a = 1, hi = '') => { if (!NEON) return board_base(y, l, r, ls, rs, tag, a, hi);
-  g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,10,20,0.9)'; g.beginPath(); g.roundRect(120, y - 120, 840, 240, 26); g.fill(); g.shadowColor = `rgba(${NEON[1]},1)`; g.shadowBlur = GOLDMODE ? 0 : 24; g.strokeStyle = NEON[0]; g.lineWidth = 6; g.stroke(); g.restore();
+  g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,10,20,0.9)'; g.beginPath(); g.roundRect(120, y - 120, 840, 240, 26); g.fill(); g.shadowColor = `rgba(${NEON[1]},1)`; g.shadowBlur = GLOWTXT() ? 24 : 0; g.strokeStyle = NEON[0]; g.lineWidth = 6; g.stroke(); g.restore();
   st1(tag, 540, y - 70, 44, '#fff', { a }); st1(l, 300, y - 5, 54, '#fff', { a }); st1(r, 780, y - 5, 54, '#fff', { a }); st1(String(ls), 300, y + 70, 90, '#fff', { a }); st1(String(rs), 780, y + 70, 90, '#fff', { a }); st1('—', 540, y + 70, 70, '#fff', { a }); };
 const stamp = (x, y, txt0, u, size = 120, col = RED) => stamp_base(x, y, txt0, u, size, NEON ? tone(size)[0] : col);
 const CLEAN = new URLSearchParams(location.search).has('clean'); // ?clean = no text at all (first frames for the Agnes test clip) // 1 = comeback story, 2 = "always second"
