@@ -14,3 +14,9 @@ Will anyone ever break 81? 👇
 
 ## First comment
 Will anyone ever break 81? 👇
+
+## Dec 21 21:47 Israel (19:47 UTC) — scheduled upload DONE
+- Uploaded PUBLIC to Multiverse Hoops (UCZfAUpE88vp9EUA2ESHk0KA), account youtube_hoist-rumble: https://youtube.com/shorts/c1vo6i_BNaQ (video id c1vo6i_BNaQ). Upload response: privacyStatus public, uploadStatus uploaded, categoryId 17, publishedAt 2026-12-21T19:47:53Z. 53.3 s.
+- Method: presigned URL in the workbench, PUT from here, YOUTUBE_MULTIPART_UPLOAD_VIDEO with s3key.
+- NOT done: first comment ("Will anyone ever break 81? 👇") and the public-status re-check. Both hit 403 quotaExceeded (shared Composio YouTube project quota). Retry after 10:00 Israel (midnight Pacific).
+- Instagram: the owner posts it himself. Do NOT post to Instagram.
