@@ -127,3 +127,27 @@ Hook question (one sentence): how does a man who lost win the MVP? Closed in lin
 
 ~140 words, about 52 s. Share line on screen over the last shot: "Send this to a friend who lost a Game 7". Caption question: "Was West's 1969 MVP the right call?"
 Facts: 37.9 ppg in the series (Basketball-Reference / Sportskeeda, "almost 38"), 42 pts / 13 reb / 12 ast in G7, 108-106, five prior Finals losses to Boston (1962, 63, 65, 66, 68). Still to verify before recording: the 3 quotes (Havlicek, West, Russell); the balloons line says "the Lakers hung" (no owner claim).
+
+---
+
+# v6 (quote check, Dec 21): two of the three quotes failed
+
+- West "It doesn't really matter, does it, because we lost.": WRONG YEAR. Sources tie it to the 1970 Finals, Game 3 (his buzzer-beater, lost in OT to the Knicks), not 1969. CUT.
+- Havlicek "Jerry, I love you.": no source found (Game 7 box score and recaps do not mention it). CUT.
+- Russell "Jerry West is a champion.": no source found. CUT.
+- Kept: West later called the 1969 triple-double the "low point of my career" (headline of a Sportscasting article; second-hand, so say it as a paraphrase, no quotation marks). Sportscasting/ESPN/SI/Washington Times pages could not be opened from this session (hosts not allowed), so the balloons "never dropped" line rests on the earlier NBC Sports check.
+
+| # | Narration (English) | Beat |
+|---|---------------------|------|
+| 1 | He lost the NBA Finals but won the Finals MVP anyway. | Hook |
+| 2 | It has never happened again. This is the night it did. | Promise |
+| 3 | Jerry West. 1969. Boston had already beaten him in five Finals. | Context |
+| 4 | He averaged almost thirty-eight points a game… and the series still came down to one night. | Escalation 1 |
+| 5 | Game 7. He plays on a bad leg. Forty-two points. A triple-double. | Escalation 2 |
+| 6 | He drags the Lakers back. But Boston holds on. One-oh-eight to one-oh-six. | Pivot |
+| 7 | And the balloons the Lakers hung in the ceiling… never drop. | Climax (half-second pause) |
+| 8 | West would call it the low point of his career. | Climax |
+| 9 | But the voters saw seven games where nobody on the floor was better. | Turn |
+| 10 | So they gave the Finals MVP to the man who lost. It has never happened since. | Payoff (last line) |
+
+~115 words, about 44 s (a short script felt too short per the rules: if the owner wants 50 s, add one more escalation beat before line 5, e.g. a second verified Game 7 fact).
