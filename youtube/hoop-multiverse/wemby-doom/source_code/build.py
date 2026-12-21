@@ -8,4 +8,5 @@ src = open(os.path.join(K81, 'build.py')).read()
 src = src.replace("shots = open(os.path.join(HERE, 'shots.js')).read()", "shots = SHOTS").replace("open(os.path.join(HERE, 'k81.html'), 'w').write(html)", "OUT['html'] = html")
 ns = {'__file__': os.path.join(K81, 'build.py'), 'SHOTS': SHOTS, 'OUT': {}}
 exec(compile(src, 'k81_build', 'exec'), ns)
-open(os.path.join(HERE, 'wd.html'), 'w').write(ns['OUT']['html']); print('ok wd.html')
+html = ns['OUT']['html'].replace('const st1 = (', 'const st1_base = (', 1).replace('const stamp = (', 'const stamp_base = (', 1)   # the rig's st1/stamp, wrapped in shots.js (neon text colour for Trial Reels)
+open(os.path.join(HERE, 'wd.html'), 'w').write(html); print('ok wd.html')

@@ -3,6 +3,13 @@
 // Owner rules: action + big text from frame 1, something new every second, no end card, text above y 1500 and off the right rail.
 const VER = +(new URLSearchParams(location.search).get('v') || 1);
 const HOOK = new URLSearchParams(location.search).get('hook') || '';
+// Trial Reels (owner, Dec 21): ?cap=red|green|yellow|blue|orange paints ALL on-screen text in one glowing neon colour (style of the owner's reference reel)
+const NEON = { red: ['#ff5a5a', '255,30,30'], green: ['#5cff7e', '40,255,90'], yellow: ['#ffe45c', '255,205,0'], blue: ['#5ce4ff', '0,190,255'], orange: ['#ffa94d', '255,130,0'] }[new URLSearchParams(location.search).get('cap')] || null;
+const st1 = (s, x, y, size, col = '#ffffff', o = {}) => { if (!NEON || !s || size < 56) return st1_base(s, x, y, size, col, o);
+  const a = o.a == null ? 1 : o.a; g.save(); g.globalAlpha = a; let fs = size; g.font = anton(fs); while (g.measureText(s).width > (o.maxW || 860) && fs > 20) { fs -= 4; g.font = anton(fs); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = NEON[0]; g.shadowColor = `rgba(${NEON[1]},1)`; for (const b of [130, 80, 42, 18]) { g.shadowBlur = b * fs / 130; g.fillText(s, x, y); } g.restore();
+  st1_base(s, x, y, size, NEON[0], o); };
+const stamp = (x, y, txt0, u, size = 120, col = RED) => stamp_base(x, y, txt0, u, size, NEON ? NEON[0] : col);
 const CLEAN = new URLSearchParams(location.search).has('clean'); // ?clean = no text at all (first frames for the Agnes test clip) // 1 = comeback story, 2 = "always second"
 const GRN = '#39ff7a', GRN_RGB = '57,255,122', SIL = '#c4ced4';
 LOOK.wb = Object.assign({}, LOOK.sas, { spriteKey: 'WB', headK: 1.0, skin: '#c47f4f', skinD: '#8f5a36', jc: '#c4ced4', jc2: '#a7b1b8', trim: '#111111', side: '#111111', name: 'SPURS', num: '1', numc: '#111111', numo: '#ffffff', shoeCol: '#111111', shoeBack: '#e8e8e8' });
@@ -14,6 +21,7 @@ LOOK.nyk = Object.assign({}, LOOK.okc, { jc: '#006bb6', jc2: '#00559a', trim: '#
 LOOK.nyk2 = Object.assign({}, LOOK.nyk, { skin: '#c68258', skinD: '#86583b' });
 // green-glow title (Anton + drop shadow from st1); shrinks like st1 so the glow matches the text
 const gT = (t, x, y, sz, col = '#ffffff', u = 0, glc = `rgba(${GRN_RGB},1)`, a = 1) => { if (!t || a <= 0) return; g.save(); g.globalAlpha = a; let fs = sz; g.font = anton(fs); while (g.measureText(t).width > 860 && fs > 20) { fs -= 4; g.font = anton(fs); }
+  if (NEON) { col = NEON[0]; glc = `rgba(${NEON[1]},1)`; }
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.shadowColor = glc; for (const b of [90, 55, 30, 14]) { g.shadowBlur = b * (0.85 + 0.15 * Math.sin(u * 5)); g.fillText(t, x, y); } g.restore(); st1(t, x, y, fs, col, { a }); };
 const gPop = (t, x, y, sz, col, u, au = 0) => { if (u <= 0) return; const k = back(clamp(u / 0.22)); g.save(); g.translate(x, y); g.scale(lerp(1.7, 1, k), lerp(1.7, 1, k)); gT(t, 0, 0, sz, col, au, undefined, clamp(u / 0.1)); g.restore(); };
 const bolt = (x0, y0, x1, y1, seed, a = 1, wd = 6) => { if (a <= 0) return; g.save(); g.globalCompositeOperation = 'lighter'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x0, y0); const n = 9;
