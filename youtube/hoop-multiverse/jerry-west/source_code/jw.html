@@ -541,6 +541,9 @@ const SHOT = {
   // 0 · OPENING (no timer, owner Dec 21): hook text + West in constant motion, the frame changes every 1.5 s
   clock: (t) => { const sg = Math.floor(t / 1.5), k = (t % 1.5) / 1.5, fl = sg % 2 === 1; const X = [430, 640, 400, 620, 470, 600][sg % 6]; g.save(); cam(zoomIn(t % 1.5, 1.0, 1.05, 1.5), 540, 1100); celArena(t, { jump: 0.6, flash: 0.6 }); rimAt(fl ? 130 : 950, 980, 0.85);
     const dr = sg % 3 === 0; jersey(X, 1780, 1.08, LOOK.jw, dr ? (Math.floor(t * 7) % 2 ? P.dribA : P.dribB) : shootPose(k), 'neu', { ball: dr, flip: fl }); const bk = clamp((k - 0.35) / 0.6); if (!dr && bk > 0 && bk < 1) { const tx = fl ? 172 : 908; const [bx, by] = arcPt(fl ? X - 40 : X + 20, 880, tx, 990, 380, bk); ball(bx, by, 34, bk * 12); } g.restore();
+    { const e = clamp(t / 0.12), cx = X, cy = 1500; g.save(); g.globalAlpha = 0.9 * e; const rg = g.createRadialGradient(cx, cy - 200, 120, cx, cy - 200, 980); rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(0.45, 'rgba(0,0,0,0.55)'); rg.addColorStop(1, 'rgba(0,0,0,0.96)'); g.fillStyle = rg; g.fillRect(-400, -400, W + 800, H + 800);
+      g.globalAlpha = 0.16 * e; const cg = g.createLinearGradient(0, 0, 0, cy + 120); cg.addColorStop(0, 'rgba(255,240,200,0.9)'); cg.addColorStop(1, 'rgba(255,240,200,0.05)'); g.fillStyle = cg; g.beginPath(); g.moveTo(cx - 40, -20); g.lineTo(cx + 40, -20); g.lineTo(cx + 330, cy + 120); g.lineTo(cx - 330, cy + 120); g.closePath(); g.fill();
+      g.globalAlpha = 0.28 * e; g.fillStyle = 'rgba(255,240,200,1)'; g.beginPath(); g.ellipse(cx, 1795, 300, 54, 0, 0, 7); g.fill(); g.restore(); }
     st1('HE LOST THE FINALS', 540, 190, 104, '#ffffff', { maxW: 960 }); st1('BUT WON FINALS MVP', 540, 320, 104, GOLDC, { maxW: 960 });
     const tn = W0(/^never$/, 4, 5.28); if (t > tn) stamp(540, 760, 'NEVER AGAIN', t - tn, 140, '#ff3b30'); },
   // 1 · line 3: who he is + five lost Finals
