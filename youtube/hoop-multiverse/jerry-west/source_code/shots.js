@@ -30,17 +30,11 @@ const sceneAt = (t) => Object.keys(SC).find((k) => t >= SC[k][0] && t < SC[k][1]
 
 const SHOT = {
   // 0 · OPENING CLOCK: the game clock runs 0:08 -> 0:00 under the hook; buzzer on the last word of line 2
-  clock: (t) => { const u = t; const left = BUZZ - t; g.save(); cam(lerp(1.0, 1.06, clamp(t / BUZZ)), 540, 1100); celArena(t, { jump: 0.1 }); rimAt(950, 980, 0.85);
-    { const dr = t < 2.2; const k = (t % 1.5) / 1.5; jersey(500, 1780, 1.08, LOOK.jw, t >= BUZZ ? P.stand : dr ? (Math.floor(t * 7) % 2 ? P.dribA : P.dribB) : shootPose(k), t >= BUZZ ? 'sad' : 'neu', { ball: dr && t < BUZZ }); const bk = clamp((k - 0.35) / 0.6); if (!dr && t < BUZZ && bk > 0 && bk < 1) { const [bx, by] = arcPt(520, 880, 908, 990, 380, bk); ball(bx, by, 34, bk * 12); } } g.restore();
-    // hook title from frame 0 (y < 1500, off the right rail)
+  // 0 · OPENING (no timer, owner Dec 21): hook text + West in constant motion, the frame changes every 1.5 s
+  clock: (t) => { const sg = Math.floor(t / 1.5), k = (t % 1.5) / 1.5, fl = sg % 2 === 1; const X = [430, 640, 400, 620, 470, 600][sg % 6]; g.save(); cam(zoomIn(t % 1.5, 1.0, 1.05, 1.5), 540, 1100); celArena(t, { jump: 0.6, flash: 0.6 }); rimAt(fl ? 130 : 950, 980, 0.85);
+    const dr = sg % 3 === 0; jersey(X, 1780, 1.08, LOOK.jw, dr ? (Math.floor(t * 7) % 2 ? P.dribA : P.dribB) : shootPose(k), 'neu', { ball: dr, flip: fl }); const bk = clamp((k - 0.35) / 0.6); if (!dr && bk > 0 && bk < 1) { const tx = fl ? 172 : 908; const [bx, by] = arcPt(fl ? X - 40 : X + 20, 880, tx, 990, 380, bk); ball(bx, by, 34, bk * 12); } g.restore();
     st1('HE LOST THE FINALS', 540, 190, 104, '#ffffff', { maxW: 960 }); st1('BUT WON FINALS MVP', 540, 320, 104, GOLDC, { maxW: 960 });
-    // the clock
-    const ph = left > 0 ? 1 : 0; const urg = left < 3.2 && left > 0 ? 1 : 0; const sc = 1 + (urg ? 0.05 * Math.pow(1 - ((left % 1)), 3) : 0);
-    g.save(); g.translate(540, 480); g.scale(sc, sc); g.fillStyle = 'rgba(5,7,15,0.88)'; g.beginPath(); g.roundRect(-300, -115, 600, 230, 28); g.fill(); g.strokeStyle = urg ? '#ff3b30' : GOLDC; g.lineWidth = 8; g.stroke();
-    g.font = anton(160); g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = urg ? 'rgba(255,59,48,1)' : 'rgba(255,210,63,0.9)'; g.shadowBlur = 40; g.fillStyle = urg ? '#ff5a4a' : '#ffe27a'; g.fillText(clockTxt(left), 0, 6); g.restore();
-    st1('GAME 7 · FINALS · 1969', 540, 625, 46, '#d6d9e8', { a: 0.9 });
-    // buzzer: flash, final score, stamp
-    const v = t - BUZZ; if (v >= 0) { g.fillStyle = `rgba(255,255,255,${0.7 * (1 - clamp(v / 0.16))})`; g.fillRect(0, 0, W, H); board(1180, 'LAKERS', 'CELTICS', 106, 108, v, 'b'); stamp(540, 1380, 'FINAL', v - 0.2, 110, '#ff3b30'); } },
+    const tn = W0(/^never$/, 4, 5.28); if (t > tn) stamp(540, 760, 'NEVER AGAIN', t - tn, 140, '#ff3b30'); },
   // 1 · line 3: who he is + five lost Finals
   intro: (t) => { const u = t - SC.intro[0], d = SC.intro[1] - SC.intro[0]; g.save(); cam(zoomIn(u, 1.04, 1.0, d), 540, 1100); celArena(u, { jump: 0.1 }); const yrs = [1962, 1963, 1965, 1966, 1968]; const t0 = W0(/^finals$/, 12.6, 13.7);
     yrs.forEach((y, i) => banner(110 + i * 215, 500, y, t - (t0 - 1.3 + i * 0.22), 0.7)); jersey(540, 1790, 1.0, LOOK.jw, Math.floor(t * 2.2) % 2 ? P.dribA : P.dribB, 'neu', { ball: true }); g.restore();
@@ -75,9 +69,7 @@ const SHOT = {
 
 window.renderFrame = (f) => { const t = f / 30; T = t; g.setTransform(SC_, 0, 0, SC_, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const sc = sceneAt(t) || 'trophy'; const s0 = SC[sc][0];
   g.save(); { const uu = t - s0; const pk = sc !== 'clock' ? 1 + 0.06 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; const sg = Math.floor(t / 1.7), zz = t < 0.01 ? 1 : [1.0, 1.1, 1.03, 1.12, 1.06][sg % 5], ox = [0, -30, 24, -16, 30][sg % 5]; g.translate(W / 2 + ox + Math.sin(t * 0.8) * 6, 300 + Math.cos(t * 0.65) * 6); g.scale(pk * 1.012 * zz, pk * 1.012 * zz); g.translate(-W / 2, -300); }
-  // rewind: the first 0.35 s after the buzzer scene is a VHS-style rewind (lines + shift) into the story
   SHOT[sc](t); g.restore(); g.setTransform(SC_, 0, 0, SC_, 0, 0);
-  if (t > BUZZ + 0.55 && t < BUZZ + 1.0) { const k = (t - BUZZ - 0.55) / 0.45; g.fillStyle = `rgba(10,12,22,${0.9 * Math.sin(Math.PI * k)})`; g.fillRect(0, 0, W, H); for (let i = 0; i < 18; i++) { g.fillStyle = `rgba(255,255,255,${0.25 * Math.sin(Math.PI * k)})`; g.fillRect(0, ((i * 137 + t * 900) % H), W, 6); } st1('REWIND', 540, 900, 120, '#ffffff', { a: Math.sin(Math.PI * k) }); }
   const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.78); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.45)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   if (t > 1.0) caption(t); return true; };
 const SC_ = cv.width / W;
