@@ -20,3 +20,6 @@ Will anyone ever break 81? 👇
 - Method: presigned URL in the workbench, PUT from here, YOUTUBE_MULTIPART_UPLOAD_VIDEO with s3key.
 - NOT done: first comment ("Will anyone ever break 81? 👇") and the public-status re-check. Both hit 403 quotaExceeded (shared Composio YouTube project quota). Retry after 10:00 Israel (midnight Pacific).
 - Instagram: the owner posts it himself. Do NOT post to Instagram.
+
+## First comment (Dec 22, 08:05 UTC)
+Posted from @Multiverse_hoops: "Will anyone ever break 81? 👇" (comment id Ugz-k_fMt_0hP-XnkVZ4AaABAg). Video c1vo6i_BNaQ verified public (privacyStatus public, uploadStatus processed). The earlier quotaExceeded is cleared.
