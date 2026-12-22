@@ -22,7 +22,7 @@ const ballot = (x, y, rot, u, who) => { if (u <= 0) return; const k = E(u / 0.4)
   g.fillStyle = '#2a2a33'; g.font = anton(34); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FINALS MVP', 0, -52); g.font = anton(54); g.fillStyle = '#b3141a'; g.fillText(who, 0, 18); g.strokeStyle = '#b3141a'; g.lineWidth = 8; g.beginPath(); g.arc(-120, 18, 22, 0, 7); g.stroke(); g.restore(); };
 const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.replace(/[^\w'-]/g, '').toUpperCase(); if (!w) return;
   const KEYW = /^(LOST|MVP|ANYWAY|FIVE|NIGHT|THIRTY-EIGHT|FORTY-TWO|TRIPLE-DOUBLE|NEVER|DROP|LOW|VOTERS|BETTER|SINCE|BALLOONS|LOST\.)$/; const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1);
-  g.save(); g.translate(540, 1460); g.scale(p, p); g.font = anton(96); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(0,0,0,0.85)'; g.fillText(w, 5, 7); g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#000'; g.strokeText(w, 0, 0); g.fillStyle = KEYW.test(w) ? GOLDC : '#ffffff'; g.fillText(w, 0, 0); g.restore(); };
+  g.save(); g.translate(540, 1370); g.scale(p, p); g.font = anton(96); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(0,0,0,0.85)'; g.fillText(w, 5, 7); g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#000'; g.strokeText(w, 0, 0); g.fillStyle = KEYW.test(w) ? GOLDC : '#ffffff'; g.fillText(w, 0, 0); g.restore(); };
 
 // ---------- scene schedule (seconds) ----------
 const SC = { clock: [0, 9.0], intro: [9.0, 14.6], avg: [14.6, 19.7], g7: [19.7, 25.0], score: [25.0, 30.26], balloon: [30.26, 34.1], low: [34.1, 36.65], vote: [36.65, 40.3], trophy: [40.3, 99] };
@@ -38,7 +38,7 @@ const SHOT = {
   // 1 · line 3: who he is + five lost Finals
   intro: (t) => { const u = t - SC.intro[0], d = SC.intro[1] - SC.intro[0]; g.save(); cam(zoomIn(u, 1.04, 1.0, d), 540, 1100); celArena(u, { jump: 0.1 }); const yrs = [1962, 1963, 1965, 1966, 1968]; const t0 = W0(/^finals$/, 12.6, 13.7);
     yrs.forEach((y, i) => banner(110 + i * 215, 500, y, t - (t0 - 1.3 + i * 0.22), 0.7)); jersey(540, 1790, 1.0, LOOK.jw, Math.floor(t * 2.2) % 2 ? P.dribA : P.dribB, 'neu', { ball: true }); g.restore();
-    pop('JERRY WEST', 540, 190, 120, '#ffffff', t - W0(/^jerry$/, 9, 9.04)); pop('1969', 540, 330, 170, GOLDC, t - W0(/^nineteen$/, 9, 10.0)); const f5 = W0(/^five$/, 12, 13.36); if (t > f5) stamp(540, 1280, '5 LOST FINALS', t - f5, 110, '#ff3b30'); },
+    pop('JERRY WEST', 540, 190, 120, '#ffffff', t - W0(/^jerry$/, 9, 9.04)); pop('1969', 540, 330, 170, GOLDC, t - W0(/^nineteen$/, 9, 10.0)); const f5 = W0(/^five$/, 12, 13.36); if (t > f5) stamp(540, 1170, '5 LOST FINALS', t - f5, 110, '#ff3b30'); },
   // 2 · line 4: the average, then "one night"
   avg: (t) => { const u = t - SC.avg[0], d = SC.avg[1] - SC.avg[0]; g.save(); cam(zoomIn(u, 1.0, 1.06, d), 560, 1150); celArena(u, { jump: 0.3, flash: 0.4 }); rimAt(950, 960, 0.85); const per = 1.6, k = (u % per) / per; jersey(400, 1780, 1.02, LOOK.jw, shootPose(k), 'hap'); const bk = clamp((k - 0.35) / 0.6); if (bk > 0 && bk < 1) { const [bx, by] = arcPt(420, 850, 908, 970, 380, bk); ball(bx, by, 34, bk * 12); } g.restore();
     const ta = W0(/^thirty-eight$/, 14.6, 15.52), n = 37.9 * E((t - (ta - 0.8)) / 0.9); if (t > ta - 0.8) { panel(540, 470, 760, 330, 0.75); pop(n.toFixed(1), 540, 450, 220, GOLDC, t - (ta - 0.8)); st1('POINTS A GAME', 540, 580, 60, '#ffffff'); }
@@ -64,7 +64,7 @@ const SHOT = {
   // 8 · the trophy
   trophy: (t) => { const u = t - SC.trophy[0]; g.save(); cam(zoomIn(u, 1.0, 1.06, 5), 540, 1150); celArena(u, { jump: 1.0, flash: 1.0 }); const k = E(u / 0.9); jersey(lerp(300, 420, k), 1780, 1.1, LOOK.jw, P.stand, u > 0.9 ? 'hap' : 'neu'); trophy(lerp(1300, 760, k), 1560, 1.5, 'MVP'); g.restore(); confetti(u > 0.9 ? u - 0.9 : 0, u > 0.9 ? 70 : 0);
     const tm = W0(/^mvp$/, 40.5, 41.24); if (t > 41.2) { g.fillStyle = `rgba(255,255,255,${0.5 * (1 - clamp((t - 41.2) / 0.2))})`; g.fillRect(0, 0, W, H); } pop('FINALS MVP', 540, 200, 140, GOLDC, t - 40.4); pop('LOST. STILL WON IT.', 540, 350, 92, '#ffffff', t - tm);
-    const tx = W0(/^since\.?$/, 44, 44.68); const tn = W0(/^never$/, 43, 43.84); if (t > tn - 0.3) stamp(540, 1120, 'ONLY TIME EVER', t - (tn - 0.3), 112, '#ff3b30'); if (t > 44.0) { st1('SEND THIS TO A FRIEND', 540, 1240, 66, '#ffffff', { a: clamp((t - 44.0) / 0.3) }); st1('WHO LOST A GAME 7', 540, 1325, 66, GOLDC, { a: clamp((t - 44.15) / 0.3) }); } },
+    const tx = W0(/^since\.?$/, 44, 44.68); const tn = W0(/^never$/, 43, 43.84); if (t > tn - 0.3) stamp(540, 1000, 'ONLY TIME EVER', t - (tn - 0.3), 112, '#ff3b30'); if (t > 44.0) { st1('SEND THIS TO A FRIEND', 540, 1150, 66, '#ffffff', { a: clamp((t - 44.0) / 0.3) }); st1('WHO LOST A GAME 7', 540, 1235, 66, GOLDC, { a: clamp((t - 44.15) / 0.3) }); } },
 };
 
 window.renderFrame = (f) => { const t = f / 30; T = t; g.setTransform(SC_, 0, 0, SC_, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const sc = sceneAt(t) || 'trophy'; const s0 = SC[sc][0];
