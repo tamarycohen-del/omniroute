@@ -6,7 +6,7 @@ const LANDS = [['rock', 196, 112, 58], ['sand', 214, 172, 104], ['forest', 74, 1
 let PLANET = null;
 const planetTex = () => { if (PLANET) return PLANET; const N = 1240, c = document.createElement('canvas'); c.width = c.height = N; const x2 = c.getContext('2d'), im = x2.createImageData(N, N), D = im.data, hgt = new Float32Array(N * N), col = new Float32Array(N * N * 3), em = new Float32Array(N * N);
   const SEED = []; for (let i = 0; i < 46; i++) { const z = 1 - 2 * (i + 0.5) / 46, r = Math.sqrt(1 - z * z), a = i * 2.39996 + hash(i) * 0.7; SEED.push([r * Math.cos(a), z, r * Math.sin(a), (i * 5 + Math.floor(hash(i * 3.7) * 3)) % LANDS.length, hash(i * 9.1)]); }
-  const ca = Math.cos(0.42), sa = Math.sin(0.42), cb = Math.cos(0.5), sb = Math.sin(0.5), ymax = Math.floor(N * 0.8);
+  const ca = Math.cos(0.42), sa = Math.sin(0.42), cb = Math.cos(0.5), sb = Math.sin(0.5), ymax = N;
   for (let py = 0; py < ymax; py++) for (let px = 0; px < N; px++) { const X = (px + 0.5) / N * 2 - 1, Y = (py + 0.5) / N * 2 - 1, rr = X * X + Y * Y; if (rr >= 1) continue; const Z = Math.sqrt(1 - rr), i = py * N + px;
     const wx = X + (f3(X * 3 + 5, Y * 3, Z * 3, 4) - 0.47) * 0.42, wy = Y + (f3(X * 3, Y * 3 + 9, Z * 3, 4) - 0.47) * 0.42, wz = Z + (f3(X * 3, Y * 3, Z * 3 + 4, 4) - 0.47) * 0.42;
     let d1 = 9, d2 = 9, s = 0; for (let q = 0; q < 46; q++) { const P0 = SEED[q], d = (wx - P0[0]) ** 2 + (wy - P0[1]) ** 2 + (wz - P0[2]) ** 2; if (d < d1) { d2 = d1; d1 = d; s = q; } else if (d < d2) d2 = d; }
