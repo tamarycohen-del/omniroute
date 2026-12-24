@@ -9,7 +9,7 @@ LINES = ["Victor Wembanyama destroyed every world in the NBA. But he missed one 
  "LeBron James. He was in the NBA before Victor was even born.",
  "But now there's only one planet left. Victor's. And nobody on it remembers LeBron.",
  "It has one rule. You play Victor one-on-one. You lose, you're his.",
- "Shai lost. Game 7, on his own floor. So now he's a ref.",
+ "Shai lost. Game 7, on his own floor. So now he's in Valhalla.",
  "Luka got traded. Again. Now he just announces Victor's name.",
  "Spida once scored seventy-one. So Victor keeps him frozen, like a trophy.",
  "And Ant? Knee surgery. He hasn't played since October.",

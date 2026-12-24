@@ -43,6 +43,9 @@ Facts (checked Dec 24): LeBron is the last active player of the 2003 draft (wiki
 On screen: Victor beats Tatum's Hulk one-on-one, black smoke swallows him, he freezes in a green field, then the vault with eight heroes. Film details come from search summaries of articles (the pages are blocked here), and the articles do not fully agree: black smoke / dark vortex, "dozens of heroes hang frozen in green stasis".
 - Owner (Dec 24): 8 people AT MOST, and he will not make faces for them. The eight, once each: Hulk = Tatum, Doctor Strange = Jokic (drawn face, no sheet needed), Winter Soldier = Durant (no glasses), Spider-Man = Mitchell, Sam Wilson = Jaylen Brown (suggestion), and three masks: Deadpool, Black Panther, Wolverine.
 - Part 3 uses the same people, nobody new.
+- Part 2, owner Dec 24: Shai is NOT a ref. Line is now "Shai lost. Game 7, on his own floor. So now he's in Valhalla." (`shai.js`). In part 3 he comes back FROM Valhalla.
+- Part 2, owner Dec 24: the captives hang scattered all over the trophy room, never in a row.
+- New faces from the owner's sheet: Jokic as Strange (`jok_neu`), KD (`kdn_neu`), Jaylen Brown as Sam Wilson (`jbw_neu`).
 - Black Panther is Shuri, drawn as a woman. She is in the lists of heroes taken by the black fog (tvtropes.org AvengersDoomsday, hercampus.com, slashfilm.com).
 - How the capture works in the film: Doom's black fog swallows the heroes and sends them to his trophy room, where they hang in stasis. Ours: `wemby-battleworld/source_code/vault.js`.
 - RENDER RULE: always render a full cut into a NEW empty folder. Drafts 4-7 had an old opening because stale frames were reused.
