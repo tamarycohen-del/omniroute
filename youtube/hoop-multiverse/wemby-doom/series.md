@@ -8,7 +8,7 @@ Proposed: LeBron = Iron Man, Steph = Captain America / Nomad (owner decides).
 
 ## Film / comics -> basketball
 - Pod survivor who remembers the old world (film) -> LeBron: only active player from before Victor was born.
-- Nomad, prisoner who is made to remember (film) -> Steph: beat Victor in the Paris 2024 final.
+- Steve Rogers' choice is what cost Doom his family and started everything; Doom punishes him with memory, as the gladiator Nomad (film) -> Steph: the Paris 2024 final was the first of Victor's four lost finals, so he is the reason Victor did it.
 - Reed, Doom's herald with no memory (film) -> Luka, "traded again", Victor's announcer.
 - Doom's vault of frozen heroes (film) -> Mitchell. Thor killed by Doom (film), Thors as Battleworld's police (comics) -> Shai, now a ref.
 - Ant-Man out of the fight (film) -> Edwards' real knee surgery. Real injuries only: never invent an injury for a real player.
@@ -25,7 +25,7 @@ Proposed: LeBron = Iron Man, Steph = Captain America / Nomad (owner decides).
 7. Spida once scored SEVENTY-ONE. So Victor keeps him frozen, like a trophy.
 8. And Ant? Knee surgery. He hasn't played since October.
 9. So nobody remembers who they were. Except one prisoner. Steph.
-10. Because Steph beat Victor for the gold, in Paris. So Victor makes him play every night... and remember.
+10. Because Steph started all of this. Paris. He took the gold from Victor... and Victor's been second ever since. So Victor makes him play every night. And remember.
 11. But tonight, something falls from the sky.
 12. The door opens. And Steph smiles.
 13. "You're late, LeBron."
