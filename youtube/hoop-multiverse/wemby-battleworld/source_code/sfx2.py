@@ -1,13 +1,15 @@
 """Effects for the story part (8.4 s to the end), all synthesised here. usage: sfx2.py <opening.wav> <nar.wav> <out.wav>
 The opening's sound (any length) is put first as is, then the narration with effects at about half its level. No music: the owner adds it."""
 import sys, wave, numpy as np
-R=48000; END=54.9; N=int(END*R); rng=np.random.default_rng(7); o=np.zeros(N)
+import json, os
+WA=np.array(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'p2_warp.json')))); real=lambda t: float(np.interp(t,WA[:,1],WA[:,0]))   # effects are written on the shot clock
+R=48000; END=real(54.9); N=int(END*R); rng=np.random.default_rng(7); o=np.zeros(N)
 def T(d): return np.arange(int(d*R))/R
 def nz(d): return rng.standard_normal(int(d*R))
 def fl(x,a,b):
     F=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/R); return np.fft.irfft(F*(1/(1+(a/np.maximum(f,1))**4))*(1/(1+(f/b)**4)),len(x))
 def add(t,x,g=1.0):
-    i=int(t*R); n=min(len(x),N-i); f=min(200,n//4); x=x[:n].copy(); x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f); o[i:i+n]+=x*g
+    i=int(real(t)*R); n=min(len(x),N-i); f=min(200,n//4); x=x[:n].copy(); x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f); o[i:i+n]+=x*g
 def sweep(f0,f1,d): x=T(d); return np.sin(2*np.pi*np.cumsum(f0*(f1/f0)**(x/d))/R)
 def whoosh(t,d=.34,g=.5,lo=300,hi=5200): x=T(d); add(t-d*.55,fl(nz(d),lo,hi)*np.sin(np.pi*(x/d)**.8)**2.2,g*.5)
 def boom(t,g=1.,f=95,d=1.0): x=T(d); add(t,np.sin(2*np.pi*np.cumsum(36+f*np.exp(-x*13))/R)*np.exp(-x*4.6),g*.9); add(t,fl(nz(d),40,1400)*np.exp(-x*9),g*.55); add(t,fl(nz(.06),1500,9000)*np.exp(-T(.06)*70),g*.35)
