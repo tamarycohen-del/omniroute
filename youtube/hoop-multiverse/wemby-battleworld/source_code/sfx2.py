@@ -49,7 +49,7 @@ crowd(44.7,1.5,.14); whoosh(45.22,.5,.4); swish(46.14,.6); crowd(46.15,.7,.36); 
 boom(47.27,.6); crowd(47.3,1.4,.42); clang(47.87,.3,900,1.3); tone(47.3,1.4,(392,494,587),.045)
 clang(49.08,.25,520,.5); zap(49.06,.2,.25); clang(49.42,.5,120,1.2); x=T(.85); add(49.45,np.sin(2*np.pi*np.cumsum(170+45*np.sin(2*np.pi*2.3*x)+16*np.sin(2*np.pi*29*x))/R)*np.sin(np.pi*x/.85),.12); x=T(1.0); add(49.5,fl(nz(1.0),200,2600)*np.sin(np.pi*x),.16)
 tone(50.3,1.4,(196,247,294),.055); boom(51.72,.5)
-boom(52.54,.8); boom(52.72,.95); tone(53.6,1.25,(41,58,62),.24); boom(53.7,1.35,55,1.2); zap(53.8,.2)
+whoosh(53.05,.5,.3); swish(53.1,.12); riser(53.1,.57,.3); clang(53.68,.3,196,1.2); tone(53.6,1.25,(41,58,62),.24); boom(53.7,1.35,55,1.2); zap(53.8,.2)
 def rd(p):
     w=wave.open(p); x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; return x.reshape(-1,w.getnchannels())
 op=rd(sys.argv[1]); na=rd(sys.argv[2])[:,0]; v=np.zeros(N); i=int(8.4*R); n=min(len(na),N-i); v[i:i+n]=na[:n]

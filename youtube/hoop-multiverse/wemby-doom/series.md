@@ -35,7 +35,7 @@ Narration after the opening:
 11. But tonight, his door opens. And Steph smiles.
 12. "You're late."
 
-On screen at the end: "PART 3: THEY BEAT HIM ONCE". Comment question: "Who should be Black Panther?"
+On screen at the end (owner, Dec 24: no "PART 3" text): film-style metal title "NOW THERE ARE TWO", the answer to the opening "VICTOR MISSED ONE" (`endcard.js`, Cinzel font, OFL). Comment question: "Who should be Black Panther?"
 
 Facts (checked Dec 24): LeBron is the last active player of the 2003 draft (wikipedia) and nobody from 2000-2002 is left (ESPN); he plays for Philadelphia this season (nba.com). Spurs 111-103 at OKC in Game 7, 2026 West finals (foxsports.com). Luka 1st in scoring, ~36 (talkbasket.net, Dec 21). Edwards: last game Oct 26, arthroscopy Oct 29 (nba.com), still out on the Dec 23 injury report; likely back mid-to-late January, so re-check before posting. USA 98-87 France, Steph 24 (olympics.com). General knowledge: Victor born Jan 4, 2004; Mitchell's 71 on Jan 2, 2023. Fiction: the ship, the planet, the ref, the trade, the frozen trophy, the last line.
 
