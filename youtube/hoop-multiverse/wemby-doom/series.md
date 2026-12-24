@@ -39,8 +39,13 @@ On screen at the end: "PART 3: THEY BEAT HIM ONCE". Comment question: "Who shoul
 
 Facts (checked Dec 24): LeBron is the last active player of the 2003 draft (wikipedia) and nobody from 2000-2002 is left (ESPN); he plays for Philadelphia this season (nba.com). Spurs 111-103 at OKC in Game 7, 2026 West finals (foxsports.com). Luka 1st in scoring, ~36 (talkbasket.net, Dec 21). Edwards: last game Oct 26, arthroscopy Oct 29 (nba.com), still out on the Dec 23 injury report; likely back mid-to-late January, so re-check before posting. USA 98-87 France, Steph 24 (olympics.com). General knowledge: Victor born Jan 4, 2004; Mitchell's 71 on Jan 2, 2023. Fiction: the ship, the planet, the ref, the trade, the frozen trophy, the last line.
 
-## The losers = heroes (owner, Dec 24: a huge crowd of Avengers; he left the choices to us)
-From part 1: Tatum = Hulk, Jaylen Brown = Red Hulk (owner undecided, kept for now), Brunson = Cyclops. New: Jokic = Doctor Strange (the story needs a portal; Gambit goes to someone else), Zion = Gambit, Trae Young = Loki, Caitlin Clark = Wanda, Yang Hansen = Shang-Chi, Durant = Winter Soldier (owner: face without glasses), Giannis = Hercules, Draymond = Deadpool (mask), Jamal Murray = Wolverine (Canadian, mask), Kyrie = Moon Knight (mask), Chet = Vision, Klay = Hawkeye, A'ja Wilson = Captain Marvel, Jimmy Butler = Falcon, Booker = Star-Lord (mask). Black Panther (mask) stays open: the comments choose. Drawn in `wemby-battleworld/source_code/heroes.js`; players without a face sheet have a plain drawn face until the owner sends one.
+## The captured heroes (owner, Dec 24: Victor captures the loser like in the film; only heroes Doom really holds in the film)
+On screen: Victor beats Tatum's Hulk one-on-one, black smoke swallows him, he freezes in a green field, then the vault with dozens of heroes. Film details come from search summaries of articles (the pages are blocked here), and the articles do not fully agree: black smoke / dark vortex, "dozens of heroes hang frozen in green stasis".
+- With a player: Hulk = Tatum, Sam Wilson = Jaylen Brown (suggestion, owner undecided), Winter Soldier = Durant (no glasses), Spider-Man = Mitchell, Doctor Strange = Jokic (drawn face, stubble), Wanda = Caitlin Clark (drawn face), Deadpool = Draymond (mask), Wolverine = Jamal Murray (mask), Captain Marvel = A'ja Wilson (drawn face).
+- No player yet: Wong, Shuri / Black Panther, Joaquin Torres, John Walker, Ghost, Red Guardian, the Thing (Ben Grimm: one source only).
+- Dropped, no source says Doom holds them: Loki, Gambit, Shang-Chi, Moon Knight, Vision, Hawkeye, Hercules, Star-Lord. Cyclops, Thor and Ant-Man die in the film.
+Sources: slashfilm.com/2348720, superherohype.com/news/718293, tatlerasia.com (superheroes-captured-by-doctor-doom), hercampus.com (who-locked-doctor-doom-vault).
+Drawn in `wemby-battleworld/source_code/heroes.js`.
 
 ## Part 3: THE FINAL PART (owner: LeBron and Captain America Steph gather everyone against Doom, then the NBA goes back to how it was, as in Secret Wars; no part 4). DRAFT, not approved
 1. Nobody can beat Victor one-on-one. So LeBron and Steph stopped trying.

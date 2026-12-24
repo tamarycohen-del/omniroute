@@ -1,7 +1,7 @@
 """Effects for the story part (8.4 s to the end), all synthesised here. usage: sfx2.py <opening.wav> <nar.wav> <out.wav>
 The opening's sound (any length) is put first as is, then the narration with effects at about half its level. No music: the owner adds it."""
 import sys, wave, numpy as np
-R=48000; END=54.0; N=int(END*R); rng=np.random.default_rng(7); o=np.zeros(N)
+R=48000; END=54.9; N=int(END*R); rng=np.random.default_rng(7); o=np.zeros(N)
 def T(d): return np.arange(int(d*R))/R
 def nz(d): return rng.standard_normal(int(d*R))
 def fl(x,a,b):
@@ -32,23 +32,23 @@ whoosh(16.14,.4,.6,120,2500); tone(16.2,2.6,(48,72),.14); boom(18.05,1.25,70,1.4
 whoosh(18.74,.3,.5); crowd(18.8,1.95,.12); steps(18.9,3,.4,.2); tick(20.14,.18,760); tick(20.2,.14,560)
 boom(20.97,1.35,80,1.2); x=T(.7); add(20.99,fl(nz(.7),200,1800)*np.exp(-x*5),.35)
 whoosh(21.78,.3,.6); [bounce(21.86+k*.2,.4) for k in range(3)]; riser(22.35,.4,.35); boom(22.76,1.2); zap(22.76,.4)
-tone(23.25,2.4,(41,61.5,82),.18); boom(23.24,.7); [zap(24.2+k*.09,.2,.25) for k in range(5)]; boom(24.2,.8,60)
-zap(25.72,.5); zap(25.92,.35); boom(26.14,1.3); whoosh(26.4,.35,.7,120,2500); boom(26.67,1.3,80); clang(26.72,.2,180); crowd(26.7,1.6,.16); [tick(26.7+k*.06,.07,900) for k in range(9)]
-whoosh(28.34,.3,.4); x=T(.3); add(28.8,fl(nz(.3),500,5000)*np.exp(-x*12),.4); clang(29.1,.3,300,.6)
-x=T(.5); add(29.18,np.sin(2*np.pi*(2750*x)+3*np.sin(2*np.pi*38*x))*np.minimum(1,x*60)*np.exp(-np.maximum(0,x-.32)*22),.16)
-for t in (30.25,30.83): whoosh(t-.04,.26,.8); boom(t+.05,.95)
-whoosh(29.67,.3,.5); whoosh(31.48,.3,.4); crowd(31.5,1.2,.12); crowd(32.65,1.0,.42); boom(32.72,1.0); zap(32.72,.2)
-whoosh(33.6,.3,.6); x=T(.3); add(33.72,fl(nz(.3),1800,8000)*np.exp(-x*16),.35); whoosh(34.1,.7,.75,200,3500)
-[tick(34.54+k*.035,.12,700+45*k) for k in range(14)]; boom(35.02,1.15); 
-x=T(1.0); add(36.0,fl(nz(1.0)*(rng.random(len(x))>.985)*7,1500,9000)*(.3+x),.5); add(36.0,fl(nz(1.0),2500,9000)*(x/1.0)**1.5,.13); clang(36.46,.22,1250,1.2); boom(36.46,.6); tone(36.5,1.2,(52,78),.13)
-whoosh(37.74,.3,.5,120,2500); x=T(.6); add(37.82,sweep(260,1900,.6)*np.sin(np.pi*x/.6),.07); tick(38.45,.25,2100); boom(38.5,.45)
-for t in (39.46,39.92,40.39): boom(t,.6); x=T(.22); add(t,fl(nz(.22),1200,7000)*np.exp(-x*14),.35)
-tone(41.18,2.0,(46,69),.13); riser(41.3,1.7,.45); clang(43.05,.42,170,1.3); boom(43.05,.9)
-crowd(43.8,1.5,.14); whoosh(44.32,.5,.4); swish(45.24,.6); crowd(45.25,.7,.36); boom(45.85,.8,60)
-boom(46.37,.6); crowd(46.4,1.4,.42); clang(46.97,.3,900,1.3); tone(46.4,1.4,(392,494,587),.045)
-clang(48.18,.25,520,.5); zap(48.16,.2,.25); clang(48.52,.5,120,1.2); x=T(.85); add(48.55,np.sin(2*np.pi*np.cumsum(170+45*np.sin(2*np.pi*2.3*x)+16*np.sin(2*np.pi*29*x))/R)*np.sin(np.pi*x/.85),.12); x=T(1.0); add(48.6,fl(nz(1.0),200,2600)*np.sin(np.pi*x),.16)
-tone(49.4,1.4,(196,247,294),.055); boom(50.82,.5)
-boom(51.64,.8); boom(51.82,.95); tone(52.7,1.25,(41,58,62),.24); boom(52.8,1.35,55,1.2); zap(52.9,.2)
+tone(23.25,3.3,(41,61.5,82),.18); boom(23.24,.7); x=T(.7); add(23.2,fl(nz(.7),120,1600)*(x/.7)**1.6,.7); zap(23.84,.45,.5); clang(23.84,.3,640,1.2); boom(23.84,1.1); boom(24.2,.8,60); tone(24.2,2.3,(220,331,442),.03); [clang(24.3+k*.17,.05,700+90*k,.4) for k in range(8)]
+zap(26.62,.5); zap(26.82,.35); boom(27.04,1.3); whoosh(27.3,.35,.7,120,2500); boom(27.57,1.3,80); clang(27.62,.2,180); crowd(27.6,1.6,.16); [tick(27.6+k*.06,.07,900) for k in range(9)]
+whoosh(29.24,.3,.4); x=T(.3); add(29.7,fl(nz(.3),500,5000)*np.exp(-x*12),.4); clang(30.0,.3,300,.6)
+x=T(.5); add(30.08,np.sin(2*np.pi*(2750*x)+3*np.sin(2*np.pi*38*x))*np.minimum(1,x*60)*np.exp(-np.maximum(0,x-.32)*22),.16)
+for t in (31.15,31.73): whoosh(t-.04,.26,.8); boom(t+.05,.95)
+whoosh(30.57,.3,.5); whoosh(32.38,.3,.4); crowd(32.4,1.2,.12); crowd(33.55,1.0,.42); boom(33.62,1.0); zap(33.62,.2)
+whoosh(34.5,.3,.6); x=T(.3); add(34.62,fl(nz(.3),1800,8000)*np.exp(-x*16),.35); whoosh(35.0,.7,.75,200,3500)
+[tick(35.44+k*.035,.12,700+45*k) for k in range(14)]; boom(35.92,1.15); 
+x=T(1.0); add(36.9,fl(nz(1.0)*(rng.random(len(x))>.985)*7,1500,9000)*(.3+x),.5); add(36.9,fl(nz(1.0),2500,9000)*(x/1.0)**1.5,.13); clang(37.36,.22,1250,1.2); boom(37.36,.6); tone(37.4,1.2,(52,78),.13)
+whoosh(38.64,.3,.5,120,2500); x=T(.6); add(38.72,sweep(260,1900,.6)*np.sin(np.pi*x/.6),.07); tick(39.35,.25,2100); boom(39.4,.45)
+for t in (40.36,40.82,41.29): boom(t,.6); x=T(.22); add(t,fl(nz(.22),1200,7000)*np.exp(-x*14),.35)
+tone(42.08,2.0,(46,69),.13); riser(42.2,1.7,.45); clang(43.95,.42,170,1.3); boom(43.95,.9)
+crowd(44.7,1.5,.14); whoosh(45.22,.5,.4); swish(46.14,.6); crowd(46.15,.7,.36); boom(46.75,.8,60)
+boom(47.27,.6); crowd(47.3,1.4,.42); clang(47.87,.3,900,1.3); tone(47.3,1.4,(392,494,587),.045)
+clang(49.08,.25,520,.5); zap(49.06,.2,.25); clang(49.42,.5,120,1.2); x=T(.85); add(49.45,np.sin(2*np.pi*np.cumsum(170+45*np.sin(2*np.pi*2.3*x)+16*np.sin(2*np.pi*29*x))/R)*np.sin(np.pi*x/.85),.12); x=T(1.0); add(49.5,fl(nz(1.0),200,2600)*np.sin(np.pi*x),.16)
+tone(50.3,1.4,(196,247,294),.055); boom(51.72,.5)
+boom(52.54,.8); boom(52.72,.95); tone(53.6,1.25,(41,58,62),.24); boom(53.7,1.35,55,1.2); zap(53.8,.2)
 def rd(p):
     w=wave.open(p); x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; return x.reshape(-1,w.getnchannels())
 op=rd(sys.argv[1]); na=rd(sys.argv[2])[:,0]; v=np.zeros(N); i=int(8.4*R); n=min(len(na),N-i); v[i:i+n]=na[:n]
