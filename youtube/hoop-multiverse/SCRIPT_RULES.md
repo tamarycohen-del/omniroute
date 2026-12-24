@@ -40,7 +40,7 @@ Dropped from that doc (conflicts or doesn't fit): the Sandcastles plugin and cre
 ## Shares and follows (Dec 24, from our own reel numbers + the "gap" reel the owner sent)
 - **Why:** the Wemby reel got 5.2% shares but only 90 follows from 274K people. True stories get few shares (0.1-0.9%). One video has to do both jobs. This is a direction, not a law: only one video passed 250K.
 - **Share test, before writing:** finish the sentence "a fan of ___ sends this to a friend because ___". No clear answer = pick another idea.
-- **Value:** a superhero look is only the wrapper (about the first 3 s). The middle is a true story most fans don't know.
+- **Value:** a superhero look is only the wrapper (about the first 3 s). The middle is a true story most fans don't know. **Google test:** a stat anyone can look up is not value by itself. It stays only if it changes how the viewer sees the player; one idea per video, the rest is cut (from the "stop making value content" reel, Dec 24).
 - **Gap (follow reason):** the story itself closes fully. In a series, ONE extra line after the payoff opens the next episode with a riddle about the next player, never his name, ending in "Follow. He's next."
 - **Keep the promise:** never tease an episode whose script isn't ready.
 - **Share line:** something fun to send ("Send this to a Mavs fan"), never something awkward ("someone who misses their dad").
