@@ -1,0 +1,9 @@
+// usage: node thumbs.mjs <outdir> 1 2   (video covers, 1080x1920)
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
+const { chromium } = createRequire(import.meta.url)('playwright'); const ROOT = path.dirname(new URL(import.meta.url).pathname); const [out, ...ts] = process.argv.slice(2);
+const types = { '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png' };
+const srv = http.createServer((q, r) => { const nm = decodeURIComponent(q.url.split('?')[0]); let f = path.join(ROOT, nm); if (!fs.existsSync(f)) f = path.join(ROOT, '../../wemby-doom/source_code', nm); if (nm.includes('..') || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+await new Promise((res) => srv.listen(0, res)); const br = await chromium.launch(), pg = await br.newPage(); pg.on('pageerror', (e) => console.error('PAGEERR', e.message)); await pg.goto(`http://127.0.0.1:${srv.address().port}/bw.html?v=4`); await pg.waitForFunction(() => window.ready === true && window.P2W, null, { timeout: 30000 }); fs.mkdirSync(out, { recursive: true });
+await pg.addScriptTag({ path: path.join(ROOT, 'thumbs.js') });
+for (const n of ts) { const d = await pg.evaluate((n) => { try { thumb(n); } catch (e) { return 'ERR ' + e.stack; } const c = document.getElementById('c'), h = document.createElement('canvas'); h.width = 1080; h.height = 1920; const x = h.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, 1080, 1920); return h.toDataURL('image/jpeg', 0.95); }, +n); if (d.startsWith('ERR')) { console.error(d); continue; } fs.writeFileSync(path.join(out, `cover_part${n}.jpg`), Buffer.from(d.split(',')[1], 'base64')); }
+await br.close(); srv.close();
