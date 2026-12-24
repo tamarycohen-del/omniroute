@@ -1,3 +1,44 @@
+# Wemby series, new direction (owner, Dec 24): Battleworld. Draft, NOT approved, not recorded
+
+Replaces the Luka-trade and Brunson drafts below (kept as spares). Part 1 = the posted Wemby reel. Starts where Avengers: Doomsday ends: the escape pod crash-lands on Battleworld and an Iron Man steps out. Everything drawn by us: no film clips, no logos, no film music.
+
+## Cast
+Owner's picks: Donovan Mitchell = Spider-Man, Luka = Mister Fantastic, Shai = Thor, Anthony Edwards = Ant-Man, a Captain America, Jokic = Doctor Strange (maybe).
+Proposed: LeBron = Iron Man, Steph = Captain America / Nomad (owner decides).
+
+## Film / comics -> basketball
+- Pod survivor who remembers the old world (film) -> LeBron: only active player from before Victor was born.
+- Nomad, prisoner who is made to remember (film) -> Steph: beat Victor in the Paris 2024 final.
+- Reed, Doom's herald with no memory (film) -> Luka, "traded again", Victor's announcer.
+- Doom's vault of frozen heroes (film) -> Mitchell. Thor killed by Doom (film), Thors as Battleworld's police (comics) -> Shai, now a ref.
+- Ant-Man out of the fight (film) -> Edwards' real knee surgery. Real injuries only: never invent an injury for a real player.
+- Sheriff Strange works for Doom but hides the survivors' raft (comics) -> Jokic, part 3.
+- The final fight is Doom vs Reed (comics) -> Victor vs Luka one-on-one, part 3.
+
+## Part 2: ONE GOT AWAY
+1. Victor Wembanyama destroyed every world in the NBA. But one ship got away.
+2. And the man inside it was in the NBA before Victor was even born.
+3. But now there's only one planet left. Victor's.
+4. And it has one rule. You play him one-on-one. You lose... you're his.
+5. Shai lost. Game 7, on his own floor. So now he's a ref.
+6. Luka leads the whole league in scoring. But he got traded. Again. Now he just announces Victor's name.
+7. Spida once scored SEVENTY-ONE. So Victor keeps him frozen, like a trophy.
+8. And Ant? Knee surgery. He hasn't played since October.
+9. So nobody remembers who they were. Except one prisoner. Steph.
+10. Because Steph beat Victor for the gold, in Paris. So Victor makes him play every night... and remember.
+11. But tonight, something falls from the sky.
+12. The door opens. And Steph smiles.
+13. "You're late, LeBron."
+
+Loop: the crash in line 11 is the crash of frame 1. On screen at the end: "PART 3: THEY BEAT HIM ONCE". Comment question: "Who should be Black Panther?"
+
+Facts (checked Dec 24): LeBron is the last active player of the 2003 draft (wikipedia) and nobody from 2000-2002 is left (ESPN); he plays for Philadelphia this season (nba.com). Spurs 111-103 at OKC in Game 7, 2026 West finals (foxsports.com). Luka 1st in scoring, ~36 (talkbasket.net, Dec 21). Edwards: last game Oct 26, arthroscopy Oct 29 (nba.com), still out on the Dec 23 injury report; likely back mid-to-late January, so re-check before posting. USA 98-87 France, Steph 24 (olympics.com). General knowledge: Victor born Jan 4, 2004; Mitchell's 71 on Jan 2, 2023. Fiction: the ship, the planet, the ref, the trade, the frozen trophy, the last line.
+
+## Part 3: outline
+Jokic, Victor's sheriff, finds LeBron and Steph and hides them. They wake up Spida, Shai and Ant. Luka gets his memory back and asks the same question that opened part 1: "Victor, did you do this?" One-on-one, Victor vs Luka, for every world in the NBA.
+
+---
+
 # "Wemby takes the league": a 3-part series (owner, Dec 24: 3 episodes). Drafts, NOT approved, not recorded
 
 Part 1 = the Dec 20 Wemby (Doom) reel, already posted. The owner wants two more parts that continue it: part 2 = Luka, part 3 = Brunson (finale, no tease). Jokic is a spare, not in the series. The heart of each part is a true story; superheroes are an occasional special, not what the channel is known for.
