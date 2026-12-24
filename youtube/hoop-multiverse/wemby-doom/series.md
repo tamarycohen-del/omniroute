@@ -153,3 +153,8 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 - WHITE after everyone is beaten: he turns white in a flash on the arena screen when Luka announces his name, then the frozen Spida room and the ending.
 - GREEN again in flashbacks (2004 crib, Paris 2024). Part 3 stays white until he falls.
 - Code: `inWhite` / `VW` in `p2.js`; heads cut by `white_hood.py` from the owner's white-hood sheet (`wbx_*.png`). Only the hood and cloak are white: jersey, arms and shoes stay exactly as before (owner: the sheet is just for the head). Covers (`thumbs.js`): part 1 green, part 2 white, 2160x3840.
+
+## Part 1, YouTube cut (Dec 24)
+- Same video and Instagram sound up to 54.8 s (it already says "December 11th"). New last line, Clancy, eleven_v4, 127 credits, owner approved: "So Victor came for him. He's beaten everyone now. Except one."
+- Throne: owner's white-hood head (WBX), rest unchanged (`shots.js` v=5). Then the escape pod crash-lands under "now. Except one." up to the SOLUTIONS name on the hull; only the camera is rough, not the ship (`wemby-battleworld/source_code/tease.js`, bw.html?v=4&tease=1).
+- Sound: `yt_sep.py` (takes the old voice out of the music) + `yt_sound.py`. 1799 frames, 59.97 s.
