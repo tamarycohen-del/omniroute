@@ -15,22 +15,26 @@ Proposed: LeBron = Iron Man, Steph = Captain America / Nomad (owner decides).
 - Sheriff Strange works for Doom but hides the survivors' raft (comics) -> Jokic, part 3.
 - The final fight is Doom vs Reed (comics) -> Victor vs Luka one-on-one, part 3.
 
-## Part 2: ONE GOT AWAY
-1. Victor Wembanyama destroyed every world in the NBA. But one ship got away.
-2. And the man inside it was in the NBA before Victor was even born.
-3. But now there's only one planet left. Victor's.
-4. And it has one rule. You play him one-on-one. You lose... you're his.
+## Part 2: VICTOR MISSED ONE
+Opening (6.4 s, no narration, `wemby-battleworld/source_code/open.js`): our own version of the last scene of Avengers: Doomsday. A burning pod falls on Battleworld, crashes on a court, the window shows a sleeping face, the eyes open, LeBron steps out in the red and gold armour. Sound = sfx.py (synthesised). Marvel has not officially released that scene, so no film audio; the owner adds music himself.
+The Steve Rogers link (Steph is the reason it all started) stays in the middle, not in the hook.
+
+Narration after the opening:
+1. Victor Wembanyama destroyed every world in the NBA. But he missed one man.
+2. LeBron James. He was in the NBA before Victor was even born.
+3. But now there's only one planet left. Victor's. And nobody on it remembers LeBron.
+4. It has one rule. You play Victor one-on-one. You lose... you're his.
 5. Shai lost. Game 7, on his own floor. So now he's a ref.
 6. Luka leads the whole league in scoring. But he got traded. Again. Now he just announces Victor's name.
 7. Spida once scored SEVENTY-ONE. So Victor keeps him frozen, like a trophy.
 8. And Ant? Knee surgery. He hasn't played since October.
-9. So nobody remembers who they were. Except one prisoner. Steph.
-10. Because Steph started all of this. Paris. He took the gold from Victor... and Victor's been second ever since. So Victor makes him play every night. And remember.
-11. But tonight, something falls from the sky.
-12. The door opens. And Steph smiles.
-13. "You're late, LeBron."
+9. But one prisoner remembers everything. Steph.
+10. Because Paris was the first final Victor ever lost. And Steph took that gold.
+11. So Victor makes him play every night. And remember.
+12. But tonight, his door opens. And Steph smiles.
+13. "You're late."
 
-Loop: the crash in line 11 is the crash of frame 1. On screen at the end: "PART 3: THEY BEAT HIM ONCE". Comment question: "Who should be Black Panther?"
+On screen at the end: "PART 3: THEY BEAT HIM ONCE". Comment question: "Who should be Black Panther?"
 
 Facts (checked Dec 24): LeBron is the last active player of the 2003 draft (wikipedia) and nobody from 2000-2002 is left (ESPN); he plays for Philadelphia this season (nba.com). Spurs 111-103 at OKC in Game 7, 2026 West finals (foxsports.com). Luka 1st in scoring, ~36 (talkbasket.net, Dec 21). Edwards: last game Oct 26, arthroscopy Oct 29 (nba.com), still out on the Dec 23 injury report; likely back mid-to-late January, so re-check before posting. USA 98-87 France, Steph 24 (olympics.com). General knowledge: Victor born Jan 4, 2004; Mitchell's 71 on Jan 2, 2023. Fiction: the ship, the planet, the ref, the trade, the frozen trophy, the last line.
 
