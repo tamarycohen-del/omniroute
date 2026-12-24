@@ -41,8 +41,9 @@ Facts (checked Dec 24): LeBron is the last active player of the 2003 draft (wiki
 
 ## The captured heroes (owner, Dec 24: Victor captures the loser like in the film; only heroes Doom really holds in the film)
 On screen: Victor beats Tatum's Hulk one-on-one, black smoke swallows him, he freezes in a green field, then the vault with dozens of heroes. Film details come from search summaries of articles (the pages are blocked here), and the articles do not fully agree: black smoke / dark vortex, "dozens of heroes hang frozen in green stasis".
-- With a player: Hulk = Tatum, Sam Wilson = Jaylen Brown (suggestion, owner undecided), Winter Soldier = Durant (no glasses), Spider-Man = Mitchell, Doctor Strange = Jokic (drawn face, stubble), Wanda = Caitlin Clark (drawn face), Deadpool = Draymond (mask), Wolverine = Jamal Murray (mask), Captain Marvel = A'ja Wilson (drawn face).
-- No player yet: Wong, Shuri / Black Panther, Joaquin Torres, John Walker, Ghost, Red Guardian, the Thing (Ben Grimm: one source only).
+- Owner (Dec 24): too many faces to make; only what is necessary and was in the film. So the crowd uses only faces we already have or masks: Hulk = Tatum, Sam Wilson = Jaylen Brown (suggestion), Winter Soldier = Durant (no glasses), Spider-Man = Mitchell, and masked Deadpool, Wolverine, Black Panther, John Walker, Ghost, Red Guardian (no player named).
+- The ONLY new face needed: Jokic = Doctor Strange (he opens the portal in part 3). Until then a drawn face with stubble.
+- Removed for this reason: Wanda, Captain Marvel, Wong, Joaquin Torres, the Thing.
 - Dropped, no source says Doom holds them: Loki, Gambit, Shang-Chi, Moon Knight, Vision, Hawkeye, Hercules, Star-Lord. Cyclops, Thor and Ant-Man die in the film.
 Sources: slashfilm.com/2348720, superherohype.com/news/718293, tatlerasia.com (superheroes-captured-by-doctor-doom), hercampus.com (who-locked-doctor-doom-vault).
 Drawn in `wemby-battleworld/source_code/heroes.js`.
