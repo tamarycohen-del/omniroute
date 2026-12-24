@@ -37,6 +37,16 @@ On screen, over the shot of the last line (no extra silent seconds and no end ca
 
 Dropped from that doc (conflicts or doesn't fit): the Sandcastles plugin and credits (paid, banned); the "frame verb / identity noun" passes (made for tool tutorials, not stories); "length doesn't matter" (conflicts with our 45-60 s rule, which the owner confirmed: short scripts felt too short).
 
+## Shares and follows (Dec 24, from our own reel numbers + the "gap" reel the owner sent)
+- **Why:** the Wemby reel got 5.2% shares but only 90 follows from 274K people. True stories get few shares (0.1-0.9%). One video has to do both jobs. This is a direction, not a law: only one video passed 250K.
+- **Share test, before writing:** finish the sentence "a fan of ___ sends this to a friend because ___". No clear answer = pick another idea.
+- **Value:** a superhero look is only the wrapper (about the first 3 s). The middle is a true story most fans don't know.
+- **Gap (follow reason):** the story itself closes fully. In a series, ONE extra line after the payoff opens the next episode with a riddle about the next player, never his name, ending in "Follow. He's next."
+- **Keep the promise:** never tease an episode whose script isn't ready.
+- **Share line:** something fun to send ("Send this to a Mavs fan"), never something awkward ("someone who misses their dad").
+- **Opening:** after the hook go straight to the player. No shot of an object alone in the first 8 s (the Jordan reel lost about 38% there; the calendar shot is the suspect, not proven).
+- Not taken: "comment a word and I'll send you a file" (we have no file to send).
+
 ## Keyword "גורילה" (gorilla) — owner, Dec 19
 When the owner says **גורילה**, open and show this reel and use it as THE reference for how the narration should sound (together with the "learn how to speak" reel):
 - Gorilla reel: https://www.instagram.com/reel/Dg_0TWFg6Dx/ (Adley Kinsman, "the duh test", 37 s)
