@@ -38,7 +38,7 @@ const crater = (x, y, w) => { g.fillStyle = '#080706'; g.beginPath(); g.ellipse(
 const lids = (x, y, s, o) => { g.fillStyle = '#8d5539'; for (const sd of [-1, 1]) { g.save(); g.translate(x + sd * 82 * s, y); g.beginPath(); g.ellipse(0, 0, 47 * s, 24 * s * o, 0, 0, 7); g.fill(); g.strokeStyle = '#3a2015'; g.lineWidth = 6 * s; g.beginPath(); g.arc(0, -12 * s, 46 * s, 0.35, Math.PI - 0.35); if (o > 0.5) g.stroke(); g.restore(); } };
 // cues (seconds): 0 space + radio call, 1.75 falling, 2.6 IMPACT, 3.75 inside the cockpit, 4.45 eyes open, 5.15 hatch blows, he steps out
 // timed after the owner's recording of the film's last scene (40 s there, 8.4 s here): planet with a falling streak, red sunset with a dead tree and the hit, one long push through smoke to the name and on to the dusty glass, red lights first, then the face, eyes open, cut to black (the guitar comes in exactly on the cut)
-const CUE = { land: 1.1, hit: 1.62, smoke: 3.0, name: 4.05, win: 5.25, eyes: 6.75, black: 7.6, end: 8.4 };
+const CUE = { land: 1.1, hit: 1.62, smoke: 3.0, name: 4.05, win: 5.25, clear: 6.6, eyes: 7.27, punch: 8.58, black: 9.8, end: 9.8 };
 // what he wears in the film's last scene is only known as a "red suit": drawn as a dark space suit with dark red panels, thick ring collar and seat harness. No reactor, no Iron Man armour
 // small things on the suit: zip, name tape, chest life-support box, hose, patch, bolts, scratches
 const suitBits = () => { g.save(); g.lineCap = 'butt';
@@ -93,7 +93,7 @@ const pushShot = (t) => { const C = CUE, u = t - C.smoke, L = C.win - C.smoke, a
   const fog = clamp(1 - u / 0.35); if (fog > 0) { g.fillStyle = `rgba(108,104,106,${0.55 * fog})`; g.fillRect(-100, -100, 1300, 2200); } const dk = clamp((t - C.win + 0.22) / 0.22); if (dk > 0) { g.fillStyle = `rgba(52,56,60,${0.9 * dk})`; g.fillRect(-100, -100, 1300, 2200); } embers(t, 14, 0.7); };
 const opening = (t) => { const C = CUE;
   if (t < C.land) spaceShot(t); else if (t < C.smoke) landShot(t); else if (t < C.win) pushShot(t);
-  else if (t < C.black) { const u = t - C.win, k = u / (C.black - C.win), z = lerp(1.0, 1.24, sm(k)), o = 1 - ease(clamp((t - C.eyes) / 0.14)), al = 0.5 + 0.5 * Math.sin(t * 9); g.save(); cam(z, 560, 940);
+  else if (t < C.black) { const u = t - C.win, k = u / (C.black - C.win), z = lerp(1.0, 1.3, sm(k)) + 0.34 * ease(clamp((t - C.punch) / 0.22)), o = 1 - ease(clamp((t - C.eyes) / 0.14)), al = 0.5 + 0.5 * Math.sin(t * 9); g.save(); shk(t - C.clear, 10, 0.25); shk(t - C.punch, 14, 0.3); cam(z, 560, 940);
     g.fillStyle = '#0a0a0d'; g.fillRect(-300, -300, 1700, 2600);
     // broken window on the left with cold daylight and dust, red haze and warning panels on the right
     g.save(); g.beginPath(); g.moveTo(60, 240); g.lineTo(470, 120); g.lineTo(420, 900); g.lineTo(130, 1000); g.closePath(); const wq = g.createLinearGradient(60, 200, 460, 950); wq.addColorStop(0, '#28343b'); wq.addColorStop(0.6, '#5b6b73'); wq.addColorStop(1, '#4a4340'); g.fillStyle = wq; g.fill(); g.clip(); for (let q = 0; q < 6; q++) puff(100 + hash(q) * 350 + 30 * Math.sin(t + q), 250 + q * 120, 180, 0.3, '150,160,164'); g.strokeStyle = 'rgba(235,240,245,0.4)'; g.lineWidth = 2.5; for (let q = 0; q < 8; q++) { g.beginPath(); g.moveTo(200, 420); g.lineTo(200 + Math.cos(q * 0.8) * 110, 420 + Math.sin(q * 0.8) * 130); g.lineTo(200 + Math.cos(q * 0.8 + 0.25) * 240, 420 + Math.sin(q * 0.8 + 0.2) * 300); g.stroke(); } g.restore();
@@ -109,5 +109,4 @@ const opening = (t) => { const C = CUE;
     g.fillStyle = '#08080a'; g.beginPath(); g.moveTo(-300, 1800); g.lineTo(1400, 1610); g.lineTo(1400, 2400); g.lineTo(-300, 2400); g.fill(); g.strokeStyle = 'rgba(200,110,80,0.35)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-300, 1800); g.lineTo(1400, 1610); g.stroke(); embers(t, 12, 0.6); g.restore(); }
   else { g.fillStyle = '#000'; g.fillRect(-300, -300, 1700, 2600); }
   if (t >= C.win && t < C.black) shipWindow(t - C.win, t);
-if (t < C.smoke - 0.25) { gT('VICTOR', 540, 215, 150, '#ffffff', t); gT('MISSED ONE', 540, 375, 130, GRN, t); }
-  if (t >= C.black) gPop('LEBRON.', 540, 880, 250, '#ffd23f', t - C.black, t); };
+if (t < C.smoke - 0.25) { gT('VICTOR', 540, 215, 150, '#ffffff', t); gT('MISSED ONE', 540, 375, 130, GRN, t); } };

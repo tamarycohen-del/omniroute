@@ -1,5 +1,5 @@
 """Effects for the story part (8.4 s to the end), all synthesised here. usage: sfx2.py <opening.wav> <nar.wav> <out.wav>
-The opening's sound is put first as is, then the narration with effects at about half its level. No music: the owner adds it."""
+The opening's sound (any length) is put first as is, then the narration with effects at about half its level. No music: the owner adds it."""
 import sys, wave, numpy as np
 R=48000; END=55.7; N=int(END*R); rng=np.random.default_rng(7); o=np.zeros(N)
 def T(d): return np.arange(int(d*R))/R
@@ -56,6 +56,6 @@ def rd(p):
     w=wave.open(p); x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768; return x.reshape(-1,w.getnchannels())
 op=rd(sys.argv[1]); na=rd(sys.argv[2])[:,0]; v=np.zeros(N); i=int(8.4*R); n=min(len(na),N-i); v[i:i+n]=na[:n]
 env=np.convolve(np.abs(v),np.ones(4800)/4800,'same'); duck=1-.42*np.clip(env/.05,0,1); o=np.tanh(o*.62)*duck; mono=np.tanh((v*2.05+o*.66)*1.0); out=np.stack([mono,mono],1)
-m=min(len(op),i); out[:m]=op[:m] if op.shape[1]==2 else np.repeat(op[:m],2,1); out[-4800:]*=np.linspace(1,0,4800)[:,None]; out*=10**(-1.3/20)/np.abs(out).max()
+m=len(op); op=op if op.shape[1]==2 else np.repeat(op,2,1); out=np.concatenate([op,out[i:]]); out[-4800:]*=np.linspace(1,0,4800)[:,None]; out*=10**(-1.3/20)/np.abs(out).max()
 rms=lambda x: 20*np.log10(np.sqrt(np.mean(x**2))+1e-9); print('voice rms',round(rms(v[i:i+n]*2.05),1),'sfx rms',round(rms(o[i:]*.66),1))
 w=wave.open(sys.argv[3],'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((out*32767).astype('<i2').tobytes()); w.close()
