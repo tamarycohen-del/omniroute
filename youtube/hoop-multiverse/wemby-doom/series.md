@@ -16,7 +16,7 @@ Proposed: LeBron = Iron Man, Steph = Captain America / Nomad (owner decides).
 - The final fight is Doom vs Reed (comics) -> Victor vs Luka one-on-one, part 3.
 
 ## Part 2: VICTOR MISSED ONE
-Opening (6.4 s, no narration, `wemby-battleworld/source_code/open.js`): our own version of the last scene of Avengers: Doomsday. A burning pod falls on Battleworld, crashes on a court, the window shows a sleeping face, the eyes open, LeBron steps out in the red and gold armour. Sound = sfx.py (synthesised). Marvel has not officially released that scene, so no film audio; the owner adds music himself.
+Opening (6.9 s, no narration, `wemby-battleworld/source_code/open.js`): our own version of the last scene of Avengers: Doomsday. A pale, smooth shuttle marked LEBRON SOLUTIONS (owner's pick) burns down onto Battleworld while a radio call plays ("Emergency signal. I may be the only survivor of Earth 23."), crashes on a court, the camera pushes to the name, then the red-lit cockpit: a sleeping face, the eyes open, LeBron steps out in the red and gold armour. In the film the shuttle also sends an emergency call (New Rockstars breakdown). Voice = free edge-tts with a radio filter (radio.py), effects = sfx.py. No film audio or music; the owner adds music himself ("Back in Black" plays in the film).
 The Steve Rogers link (Steph is the reason it all started) stays in the middle, not in the hook.
 
 Narration after the opening:
