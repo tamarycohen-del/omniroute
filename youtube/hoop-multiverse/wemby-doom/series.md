@@ -1,8 +1,10 @@
-# Wemby takes the league: episodes 2 and 3 (drafts, Dec 24, NOT approved, not recorded)
+# "Wemby takes the league": a 3-part series (owner, Dec 24: 3 episodes). Drafts, NOT approved, not recorded
+
+Part 1 = Luka, part 2 = Jokic, part 3 = Brunson (finale, no tease). The Dec 20 Wemby reel is the prologue. The heart of each part is a true story; superheroes are an occasional special, not what the channel is known for.
 
 Our own characters only, no trailer clips. The lines between Victor and Luka / Jokic at the end are our fiction; everything else is fact.
 
-## Episode 2: Luka
+## Part 1: Luka
 Title on screen: "HE DIDN'T BLINK". Share: a Lakers fan sends it to a Mavs fan. On screen at the end: "Send this to a Mavs fan". Comment question: "Who's the name?"
 
 1. Victor Wembanyama came to destroy Luka Doncic. And Luka didn't even blink.
@@ -22,7 +24,7 @@ Title on screen: "HE DIDN'T BLINK". Share: a Lakers fan sends it to a Mavs fan. 
 
 Facts: "almost asleep", "had to check if it was April first": Doncic at the Lakers press conference (espn.com, abc7.com). House: his business manager said he was in the process of buying (Dallas Morning News, via si.com / therealdeal.com); "closed on it" is disputed, so we say "was buying". April 9, 2025: tribute video brought him to tears (USA Today via aol.com), 45 points, Lakers 112-97 (foxsports.com, espn.com). 2024 Finals with Dallas: general knowledge.
 
-## Episode 3: Jokic
+## Part 2: Jokic
 Title on screen: "HE WAS ASLEEP". On screen at the end: "Send this to a friend who always wants to go home". Comment question: "Who beat Victor in the Finals?"
 
 1. Victor Wembanyama found the one star who doesn't care that he's coming.
@@ -42,4 +44,21 @@ Title on screen: "HE WAS ASLEEP". On screen at the end: "Send this to a friend w
 
 Facts: 41st pick, asleep (nba.com/nuggets), Taco Bell ad (businessinsider), three liters of Coke a day (foxsports.com; another source says a gallon), lowest pick to win MVP (guinnessworldrecords.com), "The job is done" / "No, I need to go home" / Sunday horse races (cbssports.com, bleacherreport.com). He did stay and loved the parade.
 
-Episode 4 tease = Brunson (Knicks beat the Spurs in the 2026 Finals, already in episode 1). Its script must be ready before episode 3 goes up.
+## Part 3: Brunson
+Title on screen: "$113 MILLION". On screen at the end: "Send this to a Knicks fan". Comment question: "Would you give up $113 million for a ring?"
+
+1. Victor Wembanyama wants the whole league. But one man already beat him.
+2. Jalen Brunson. Six foot two. A second-round pick.
+3. Dallas had him first. But they waited too long to pay him. So he left for New York.
+4. And there, he did something crazy.
+5. If he waited one more year, he could get a hundred and thirteen million dollars MORE.
+6. But he said no. So the Knicks could build a real team around him.
+7. Two years later, he's in the Finals. Against Victor.
+8. Game 4. The Knicks are down TWENTY-NINE. But they win by one.
+9. So in Game 5, Jalen scores FORTY-FIVE. New York's first title in fifty-three years.
+10. But now Victor is back. And he wants that ring.
+11. Jalen just smiled.
+12. "I gave up a hundred million dollars for this. You think I'm giving it to you?"
+
+Facts: 2026 Finals Knicks 4-1; Game 4 107-106 from 29 down; Game 5 45 points, 94-90, first title in 53 years, Finals MVP (nba.com, wikipedia 2026_NBA_Finals, outlookindia.com). $156.5M signed in July 2024 instead of a possible $269M a year later = $113M less guaranteed (espn.com, foxsports.com). Dallas: his family says he was willing to sign in January 2022 and was not offered then; he later declined the offer (espn.com). Height and second round (33rd, 2018): general knowledge.
+The last line is our fiction ("a hundred million" is rounded from 113).
