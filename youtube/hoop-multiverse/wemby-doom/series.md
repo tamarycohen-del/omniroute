@@ -43,6 +43,9 @@ Facts (checked Dec 24): LeBron is the last active player of the 2003 draft (wiki
 On screen: Victor beats Tatum's Hulk one-on-one, black smoke swallows him, he freezes in a green field, then the vault with eight heroes. Film details come from search summaries of articles (the pages are blocked here), and the articles do not fully agree: black smoke / dark vortex, "dozens of heroes hang frozen in green stasis".
 - Owner (Dec 24): 8 people AT MOST, and he will not make faces for them. The eight, once each: Hulk = Tatum, Doctor Strange = Jokic (drawn face, no sheet needed), Winter Soldier = Durant (no glasses), Spider-Man = Mitchell, Sam Wilson = Jaylen Brown (suggestion), and three masks: Deadpool, Black Panther, Wolverine.
 - Part 3 uses the same people, nobody new.
+- Black Panther is Shuri, drawn as a woman. She is in the lists of heroes taken by the black fog (tvtropes.org AvengersDoomsday, hercampus.com, slashfilm.com).
+- How the capture works in the film: Doom's black fog swallows the heroes and sends them to his trophy room, where they hang in stasis. Ours: `wemby-battleworld/source_code/vault.js`.
+- RENDER RULE: always render a full cut into a NEW empty folder. Drafts 4-7 had an old opening because stale frames were reused.
 - Dropped, no source says Doom holds them: Loki, Gambit, Shang-Chi, Moon Knight, Vision, Hawkeye, Hercules, Star-Lord. Cyclops, Thor and Ant-Man die in the film.
 Sources: slashfilm.com/2348720, superherohype.com/news/718293, tatlerasia.com (superheroes-captured-by-doctor-doom), hercampus.com (who-locked-doctor-doom-vault).
 Drawn in `wemby-battleworld/source_code/heroes.js`.
