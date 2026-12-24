@@ -60,24 +60,42 @@ On screen: Victor beats Tatum's Hulk one-on-one, black smoke swallows him, he fr
 Sources: slashfilm.com/2348720, superherohype.com/news/718293, tatlerasia.com (superheroes-captured-by-doctor-doom), hercampus.com (who-locked-doctor-doom-vault).
 Drawn in `wemby-battleworld/source_code/heroes.js`.
 
-## Part 3: THE FINAL PART (owner: LeBron and Captain America Steph gather everyone against Doom, then the NBA goes back to how it was, as in Secret Wars; no part 4). DRAFT, not approved
-1. Nobody can beat Victor one-on-one. So LeBron and Steph stopped trying.
-2. They played each other in four straight Finals. But tonight, they need each other.
-3. Because in Paris, nobody beat Victor alone. A team did.
-4. So they go door to door. Shai drops the whistle. Spida breaks the ice. Ant throws away the crutches.
-5. But it's not enough. So Jokic opens a portal.
-6. And everyone Victor ever beat... walks through.
-7. But Victor doesn't move. He blocks Shai. He blocks Tatum. He blocks everyone.
-8. Then the announcer drops his mic. Luka. He remembers.
-9. "Victor... did you do this?"
-10. One-on-one. Last shot. For every world in the NBA.
-11. Victor goes up for the block. But Luka doesn't shoot. He passes.
-12. Steph. Same shot as Paris.
-13. Second. Again.
-14. So every world comes back. Every team. Every player.
-15. And Victor? He went back to the gym.
+## Part 3: THE FINAL PART (Dec 25). DRAFT 2, NOT approved, not recorded
+Owner: LeBron and Steph gather a team, one last game against Victor and his sorcerers, then the NBA goes back to how it was. No part 4.
+1. Nobody beats Victor one-on-one. Not even LeBron.
+2. But Steph remembers the first time Victor fell. The Paris final.
+3. That night, Victor scored more than anyone. Twenty-six. And he still lost.
+4. Because LeBron didn't fight him alone. He passed. Ten assists.
+5. And look who else was on that team. KD. Tatum.
+6. Now they're both frozen in Victor's vault.
+7. So LeBron breaks the glass.
+8. And Shai? He walks out of Valhalla.
+9. But Victor has a team too. His sorcerers.
+10. And he blocks Shai. He blocks Tatum. He blocks LeBron.
+11. Ten seconds left. Down one. Then his own announcer drops the mic.
+12. Luka. He finally remembers.
+13. He leads the whole league in scoring. So Victor jumps.
+14. But Luka doesn't shoot. He passes.
+15. Steph. Just like Paris.
+16. So every world comes back.
+17. And Victor finished second. Again.
+18. But after Paris, he really said this.
+19. I'm worried for the opponents.
 
-The answer to the hook: his rule is one-on-one, and a pass breaks it. Facts: Cavaliers-Warriors Finals 2015-18; Luka first in scoring, so nobody expects the pass; Victor leads in blocks (part 1): re-check all before recording. Fiction: the rest.
+- The question in the hook: how do you beat a man nobody beats one-on-one? Answer: a pass. It is also what really happened in Paris.
+- On screen over the last shot: "Send this to a friend who never passes".
+- Victor's team = faceless hooded sorcerers (no new faces needed). Spurs players would need new face sheets.
+- White until he falls, then green. Shai comes out of Valhalla. The captives are part 2's nine, nobody new. Edwards is only in the Paris team picture.
+- Replaced from draft 1: Shai as a ref, "He blocks everyone", "did you do this?".
+
+Facts (checked Dec 24-25 in search results; the pages themselves are blocked here):
+- Paris final Aug 10, 2024: USA 98-87. Victor 26, the game high (olympics.com, bleacherreport.com). LeBron 14 points and 10 assists (espn.com, yahoo). Steph 24, eight threes (nbcolympics.com). Durant 15; Tatum played 11 minutes (nbcsportsboston.com); Edwards 8 (sportskeeda, one source).
+- Steph's last three came after Durant passed the ball back to him, over a double team (nbcsportsbayarea.com).
+- After the final Victor said: "I'm learning, and I'm worried for the opponents in a couple years." Asked NBA or FIBA: "Everywhere." (cbssports.com, olympics.com). We use the first half only.
+- Luka first in scoring: talkbasket.net, Dec 21. RE-CHECK on the day of recording and of posting.
+- Fiction: the game, the score 111-110, the sorcerers, the vault, Valhalla.
+
+Code: `p3.js` (bw.html?v=4&part=3), `p3_script.txt` -> `P3=1 python3 voice_free.py <out>` (free draft voice, writes p3_words.json), `p3_sfx.py`.
 
 ---
 

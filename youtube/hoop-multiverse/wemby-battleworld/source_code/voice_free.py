@@ -4,7 +4,7 @@ import asyncio, json, os, subprocess, sys
 import numpy as np, edge_tts, edge_tts.communicate as ec
 CA = '/root/.ccr/ca-bundle.crt'
 if os.path.exists(CA): (getattr(ec, '_SSL_CTX', None) or ec.SSL_CTX).load_verify_locations(CA)
-H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; OFF = 8.4; OUT = sys.argv[1]; RATE = sys.argv[2] if len(sys.argv) > 2 else '+12%'
+H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; PRE = 'p3' if os.environ.get('P3') else 'p2'; OFF = 8.4; OUT = sys.argv[1]; RATE = sys.argv[2] if len(sys.argv) > 2 else '+12%'
 LINES = ["Victor Wembanyama destroyed every world in the NBA. But he missed one man.",
  "LeBron James. He was in the NBA before Victor was even born.",
  "But now there's only one world left. Battleworld. And nobody on it remembers LeBron.",
@@ -17,7 +17,9 @@ LINES = ["Victor Wembanyama destroyed every world in the NBA. But he missed one 
  "Because Paris was the first final Victor ever lost. And Steph took that gold.",
  "But tonight, his door opens. And Steph smiles.",
  "You're late."]
-GAP = [.16, .16, .16, .16, .14, .14, .14, .16, .16, .14, .16, .4, 0]
+if os.environ.get('P3'):   # part 3 draft: P3=1 reads p3_script.txt (one line each, "| gap" at the end), story starts at 0
+    OFF = .12; q = [l.rsplit('|', 1) for l in open(os.path.join(H, 'p3_script.txt')).read().strip().split('\n')]; LINES = [a.strip() for a, _ in q]
+GAP = [float(b) for _, b in q] if os.environ.get('P3') else [.16, .16, .16, .16, .14, .14, .14, .16, .16, .14, .16, .4, 0]
 async def one(t):
     c = edge_tts.Communicate(t, 'en-US-GuyNeural', rate=RATE, pitch='-4Hz', boundary='WordBoundary'); a = bytearray(); w = []
     async for ch in c.stream():
@@ -48,7 +50,7 @@ async def main():
         L.append(dict(i=i, s=round(t, 3), e=round(t + n, 3), t=LINES[i])); buf += [x, np.zeros(int(GAP[i] * SR), np.float32)]; t += n + GAP[i]
     y = np.concatenate(buf); y = np.tanh(y * 1.1); os.makedirs(OUT, exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', os.path.join(OUT, 'nar.wav')], input=y.astype(np.float32).tobytes(), check=True)
-    json.dump(L, open(os.path.join(H, 'p2_lines.json'), 'w'), indent=0); json.dump(W, open(os.path.join(H, 'p2_words.json'), 'w'))
+    json.dump(L, open(os.path.join(H, PRE + '_lines.json'), 'w'), indent=0); json.dump(W, open(os.path.join(H, PRE + '_words.json'), 'w'))
     for l in L: print(l['i'], l['s'], l['e'], l['t'])
     print('end', round(t, 2))
 asyncio.run(main())
