@@ -46,6 +46,7 @@ On screen: Victor beats Tatum's Hulk one-on-one, black smoke swallows him, he fr
 - Part 2, owner Dec 24: Shai is NOT a ref. Line is now "Shai lost. Game 7, on his own floor. So now he's in Valhalla." (`shai.js`). In part 3 he comes back FROM Valhalla.
 - Part 2, owner Dec 24: the captives hang scattered all over the trophy room, never in a row.
 - Wanda added as the ninth captive (owner, Dec 24): Caitlin Clark's face (`clk_neu`), `wanda.js`.
+- Opening: no song (hi-hats and guitar out), only the film's own sound (owner, Dec 24).
 - Masks off already in part 2 (owner, Dec 24): Draymond Green = Deadpool with scars, mask in his hand (`dgw_neu`); Jamal Murray = Wolverine, sideburns (`jmw_neu`); A'ja Wilson = Black Panther (`ajw_neu`).
 - New faces from the owner's sheet: Jokic as Strange (`jok_neu`), KD (`kdn_neu`), Jaylen Brown as Sam Wilson (`jbw_neu`).
 - Black Panther is Shuri, drawn as a woman. She is in the lists of heroes taken by the black fog (tvtropes.org AvengersDoomsday, hercampus.com, slashfilm.com).
