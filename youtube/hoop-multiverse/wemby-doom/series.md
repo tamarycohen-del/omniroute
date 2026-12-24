@@ -16,7 +16,7 @@ Proposed: LeBron = Iron Man, Steph = Captain America / Nomad (owner decides).
 - The final fight is Doom vs Reed (comics) -> Victor vs Luka one-on-one, part 3.
 
 ## Part 2: VICTOR MISSED ONE
-Opening (8.4 s, no narration, `wemby-battleworld/source_code/open.js`): our own version of the last scene of Avengers: Doomsday. Timed after the owner's own recording of the scene (Dec 24; 40 s there, 8.4 s here): the planet with a falling streak (0), red sunset with a dead tree, the ship hits (1.62) and tears the ground while the camera rises, one push through burnt trunks and smoke (3.0) to LEBRON SOLUTIONS (4.05) and on to the dusty glass (5.25), red lights first, then the sleeping face, eyes open (6.75), cut to black with LEBRON. (7.6-8.4). He stays inside, no Iron Man suit yet. Sound: our own effects only. The owner adds "Back in Black" himself: low at the start, louder when LeBron is seen, first guitar hit on the cut to black (7.6, as in the film), then out before the narration; maybe other music later. He wears a dark space suit with red panels, a thick ring collar, a seat harness, a JAMES 23 name tape, a chest life-support box with a hose and an EARTH 23 patch; one site only says "a red suit". Colours are dark, as in the film (`filmGrade`). The close-up uses the owner's big faces (lb_sleep, lb_woke; lb_calm is a spare), cleaned by `clean_big_faces.py`. In the film the shuttle also sends an emergency call (New Rockstars breakdown). Voice = free edge-tts with a radio filter (radio.py), effects = sfx.py. No film audio or music; the owner adds music himself ("Back in Black" plays in the film).
+Opening (now 9.8 s: guitar when LeBron's face is clear at 6.6, no LEBRON. card; first timing below was 8.4 s, no narration, `wemby-battleworld/source_code/open.js`): our own version of the last scene of Avengers: Doomsday. Timed after the owner's own recording of the scene (Dec 24; 40 s there, 8.4 s here): the planet with a falling streak (0), red sunset with a dead tree, the ship hits (1.62) and tears the ground while the camera rises, one push through burnt trunks and smoke (3.0) to LEBRON SOLUTIONS (4.05) and on to the dusty glass (5.25), red lights first, then the sleeping face, eyes open (6.75), cut to black with LEBRON. (7.6-8.4). He stays inside, no Iron Man suit yet. Sound: our own effects only. The owner adds "Back in Black" himself: low at the start, louder when LeBron is seen, first guitar hit on the cut to black (7.6, as in the film), then out before the narration; maybe other music later. He wears a dark space suit with red panels, a thick ring collar, a seat harness, a JAMES 23 name tape, a chest life-support box with a hose and an EARTH 23 patch; one site only says "a red suit". Colours are dark, as in the film (`filmGrade`). The close-up uses the owner's big faces (lb_sleep, lb_woke; lb_calm is a spare), cleaned by `clean_big_faces.py`. In the film the shuttle also sends an emergency call (New Rockstars breakdown). Voice = free edge-tts with a radio filter (radio.py), effects = sfx.py. No film audio or music; the owner adds music himself ("Back in Black" plays in the film).
 World look (owner: basketball idea, but it should look like Battleworld; `wemby-battleworld/source_code/world.js`): a rocky patchwork planet of different lands with burning borders, as in the comics; the seams of a basketball are canyons, and some lands are hardwood courts. The landing place (owner: close to where he lands at the end of the film) is `fieldBg`: a desolate field of dark stony soil, dust, cool blue on the left and warm fire glow on the right, a skid trench, and a half-buried hoop. Victor's area (`worldBg`): burnt-orange sky, a huge sun, a fortress with torches, a broken court in the rock. Use `bwPlanet` for the planet, `fieldBg` for the crash and `worldBg` for the other Battleworld scenes in parts 2 and 3.
 
 The Steve Rogers link (Steph is the reason it all started) stays in the middle, not in the hook.
@@ -32,16 +32,34 @@ Narration after the opening:
 8. And Ant? Knee surgery. He hasn't played since October.
 9. But one prisoner remembers everything. Steph.
 10. Because Paris was the first final Victor ever lost. And Steph took that gold.
-11. So Victor makes him play every night. And remember.
-12. But tonight, his door opens. And Steph smiles.
-13. "You're late."
+11. But tonight, his door opens. And Steph smiles.
+12. "You're late."
 
 On screen at the end: "PART 3: THEY BEAT HIM ONCE". Comment question: "Who should be Black Panther?"
 
 Facts (checked Dec 24): LeBron is the last active player of the 2003 draft (wikipedia) and nobody from 2000-2002 is left (ESPN); he plays for Philadelphia this season (nba.com). Spurs 111-103 at OKC in Game 7, 2026 West finals (foxsports.com). Luka 1st in scoring, ~36 (talkbasket.net, Dec 21). Edwards: last game Oct 26, arthroscopy Oct 29 (nba.com), still out on the Dec 23 injury report; likely back mid-to-late January, so re-check before posting. USA 98-87 France, Steph 24 (olympics.com). General knowledge: Victor born Jan 4, 2004; Mitchell's 71 on Jan 2, 2023. Fiction: the ship, the planet, the ref, the trade, the frozen trophy, the last line.
 
-## Part 3: outline
-Jokic, Victor's sheriff, finds LeBron and Steph and hides them. They wake up Spida, Shai and Ant. Luka gets his memory back and asks the same question that opened part 1: "Victor, did you do this?" One-on-one, Victor vs Luka, for every world in the NBA.
+## The losers = heroes (owner, Dec 24: a huge crowd of Avengers; he left the choices to us)
+From part 1: Tatum = Hulk, Jaylen Brown = Red Hulk (owner undecided, kept for now), Brunson = Cyclops. New: Jokic = Doctor Strange (the story needs a portal; Gambit goes to someone else), Zion = Gambit, Trae Young = Loki, Caitlin Clark = Wanda, Yang Hansen = Shang-Chi, Durant = Winter Soldier (owner: face without glasses), Giannis = Hercules, Draymond = Deadpool (mask), Jamal Murray = Wolverine (Canadian, mask), Kyrie = Moon Knight (mask), Chet = Vision, Klay = Hawkeye, A'ja Wilson = Captain Marvel, Jimmy Butler = Falcon, Booker = Star-Lord (mask). Black Panther (mask) stays open: the comments choose. Drawn in `wemby-battleworld/source_code/heroes.js`; players without a face sheet have a plain drawn face until the owner sends one.
+
+## Part 3: THE FINAL PART (owner: LeBron and Captain America Steph gather everyone against Doom, then the NBA goes back to how it was, as in Secret Wars; no part 4). DRAFT, not approved
+1. Nobody can beat Victor one-on-one. So LeBron and Steph stopped trying.
+2. They played each other in four straight Finals. But tonight, they need each other.
+3. Because in Paris, nobody beat Victor alone. A team did.
+4. So they go door to door. Shai drops the whistle. Spida breaks the ice. Ant throws away the crutches.
+5. But it's not enough. So Jokic opens a portal.
+6. And everyone Victor ever beat... walks through.
+7. But Victor doesn't move. He blocks Shai. He blocks Tatum. He blocks everyone.
+8. Then the announcer drops his mic. Luka. He remembers.
+9. "Victor... did you do this?"
+10. One-on-one. Last shot. For every world in the NBA.
+11. Victor goes up for the block. But Luka doesn't shoot. He passes.
+12. Steph. Same shot as Paris.
+13. Second. Again.
+14. So every world comes back. Every team. Every player.
+15. And Victor? He went back to the gym.
+
+The answer to the hook: his rule is one-on-one, and a pass breaks it. Facts: Cavaliers-Warriors Finals 2015-18; Luka first in scoring, so nobody expects the pass; Victor leads in blocks (part 1): re-check all before recording. Fiction: the rest.
 
 ---
 

@@ -15,7 +15,6 @@ LINES = ["Victor Wembanyama destroyed every world in the NBA. But he missed one 
  "And Ant? Knee surgery. He hasn't played since October.",
  "But one prisoner remembers everything. Steph.",
  "Because Paris was the first final Victor ever lost. And Steph took that gold.",
- "So Victor makes him play every night. And remember.",
  "But tonight, his door opens. And Steph smiles.",
  "You're late."]
 GAP = [.16, .16, .16, .16, .14, .14, .14, .16, .16, .14, .16, .4, 0]
