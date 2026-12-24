@@ -146,3 +146,9 @@ Title on screen: "$113 MILLION". On screen at the end: "Send this to a Knicks fa
 Facts: 2026 Finals Knicks 4-1; Game 4 107-106 from 29 down; Game 5 45 points, 94-90, first title in 53 years, Finals MVP (nba.com, wikipedia 2026_NBA_Finals, outlookindia.com). $156.5M signed in July 2024 instead of a possible $269M a year later = $113M less guaranteed (espn.com, foxsports.com). Dallas: his family says he was willing to sign in January 2022 and was not offered then; he later declined the offer (espn.com). Height and second round (33rd, 2018): general knowledge.
 On screen over the last line: "ALWAYS 2ND" returns (callback to part 1). Luka and Brunson were Dallas teammates 2018-22 (general knowledge).
 The last line is our fiction ("a hundred million" is rounded from 113).
+
+## Victor's colour (owner, Dec 24)
+- GREEN while he is still conquering (all of part 1, "destroyed every world" in part 2).
+- WHITE from the word "Battleworld" on, once he rules (like God Emperor Doom in the Secret Wars comics). He turns white on screen in a flash of light.
+- GREEN again in flashbacks (2004 crib, Paris 2024). Part 3 stays white until he falls.
+- Code: `inWhite` / `VW` in `p2.js`; heads from `white_hood.py` (`wbx_*.png`). Covers (`thumbs.js`): part 1 green, part 2 white, 2160x3840.
