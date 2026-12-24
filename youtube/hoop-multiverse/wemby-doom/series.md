@@ -151,4 +151,4 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 - GREEN while he is still conquering (all of part 1, "destroyed every world" in part 2).
 - WHITE from the word "Battleworld" on, once he rules (like God Emperor Doom in the Secret Wars comics). He turns white on screen in a flash of light.
 - GREEN again in flashbacks (2004 crib, Paris 2024). Part 3 stays white until he falls.
-- Code: `inWhite` / `VW` in `p2.js`; heads from `white_hood.py` (`wbx_*.png`). Covers (`thumbs.js`): part 1 green, part 2 white, 2160x3840.
+- Code: `inWhite` / `VW` in `p2.js`; heads cut by `white_hood.py` from the owner's white-hood sheet (`wbx_*.png`). Only the hood and cloak are white: jersey, arms and shoes stay exactly as before (owner: the sheet is just for the head). Covers (`thumbs.js`): part 1 green, part 2 white, 2160x3840.
