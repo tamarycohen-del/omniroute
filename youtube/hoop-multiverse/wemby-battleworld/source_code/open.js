@@ -106,4 +106,4 @@ const opening = (t) => { const C = CUE;
     g.fillStyle = '#08080a'; g.beginPath(); g.moveTo(-300, 1800); g.lineTo(1400, 1610); g.lineTo(1400, 2400); g.lineTo(-300, 2400); g.fill(); g.strokeStyle = 'rgba(200,110,80,0.35)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-300, 1800); g.lineTo(1400, 1610); g.stroke(); embers(t, 12, 0.6); g.restore(); }
   else { g.fillStyle = '#000'; g.fillRect(-300, -300, 1700, 2600); }
   if (t >= C.win && t < C.black) shipWindow(t - C.win, t);
-if (t < C.smoke - 0.25) { gT('VICTOR', 540, 215, 150, '#ffffff', t); gT('MISSED ONE', 540, 375, 130, GRN, t); } };
+if (t < C.smoke - 0.25) { headline('VICTOR', 540, 225, 190, t + 0.001, { still: true }); headline('MISSED ONE', 540, 390, 150, t + 0.001, { still: true }); } };

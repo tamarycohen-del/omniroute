@@ -47,6 +47,8 @@ On screen: Victor beats Tatum's Hulk one-on-one, black smoke swallows him, he fr
 - Part 2, owner Dec 24: the captives hang scattered all over the trophy room, never in a row.
 - Wanda added as the ninth captive (owner, Dec 24): Caitlin Clark's face (`clk_neu`), `wanda.js`.
 - Captives freeze in the move they were caught in (owner, Dec 24; `poses.js`). Described in post-release articles (search summaries): Spider-Man mid-swing, Strange about to cast (slashfilm.com/2348720), Sam charging in to save Torres, Bucky and Shuri charging into the smoke. Wanda casting: the owner named her, no article describes the pose. Hulk, Deadpool, Wolverine: no description found, left as they were.
+- Every headline uses the end title's metal look (owner, Dec 24; `headline()` in endcard.js). Captions stay Anton; calendar, jersey, scoreboard and speech-bubble text stay as props.
+- Line 3 is "only one world left. Battleworld." (owner), not "Victor's".
 - Opening: no song (hi-hats and guitar out), only the film's own sound (owner, Dec 24).
 - Masks off already in part 2 (owner, Dec 24): Draymond Green = Deadpool with scars, mask in his hand (`dgw_neu`); Jamal Murray = Wolverine, sideburns (`jmw_neu`); A'ja Wilson = Black Panther (`ajw_neu`).
 - New faces from the owner's sheet: Jokic as Strange (`jok_neu`), KD (`kdn_neu`), Jaylen Brown as Sam Wilson (`jbw_neu`).
