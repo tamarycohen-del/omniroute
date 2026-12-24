@@ -1,73 +1,54 @@
 """ElevenLabs narration for part 2 (owner approved the text and said "תקליט", Dec 24; Clancy, eleven_v4, one take, 785 credits).
-Cuts the take per line, tightens pauses, fits the film under 60 s, and writes: <out>/nar_el.wav (starts at story time 8.4), p2_words.json (captions, real story time)
-and p2_warp.json = [[real story time, shot clock]]: the shots and effects were timed on the draft voice (p2_clock.json), the warp moves them onto this take's words.
-usage: python3 voice_el.py <take.mp3> <outdir>"""
-import difflib, json, os, re, subprocess, sys
+The take stays ONE continuous recording (cutting it line by line repeated the seams: owner heard doubled sounds). Only the silences between phrases change,
+all by the same ratio, so his own rhythm stays. Word times are the ones ElevenLabs returned with the take.
+Writes <out>/nar_el.wav (starts at story time 8.4), p2_words.json, p2_lines.json (real story time) and p2_warp.json = [[real time, shot clock]] (shots and effects were timed on p2_clock.json).
+usage: python3 voice_el.py <take.mp3> <api_words.json> <outdir>"""
+import json, os, subprocess, sys
 import numpy as np
-from faster_whisper import WhisperModel
-H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; TAKE, OUT = sys.argv[1:3]; LATE_MAX = 54.75   # "You're" may start here at the latest: 3.1 s of ending after it, 59.3 s in all
-CLK = json.load(open(H + '/p2_clock.json')); TX = [l['t'] for l in json.load(open(H + '/p2_lines.json'))]
-def pcm(sr): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', TAKE, '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
-wp = OUT + '/take_words.json'
-if not os.path.exists(wp):
-    segs, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe(pcm(16000), word_timestamps=True, language='en'); json.dump([(w.word.strip(), w.start, w.end) for s in segs for w in s.words], open(wp, 'w'))
-WH = json.load(open(wp)); print(' '.join(w[0] for w in WH)); nk = lambda w: re.sub(r'[^\w]', '', w.lower())
-toks = [(i, w) for i, l in enumerate(TX) for w in l.split()]; assert len(toks) == len(CLK), (len(toks), len(CLK))
-tt = [None] * len(toks)
-for a, b, n in difflib.SequenceMatcher(None, [nk(w) for _, w in toks], [nk(w[0]) for w in WH], autojunk=False).get_matching_blocks():
-    for q in range(n): tt[a + q] = tuple(WH[b + q][1:3])
-print('unmatched', [toks[i][1] for i, v in enumerate(tt) if v is None])
-i = 0
-while i < len(tt):
-    if tt[i] is None:
-        j = i
-        while j < len(tt) and tt[j] is None: j += 1
-        s = tt[i - 1][1]; e = tt[j][0] if j < len(tt) else s + .4
-        for k in range(i, j): tt[k] = (s + (e - s) * (k - i) / (j - i), s + (e - s) * (k - i + 1) / (j - i))
-        i = j
-    i += 1
-X = pcm(SR); env = np.convolve(np.abs(X), np.ones(960) / 960, 'same'); on = env > .012
-def edge(t, d):   # move a cut point to the nearest silence
-    i = int(t * SR); 
-    while 0 < i < len(X) - 1 and on[i] and abs(i - t * SR) < .25 * SR: i += d * 48
-    return i
-GAP = [.16, .16, .16, 2.05, .16, .16, .16, .16, .16, .16, .3, 0]; parts = []; W = []; t = 0
+H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; TAKE, WORDS, OUT = sys.argv[1:4]; LATE = 54.85; TEMPO = 1.03   # "You're" starts at LATE: 59.4 s in all
+VAULT = 1.95; FULL = {'But he': .50}   # the wide shot of the captives; the turn before LeBron keeps its pause
+CLK = json.load(open(H + '/p2_clock.json')); TX = [l['t'] for l in json.load(open(H + '/p2_lines.json'))]; WD = [w for w in json.load(open(WORDS))]; toks = [(i, w) for i, l in enumerate(TX) for w in l.split()]
+assert [w for _, w in toks] == [w[0] for w in WD] and len(CLK) == len(WD)
+ff = lambda x, *a: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *a, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], input=x, capture_output=True, check=True).stdout, np.float32).copy()
+X = ff(None, '-i', TAKE); env = np.sqrt(np.convolve(X ** 2, np.ones(480) / 480, 'same')); quiet = env < .008
+S = []; i = 0   # silences that sit right before a phrase
+while i < len(X):
+    if not quiet[i]: i += 1; continue
+    j = i
+    while j < len(X) and quiet[j]: j += 1
+    if (j - i) / SR > .15:
+        k = min(range(len(WD)), key=lambda k: abs(WD[k][1] - j / SR))
+        if k and WD[k - 1][0][-1] in '.,?!' and abs(WD[k][1] - j / SR) < .3: S.append([i, j, k])
+    i = j
+start = int(.09 * SR); late_i = next(s for s in S if WD[s[2]][0] == "You're")[1]; want = (LATE - 8.4) * TEMPO; fixed = lambda s: VAULT * TEMPO if WD[s[2]][0] == 'Shai' else FULL.get(' '.join(w[0] for w in WD[s[2]:s[2] + 2]))
+free = sum(s[1] - s[0] for s in S if not fixed(s) and s[1] <= late_i) / SR; speech = (late_i - start - sum(s[1] - s[0] for s in S if s[1] <= late_i)) / SR; fx = sum(fixed(s) or 0 for s in S)
+r = min(1, (want - speech - fx) / free); print('pauses kept at', round(r, 2))
+out = []; M = []; last = start; pos = 0   # M: (take sample, output sample) for the time map
+fade = int(.012 * SR)
+for a, b, k in S:
+    new = int((fixed((a, b, k)) or r * (b - a) / SR) * SR); a2 = a + min(int(.05 * SR), new // 3); b2 = b - min(int(.05 * SR), new // 3)   # keep the breath-out and the attack
+    seg = X[last:a2].copy(); seg[-fade:] *= np.linspace(1, 0, fade); 
+    if out: seg[:fade] *= np.linspace(0, 1, fade)
+    M.append((last, pos)); out.append(seg); pos += len(seg); gap = new - (a2 - a) - (b - b2); out.append(np.zeros(gap, np.float32)); pos += gap; last = b2
+M.append((last, pos)); seg = X[last:].copy(); seg[:fade] *= np.linspace(0, 1, fade); out.append(seg); N = np.concatenate(out)
+def f(t):
+    s = max(t * SR, start); m = [q for q in M if q[0] <= s][-1]; return (m[1] + s - m[0]) / SR
+W = []; onset = {k: b for a, b, k in S}; off = {k - 1: a for a, b, k in S}
+for k, (li, w) in enumerate(toks): W.append(dict(w=w, s=round(8.4 + f(onset[k] / SR + .001 if k in onset else WD[k][1]) / TEMPO, 3), e=0, l=li))
+for k, w in enumerate(W): e = 8.4 + f(off[k] / SR if k in off else WD[k][2]) / TEMPO; w['e'] = round(max(w['s'] + .08, min(e, W[k + 1]['s'] - .02 if k + 1 < len(W) else 99)), 3)
+if TEMPO != 1: N = ff(N.astype(np.float32).tobytes(), '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={TEMPO}')
+# he gets quieter towards the end: level it line by line, the gain only moves inside the silences
+gx, gy = [], []
 for li in range(len(TX)):
-    ix = [k for k, x in enumerate(toks) if x[0] == li]; a = max(0, edge(tt[ix[0]][0], -1) - 480); b = min(len(X), edge(tt[ix[-1]][1], 1) + 960); x = X[a:b].copy(); o = on[a:b]; cut = []; i = 0
-    while i < len(x):
-        if o[i]: i += 1; continue
-        j = i
-        while j < len(x) and not o[j]: j += 1
-        if i == 0: cut.append((0, max(0, j - 720)))
-        elif j == len(x): cut.append((min(j, i + 1440), j))
-        elif (j - i) / SR > .22: cut.append((i + int(.09 * SR), j - int(.07 * SR)))
-        i = j
-    keep = []; last = 0
-    for p, q in cut: keep.append(x[last:p]); last = q
-    keep.append(x[last:]); f = lambda s: (s * SR - a - sum(max(0, min(q, s * SR - a) - p) for p, q in cut if s * SR - a > p)) / SR
-    y = np.concatenate(keep); y[:240] *= np.linspace(0, 1, 240); y[-480:] *= np.linspace(1, 0, 480); y = y * .12 / np.sqrt(np.mean(y[np.abs(y) > .01] ** 2))
-    W += [dict(w=toks[k][1], s=t + max(0, f(tt[k][0])), e=t + f(tt[k][1]), l=li) for k in ix]; parts += [y, np.zeros(int(GAP[li] * SR), np.float32)]; t += len(y) / SR + GAP[li]
-N = np.concatenate(parts); late = next(w['s'] for w in W if w['l'] == 11); K = max(1, late / (LATE_MAX - 8.4)); print('late at', round(8.4 + late, 2), 'tempo', round(K, 3))
-if K > 1: N = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={K:.4f}', '-f', 'f32le', '-'], input=N.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)
-for w in W: w['s'] = round(8.4 + w['s'] / K, 3); w['e'] = round(8.4 + w['e'] / K, 3)
-# whisper starts a phrase where the last one ended: move each phrase start to where the voice really begins
-lv = np.convolve(np.abs(N), np.ones(480) / 480, 'same') > .02
-for k, w in enumerate(W):
-    if not k or W[k - 1]['w'][-1] not in '.,?!': continue
-    i0 = int((w['s'] - 8.4 - .12) * SR); seg = lv[i0:i0 + int(.5 * SR)]; run = 0; best = None
-    for j, v in enumerate(seg):
-        if v:
-            if run > .035 * SR: best = j; break
-            run = 0
-        else: run += 1
-    if best is not None: w['s'] = round(8.4 + (i0 + best) / SR, 3); w['e'] = max(w['e'], w['s'] + .1); W[k - 1]['e'] = min(W[k - 1]['e'], w['s'])
-    if k + 1 < len(W) and W[k + 1]['s'] < w['s'] + .08: W[k + 1]['s'] = round(w['s'] + .1, 3)
-json.dump(W, open(H + '/p2_words.json', 'w')); L = [dict(i=i, s=min(w['s'] for w in W if w['l'] == i), e=max(w['e'] for w in W if w['l'] == i), t=TX[i]) for i in range(len(TX))]; json.dump(L, open(H + '/p2_lines.json', 'w'), indent=0)
+    p, q = [int((v - 8.4) * SR) for v in (min(w['s'] for w in W if w['l'] == li), max(w['e'] for w in W if w['l'] == li))]; y = N[max(0, p):q]; gv = float(np.clip((.12 / np.sqrt(np.mean(y[np.abs(y) > .01] ** 2))) ** .8, .5, 3)); gx += [p - 1500, q + 1500]; gy += [gv, gv]
+N = N * np.interp(np.arange(len(N)), gx, gy); print('line gains', [round(v, 2) for v in gy[::2]])
+N = N * .12 / np.sqrt(np.mean(N[np.abs(N) > .01] ** 2)); N = np.tanh(N * 1.1)
+json.dump(W, open(H + '/p2_words.json', 'w')); json.dump([dict(i=i, s=min(w['s'] for w in W if w['l'] == i), e=max(w['e'] for w in W if w['l'] == i), t=TX[i]) for i in range(len(TX))], open(H + '/p2_lines.json', 'w'), indent=0)
 A = [[8.4, 8.4]]
 for k, w in enumerate(W):
-    new = k and (W[k - 1]['w'][-1] in '.,?!' or CLK[k]['s'] - A[-1][1] > .9)
-    if new and w['s'] - A[-1][0] > .25 and CLK[k]['s'] - A[-1][1] > .25: A.append([w['s'], CLK[k]['s']])
+    if k and (W[k - 1]['w'][-1] in '.,?!' or CLK[k]['s'] - A[-1][1] > .9) and (w['w'] == 'Shai' or (w['s'] - A[-1][0] > .5 and CLK[k]['s'] - A[-1][1] > .5)): A.append([w['s'], CLK[k]['s']])
     if w['w'] == 'his.': A.append([w['e'], CLK[k]['e']])
 A.append([A[-1][0] + 5, A[-1][1] + 5]); json.dump(A, open(H + '/p2_warp.json', 'w'))
-for p, q in zip(A, A[1:]): print(f'{p[0]:.2f}->{p[1]:.2f} x{(q[1]-p[1])/(q[0]-p[0]):.2f}', end='  ')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', OUT + '/nar_el.wav'], input=np.tanh(N * 1.1).astype(np.float32).tobytes(), check=True); print('\nnarration', len(N) / SR)
+print('  '.join(f'{p[0]:.2f}->{p[1]:.2f} x{(q[1]-p[1])/(q[0]-p[0]):.2f}' for p, q in zip(A, A[1:])))
+for a, b, k in S: print(WD[k - 1][0], '|', WD[k][0], round((b - a) / SR, 2), '->', round((fixed((a, b, k)) or r * (b - a) / SR) / TEMPO, 2), end=';  ')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', OUT + '/nar_el.wav'], input=N.astype(np.float32).tobytes(), check=True); print('\nlate', W[-2]['s'], 'narration', len(N) / SR)
