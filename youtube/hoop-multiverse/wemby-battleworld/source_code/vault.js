@@ -1,11 +1,11 @@
 // Victor's trophy room (owner, Dec 24: the green capture has to feel like the film). Each captive is drawn once, off screen, frozen and lit by the green energy,
 // then hangs inside moving energy: ribbons that pass behind and in front of the body, rune circles, drifting sparks, small lightning, a reflection on the floor.
 const mkC = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-const CAP = {}, CK = 2.1, CWD = 1800, CHT = 2500, COX = 900, COY = 2400;
+const CAP = {}, CK = 2.1, CWD = 2200, CHT = 2500, COX = 1100, COY = 2400;
 const onC = (c, f) => { const keep = g; g = c.getContext('2d'); try { f(g); } finally { g = keep; } return c; };
 const HANG = { lean: 0.03, sh: [-0.2, 0.2], el: [-0.18, 0.16], hip: [-0.03, 0.03], kn: [-0.1, -0.1], head: -0.1 };
 const captive = (k) => { if (CAP[k]) return CAP[k];
-  const raw = onC(mkC(CWD, CHT), () => { g.translate(COX, COY); g.scale(CK, CK); if (k === 'hulk') curF(0, 0, 1.12, LOOK.bosHk, HANG, 'sad', { noShadow: true }); else if (k === 'spidey') { const r = curF(0, 0, 1, LOOK.spidey, HANG, 'neu', { noShadow: true }); mark(0, 0, 1, 'spidey', r.jp); } else hero(k, 0, 0, 1, 0, 'neu'); });
+  const raw = onC(mkC(CWD, CHT), () => { g.translate(COX, COY); g.scale(CK, CK); if (caught(k)) return; if (k === 'hulk') curF(0, 0, 1.12, LOOK.bosHk, HANG, 'sad', { noShadow: true }); else hero(k, 0, 0, 1, 0, 'neu'); });
   const tintOf = (c) => onC(mkC(CWD, CHT), () => { g.drawImage(raw, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = c; g.fillRect(0, 0, CWD, CHT); });
   const lite = tintOf('#a8ffd0'), dark = tintOf('#04110b');
   const edge = (dx, dy, bl) => onC(mkC(CWD, CHT), () => { g.drawImage(lite, 0, 0); g.globalCompositeOperation = 'destination-out'; g.filter = `blur(${bl}px)`; g.drawImage(raw, dx, dy); g.filter = 'none'; });
@@ -32,7 +32,7 @@ const hangs = (k, x, y, s, on, sd, scan = 1, top = true) => { const c = captive(
     softBeam(0, -470, 250, 900, '16,180,92', 0.5 * on * fl); softBeam(0, -470, 80, 860, '90,240,160', 0.16 * on * fl); for (let q = 0; q < 5; q++) { const v = (hash(q * 7 + sd) + T * 0.12) % 1; puff(110 * Math.sin(q * 2.4 + T * 0.8 + sd), 40 - 1050 * v, 150, 0.2 * on * Math.sin(Math.PI * v), '60,220,130'); }
     runes(0, 62, 185, on, 1, sd); ribbons(40, -1010, 205, on, -1, sd);
     g.save(); g.translate(0, bob - 26); g.rotate(rot); if (on > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha *= 0.55 * on * fl; put(c.halo, -hp, -hp, CWD / CK + 2 * hp, CHT / CK + 2 * hp); g.restore(); }
-    put(c.dark); g.save(); if (scan < 1) { g.beginPath(); g.rect(-500, 60 - 1160 * scan, 1000, 1400); g.clip(); } g.globalAlpha *= on; put(c.body); g.restore(); g.restore();
+    if (k === 'spidey' && on > 0) { g.save(); g.globalAlpha *= on; webLine(); g.restore(); } put(c.dark); g.save(); if (scan < 1) { g.beginPath(); g.rect(-500, 60 - 1160 * scan, 1000, 1400); g.clip(); } g.globalAlpha *= on; put(c.body); g.restore(); g.restore();
     if (scan < 1) { softBeam(0, 60 - 1160 * scan, 420, 46, '190,255,220', 1); runes(0, 60 - 1160 * scan, 200, 1, 2, sd); }
     ribbons(40, -1010, 215, on, 1, sd); if (top) runes(0, -1235, 150, 0.65 * on, -1.3, sd + 1);
     g.save(); g.globalCompositeOperation = 'lighter'; for (let p = 0; p < 16; p++) { const v = (hash(p * 7 + sd) + T * (0.03 + 0.05 * hash(p))) % 1, px = 230 * (hash(p * 3 + sd) * 2 - 1), sz = 2 + 4 * hash(p * 11 + sd), yy = 60 - 1120 * v; if (Math.abs(px) < 110 && yy < -700 && yy > -1010) continue; glow(px, 60 - 1120 * v, sz * 5, '90,255,160', 0.6 * on); g.save(); g.translate(px, 60 - 1120 * v); g.rotate(p + T * 0.5); g.fillStyle = `rgba(215,255,230,${0.9 * on})`; g.beginPath(); g.moveTo(0, -sz * 1.8); g.lineTo(sz * 0.8, 0); g.lineTo(0, sz * 1.8); g.lineTo(-sz * 0.8, 0); g.fill(); g.restore(); } g.restore();
@@ -44,7 +44,7 @@ const trophyHall = () => { vgrad([0, '#010403'], [0.4, '#07251a'], [0.62, '#0d3a
 const mist = (y, a, seed, sp = 70) => { for (let q = 0; q < 11; q++) puff((hash(q * 7 + seed) * 2400 + T * sp) % 2400 - 660, y + 90 * hash(q * 3 + seed), 330, a, q % 3 ? '24,86,60' : '8,22,16'); };
 const layer = (z, fx, fy, p, f) => { g.save(); cam(1 + (z - 1) * p, 540 + (fx - 540) * p, 960 + (fy - 960) * p); f(); g.restore(); };
 // owner: not standing in a row; nine people hanging all over the room. [who, x, y of the feet, size, tilt, second it lights up]
-const ROOM = [['wolverine', 170, 935, 0.43, 0.13, 1.0], ['panther', 925, 900, 0.43, -0.12, 1.12], ['deadpool', 325, 1265, 0.52, -0.16, 0.86], ['sam', 800, 1240, 0.44, 0.1, 0.94], ['strange', 545, 1430, 0.55, 0.05, 0.2], ['hulk', 150, 1700, 0.6, -0.1, -0.3], ['spidey', 925, 1770, 0.64, 0.13, 0.62], ['winter', 400, 2085, 0.68, -0.05, 0.42], ['wanda', 715, 2070, 0.67, 0.06, 0.52]];
+const ROOM = [['wolverine', 170, 935, 0.43, 0.13, 1.0], ['panther', 925, 900, 0.43, -0.12, 1.12], ['deadpool', 285, 1265, 0.52, -0.16, 0.86], ['sam', 850, 1215, 0.44, 0.1, 0.94], ['strange', 560, 1430, 0.55, 0.05, 0.2], ['hulk', 150, 1700, 0.6, -0.1, -0.3], ['spidey', 880, 1770, 0.64, -0.08, 0.62], ['winter', 335, 2085, 0.68, -0.05, 0.42], ['wanda', 725, 2070, 0.67, 0.06, 0.52]];
 const PATH = [[0, 215, 1290, 2.0, -0.05], [0.5, 520, 1230, 1.85, 0.03], [0.95, 860, 1320, 1.75, 0.05], [1.85, 540, 960, 1, 0], [9, 540, 950, 1.12, 0]];
 const vaultShot = (u) => { let a = 0; while (a < PATH.length - 2 && u >= PATH[a + 1][0]) a++; const P0 = PATH[a], P1 = PATH[a + 1], k = a === 3 ? (u - P0[0]) / (P1[0] - P0[0]) : ease((u - P0[0]) / (P1[0] - P0[0])), [fx, fy, z, rl] = [1, 2, 3, 4].map((q) => lerp(P0[q], P1[q], k)), eye = 0.6 + 0.6 * clamp((u - 1.95) / 0.3);
   g.save(); g.translate(540, 960); g.rotate(rl); g.translate(-540, -960); layer(z, fx, fy, 0.35, () => { hallBack(eye); });
