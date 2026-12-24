@@ -17,6 +17,8 @@ Proposed: LeBron = Iron Man, Steph = Captain America / Nomad (owner decides).
 
 ## Part 2: VICTOR MISSED ONE
 Opening (6.9 s, no narration, `wemby-battleworld/source_code/open.js`): our own version of the last scene of Avengers: Doomsday. A pale, smooth shuttle marked LEBRON SOLUTIONS (owner's pick) burns down onto Battleworld while a radio call plays ("Emergency signal. I may be the only survivor of Earth 23."), crashes on a court, the camera pushes to the name, then the red-lit cockpit: a sleeping face, the eyes open, LeBron steps out in the red and gold armour. In the film the shuttle also sends an emergency call (New Rockstars breakdown). Voice = free edge-tts with a radio filter (radio.py), effects = sfx.py. No film audio or music; the owner adds music himself ("Back in Black" plays in the film).
+World look (owner: basketball idea, but it should look like Battleworld; `wemby-battleworld/source_code/world.js`): a rocky patchwork planet of different lands with burning borders, as in the comics; the seams of a basketball are canyons, and some lands are hardwood courts. On the ground: burnt-orange sky, a huge sun, a fortress with torches, a broken court in the rock. Use `bwPlanet` and `worldBg` for every Battleworld scene in parts 2 and 3.
+
 The Steve Rogers link (Steph is the reason it all started) stays in the middle, not in the hook.
 
 Narration after the opening:
