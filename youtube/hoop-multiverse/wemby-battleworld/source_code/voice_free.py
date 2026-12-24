@@ -7,7 +7,7 @@ if os.path.exists(CA): (getattr(ec, '_SSL_CTX', None) or ec.SSL_CTX).load_verify
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; OFF = 8.4; OUT = sys.argv[1]; RATE = sys.argv[2] if len(sys.argv) > 2 else '+12%'
 LINES = ["Victor Wembanyama destroyed every world in the NBA. But he missed one man.",
  "LeBron James. He was in the NBA before Victor was even born.",
- "But now there's only one planet left. Victor's. And nobody on it remembers LeBron.",
+ "But now there's only one world left. Battleworld. And nobody on it remembers LeBron.",
  "It has one rule. You play Victor one-on-one. You lose, you're his.",
  "Shai lost. Game 7, on his own floor. So now he's in Valhalla.",
  "Luka got traded. Again. Now he just announces Victor's name.",
