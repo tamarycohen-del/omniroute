@@ -9,5 +9,6 @@ const br = await chromium.launch(); const pg = await br.newPage({ viewport: { wi
 pg.on('pageerror', (e) => console.error('PAGEERR', e.message));
 await pg.goto(`http://127.0.0.1:${port}/bw.html${process.env.QS || ''}`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
 fs.mkdirSync(out, { recursive: true });
-for (let f = +a; f <= +b; f += step) { const d = await pg.evaluate((f) => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.97); }, f); fs.writeFileSync(path.join(out, `f${String(f).padStart(4, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64')); }
+const LIST = process.env.FRAMES ? process.env.FRAMES.split(',').map(Number) : Array.from({ length: Math.floor((b - a) / step) + 1 }, (_, i) => +a + i * step);   // FRAMES=1,5,9 renders only those
+for (const f of LIST) { const d = await pg.evaluate((f) => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.97); }, f); fs.writeFileSync(path.join(out, `f${String(f).padStart(4, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64')); }
 await br.close(); srv.close(); console.log('done', a, b);
