@@ -10,5 +10,6 @@ f,m=rd(sys.argv[1]),rd(sys.argv[2]); n=int((NS+5.4)*R); y=np.zeros(n); x=int(.03
 for k,(s,t,d) in enumerate(SEG):   # 30 ms cross-fades, no clicks
     a=int(max(0,s*R-(x if k else 0))); b=int((s+d)*R); p=f[a:b+x].copy(); i=int(t*R)-(x if k else 0); lo=x if k else 240; p[:lo]*=np.linspace(0,1,lo)
     e=x if k<2 else int(.55*R); p[-e:]*=np.linspace(1,0,e); y[i:i+len(p)]+=p
-y*=.72/np.abs(y).max(); a=int(NS*R); y[a:]+=m[:n-a]; y=np.tanh(y*1.1); y[-int(.25*R):]*=np.linspace(1,0,int(.25*R))
+y*=.72/np.abs(y).max(); STOP=float(sys.argv[4]) if len(sys.argv)>4 else 0; tt=np.arange(n)/R; y*=10**(np.interp(tt,[3.98,4.08,6.70,6.85],[0,STOP,STOP,0])/20);   # owner: the two-finger stop a little quieter (dB)
+a=int(NS*R); y[a:]+=m[:n-a]; y=np.tanh(y*1.1); y[-int(.25*R):]*=np.linspace(1,0,int(.25*R))
 z=wave.open(sys.argv[3],'wb'); z.setnchannels(1); z.setsampwidth(2); z.setframerate(R); z.writeframes((np.clip(y,-1,1)*31000).astype(np.int16).tobytes()); print(len(y)/R)
