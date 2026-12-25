@@ -42,4 +42,4 @@ tone(L(20),1.3,(52,78),.2); whoosh(W(20,'passes')-.1,.6,1.0,200,4200)
 t=L(21)-.08; boom(t+.05,.6); whoosh(t+.5,.5,.4); riser(t+.95,1.2,.3); swish(t+2.24,.9); boom(t+2.24,1.4,80,1.4); crowd(t+2.24,2.6,.5);
 boom(W(22,'second'),1.1); boom(W(22,'again'),1.2); tone(L(23),1.9,(41,55),.18); boom(W(23,'gone'),1.0,55,1.2); whoosh(W(23,'pass')-.05,.7,1.0,200,3000)
 hit(L(24)+.42,1.0); t=W(24,'bronny'); boom(t,1.5,70,1.5); crowd(t,3.6,.5); boom(W(25,'son'),.9); riser(L(26),W(26,'every')-L(26),.5); t=W(26,'every'); boom(t,1.5,60,1.6); [boom(t+.1+k*.12,.45,120,.3) for k in range(6)]; crowd(t,2.0,.5)
-[bounce(L(27)+.1+k*.42,.45) for k in range(4)]; whoosh(L(28)-.1,.4,.4); tone(L(28),2.0,(41,61.5),.2); boom(L(28)+1.0,1.0,60,1.2)
+[bounce(L(27)+.1+k*.42,.45) for k in range(9)]; whoosh(L(27)-.15,.4,.5); whoosh(L(28)-.1,.4,.4); tone(L(28),2.0,(41,61.5),.2); boom(L(28)+1.0,1.0,60,1.2)
