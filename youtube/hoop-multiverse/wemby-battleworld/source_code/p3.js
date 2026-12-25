@@ -1,4 +1,4 @@
-// Part 3 DRAFT (Dec 25): bw.html?v=4&part=3, story starts at 0. Times follow the FREE draft voice (p3_words.json from p3_script.txt); the script is not approved and nothing is recorded yet.
+// Part 3 (Dec 25): bw.html?v=4&part=3, story starts at 0. Times follow the ElevenLabs take (p3_words.json, written by voice_p3.py).
 // Idea: nobody beats Victor one-on-one, a pass does. Victor stays white until he falls. The captives are the same nine people as in part 2, nobody new; his sorcerers have no faces.
 const PART3 = new URLSearchParams(location.search).get('part') === '3';
 // the old games (Paris, the 70): Victor always wears the green cape (owner)
