@@ -6,6 +6,13 @@ import json, re
 P=json.load(open(os.path.join(H,'p3_words.json')))
 def W(l,x,n=0): return [w['s'] for w in P if w['l']==l and re.match(x,w['w'],re.I)][n]
 def L(l): return next(w['s'] for w in P if w['l']==l)
+# CLEAN=1 (owner: "something is messy in the sound"): under the song, no tuned pads of our own (they clash with its key), one strong hit at a time, softer crowds and risers
+CLEAN=os.environ.get('CLEAN')=='1'; BOOMS=[]; boom0,crowd0,riser0=boom,crowd,riser
+if CLEAN:
+    def tone(*a): pass
+    def boom(t,g=1.,f=95,d=1.0): BOOMS.append((t,g,f,d))
+    def crowd(t,d,g=.2): crowd0(t,d,g*.55)
+    def riser(t,d,g=.3): riser0(t,d,g*.6)
 def hit(t,k=1.0): boom(t,k); zap(t,.22)
 def glass(t,k=.5): clang(t,.3,1300,.4); x=T(.7); add(t,fl(nz(.7),2500,10000)*np.exp(-x*6),k)
 # he loses on purpose, the rule, the vault
@@ -15,9 +22,9 @@ boom(L(2)+.1,1.0,60,1.4); tone(L(2),2.9,(55,82,110),.14); zap(L(2)+.35,.3,.5); w
 boom(L(3)+.42,1.3,55,1.2); riser(L(4)-.25,.5,.4); hit(L(4)+.3,1.4); glass(L(4)+.3,.6); hit(W(4,'breaks')+.12,1.2); glass(W(4,'breaks')+.12,.5)
 for x in ('kd','tatum','spida'): boom(W(4,x),1.1); glass(W(4,x),.35)
 # Shai the Rune King, the sorcerers, one last game
-[add(L(5)+k*.07,np.sin(2*np.pi*f*T(1.2))*np.exp(-T(1.2)*3),.1) for k,f in enumerate((523,659,784,1047))]; t=W(5,'as'); riser(t-.5,.48,.4); boom(t,1.5,70,1.6); zap(t,.8,.7); zap(t+.45,.4,.4); tone(t,1.3,(110,165,220),.14)
+[None if CLEAN else add(L(5)+k*.07,np.sin(2*np.pi*f*T(1.2))*np.exp(-T(1.2)*3),.1) for k,f in enumerate((523,659,784,1047))]; t=W(5,'as'); riser(t-.5,.48,.4); boom(t,1.5,70,1.6); zap(t,.8,.7); zap(t+.45,.4,.4); tone(t,1.3,(110,165,220),.14)
 tone(L(6),3.2,(41,58,82),.2); boom(W(6,'smiles'),.7); boom(W(6,'his'),1.0); boom(W(6,'sorc'),1.0); zap(W(6,'sorc'),.4,.5)
-boom(L(7)+.45,1.2); t=W(7,'on$'); boom(t,.8); [(lambda x,f: add(t+n*.13,(np.sin(2*np.pi*f*x)+.5*np.sin(2*np.pi*f*2.76*x))*np.exp(-x*7),.07))(T(.6),f) for n,f in enumerate((1568,2093,1568,2093,1760,2349))]; crowd(L(7),1.6,.3); whoosh(W(7,'for'),.4,.5)
+boom(L(7)+.45,1.2); t=W(7,'on$'); boom(t,.8); [(lambda x,f: add(t+n*.13,(np.sin(2*np.pi*f*x)+.5*np.sin(2*np.pi*f*2.76*x))*np.exp(-x*7),.07))(T(.6),f) for n,f in enumerate((1554,2328,1554,2328,1848,2328) if CLEAN else (1568,2093,1568,2093,1760,2349))]; crowd(L(7),1.6,.3); whoosh(W(7,'for'),.4,.5)
 # the disaster
 tone(L(8),1.1,(52,78),.18); boom(W(8,'disaster'),1.0); [bounce(W(8,'shai')+k*.4,.45) for k in range(3)]
 for n in range(3): t=W(8,'blocked',n); whoosh(t-.4,.34,.6); hit(t,1.3)
@@ -50,5 +57,11 @@ tone(L(26),1.9,(41,55),.18); boom(W(26,'gone'),1.0,55,1.2); whoosh(W(26,'pass')-
 riser(L(27),W(27,'every')-L(27),.5); t=W(27,'every'); boom(t,1.5,60,1.6); [boom(t+.1+k*.12,.45,120,.3) for k in range(6)]; crowd(t,2.0,.5)
 boom(L(28)+.1,1.2); whoosh(W(28,'on$')-.05,.3,.8); boom(W(28,'purpose'),1.4,60,1.3); whoosh(L(29),.4,.7)
 [boom(L(29)+.3+k*.13,.5,110,.3) for k in range(7)]; boom(W(29,'alone'),1.6,52,1.8); tone(W(29,'alone'),1.6,(65,98,131,196),.18); crowd(L(29),2.2,.4)
+if CLEAN:
+    keep=[]
+    for b in sorted(BOOMS,key=lambda b:-b[1]):
+        if all(abs(b[0]-k[0])>=.95 for k in keep): keep.append(b)
+    for t,g,f,d in keep: boom0(t,g if g>=1.4 else g*.7,f,min(d,1.0) if g<1.8 else d)
+    print('booms',len(BOOMS),'->',len(keep))
 w=wave.open(sys.argv[1]); v=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.; i=int(.12*R); y=o/np.abs(o).max()*.34; n=min(len(v),N-i); y[i:i+n]+=v[:n]*1.0; y=np.tanh(y*1.15)
 z=wave.open(sys.argv[2],'wb'); z.setnchannels(1); z.setsampwidth(2); z.setframerate(R); z.writeframes((np.clip(y,-1,1)*30000).astype(np.int16).tobytes()); print('ok',len(y)/R)
