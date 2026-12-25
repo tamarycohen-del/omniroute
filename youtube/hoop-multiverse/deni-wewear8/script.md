@@ -93,3 +93,23 @@ One link travels from a street poster to the whole world, and he walks out on th
 
 Voice: Kokoro-82M, voice af_heart (Apache-2.0), `voice_link.py`. Score and effects: `score_link.py`, fully synthesised, no samples. Land dots: Natural Earth (public domain). three.js: MIT.
 The ballot screen is generic on purpose (no league name or logo). The QR holds only the text "WE WEAR 8 - VOTE DENI", not a link.
+
+## F. "2 A.M." (film 4, a true story about him; script waiting for approval)
+
+Test clip (13.2 s): lines 1-3 plus "But nineteen months later... he was an All-Star." Human figure instead of the flat rig, for this film only.
+
+1. At 2 a.m., he woke up to a phone full of messages.
+2. His team had traded him in his sleep.
+3. Four years. Gone before he opened his eyes.
+4. And on draft night, eight teams had already passed on him.
+5. But he flew across the world, and started again.
+6. And nineteen months later, he was an All-Star. The first his country ever had.
+7. But in the fan vote, he finished seventh. So this year, the goal is one.
+8. So somebody in Tokyo scans a poster. Somebody in Paris sends the link. Somebody in Rio taps a story.
+9. So he can walk onto that floor as number one.
+10. One night, a phone took his team away. Tonight, yours can give him the whole world.
+
+Facts: traded June 26, 2024 (US time), asleep at home in Israel, woken around 2 a.m. (accounts differ on who woke him); drafted 9th in 2020; named an All-Star Feb 1, 2026; seventh in the West fan vote. The messages on the phone screen are illustrative. Sources: OregonLive, TalkBasket, Yahoo, SI, JTA, ESPN. Recheck before submitting.
+
+Human figure: `source_code/human/1_prep.py`, `2_head.py`, `3_parts.py` build the body, head and clothes; `man3.js` animates it; `wake.js` is the film. Run with `FILM=4 HUMAN=<folder with human.json, tx_*.png and bvh/>`.
+Credits: MakeHuman base mesh (CC0), CMU Graphics Lab motion capture (free to use), Kokoro-82M voice (Apache-2.0), three.js (MIT). All sound is synthesised in `score_wake.py`.

@@ -43,5 +43,5 @@ const CT = [[35.7, 139.7], [48.9, 2.35], [-22.9, -43.2], [6.5, 3.4], [40.7, -74]
 link(0, 1, 0); link(1, 2, 0.18); for (let i = 3; i < CT.length; i++) link(i % 3 === 0 ? 2 : i % 3 === 1 ? 1 : (i * 5) % i, i, 0.35 + i * 0.075); const cityO = CT.map((c) => { const v = ll(...c, 1.012); return p2([v.x, v.y, v.z], [1, 0.8, 0.45], 0.16); });
 const halo = new T3.Mesh(new T3.PlaneGeometry(4, 4), new T3.MeshBasicMaterial({ map: cv(256, 256, (q) => { const r = q.createRadialGradient(128, 128, 60, 128, 128, 92); r.addColorStop(0, 'rgba(250,110,10,0.55)'); r.addColorStop(0.35, 'rgba(180,60,140,0.28)'); r.addColorStop(1, 'rgba(60,20,120,0)'); q.fillStyle = r; q.fillRect(0, 0, 256, 256); }), transparent: true, depthWrite: false })); halo.position.z = -0.6; G2.add(halo); const cg = new T3.PerspectiveCamera(38, RW / RH, 0.1, 50);
 const globe = (t, u, o) => { gl.rotation.set(o.tilt || 0.25, -(o.lon * Math.PI / 180), 0); cg.position.set(0, 0, o.dist); cg.lookAt(0, o.ly || 0, 0); arcs.forEach((a) => { const k = Math.min(1, Math.max(0, (u - a.t0) / 0.45)); a.m.geometry.setDrawRange(0, Math.floor(a.n * k / 3) * 3); cityO[a.b].material.size = k >= 1 ? 0.13 + 0.05 * Math.sin(t * 7 + a.b) : 0.0001; }); cityO[0].material.size = 0.15; R.render(G2, cg); return R.domElement; };
-window.AR3 = { arena, globe };
+window.AR3 = { arena, globe, S, R };
 })();
