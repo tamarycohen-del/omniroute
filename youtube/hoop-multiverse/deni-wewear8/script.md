@@ -113,3 +113,5 @@ Facts: traded June 26, 2024 (US time), asleep at home in Israel, woken around 2 
 
 Human figure: `source_code/human/1_prep.py`, `2_head.py`, `3_parts.py` build the body, head and clothes; `man3.js` animates it; `wake.js` is the film. Run with `FILM=4 HUMAN=<folder with human.json, tx_*.png and bvh/>`.
 Credits: MakeHuman base mesh (CC0), CMU Graphics Lab motion capture (free to use), Kokoro-82M voice (Apache-2.0), three.js (MIT). All sound is synthesised in `score_wake.py`.
+
+Owner's correction (Dec 25): the human 3D figure was wrong. He wants the channel's own animation, only a little better looking. The test was redrawn on the original rig: `source_code/night.js` (render with FILM=5; same narration and score). Better light, blinking, breathing; natural colours, no purple tint. `man3.js`, `wake.js` and `human/` are not used.
