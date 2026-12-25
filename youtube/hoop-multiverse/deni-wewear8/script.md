@@ -115,3 +115,13 @@ Human figure: `source_code/human/1_prep.py`, `2_head.py`, `3_parts.py` build the
 Credits: MakeHuman base mesh (CC0), CMU Graphics Lab motion capture (free to use), Kokoro-82M voice (Apache-2.0), three.js (MIT). All sound is synthesised in `score_wake.py`.
 
 Owner's correction (Dec 25): the human 3D figure was wrong. He wants the channel's own animation, only a little better looking. The test was redrawn on the original rig: `source_code/night.js` (render with FILM=5; same narration and score). Better light, blinking, breathing; natural colours, no purple tint. `man3.js`, `wake.js` and `human/` are not used.
+
+## G. "EIGHT DOORS" (replaces the 2 a.m. story; the owner disliked that story and its room)
+
+Look: the channel's own 2D figure with the owner's new faces (`source_code/faces/`, 7 moods) in a round hall with nine giant doors (`source_code/doors.js`, FILM=6). Opening built: 0-11.6 s. Sound: free (`voice_doors.py`, `score_doors.py`).
+
+1. Eight doors closed on him in one night. 2. Eight teams said no. 3. The ninth said yes. 4. But four years later, that door closed too.
+5. So he found another one. And nineteen months later, he was an All-Star. 6. But in the fan vote, he finished seventh. 7. So this year, there's one door left. Number one. 8. And he can't open it alone.
+9. But a girl in Tokyo can. A kid in Paris can. A grandmother in Rio can. 10. Every vote is one more hand on the door. 11. So push.
+
+Lines 5-11 are recorded (28 s in total) but not drawn yet and not approved.
