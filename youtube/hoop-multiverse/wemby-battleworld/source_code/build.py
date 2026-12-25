@@ -5,6 +5,8 @@ s=open(os.path.join(D,'wd.html')).read(); k='const mark = ('; assert s.count(k)=
 def one(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:60]); s=s.replace(a,b)
+one("  return { hand: hd, pose: p, jp }; };","  LASTF = { x, y, s, jp, a: (flip ? -1 : 1) * (p.lean || 0), rot: o.rot || 0 }; return { hand: hd, pose: p, jp }; };")   # part 3: details drawn on top of a body follow it (tilt, jump, knee bend)
+one("const curF = (","let LASTF = null; const curF = (")
 one("const sk = back ? LK.skinD : LK.skin;\n    bone(sx, sy, ex, ey,","const sk = back ? LK.skinD : LK.skin; if (LK.brute) { const sx2 = sx + sd * 50 * Math.cos(p.lean), sy2 = sy + 6, dx = sx2 - sx, dy = sy2 - sy; bruteArm(sx2, sy2, ex + dx, ey + dy, hx + dx, hy + dy, sd, back); return [hx + dx, hy + dy]; } if (LK.armor) { armorArm(sx, sy, ex, ey, hx, hy, sd, back); const a = Math.atan2(hy - ey, hx - ex); return [hx + Math.cos(a) * 26, hy + Math.sin(a) * 26]; }\n    bone(sx, sy, ex, ey,")   # armor.js
 one("const sk = back ? LK.skinD : LK.skin;\n    bone(hx, 0, kx, ky,","const sk = back ? LK.skinD : LK.skin; if (LK.brute) { const o2 = i ? 24 : -24; bruteLeg(hx + o2, 0, kx + o2, ky, fx + o2, fy, back); return [kx, ky]; } if (LK.armor) { armorLeg(hx, 0, kx, ky, fx, fy, back); return [kx, ky]; }\n    bone(hx, 0, kx, ky,")
 one("  // shorts: one garment = convex hull of the waistband and both thigh openings (so no leg can ever poke out of it)\n  {","  if (LK.armor) armorHips(); else if (LK.brute) bruteHips(); else {")
