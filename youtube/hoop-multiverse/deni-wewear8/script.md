@@ -46,3 +46,26 @@ EVERYONE LAUGHED AT HIS SHIRT (a white shirt with an 8 drawn in marker) → THE 
 - `source_code/w8.js` all shots, drawn on the rig of `wemby-battleworld/source_code/bw.html`
 - `source_code/render8.mjs` stills and video; `source_code/score8.py` original score and effects, fully synthesised, no samples
 - The contest's creator kit (their 8, logo, font) is NOT in the repo; pass it with KIT= and STRIPS= (the 7 outlines of `TURBO-8-strips-white.svg`).
+
+## D. "THIS SHOT IS STUCK" (film 2, direct: makes people vote) 29.4 s, `source_code/stuck.js`, sound `score_stuck.py`, render with FILM=2
+
+Deni's shot hangs one inch above the rim and he cannot finish it. Only votes can. A fan can vote once a day, so the next ball sticks again and the film loops.
+
+| time | text on screen |
+|---|---|
+| 0.0 | THIS SHOT / IS STUCK |
+| 1.9 | ONE INCH / SHORT |
+| 3.3 | 23 POINTS A NIGHT · 7 REBOUNDS · 6 ASSISTS (he pushes, it will not move) |
+| 6.1 | AND IT / DIDN'T MOVE |
+| 7.6 | LAST YEAR / 2.2 MILLION / VOTES → AND HE STILL / DIDN'T START / THE ALL-STAR GAME |
+| 10.7 | BECAUSE THIS SHOT / ISN'T HIS → IT'S YOURS (points at the viewer) |
+| 13.7 | 1-7: A BAKER / VOTED ... |
+| 17.9 | IT NEEDS / ONE MORE |
+| 19.4 | NUMBER 8 / IS YOU (a thumb taps VOTE, the ball drops) |
+| 23.7 | VOTE DENI / FOR ALL-STAR / EVERY SINGLE DAY / UNTIL JANUARY 19 |
+| 27.2 | BECAUSE TOMORROW / IT'S STUCK AGAIN |
+
+Facts (searched Dec 25, 2026; the pages themselves could not be opened here, search excerpts only; check again before submitting):
+- 2026-27 averages: 23.3 / 7.4 / 6.3 (RotoWire), 24.0 / 7.2 / 6.2 after 25 games (Hoopsnightly, Dec 19). On screen: 23, 7, 6.
+- 2026 fan vote: over 2.2 million votes, seventh (JTA, Feb 1 2026); he was in as a reserve, picked by the coaches (ESPN, Hoops Rumors).
+- 2027 voting: Dec 15 to Jan 19, one ballot a day; votes count three times on Dec 25, Dec 29, Jan 5, Jan 12, Jan 18 (NBA.com, Yahoo).
