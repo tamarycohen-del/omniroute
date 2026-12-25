@@ -49,8 +49,14 @@ x=nz(4.1,250,3400,.25,.6)*(1+.3*np.sin(2*np.pi*.8*tt(4.1)))[:,None]; put(x,50.6,
 # eight doors again, silence, and this one opens
 for k in range(8): put(door(),54.68+.215*k,.7+.04*k,(-1)**k*.4,.35)
 put(whoosh(.6,300,3200,.9),56.4,.4); put(boom(2.5,120,32,.6),56.75,1.0,send=.6); S([38,50,57,62,66,69],56.75,1.2,1.0,.08,.15,4200); S([50,57,62,66,69,74],57.92,1.5,1.1,.03,.5,5200); [put(bell(m,1.6),56.8+.15*i,.26,(-1)**i*.3,.7) for i,m in enumerate((74,78,81,86))]; put(boom(1.5,130,36,.6),57.92,1.0); put(clap(),57.92,.6); [put(tom([84,96,110][k]),58.33+.2063*k,.5) for k in range(3)]; put(boom(1.2,130,36,.6),58.95,.9)
+# Christmas: sleigh bells and a small music-box line
+def jing(v=1): t=tt(.22); return (hp(rng.normal(size=len(t)),6000)*.25+sum(np.sin(2*np.pi*q*t+q) for q in(4100,5230,6470,7900))*.09)*np.exp(-t*22)*v
+for a,b in((24.2,27.6),(43.1,46.7),(50.72,54.4),(56.75,59.0)):
+    t0=a; k=0
+    while t0<b: put(jing([1,.5,.75,.5][k%4]),t0,.5,.35,.4); t0+=.2063; k+=1
+[put(bell(m,1.4),24.35+.31*i,.2,-.3,.7) for i,m in enumerate((86,85,81,78,81,85,86,90))]
 t=tt(3); ir=np.stack([lp(rng.normal(size=len(t)),6000) for _ in 'lr'],1)*np.exp(-t*2.4)[:,None]*np.minimum(1,t/.02)[:,None]; ir/=np.sqrt((ir**2).sum(0)); y=hp(dry[:N]+.75*np.stack([fftconvolve(hp(wet[:,c],180),ir[:,c])[:N] for c in(0,1)],1),28); y/=np.abs(y).max()
 v=np.zeros((N,2)); key=np.zeros(N)
-for i,t0 in enumerate((.05,4.05,5.95,7.95,11.25,14.55,16.4,21.65,24.5,27.75,29.75,32.2,35.9,38.05,40.35,43.25,46.2,54.6,56.45)):
+for i,t0 in enumerate((.05,4.05,5.95,7.95,11.25,14.55,16.4,21.65,24.3,27.78,29.75,32.2,35.9,38.05,40.35,43.25,46.2,54.6,56.45)):
     sr,a=wavfile.read(f'{sys.argv[1]}/l{i:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max(); a=hp(resample_poly(a,SR,sr),85); a=np.tanh(a*2)/np.tanh(2.); a/=np.sqrt((a[np.abs(a)>.05]**2).mean())/.20; k=int(t0*SR); n=min(len(a),N-k); v[k:k+n]+=a[:n,None]; key[k:k+n]=1
 q=int(.18*SR); key=np.convolve(key,np.hanning(q)/np.hanning(q).sum(),'same'); m=np.tanh(y*2)*.8*(1-.62*key)[:,None]+v*.95; m=np.tanh(m*1.15)/np.tanh(1.15)*.86; m[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]; wavfile.write(sys.argv[2],SR,(np.clip(m,-1,1)*32767).astype(np.int16))
