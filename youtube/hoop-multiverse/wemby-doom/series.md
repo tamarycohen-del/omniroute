@@ -60,6 +60,33 @@ On screen: Victor beats Tatum's Hulk one-on-one, black smoke swallows him, he fr
 Sources: slashfilm.com/2348720, superherohype.com/news/718293, tatlerasia.com (superheroes-captured-by-doctor-doom), hercampus.com (who-locked-doctor-doom-vault).
 Drawn in `wemby-battleworld/source_code/heroes.js`.
 
+## Part 2 on Instagram, first 12 hours (owner's screenshots, Dec 25)
+272,664 views, 197,011 viewers, 14.7K shares (7.4%), 28.5K likes (14%), 2.8K reposts, 1.4K saves, 71 comments, 179 follows, skip rate 27.8%, average watch 20 s of 58. Part 1 had 5.2% shares and 90 follows from 274K.
+Retention, read off the graph by eye: ~72% at 4 s, ~65% at 6 s, ~47% at 10 s, ~40% at 13 s, ~30% at 22 s, ~21% at the end. More than half leave in the first 10 s; after ~20 s almost nobody does.
+So for part 3: a longer story is fine, but the first 10 s must be action and the twist, with no history lesson there.
+
+## Part 3, DRAFT 3 (Dec 25): owner wants up to 1:30 and more story. NOT approved, not recorded. Replaces draft 2 below
+1. LeBron just lost to Victor. On purpose.
+2. Because Victor's rule is simple. You lose, you're his.
+3. So Victor locks him in the vault. With everyone he ever beat.
+4. Big mistake.
+5. Now LeBron is inside. And he breaks them all out. KD. Tatum. Spida.
+6. And Shai? He walks out of Valhalla.
+7. But Victor just smiles. He has a team too. His sorcerers.
+8. So, one last game. For every world in the NBA.
+9. And it's a disaster. Shai goes at him alone. Blocked. Tatum. Blocked. LeBron. Blocked.
+10. They're down twenty. So Steph calls timeout. "Remember Paris?"
+11. That night, Victor scored more than anyone. Twenty-six. And he still lost.
+12. Because LeBron didn't fight him alone. He passed. Ten assists.
+13. So now, they pass. KD to Tatum. Tatum to Spida. Down ten. Down five. Down one.
+14. Ten seconds left. But the sorcerers freeze them all. Only Steph can move.
+15. Then the announcer drops his mic. Luka. He finally remembers.
+16. He leads the whole league in scoring. So Victor jumps.
+17. But Luka doesn't shoot. He passes.
+18. Steph. Just like Paris.
+19. So every world comes back. And Victor finished second. Again.
+20. But after Paris, he really said this. "I'm worried for the opponents."
+
 ## Part 3: THE FINAL PART (Dec 25). DRAFT 2, NOT approved, not recorded
 Owner: LeBron and Steph gather a team, one last game against Victor and his sorcerers, then the NBA goes back to how it was. No part 4.
 1. Nobody beats Victor one-on-one. Not even LeBron.
