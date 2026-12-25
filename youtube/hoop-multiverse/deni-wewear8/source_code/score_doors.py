@@ -1,6 +1,6 @@
-# sound for the film "Eight Doors", opening (all synthesised) + free narration. usage: python3 score_doors.py <voice dir> out.wav
+# sound for the film "Eight Doors" (all synthesised) + free narration. usage: python3 score_doors.py <voice dir> out.wav
 import os,sys; H=os.path.dirname(os.path.abspath(__file__)); src=open(H+'/score8.py').read()
-exec(src[:src.index('# D major')].replace('DUR=32.4','DUR=11.6'))
+exec(src[:src.index('# D major')].replace('DUR=32.4','DUR=59.4'))
 from scipy.io import wavfile
 from scipy.signal import resample_poly
 def nz(d,lo,hi,a=.3,r=.3): t=tt(d); return np.stack([lp(hp(rng.normal(size=len(t)),lo),hi) for _ in 'lr'],1)*(np.minimum(1,t/a)*np.minimum(1,(d-t)/r))[:,None]
@@ -14,8 +14,43 @@ put(boom(3,110,30,.5),3.95,.9,send=.8); put(strings([38,45,53],2.0,.5,.5,1000),3
 # the ninth opens: light, a warm chord; then it shuts and the chord is cut
 put(whoosh(1.2,250,3200,.8),5.9,.4); [put(strings(c,d,.35,r,3600,.4),t,.95,send=.5) for c,t,d,r in(([50,57,62,66,69],6.05,1.9,.3),([43,55,59,62,71],7.8,1.70,.02))]; [put(bell(m,1.6),6.2+.22*i,.22,.2,.6) for i,m in enumerate((74,78,81,86))]; [put(piano(m,1.8,.8),t,.6) for m,t in((62,6.1),(66,6.6),(69,7.1),(67,7.8),(71,8.4),(74,8.95))]
 put(door(),9.5,1.5,send=.7); put(boom(3,130,30,.8),9.5,.9,send=.7); put(strings([38,41,45],2.0,.3,.5,800),9.6,.6,send=.5); put(piano(57,2.2,.6),10.3,.55,0,.7)
+P=lambda ms,t,s,g=.55: [put(piano(m,2.2,.75),t+i*s,g,(-1)**i*.2,.6) for i,m in enumerate(ms)]
+S=lambda c,t,d,g=.7,a=.3,r=.4,lpf=2200,sw=0: put(strings(c,d,a,r,lpf,sw),t,g,send=.5)
+def hat(d=.06): t=tt(d); return hp(rng.normal(size=len(t)),7000)*np.exp(-t*70)*.22
+def ding(m=88): return bell(m,1.2)+bell(m+7,1.2)*.6
+def slap(): t=tt(.5); return np.tanh(2*(np.sin(2*np.pi*np.cumsum(90+60*np.exp(-t*30))/SR)*np.exp(-t*12)+lp(hp(rng.normal(size=len(t)),300),3500)*np.exp(-t*60)*1.8))*.7
+def beat(t0,t1,step,g=.5):
+    t=t0; k=0
+    while t<t1-.02: put(tom([84,0,96,84,0,110,84,96][k%8]) if [84,0,96,84,0,110,84,96][k%8] else hat(),t,g if [1,0,1,1,0,1,1,1][k%8] else g*.7,(-1)**k*.2,.25); put(hat(),t,.35,.3,.1); t+=step; k+=1
+# asleep, the phone, traded
+S([45,52,57],11.0,1.75,.4,.5,.2,900); P([81,76,72],11.3,.45,.32); put(ding(84),12.72,.5); put(whoosh(.35,300,3000,.95),13.2,.6); put(boom(2,110,30,.6),13.55,1.0,send=.6); S([38,45,53],13.55,1.0,.6,.05,.3,1000)
+# two knocks, then through the door
+put(slap(),14.4,.55); put(slap(),14.73,.6); put(door(),15.07,1.4,send=.5); put(glass(1.2),15.09,.5); put(whoosh(.9,400,4500,.5),15.1,.7)
+# the comeback: D major, a pulse
+for c,t,d in(([38,50,57,62,66],16.3,2.0),([50,62,66,69,74],18.33,1.65),([43,55,59,62,67],19.98,1.6)): S(c,t,d,.95,.05,.12,3600,.3)
+beat(16.35,21.5,.2063,.34); P([62,66,69,74],16.35,.41); put(whoosh(1.6,300,4500,.96),16.75,.6); put(boom(2,120,34,.6),18.33,.6,send=.5); put(clap(),18.95,.45); P([78,81,86],18.35,.2); P([71,74,79,83],20.0,.3)
+# seventh: it hangs
+S([40,47,55,59],21.55,2.6,.6,.2,.3,1500); [put(tom(70),21.6+.31*k,.45) for k in range(8)]; put(boom(1.6,90,34,.4),23.3,.7); P([59,55],23.3,.4)
+# the last door: low, huge
+put(boom(3.5,90,26,.3),24.1,1.1,send=.9); S([26,38,45,50,57],24.1,3.4,.9,.9,.3,1500,.6); P([57,62,66,69],24.9,.5,.4); put(boom(3,100,28,.5),27.0,1.0,send=.9); put(ding(86),27.02,.35)
+put(slap(),27.85,1.0); x=nz(1.6,60,380,.1,.3)*(1+.6*np.sin(2*np.pi*17*tt(1.6)))[:,None]; put(x,27.9,1.0); S([37,44,49,52],27.7,1.9,.55,.2,.3,1200); S([40,47,52,55],29.65,1.4,.5,.3,.3,1300); put(whoosh(.5,400,3500,.95),30.6,.5); put(boom(2,110,34,.4),31.1,.8,send=.6); S([45,52,57,61],31.1,.95,.8,.1,.1,2600,.6)
+# the world votes: pulse in four chords
+for c,t,d in(([38,50,57,62,66],32.08,1.96),([45,57,61,64,69],34.04,1.7),([47,59,62,66,71],35.74,2.2),([43,55,59,62,67],37.94,2.25)): S(c,t,d,.8,.05,.1,3000,.2); put(boom(1.2,110,36,.4),t,.75)
+beat(32.1,40.1,.2063,.42); [P(m,t,.206,.42) for m,t in(([74,78,81,86],32.1),([73,76,81,85],34.05),([71,74,78,83],35.75),([71,74,79,83],37.95))]
+put(ding(93),32.95,.45); [put(hat(.1),t,.9) for t in(34.12,34.25,34.4,34.72,35.2)]; put(ding(90),35.42,.6); put(ding(83),35.9,.45); put(hat(.1),38.72,1.0); put(ding(95),38.82,.6)
+# hands on the door, then all of them
+for k,h in enumerate((.12,1.02,1.42,1.72,1.96,2.14,2.28,2.40,2.50,2.58,2.66)): put(slap(),40.2+h,.62+.02*k,(0,-.6,.6,.4,-.4,0,-.7,.7,-.2,.2,0)[k],.45)
+S([38,45,50,54],40.2,2.9,.6,.4,.1,1600,.9); P([62,64,66,69,71,74],40.4,.44,.4)
+S([38,50,57,62,66],43.1,2.9,.8,.1,.05,2200,1.4); S([50,62,69,74],44.8,1.95,.8,1.0,.05,4500,1); beat(43.1,46.7,.1547,.55); x=nz(3.7,250,2600,2.2,.1); put(x,43.1,.75,0,.4); put(whoosh(2.4,200,5200,.97),44.3,.8); x=nz(1.6,50,320,.5,.2)*(1+.7*np.sin(2*np.pi*19*tt(1.6)))[:,None]; put(x,45.3,1.2)
+# it opens; first; the floor
+put(boom(4,140,28,1),46.95,1.35,send=.9); [S(c,t,d,1.1,.05,.12,5200) for c,t,d in(([38,50,57,62,66,69,74],46.95,1.3),([43,55,62,67,71,74],48.2,1.05))]; [put(bell(m,2),46.97+.09*i,.28,(-1)**i*.4,.7) for i,m in enumerate((74,78,81,86,90,93))]
+put(whoosh(.95,300,5000,.95),48.25,.7); put(boom(2,140,34,.8),49.27,1.2,send=.6); put(door(.7),49.27,.7); put(slap(),50.11,1.2,send=.8); S([45,57,61,64,69],49.3,1.4,.8,.05,.2,3000)
+x=nz(4.1,250,3400,.25,.6)*(1+.3*np.sin(2*np.pi*.8*tt(4.1)))[:,None]; put(x,50.6,.75,0,.4); [S(c,t,d,1.15,.05,.12,5200) for c,t,d in(([38,50,57,62,66,69,74],50.72,1.24),([43,55,62,67,71,74],51.96,1.24),([45,57,64,69,73,76],53.2,1.25))]; beat(50.72,54.4,.2063,.62); [put(clap(),50.72+.4126*(2*k+1),.55) for k in range(4)]; put(boom(2,140,34,.8),51.96,1.1); P([81,83,86,90],51.95,.21,.6)
+# eight doors again, silence, and this one opens
+for k in range(8): put(door(),54.68+.215*k,.7+.04*k,(-1)**k*.4,.35)
+put(whoosh(.6,300,3200,.9),56.4,.4); put(boom(2.5,120,32,.6),56.75,1.0,send=.6); S([38,50,57,62,66,69],56.75,1.2,1.0,.08,.15,4200); S([50,57,62,66,69,74],57.92,1.5,1.1,.03,.5,5200); [put(bell(m,1.6),56.8+.15*i,.26,(-1)**i*.3,.7) for i,m in enumerate((74,78,81,86))]; put(boom(1.5,130,36,.6),57.92,1.0); put(clap(),57.92,.6); [put(tom([84,96,110][k]),58.33+.2063*k,.5) for k in range(3)]; put(boom(1.2,130,36,.6),58.95,.9)
 t=tt(3); ir=np.stack([lp(rng.normal(size=len(t)),6000) for _ in 'lr'],1)*np.exp(-t*2.4)[:,None]*np.minimum(1,t/.02)[:,None]; ir/=np.sqrt((ir**2).sum(0)); y=hp(dry[:N]+.75*np.stack([fftconvolve(hp(wet[:,c],180),ir[:,c])[:N] for c in(0,1)],1),28); y/=np.abs(y).max()
 v=np.zeros((N,2)); key=np.zeros(N)
-for i,t0 in enumerate((.05,4.05,5.95,7.95)):
+for i,t0 in enumerate((.05,4.05,5.95,7.95,11.25,14.55,16.4,21.65,24.5,27.75,29.75,32.2,35.9,38.05,40.35,43.25,46.2,54.6,56.45)):
     sr,a=wavfile.read(f'{sys.argv[1]}/l{i:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max(); a=hp(resample_poly(a,SR,sr),85); a=np.tanh(a*2)/np.tanh(2.); a/=np.sqrt((a[np.abs(a)>.05]**2).mean())/.20; k=int(t0*SR); n=min(len(a),N-k); v[k:k+n]+=a[:n,None]; key[k:k+n]=1
 q=int(.18*SR); key=np.convolve(key,np.hanning(q)/np.hanning(q).sum(),'same'); m=np.tanh(y*2)*.8*(1-.62*key)[:,None]+v*.95; m=np.tanh(m*1.15)/np.tanh(1.15)*.86; m[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]; wavfile.write(sys.argv[2],SR,(np.clip(m,-1,1)*32767).astype(np.int16))

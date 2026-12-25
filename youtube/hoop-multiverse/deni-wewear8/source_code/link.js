@@ -70,5 +70,5 @@ function board(u) { const go = 2.1, end = 3.42, r = u < go ? 6 : 6 * (1 - eio((u
 // the last camera: from his shoulder up to the roof, until the floor, the 8 and all the lights fit in one picture
 function drone(u, inPoster) { const k = eio(Math.min(1, u / 3.4)), a = lerp(-0.32, -Math.PI, k), d = lerp(5.5, 0.6, k), h = lerp(1.9, 37, k * k * (1.6 - 0.6 * k)), px = lerp(-4, 0, k), c = A(T, { fov: 56, pos: [px + d * Math.cos(a), h, d * Math.sin(a)], look: [px, lerp(1.3, 0, k), 0], beam: 1.2, noTunnel: true, noCube: h > 8, man: k < 0.72 ? { x: px, z: 0, h: 2.08, draw: (x) => frontMan(x, { lean: 0, sh: [-2.5 * clamp(u / 0.5) - 0.2, 2.5 * clamp(u / 0.5) + 0.2], el: [-0.25, 0.25], hip: [-0.15, 0.15], kn: [0, 0], head: 0 }, 'hap') } : null }); if (inPoster) g.drawImage(c, 230, 715 - 551, 620, 1102); else show(c, 0, 0.32); }
 window.frame8 = (t) => { T = t; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, W, H); let k = S3.length - 1; while (k > 0 && t < S3[k][0]) k--; g.save(); S3[k][1](t - S3[k][0]); g.restore(); T = t; caps(t); };
-window.L3 = { show, frontMan, STAND, RR, TX, lg, PH, A, flash };
+window.L3 = { show, frontMan, STAND, RR, TX, lg, PH, A, flash, backMan, S3, rays };
 })(); // ends at 41.6

@@ -116,12 +116,10 @@ Credits: MakeHuman base mesh (CC0), CMU Graphics Lab motion capture (free to use
 
 Owner's correction (Dec 25): the human 3D figure was wrong. He wants the channel's own animation, only a little better looking. The test was redrawn on the original rig: `source_code/night.js` (render with FILM=5; same narration and score). Better light, blinking, breathing; natural colours, no purple tint. `man3.js`, `wake.js` and `human/` are not used.
 
-## G. "EIGHT DOORS" (replaces the 2 a.m. story; the owner disliked that story and its room)
+## G. "EIGHT DOORS" (owner: 50-60 s). Replaces the 2 a.m. story, whose story and room he disliked
 
-Look: the channel's own 2D figure with the owner's new faces (`source_code/faces/`, 7 moods) in a round hall with nine giant doors (`source_code/doors.js`, FILM=6). Opening built: 0-11.6 s. Sound: free (`voice_doors.py`, `score_doors.py`).
+Look: the channel's own 2D figure with the owner's new faces (`source_code/faces/`, 7 moods). `doors.js` (0-11 s: round hall, nine doors), `doors2.js` (11-59.4 s: the gold door, hands, crowd, arena), FILM=6. Voting, poster, ranking and arena shots are reused from `link.js`. Sound is free: `voice_doors.py` (Kokoro), `score_doors.py` (synth).
 
-1. Eight doors closed on him in one night. 2. Eight teams said no. 3. The ninth said yes. 4. But four years later, that door closed too.
-5. So he found another one. And nineteen months later, he was an All-Star. 6. But in the fan vote, he finished seventh. 7. So this year, there's one door left. Number one. 8. And he can't open it alone.
-9. But a girl in Tokyo can. A kid in Paris can. A grandmother in Rio can. 10. Every vote is one more hand on the door. 11. So push.
+Eight doors closed on him in one night. / Eight teams said no. / The ninth said yes. / But four years later, that door closed too. / He was asleep when it happened. He woke up traded. / So he stopped knocking. / Nineteen months later, he was an All-Star. The first his country ever had. / But in the fan vote, he finished seventh. / So this year, there's one door left. Number one. / He pushed. It didn't move. / Because he can't open it. But you can. / A girl in Tokyo scanned a poster. A friend in Paris opened a link. A grandmother in Rio tapped a story. / Every vote is one more hand on the door. / Ten hands. A thousand. The whole world. / Until it opens. / Eight doors closed on him. / You can open this one. Vote Deni.
 
-Lines 5-11 are recorded (28 s in total) but not drawn yet and not approved.
+The door is a picture, not a claim: "number one" is the goal of the vote, not a result. The voters are invented. Facts and sources: section F. The last shot leads back into the first one (loop).
