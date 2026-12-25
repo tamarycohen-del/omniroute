@@ -5,7 +5,7 @@ const CAP = {}, CK = 2.1, CWD = 2200, CHT = 2500, COX = 1100, COY = 2400;
 const onC = (c, f) => { const keep = g; g = c.getContext('2d'); try { f(g); } finally { g = keep; } return c; };
 const HANG = { lean: 0.03, sh: [-0.2, 0.2], el: [-0.18, 0.16], hip: [-0.03, 0.03], kn: [-0.1, -0.1], head: -0.1 };
 const captive = (k) => { if (CAP[k]) return CAP[k];
-  const raw = onC(mkC(CWD, CHT), () => { g.translate(COX, COY); g.scale(CK, CK); if (caught(k)) return; if (k === 'hulk') curF(0, 0, 1.12, LOOK.bosHk, HANG, 'sad', { noShadow: true }); else hero(k, 0, 0, 1, 0, 'neu'); });
+  const raw = onC(mkC(CWD, CHT), () => { g.translate(COX, COY); g.scale(CK, CK); if (caught(k)) return; if (k === 'lebron') lebron(0, 0, 1, HANG, 'neu', { noShadow: true }); else if (k === 'hulk') curF(0, 0, 1.12, LOOK.bosHk, HANG, 'sad', { noShadow: true }); else hero(k, 0, 0, 1, 0, 'neu'); });
   const tintOf = (c) => onC(mkC(CWD, CHT), () => { g.drawImage(raw, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = c; g.fillRect(0, 0, CWD, CHT); });
   const lite = tintOf('#a8ffd0'), dark = tintOf('#04110b');
   const edge = (dx, dy, bl) => onC(mkC(CWD, CHT), () => { g.drawImage(lite, 0, 0); g.globalCompositeOperation = 'destination-out'; g.filter = `blur(${bl}px)`; g.drawImage(raw, dx, dy); g.filter = 'none'; });

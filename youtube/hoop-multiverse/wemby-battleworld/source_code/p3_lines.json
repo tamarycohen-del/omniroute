@@ -2,115 +2,133 @@
 {
 "i": 0,
 "s": 0.12,
-"e": 3.018,
-"t": "Nobody beats Victor one-on-one. Not even LeBron."
+"e": 2.59,
+"t": "LeBron just lost to Victor. On purpose."
 },
 {
 "i": 1,
-"s": 3.178,
-"e": 6.442,
-"t": "But Steph remembers the first time Victor fell. The Paris final."
+"s": 2.75,
+"e": 5.63,
+"t": "Because Victor's rule is simple. You lose, you're his."
 },
 {
 "i": 2,
-"s": 6.602,
-"e": 10.787,
-"t": "That night, Victor scored more than anyone. Twenty-six. And he still lost."
+"s": 5.79,
+"e": 8.901,
+"t": "So Victor locks him in the vault. With everyone he ever beat."
 },
 {
 "i": 3,
-"s": 10.947,
-"e": 14.483,
-"t": "Because LeBron didn't fight him alone. He passed. Ten assists."
+"s": 9.121,
+"e": 9.953,
+"t": "Big mistake."
 },
 {
 "i": 4,
-"s": 14.643,
-"e": 17.623,
-"t": "And look who else was on that team. KD. Tatum."
+"s": 10.253,
+"e": 15.154,
+"t": "Now LeBron is inside. And he breaks them all out. KD. Tatum. Spida."
 },
 {
 "i": 5,
-"s": 17.763,
-"e": 19.678,
-"t": "Now they're both frozen in Victor's vault."
+"s": 15.554,
+"e": 18.317,
+"t": "And Shai? The King of Asgard walks out of Valhalla."
 },
 {
 "i": 6,
-"s": 19.838,
-"e": 21.358,
-"t": "So LeBron breaks the glass."
+"s": 18.567,
+"e": 22.125,
+"t": "But Victor just smiles. He has a team too. His sorcerers."
 },
 {
 "i": 7,
-"s": 21.658,
-"e": 23.649,
-"t": "And Shai? He walks out of Valhalla."
+"s": 22.325,
+"e": 25.385,
+"t": "So, one last game. For every world in the NBA."
 },
 {
 "i": 8,
-"s": 23.809,
-"e": 26.294,
-"t": "But Victor has a team too. His sorcerers."
+"s": 25.585,
+"e": 31.189,
+"t": "And it's a disaster. Shai goes at him alone. Blocked. Tatum. Blocked. LeBron. Blocked."
 },
 {
 "i": 9,
-"s": 26.454,
-"e": 29.689,
-"t": "And he blocks Shai. He blocks Tatum. He blocks LeBron."
+"s": 31.439,
+"e": 33.774,
+"t": "They're down twenty. So Steph calls timeout."
 },
 {
 "i": 10,
-"s": 29.849,
-"e": 33.538,
-"t": "Ten seconds left. Down one. Then his own announcer drops the mic."
+"s": 33.974,
+"e": 34.922,
+"t": "Remember Paris?"
 },
 {
 "i": 11,
-"s": 33.698,
-"e": 35.552,
-"t": "Luka. He finally remembers."
+"s": 35.222,
+"e": 39.476,
+"t": "That night, Victor scored more than anyone. Twenty-six. And he still lost."
 },
 {
 "i": 12,
-"s": 35.712,
-"e": 38.557,
-"t": "He leads the whole league in scoring. So Victor jumps."
+"s": 39.636,
+"e": 43.242,
+"t": "Because LeBron didn't fight him alone. He passed. Ten assists."
 },
 {
 "i": 13,
-"s": 38.717,
-"e": 40.772,
-"t": "But Luka doesn't shoot. He passes."
+"s": 43.492,
+"e": 49.703,
+"t": "So now, they pass. KD to Tatum. Tatum to Spida. Down ten. Down five. Down one."
 },
 {
 "i": 14,
-"s": 41.122,
-"e": 42.708,
-"t": "Steph. Just like Paris."
+"s": 49.953,
+"e": 54.224,
+"t": "Ten seconds left. But the sorcerers capture them all. Only Steph can move."
 },
 {
 "i": 15,
-"s": 43.208,
-"e": 44.608,
-"t": "So every world comes back."
+"s": 54.474,
+"e": 57.694,
+"t": "Then the announcer drops his mic. Luka. He finally remembers."
 },
 {
 "i": 16,
-"s": 44.768,
-"e": 46.892,
-"t": "And Victor finished second. Again."
+"s": 57.894,
+"e": 60.782,
+"t": "He leads the whole league in scoring. So Victor jumps."
 },
 {
 "i": 17,
-"s": 47.092,
-"e": 48.988,
-"t": "But after Paris, he really said this."
+"s": 60.982,
+"e": 63.072,
+"t": "But Luka doesn't shoot. He passes."
 },
 {
 "i": 18,
-"s": 49.108,
-"e": 50.501,
+"s": 63.422,
+"e": 65.047,
+"t": "Steph. Just like Paris."
+},
+{
+"i": 19,
+"s": 65.597,
+"e": 69.311,
+"t": "So every world comes back. And Victor finished second. Again."
+},
+{
+"i": 20,
+"s": 69.561,
+"e": 71.49,
+"t": "But after Paris, he really said this."
+},
+{
+"i": 21,
+"s": 71.64,
+"e": 73.053,
 "t": "I'm worried for the opponents."
 }
 ]

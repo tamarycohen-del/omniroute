@@ -65,13 +65,15 @@ Drawn in `wemby-battleworld/source_code/heroes.js`.
 Retention, read off the graph by eye: ~72% at 4 s, ~65% at 6 s, ~47% at 10 s, ~40% at 13 s, ~30% at 22 s, ~21% at the end. More than half leave in the first 10 s; after ~20 s almost nobody does.
 So for part 3: a longer story is fine, but the first 10 s must be action and the twist, with no history lesson there.
 
+Owner (Dec 25): the heroes are CAPTURED, never say "frozen"; Shai is introduced with Thor's title, King of Asgard.
+
 ## Part 3, DRAFT 3 (Dec 25): owner wants up to 1:30 and more story. NOT approved, not recorded. Replaces draft 2 below
 1. LeBron just lost to Victor. On purpose.
 2. Because Victor's rule is simple. You lose, you're his.
 3. So Victor locks him in the vault. With everyone he ever beat.
 4. Big mistake.
 5. Now LeBron is inside. And he breaks them all out. KD. Tatum. Spida.
-6. And Shai? He walks out of Valhalla.
+6. And Shai? The King of Asgard walks out of Valhalla.
 7. But Victor just smiles. He has a team too. His sorcerers.
 8. So, one last game. For every world in the NBA.
 9. And it's a disaster. Shai goes at him alone. Blocked. Tatum. Blocked. LeBron. Blocked.
@@ -79,7 +81,7 @@ So for part 3: a longer story is fine, but the first 10 s must be action and the
 11. That night, Victor scored more than anyone. Twenty-six. And he still lost.
 12. Because LeBron didn't fight him alone. He passed. Ten assists.
 13. So now, they pass. KD to Tatum. Tatum to Spida. Down ten. Down five. Down one.
-14. Ten seconds left. But the sorcerers freeze them all. Only Steph can move.
+14. Ten seconds left. But the sorcerers capture them all. Only Steph can move.
 15. Then the announcer drops his mic. Luka. He finally remembers.
 16. He leads the whole league in scoring. So Victor jumps.
 17. But Luka doesn't shoot. He passes.
