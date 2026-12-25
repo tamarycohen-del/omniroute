@@ -238,3 +238,6 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 - Same video and Instagram sound up to 54.8 s (it already says "December 11th"). New last line, Clancy, eleven_v4, 127 credits, owner approved: "So Victor came for him. He's beaten everyone now. Except one."
 - Throne: owner's white-hood head (WBX), rest unchanged (`shots.js` v=5). Then the escape pod crash-lands under "now. Except one." up to the SOLUTIONS name on the hull; only the camera is rough, not the ship (`wemby-battleworld/source_code/tease.js`, bw.html?v=4&tease=1).
 - Sound: `yt_sep.py` (takes the old voice out of the music) + `yt_sound.py`. 1799 frames, 59.97 s.
+
+## YouTube, Dec 25
+- Part 1 uploaded PUBLIC 08:13 UTC: https://youtube.com/shorts/mPHmyUExi2U (victor_part1_youtube.mp4, 59.97 s). Part 2 is scheduled for 21:45 Israel.
