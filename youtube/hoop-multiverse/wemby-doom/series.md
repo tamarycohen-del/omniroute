@@ -241,3 +241,4 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 
 ## YouTube, Dec 25
 - Part 1 uploaded PUBLIC 08:13 UTC: https://youtube.com/shorts/mPHmyUExi2U (victor_part1_youtube.mp4, 59.97 s). Part 2 is scheduled for 21:45 Israel.
+- LeBron armour (owner, Dec 25: "one to one like Iron Man, high level"): armor.js, full plate suit, only in part 3 (LK.armor). Heart-like reactor shape per Endgame suit (deseret.com); plate layout from general knowledge, own vector drawing. Part 2 frame 700 pixel-identical.
