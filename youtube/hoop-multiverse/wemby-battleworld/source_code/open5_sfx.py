@@ -1,7 +1,7 @@
 """Sound of opening 5: the parts of the owner's recording that the picture follows, joined, then the normal part-3 mix from the narration start.
 usage: open5_sfx.py <recording48k.wav> <mix.wav> <out.wav>   (the recording is never committed)"""
 import sys,wave,numpy as np
-R=48000; NS=6.6; SEG=[(9.30,0.0,3.45),(14.50,3.45,2.5),(20.97,5.95,1.28)]
+R=48000; NS=7.45; SEG=[(8.45,0.0,4.30),(14.50,4.30,2.5),(20.97,6.80,1.28)]
 def rd(p):
     w=wave.open(p); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.
     if w.getnchannels()==2: a=a.reshape(-1,2).mean(1)
