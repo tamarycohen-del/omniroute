@@ -67,6 +67,38 @@ So for part 3: a longer story is fine, but the first 10 s must be action and the
 
 Owner (Dec 25): the heroes are CAPTURED, never say "frozen"; Shai is introduced with Thor's title, King of Asgard.
 
+## Part 3, DRAFT 4 (Dec 25). NOT approved, not recorded. Replaces draft 3 below
+Owner asked: Shai = Rune King (clothes too), LeBron in Iron Man armour everywhere, add Brunson (many comments want him), the sorcerers GUARD the heroes (not capture again), a moment for everyone, and something tied to the story that gives Luka his memory back.
+- The pass is the key: Brunson (Cyclops, as in part 1; the one man Victor's side forgot) passes to his old Dallas teammate, and the ball brings Luka's memory back.
+- `rune_eyes.py` paints the glowing eyes on Shai's approved sprites (`sgr_*`). Rune King = blue rune light in the eyes (looper.com, search summary); runes, gold trim and silver cuffs are our own design.
+- Facts: Knicks beat the Spurs 4-1 in the 2026 Finals, 45 points for Brunson in Game 5, Finals MVP (espn.com, nba.com); NBA Cup final Dec 16, 2025: 124-113, Brunson 25 and tournament MVP (nbcnews.com, cbsnews.com). Luka and Brunson: Dallas teammates 2018-22 (general knowledge).
+
+1. LeBron just lost to Victor. On purpose.
+2. Because Victor's rule is simple. You lose, you're his.
+3. So Victor locks him in the vault. With everyone he ever beat.
+4. Big mistake.
+5. Now LeBron is inside. And he breaks them all out. KD. Tatum. Spida.
+6. And Shai? He walks out of Valhalla. As the Rune King.
+7. But Victor just smiles. He has a team too. His sorcerers.
+8. So, one last game. For every world in the NBA.
+9. And it's a disaster. Shai goes at him alone. Blocked. Tatum. Blocked. LeBron. Blocked.
+10. They're down twenty. So Steph calls timeout.
+11. Remember Paris?
+12. That night, Victor scored more than anyone. Twenty-six. And he still lost.
+13. Because LeBron didn't fight him alone. He passed. Ten assists.
+14. So now, they pass. And everyone gets a moment. Shai. Caitlin. A'ja. Spida. KD. Down one.
+15. Ten seconds left. But the sorcerers guard everyone. Nobody's open.
+16. Except, they forgot one man. The man who beat Victor in two finals.
+17. Jalen Brunson.
+18. He doesn't shoot. He finds his old teammate. Victor's own announcer.
+19. Luka catches the ball. And he remembers everything.
+20. He leads the league in scoring. So Victor jumps.
+21. But Luka passes, too.
+22. Steph. Just like Paris.
+23. So every world comes back. And Victor finished second. Again.
+24. But after Paris, he really said this.
+25. I'm worried for the opponents.
+
 ## Part 3, DRAFT 3 (Dec 25): owner wants up to 1:30 and more story. NOT approved, not recorded. Replaces draft 2 below
 1. LeBron just lost to Victor. On purpose.
 2. Because Victor's rule is simple. You lose, you're his.
