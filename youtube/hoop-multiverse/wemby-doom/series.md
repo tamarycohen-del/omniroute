@@ -262,3 +262,4 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 - Owner: Embiid no longer shoots in the 70-point flashback (it looked like a pass to himself); he stands facing Victor, ball in one hand.
 - Owner: huddle added after Paris: "And Steph puts his hand in. All-Stars... assemble." (his line; recorded with Clancy, 71 credits; `p3_insert.py`, +4.03 s). Film is now 101.2 s; the song peak moved with the Sentry.
 - Owner: the opening now has a basket behind Victor, so LeBron has something to dunk on. Real scale (rim 3.05 m against the bodies; `o5hoop` in open5.js), in the first shot, the jump, the flight and the blast.
+- Owner approved part 3 (part3_el8). Then asked for a less slowed song: test version with the song 1.25x faster (`p3_song.py ... .67 .85 1.25`), same picture and levels.
