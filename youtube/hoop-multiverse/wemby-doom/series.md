@@ -69,6 +69,7 @@ Owner (Dec 25): the heroes are CAPTURED, never say "frozen"; Shai is introduced 
 
 ## Part 3, DRAFT 4 (Dec 25). NOT approved, not recorded. Replaces draft 3 below
 Owner asked: Shai = Rune King (clothes too), LeBron in Iron Man armour everywhere, add Brunson (many comments want him), the sorcerers GUARD the heroes (not capture again), a moment for everyone, and something tied to the story that gives Luka his memory back.
+- The last game is a CHRISTMAS game (owner, Dec 25): snow, lights, trees (`XMAS` in p3.js). Real Dec 25, 2026 schedule: Spurs at Knicks noon ET (Victor vs Brunson, 19:00 Israel), Heat-Celtics, 76ers-Lakers (LeBron vs Luka), Thunder-Timberwolves, Nuggets-Warriors (foxsports.com, nbcnewyork.com).
 - The pass is the key: Brunson (Cyclops, as in part 1; the one man Victor's side forgot) passes to his old Dallas teammate, and the ball brings Luka's memory back.
 - `rune_eyes.py` paints the glowing eyes on Shai's approved sprites (`sgr_*`). Rune King = blue rune light in the eyes (looper.com, search summary); runes, gold trim and silver cuffs are our own design.
 - Facts: Knicks beat the Spurs 4-1 in the 2026 Finals, 45 points for Brunson in Game 5, Finals MVP (espn.com, nba.com); NBA Cup final Dec 16, 2025: 124-113, Brunson 25 and tournament MVP (nbcnews.com, cbsnews.com). Luka and Brunson: Dallas teammates 2018-22 (general knowledge).
@@ -80,7 +81,7 @@ Owner asked: Shai = Rune King (clothes too), LeBron in Iron Man armour everywher
 5. Now LeBron is inside. And he breaks them all out. KD. Tatum. Spida.
 6. And Shai? He walks out of Valhalla. As the Rune King.
 7. But Victor just smiles. He has a team too. His sorcerers.
-8. So, one last game. For every world in the NBA.
+8. So, one last game. On Christmas Day. For every world in the NBA.
 9. And it's a disaster. Shai goes at him alone. Blocked. Tatum. Blocked. LeBron. Blocked.
 10. They're down twenty. So Steph calls timeout.
 11. Remember Paris?

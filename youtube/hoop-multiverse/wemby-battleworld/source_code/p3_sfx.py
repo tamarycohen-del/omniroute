@@ -1,7 +1,7 @@
 """Part 3 DRAFT sound: free voice + our own synthesised effects (functions from sfx2.py), no music. usage: p3_sfx.py <nar.wav> <out.wav>"""
 import sys, os, wave, numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); src=open(os.path.join(H,'sfx2.py')).read()
-src=src[:src.index('# Victor / the worlds')]; a=src.index('WA='); b=src.index('\n',a); src=src[:a]+'real=lambda t: t'+src[b:]; src=src.replace('END=real(54.9)','END=82.8'); __file__=os.path.join(H,'sfx2.py'); exec(src)
+src=src[:src.index('# Victor / the worlds')]; a=src.index('WA='); b=src.index('\n',a); src=src[:a]+'real=lambda t: t'+src[b:]; src=src.replace('END=real(54.9)','END=83.6'); __file__=os.path.join(H,'sfx2.py'); exec(src)
 import json, re
 P=json.load(open(os.path.join(H,'p3_words.json')))
 def W(l,x,n=0): return [w['s'] for w in P if w['l']==l and re.match(x,w['w'],re.I)][n]
@@ -16,7 +16,7 @@ for x in ('kd','tatum','spida'): boom(W(4,x),1.1); glass(W(4,x),.35)
 # Shai the Rune King, the sorcerers, one last game
 [add(L(5)+k*.07,np.sin(2*np.pi*f*T(1.2))*np.exp(-T(1.2)*3),.1) for k,f in enumerate((523,659,784,1047))]; t=W(5,'as'); riser(t-.5,.48,.4); boom(t,1.5,70,1.6); zap(t,.8,.7); zap(t+.45,.4,.4); tone(t,1.3,(110,165,220),.14)
 tone(L(6),3.2,(41,58,82),.2); boom(W(6,'smiles'),.7); boom(W(6,'his'),1.0); boom(W(6,'sorc'),1.0); zap(W(6,'sorc'),.4,.5)
-boom(L(7)+.45,1.2); crowd(L(7),1.6,.3); whoosh(W(7,'for'),.4,.5)
+boom(L(7)+.45,1.2); t=W(7,'on$'); boom(t,.8); [(lambda x,f: add(t+n*.13,(np.sin(2*np.pi*f*x)+.5*np.sin(2*np.pi*f*2.76*x))*np.exp(-x*7),.07))(T(.6),f) for n,f in enumerate((1568,2093,1568,2093,1760,2349))]; crowd(L(7),1.6,.3); whoosh(W(7,'for'),.4,.5)
 # the disaster
 tone(L(8),1.1,(52,78),.18); boom(W(8,'disaster'),1.0); [bounce(W(8,'shai')+k*.4,.45) for k in range(3)]
 for n in range(3): t=W(8,'blocked',n); whoosh(t-.4,.34,.6); hit(t,1.3)
