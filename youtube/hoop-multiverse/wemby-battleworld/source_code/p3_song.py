@@ -4,7 +4,7 @@ usage: p3_song.py <folder with s62.wav (first 62 s of the song), i48.wav, v48.wa
 import os, sys,wave,numpy as np
 from scipy.signal import butter,sosfiltfilt,fftconvolve
 from scipy.ndimage import uniform_filter1d
-R=48000; K=float(sys.argv[6]) if len(sys.argv)>6 else 1.0; PK,AT=41.05/K,83.182+121/30;   # K: the files were sped up by this much
+R=48000; K=float(sys.argv[6]) if len(sys.argv)>6 else 1.0; SH=float(os.environ.get('SHIFT','0')); PK,AT=(41.05+SH)/K,83.182+121/30;   # K: the files were sped up by this much
 UP=1.35   # peak in the song / Sentry flash in the film
 def rd(p):
     w=wave.open(p); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,w.getnchannels())/32768.; assert w.getframerate()==R; return a if a.shape[1]==2 else np.repeat(a,2,1)
@@ -13,14 +13,14 @@ CLEAN=os.environ.get('CLEAN')=='1'; D=sys.argv[1]; s,m=rd(D+'/i48.wav'),rd(sys.a
 n=min(len(s),len(vo),len(o0),int((PK+18)*R)); s,vo,o0=s[:n],vo[:n],o0[:n]; G=np.linalg.lstsq(np.stack([s[::7].ravel(),vo[::7].ravel()],1),o0[::7].ravel(),rcond=None)[0]; s,vo=s*G[0],vo*G[1]; print('stems fit',G.round(2))
 # owner: messy to the ear and not enough bass. Bass back up, less boost in the voice's range, and the slowed singer stays low under the narrator until the build-up
 eq=lambda x:1.35*low(x,150)+1.45*band(x,150,700)+1.7*band(x,700,3000)+2.2*band(x,3000,9000)
-ts=np.arange(n)/R; k0=rms(PH(m[int(9*R):]))/rms(PH(eq(o0)))
+ts=np.arange(n)/R-SH/K; k0=rms(PH(m[int(9*R):]))/rms(PH(eq(o0[int(SH/K*R):])))   # SHIFT: seconds of the same song put in front by p3_song_arrange.py
 FULL=(eq(s)+eq(vo)*np.interp(ts,[25/K,36.5/K],[.45,1])[:,None])*k0; LOOP=(eq(s)+.42*band(s,150,6000)+eq(vo)*(0 if CLEAN else .2))*k0*(1.08 if CLEAN else 1); s=FULL   # FULL only plays after the last loop
 N=len(m); t=np.arange(N)/R; song=np.zeros((N,2))
 # the build-up (0:25-0:41) may be heard only once, right into the peak (owner): before that the song goes back, on the beat and between two sung lines
 BAR=4.735/K; g=s[:int(PK*R)].mean(1); ev=lambda f:np.maximum(0,np.diff(np.log(np.sqrt(uniform_filter1d(f**2,480))[::48]+2e-3),prepend=0)); en=ev(low(g,120))+ev(band(g,150,2500)); en=uniform_filter1d(en,12)
 def back(b,n):   # jump from song time b back n bars, the length tuned to the drums (+-90 ms)
     q=lambda x:en[int(round((x-1.2)*1000)):int(round((x-1.2)*1000))+2600]; d=max(np.arange(n*BAR-.09,n*BAR+.09,.002),key=lambda d:float((q(b)[:2600]*q(b-d)[:2600]).sum()) if b-d>1.3 else -abs(d-n*BAR)); return b,b-d
-J=[back(20.80/K,n) for n in ([4,4,2] if K<1.1 else [4,4,4,4])]   # whole pairs of lines, so the phrasing stays right
+J=[] if SH else [back(20.80/K,n) for n in ([4,4,2] if K<1.1 else [4,4,4,4])]   # whole pairs of lines, so the phrasing stays right
 segs=[]; e=PK; T1=AT
 for b,x in J[::-1]: segs.append((x,e,T1-(e-x))); T1-=e-x; e=b
 segs.append((max(0,e-T1),e,max(0,T1-e))); segs=segs[::-1]; print('song from',[(round(p,2),round(q,2),'film',round(f0,2)) for p,q,f0 in segs]); assert all(q<=21/K for _,q,_ in segs[:-1])
