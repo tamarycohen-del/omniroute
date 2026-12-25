@@ -74,7 +74,7 @@ let SH3 = null, HIDE3 = [];
 const mk3 = () => { const L = (l) => window.P2W.find((w) => w.l === l).s; const S = [];
  const add = (t0, tr, fn, tag) => S.push([Math.max(0, t0 - (S.length ? 0.03 : 0)), tr, fn, tag]);
  // ---- LeBron loses on purpose
- add(0, 'cut', (u) => { blockShot(u, 1, lebronAir, 0.7); g.save(); const q = g.createLinearGradient(0, 960, 0, 1600); q.addColorStop(0, 'rgba(3,8,6,0)'); q.addColorStop(0.4, 'rgba(3,8,6,0.7)'); q.addColorStop(1, 'rgba(3,8,6,0.7)'); g.fillStyle = q; g.fillRect(-100, 960, 1300, 1100); g.restore(); headline('LEBRON', 540, 1180, 230, u + 0.3, { still: true }); headline('LOST', 540, 1380, 270, u - 0.68); });
+ add(0, 'cut', (u) => { if (new URLSearchParams(location.search).get('open') === '5') { rockHit(u + 0.05); return; } blockShot(u, 1, lebronAir, 0.7); g.save(); const q = g.createLinearGradient(0, 960, 0, 1600); q.addColorStop(0, 'rgba(3,8,6,0)'); q.addColorStop(0.4, 'rgba(3,8,6,0.7)'); q.addColorStop(1, 'rgba(3,8,6,0.7)'); g.fillStyle = q; g.fillRect(-100, 960, 1300, 1100); g.restore(); headline('LEBRON', 540, 1180, 230, u + 0.3, { still: true }); headline('LOST', 540, 1380, 270, u - 0.68); });
  const onP = W3(0, /^on$/i), pur = W3(0, /purpose/i);
  add(onP, 'zoom', (u) => { const sm = u > pur - onP; g.save(); jolt(u - (pur - onP), 22, 0.3); cam(lerp(1.0, 1.22, eio(u / 0.95)), 540, 820); lastCourt(0.7); dimAll(0.4); glow(540, 700, 900, '255,150,80', 0.3); ironChest(540, 800, 390); bust(sm ? 'LBJ_SM' : 'LBJ', 540, 800, 390, sm ? -0.05 : 0.1); g.restore(); if (sm) headline('ON PURPOSE', 540, 390, 190, u - (pur - onP)); });
  // ---- the rule, and Victor captures him

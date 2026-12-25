@@ -9,7 +9,8 @@ def L(l): return next(w['s'] for w in P if w['l']==l)
 def hit(t,k=1.0): boom(t,k); zap(t,.22)
 def glass(t,k=.5): clang(t,.3,1300,.4); x=T(.7); add(t,fl(nz(.7),2500,10000)*np.exp(-x*6),k)
 # he loses on purpose, the rule, the vault
-whoosh(.25,.45,.7); hit(.7,1.2); boom(W(0,'purpose'),.8); whoosh(L(1),.2,.6); boom(L(1)+.2,1.3); tone(L(1)+.2,1.2,(41,61),.18); whoosh(W(1,'you'),.9,.9,120,900)
+whoosh(.22,.42,1.0); hit(.65,1.5); boom(.65,1.8,46,1.6); x=T(.9); add(.65,fl(nz(.9),300,3200)*np.exp(-x*5),.7); [boom(.8+k*.11,.35,130,.2) for k in range(5)]; boom(W(0,'purpose'),.8);   # into the rock
+whoosh(L(1),.2,.6); boom(L(1)+.2,1.3); tone(L(1)+.2,1.2,(41,61),.18); whoosh(W(1,'you'),.9,.9,120,900)
 boom(L(2)+.1,1.0,60,1.4); tone(L(2),2.9,(55,82,110),.14); zap(L(2)+.35,.3,.5); whoosh(W(2,'with'),.4,.5)
 boom(L(3)+.42,1.3,55,1.2); riser(L(4)-.25,.5,.4); hit(L(4)+.3,1.4); glass(L(4)+.3,.6); hit(W(4,'breaks')+.12,1.2); glass(W(4,'breaks')+.12,.5)
 for x in ('kd','tatum','spida'): boom(W(4,x),1.1); glass(W(4,x),.35)
