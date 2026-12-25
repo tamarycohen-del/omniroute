@@ -1,4 +1,4 @@
-// covers for parts 1 and 2 (owner, Dec 24): one series look. Everything important sits between y 250 and 1670, the part Instagram's 3:4 grid keeps.
+// covers for parts 1, 2 and 3 (owner, Dec 24): one series look. Everything important sits between y 250 and 1670, the part Instagram's 3:4 grid keeps.
 const grade = () => { const c = mkC(cv.width, cv.height); c.getContext('2d').drawImage(cv, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'contrast(1.05) saturate(1.06)'; g.drawImage(c, 0, 0); g.restore(); };
 const fadeLow = (y, a) => { const q = g.createLinearGradient(0, y, 0, y + 420); q.addColorStop(0, 'rgba(0,8,4,0)'); q.addColorStop(1, `rgba(0,8,4,${a})`); g.fillStyle = q; g.fillRect(0, y, W, H - y); };
 const globe = (x, y, r, sd) => { const tw = earthTex(sd).width * (2 * r) / earthTex(sd).height; earthBall(x, y, r, (((tw * 0.25 - sd * 97) % tw) + tw) % tw / 18, sd); };
@@ -6,8 +6,11 @@ const thumb = (n) => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlph
   if (n === 2) { glow(540, 640, 1200, '40,210,110', 0.4); rays(540, 640, '60,240,140', 0.34, 16, 0.1); embers(T, 40, 0.9); VW = 1; vicBust(540, 520, 400, 'WBS'); VW = 0; g.fillStyle = 'rgba(0,14,8,0.06)'; g.fillRect(0, 0, W, H); greenEyes(540, 520, 330, 0.5);
     const q = g.createRadialGradient(540, 1060, 120, 540, 1060, 620); q.addColorStop(0, 'rgba(0,10,6,0.85)'); q.addColorStop(1, 'rgba(0,10,6,0)'); g.fillStyle = q; g.fillRect(0, 400, W, 1300); g.save(); g.translate(540, 1010); g.scale(1.06, 1.06); g.translate(-540, -960); spaceSuit(); bust('LBJ', 540, 960, 330); suitCollar(); g.restore();
     }
+  else if (n === 3) { glow(540, 560, 1200, '40,210,110', 0.42); rays(540, 560, '60,240,140', 0.34, 16, 0.1); embers(T, 40, 0.9); VW = 1; vicBust(540, 420, 380, 'WBS'); VW = 0; greenEyes(540, 420, 315, 0.6);
+    const q = g.createRadialGradient(540, 1010, 160, 540, 1010, 700); q.addColorStop(0, 'rgba(0,10,6,0.85)'); q.addColorStop(1, 'rgba(0,10,6,0)'); g.fillStyle = q; g.fillRect(0, 300, W, 1500); o5lb(540, 850, 320, 0); glow(540, 850 + 545 * 0.8, 210, '150,225,255', 0.32); }
   else { glow(540, 760, 1200, '40,210,110', 0.45); rays(540, 760, '60,240,140', 0.36, 16, 0.1); embers(T, 30, 0.9); vicBust(540, 800, 470, 'WBS'); greenEyes(540, 800, 400, 0.5); globe(150, 470, 130, 3); world(935, 420, 120, 11, 0.3); globe(120, 1130, 150, 11); globe(975, 1120, 150, 3); }
-  g.restore(); fadeLow(n === 2 ? 1170 : 1120, 0.92); grade();
+  g.restore(); fadeLow(n === 1 ? 1120 : n === 3 ? 1085 : 1170, 0.92); grade();
   if (n === 2) { headline('VICTOR', 540, 1330, 190, 0.6, { still: true, maxW: 900 }); headline('MISSED ONE', 540, 1475, 165, 0.6, { still: true, maxW: 940 }); }
+  else if (n === 3) { headline('LEBRON LOST', 540, 1330, 165, 0.6, { still: true, maxW: 950 }); headline('ON PURPOSE', 540, 1475, 165, 0.6, { still: true, maxW: 940 }); }
   else { headline('HE TOOK', 540, 1315, 190, 0.6, { still: true, maxW: 900 }); headline('THE NBA', 540, 1470, 190, 0.6, { still: true, maxW: 940 }); }
   headline('PART ' + n, 540, 1590, 92, 0.6, { still: true, maxW: 500 }); };
