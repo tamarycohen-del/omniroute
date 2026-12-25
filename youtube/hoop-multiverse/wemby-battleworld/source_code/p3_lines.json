@@ -2,151 +2,175 @@
 {
 "i": 0,
 "s": 0.12,
-"e": 2.59,
+"e": 2.524,
 "t": "LeBron just lost to Victor. On purpose."
 },
 {
 "i": 1,
-"s": 2.75,
-"e": 5.63,
+"s": 2.684,
+"e": 5.504,
 "t": "Because Victor's rule is simple. You lose, you're his."
 },
 {
 "i": 2,
-"s": 5.79,
-"e": 8.901,
+"s": 5.664,
+"e": 8.698,
 "t": "So Victor locks him in the vault. With everyone he ever beat."
 },
 {
 "i": 3,
-"s": 9.121,
-"e": 9.953,
+"s": 8.918,
+"e": 9.732,
 "t": "Big mistake."
 },
 {
 "i": 4,
-"s": 10.253,
-"e": 15.153,
+"s": 10.032,
+"e": 14.825,
 "t": "Now LeBron is inside. And he breaks them all out. KD. Tatum. Spida."
 },
 {
 "i": 5,
-"s": 15.503,
-"e": 18.681,
+"s": 15.175,
+"e": 18.292,
 "t": "And Shai? He walks out of Valhalla. As the Rune King."
 },
 {
 "i": 6,
-"s": 19.031,
-"e": 22.612,
+"s": 18.642,
+"e": 22.132,
 "t": "But Victor just smiles. He has a team too. His sorcerers."
 },
 {
 "i": 7,
-"s": 22.812,
-"e": 26.992,
+"s": 22.332,
+"e": 26.421,
 "t": "So, one last game. On Christmas Day. For every world in the NBA."
 },
 {
 "i": 8,
-"s": 27.192,
-"e": 32.796,
+"s": 26.621,
+"e": 32.098,
 "t": "And it's a disaster. Shai goes at him alone. Blocked. Tatum. Blocked. LeBron. Blocked."
 },
 {
 "i": 9,
-"s": 33.046,
-"e": 35.381,
+"s": 32.348,
+"e": 34.616,
 "t": "They're down twenty. So Steph calls timeout."
 },
 {
 "i": 10,
-"s": 35.581,
-"e": 36.529,
+"s": 34.816,
+"e": 35.745,
 "t": "Remember Paris?"
 },
 {
 "i": 11,
-"s": 36.829,
-"e": 41.077,
+"s": 36.045,
+"e": 40.191,
 "t": "That night, Victor scored more than anyone. Twenty-six. And he still lost."
 },
 {
 "i": 12,
-"s": 41.237,
-"e": 44.843,
+"s": 40.351,
+"e": 43.862,
 "t": "Because LeBron didn't fight him alone. He passed. Ten assists."
 },
 {
 "i": 13,
-"s": 45.093,
-"e": 52.058,
+"s": 44.112,
+"e": 50.917,
 "t": "So now, they pass. And everyone gets a moment. Shai. Caitlin. A'ja. Spida. KD. Down one."
 },
 {
 "i": 14,
-"s": 52.308,
-"e": 56.285,
+"s": 51.167,
+"e": 55.049,
 "t": "Ten seconds left. But the sorcerers guard everyone. Nobody's open."
 },
 {
 "i": 15,
-"s": 56.535,
-"e": 60.242,
+"s": 55.299,
+"e": 58.909,
 "t": "Except, they forgot one man. The man who beat Victor in two finals."
 },
 {
 "i": 16,
-"s": 60.442,
-"e": 61.379,
+"s": 59.109,
+"e": 60.036,
 "t": "Jalen Brunson."
 },
 {
 "i": 17,
-"s": 61.679,
-"e": 65.351,
+"s": 60.336,
+"e": 63.905,
 "t": "He doesn't shoot. He finds his old teammate. Victor's own announcer."
 },
 {
 "i": 18,
-"s": 65.551,
-"e": 68.266,
+"s": 64.105,
+"e": 66.743,
 "t": "Luka catches the ball. And he remembers everything."
 },
 {
 "i": 19,
-"s": 68.516,
-"e": 71.22,
+"s": 66.993,
+"e": 69.629,
 "t": "He leads the league in scoring. So Victor jumps."
 },
 {
 "i": 20,
-"s": 71.42,
-"e": 72.926,
+"s": 69.829,
+"e": 71.284,
 "t": "But Luka passes, too."
 },
 {
 "i": 21,
-"s": 73.276,
-"e": 74.899,
+"s": 71.634,
+"e": 73.221,
 "t": "Steph. Just like Paris."
 },
 {
 "i": 22,
-"s": 75.449,
-"e": 79.164,
-"t": "So every world comes back. And Victor finished second. Again."
+"s": 73.771,
+"e": 75.874,
+"t": "So Victor finished second. Again."
 },
 {
 "i": 23,
-"s": 79.414,
-"e": 81.342,
-"t": "But after Paris, he really said this."
+"s": 76.124,
+"e": 79.308,
+"t": "But the worlds are still gone. So LeBron makes one last pass."
 },
 {
 "i": 24,
-"s": 81.492,
-"e": 82.905,
+"s": 79.508,
+"e": 80.824,
+"t": "To his son. Bronny."
+},
+{
+"i": 25,
+"s": 81.124,
+"e": 83.941,
+"t": "The first father and son to ever play together in the NBA."
+},
+{
+"i": 26,
+"s": 84.141,
+"e": 86.119,
+"t": "And together, they bring every world back."
+},
+{
+"i": 27,
+"s": 86.419,
+"e": 88.52,
+"t": "But after Paris, Victor really said this."
+},
+{
+"i": 28,
+"s": 88.67,
+"e": 90.04,
 "t": "I'm worried for the opponents."
 }
 ]
