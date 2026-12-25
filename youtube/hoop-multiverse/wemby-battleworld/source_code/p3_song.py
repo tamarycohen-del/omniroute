@@ -4,7 +4,7 @@ usage: p3_song.py <folder with s62.wav (first 62 s of the song), i48.wav, v48.wa
 import sys,wave,numpy as np
 from scipy.signal import butter,sosfiltfilt,fftconvolve
 from scipy.ndimage import uniform_filter1d
-R=48000; PK,AT=41.05,83.182; UP=1.35   # peak in the song / Sentry flash in the film
+R=48000; PK,AT=41.05,83.182+121/30; UP=1.35   # peak in the song / Sentry flash in the film
 def rd(p):
     w=wave.open(p); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,w.getnchannels())/32768.; assert w.getframerate()==R; return a if a.shape[1]==2 else np.repeat(a,2,1)
 low=lambda x,f:sosfiltfilt(butter(2,f,'low',fs=R,output='sos'),x,axis=0); band=lambda x,a,b:sosfiltfilt(butter(2,[a,b],'band',fs=R,output='sos'),x,axis=0); PH=lambda x:band(x,350,7000); rms=lambda x:np.sqrt((x**2).mean())

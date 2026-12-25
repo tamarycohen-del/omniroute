@@ -260,3 +260,4 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 - Song rule (owner): its build-up (0:25-0:41) may be heard only once, straight into the peak. `p3_song.py` now loops the verse on the beat (cuts at film 20.4, 38.6, 53.4 s) instead of restarting after the build-up.
 - Owner: the song felt messy and had too little bass. Bass +8 dB (as in the original), the singer is separated and kept low under the narrator until the build-up, loops are whole pairs of lines (cuts at 15.7, 34.6, 53.4 s).
 - Owner: Embiid no longer shoots in the 70-point flashback (it looked like a pass to himself); he stands facing Victor, ball in one hand.
+- Owner: huddle added after Paris: "And Steph puts his hand in. All-Stars... assemble." (his line; recorded with Clancy, 71 credits; `p3_insert.py`, +4.03 s). Film is now 101.2 s; the song peak moved with the Sentry.

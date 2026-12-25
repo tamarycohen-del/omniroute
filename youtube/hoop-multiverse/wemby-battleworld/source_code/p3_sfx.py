@@ -26,6 +26,7 @@ t=W(9,'timeout'); x=T(.5); add(t,(np.sin(2*np.pi*2900*x)+np.sin(2*np.pi*3100*x))
 # Paris
 whoosh(L(11)-.15,.3,.6); boom(L(11),1.0); crowd(L(11),4.2,.2); [bounce(L(11)+k*.3,.35) for k in range(2)]; whoosh(W(11,'victor')+.6,.8,.4); swish(W(11,'victor')+1.5,.5); boom(W(11,'twenty'),.9); boom(W(11,'and'),1.0); tone(W(11,'and'),1.0,(55,65),.14)
 [bounce(L(12)+k*.45,.35) for k in range(4)]; whoosh(W(12,'passed'),.4,.8); swish(W(12,'passed')+1.05,.5); crowd(W(12,'passed')+1.0,1.2,.4); boom(W(12,'ten'),.8)
+whoosh(W(12,'and'),.3,.6); boom(W(12,'hand'),1.0,60,.9); [boom(W(12,'hand')+.06+k*.08,.25,150,.3) for k in range(5)]; whoosh(W(12,'all')-.05,.3,.7); boom(W(12,'all'),1.0); riser(W(12,'assemble')-.02,.45,.3); boom(W(12,'assemble'),1.9,48,1.8); crowd(W(12,'assemble'),1.6,.4)   # the huddle
 # everyone gets a moment
 boom(L(13),1.1); crowd(L(13),6.6,.25); a=W(13,'and'); d=(W(13,'shai')-a)/4; whoosh(a,.3,.7,400,3000)
 for n in range(1,3): boom(a+n*d+.26,.9); swish(a+n*d+.26,.5)
