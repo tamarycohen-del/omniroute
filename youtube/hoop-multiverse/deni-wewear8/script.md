@@ -247,3 +247,6 @@ Voice, caption and picture: the Tel Aviv beach front (towers, white blocks, palm
 
 ## V. v20: the onions move (owner approved)
 The joke now follows his averages: "...a night. He even chose onions on pizza. But this time, the choice isn't his. It's yours." The ending goes straight from "He chose basketball" to the kid who wanted to quit.
+
+## W. v21: new faces (owner sheet, Dec 26)
+prd = "A night"; win = the All-Star TV and the kid's TV; wor = the seventh place. The fourth (wet eyes) was tried on the end card and looked sad next to the product, so the end keeps the smile.
