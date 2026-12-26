@@ -157,3 +157,34 @@ Owner on version 4: walks oddly (fixed: `stride()` in aura.js), does not like th
 Story: as a boy he had a back injury, stopped playing for about a month, thought about quitting, was talked into going on (Israel Hayom article/21678370; BlazersEdge 102902; Hillel interview). Read as search excerpts only; the pages are blocked here, recheck before submitting. Other people stay unnamed and unseen (contest rule: no other real people). One object: the ball on the floor. First two choices are his, the third is the viewer's.
 
 > This kid just stopped playing basketball. / His back hurts. The older boys are tougher. It's too much. / A month goes by. No ball. / He's thinking about quitting. But someone at home asks him not to. / So he has to choose. / He picks up the ball. / Years later... [announcer] With the ninth pick... Deni Avdija! / But four years in, they traded him while he slept. / The ball is on the floor again. / He picks it up. / Nineteen months later... All-Star. The first his country ever had. / But in the fan vote, he finished seventh. / And this time, the choice isn't his. It's yours. / [announcer] TURBO! / He chose basketball. Now choose him. Vote Deni.
+
+
+## K. Version 5, "His Choice" (built, 59.9 s)
+
+Films: `source_code/choice.js` (AURA=2), voice `voice_choice.py`, sound `score_choice.py`. One ball on the floor three times: the boy picks it up, the man picks it up, and the third time the world does.
+
+The number on our own jersey follows his real numbers, with no team names or logos: 8 as a boy, 9 after the draft, back to 8 (changed in July 2023, before the trade), and 8 ever since.
+Source for the numbers: https://x.com/chasedcsports/status/1677395813255749652 and https://www.nbcwashington.com/news/sports/nbcsports/first-round-pick-deni-avdija-to-wear-no-44-for-the-wizards/2482533/ (search excerpts; recheck before submitting).
+
+Spoken lines (free Kokoro voices; lines in slashes are phonemes):
+
+- With the ninth pick...
+- /dˈɛni ɑvdˈiːjɑ!
+- But this almost never happened.
+- Years earlier, this kid stopped playing basketball.
+- His back hurt. The older boys were tougher. It was too much.
+- For about a month... no ball.
+- He thought about quitting. But someone at home asked him not to.
+- So he had to choose.
+- He picked up the ball.
+- And the ninth team picked him.
+- But four years later... they traded him while he slept.
+- So he picked it up again.
+- Nineteen months later... All-Star. The first his country ever had.
+- But in the fan vote, he finished seventh.
+- And this time, the choice isn't his. It's yours.
+- Turbo!
+- He chose basketball. Now... choose him.
+- /nˈʌmbɚ ˈeɪt! dˈɛni ɑvdˈiːjɑ!
+- /vˈOt dˈɛni.
+- (over the phones, from version 4) Tokyo. Paris. Rio. Every vote, one more gear.
