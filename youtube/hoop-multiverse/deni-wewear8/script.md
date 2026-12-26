@@ -194,3 +194,6 @@ Same story, words and timing as section K. New pictures: the draft hall (his fac
 
 ## M. Ice cream line (owner's wording)
 "He ate it. And it turned into a turbo." The announcer no longer shouts "Turbo!" there; the logo lands on the word "turbo" of the sentence. The beat is 3.9 s; one second of silence was cut elsewhere, so the film stays 59.9 s.
+
+## N. The code in the Tokyo shot is real
+It opens the official ballot, https://vote.nba.com (voting closes Jan 19, 2027). The phone zooms in on it so a viewer can pause and scan. Check by decoding frames of the finished video. Open point for the organiser: does a code that leads to the league's site fit rule 5.6 (no league names or logos)? No league name or logo is on screen.
