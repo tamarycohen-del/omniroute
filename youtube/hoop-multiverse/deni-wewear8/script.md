@@ -240,3 +240,6 @@ One action with a meaning for each near-static shot. Same story, voice, music, f
 - Traded: he turns over in his sleep.
 - Into the light: Deni and the boy look at each other; the boy dribbles.
 Rig: `window.BP` (aura.js) lets a figure seen from behind lean, sink its shoulders, turn its head and use an arm.
+
+## U. v19: Tel Aviv instead of Rio (owner)
+Voice, caption and picture: the Tel Aviv beach front (towers, white blocks, palms, umbrellas) behind the phone. `window.CITY3` in choice.js; the older films keep Rio.
