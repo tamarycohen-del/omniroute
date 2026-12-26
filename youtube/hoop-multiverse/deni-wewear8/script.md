@@ -243,3 +243,4 @@ Rig: `window.BP` (aura.js) lets a figure seen from behind lean, sink its shoulde
 
 ## U. v19: Tel Aviv instead of Rio (owner)
 Voice, caption and picture: the Tel Aviv beach front (towers, white blocks, palms, umbrellas) behind the phone. `window.CITY3` in choice.js; the older films keep Rio.
+"He finished **only** seventh." (owner), voice and caption.

@@ -18,6 +18,8 @@ def _need(L):
     b+=_vl(gap)+b'\xff\x2f\x00'; d=tempfile.mkdtemp(); open(d+'/a.mid','wb').write(b'MThd'+struct.pack('>IHHH',6,0,1,960)+b'MTrk'+struct.pack('>I',len(b))+b)
     subprocess.run(['fluidsynth','-ni','-R','0','-C','0','-g','0.6','-r',str(SR),'-F',d+'/a.wav',SF,d+'/a.mid'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     a=_wf.read(d+'/a.wav')[1].astype(np.float32)/32768
+    for q in ('a.mid','a.wav'): os.unlink(d+'/'+q)
+    os.rmdir(d)
     for i,q in enumerate(L): _C[q]=a[int(i*D*SR):int((i+1)*D*SR)]
 def note(p,m,v,d):
     _need([(p,m,v)]); x=_C[(p,m,v)]; n=int(d*SR); return np.pad(x[:n],((0,max(0,n-len(x))),(0,0))).copy()
