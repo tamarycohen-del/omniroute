@@ -188,3 +188,6 @@ Spoken lines (free Kokoro voices; lines in slashes are phonemes):
 - /nˈʌmbɚ ˈeɪt! dˈɛni ɑvdˈiːjɑ!
 - /vˈOt dˈɛni.
 - (over the phones, from version 4) Tokyo. Paris. Rio. Every vote, one more gear.
+
+## L. Version 6: real places
+Same story, words and timing as section K. New pictures: the draft hall (his face from frame 0, picks 1 to 9 on the screen), a neighbourhood court in Israel for all three "ball on the floor" moments, his bed for the trade, a rainy city / gym / full arena for "nineteen months later", people voting in the street for "seventh". Heads from behind and the boy's face are the owner's drawings (faces/hb_*.png). The boy eats the ice cream on camera. "Avdija" is now one word in the narration. Code: places.js + choice.js.
