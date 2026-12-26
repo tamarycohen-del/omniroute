@@ -141,3 +141,4 @@ Built on owner notes: no doors opening; a hanukkiah in the film; a tree with rea
 - Hanukkiah: the shamash burns from frame 0 (as on a real one); each of the eight teams that takes another present lights one candle.
 - Trees: about 5,200 painted fir twigs placed one by one (3,000 on each tree in the gold hall).
 - Finale: eight hands that took other presents at the start now all reach for him.
+- Ending with his brand (owner request): "Eight teams left him under the tree. / So he brought ice cream. Turbo. / You can pick him. Vote Deni." The five official TURBO tubs come unchanged from the contest kit (`KIT=.../05_Products`, not in the repo). `finale.js`, 54.3-59.9 s. No opened lid (packaging may not be altered) and he is never "returned" inside a tub (the brand may not be shown negatively).

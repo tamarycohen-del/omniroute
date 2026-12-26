@@ -1,6 +1,6 @@
 # sound for the film "The Present" (all synthesised) + free narration. usage: python3 score_gift.py <voice dir> out.wav
 import os,sys; H=os.path.dirname(os.path.abspath(__file__)); src=open(H+'/score8.py').read()
-exec(src[:src.index('# D major')].replace('DUR=32.4','DUR=59.4'))
+exec(src[:src.index('# D major')].replace('DUR=32.4','DUR=59.9'))
 from scipy.io import wavfile
 from scipy.signal import resample_poly
 def nz(d,lo,hi,a=.3,r=.3): t=tt(d); return np.stack([lp(hp(rng.normal(size=len(t)),lo),hi) for _ in 'lr'],1)*(np.minimum(1,t/a)*np.minimum(1,(d-t)/r))[:,None]
@@ -49,18 +49,22 @@ S([38,50,57,62,66],43.1,2.9,.8,.1,.05,2200,1.4); S([50,62,69,74],44.8,1.95,.8,1.
 put(boom(4,140,28,1),46.95,1.35,send=.9); [S(c,t,d,1.1,.05,.12,5200) for c,t,d in(([38,50,57,62,66,69,74],46.95,1.3),([43,55,62,67,71,74],48.2,1.05))]; [put(bell(m,2),46.97+.09*i,.28,(-1)**i*.4,.7) for i,m in enumerate((74,78,81,86,90,93))]
 put(whoosh(.95,300,5000,.95),48.25,.7); put(boom(2,140,34,.8),49.27,1.2,send=.6); put(door(.7),49.27,.7); put(slap(),50.11,1.2,send=.8); S([45,57,61,64,69],49.3,1.4,.8,.05,.2,3000)
 x=nz(4.1,250,3400,.25,.6)*(1+.3*np.sin(2*np.pi*.8*tt(4.1)))[:,None]; put(x,50.6,.75,0,.4); [S(c,t,d,1.15,.05,.12,5200) for c,t,d in(([38,50,57,62,66,69,74],50.72,1.24),([43,55,62,67,71,74],51.96,1.24),([45,57,64,69,73,76],53.2,1.25))]; beat(50.72,54.4,.2063,.62); [put(clap(),50.72+.4126*(2*k+1),.55) for k in range(4)]; put(boom(2,140,34,.8),51.96,1.1); P([81,83,86,90],51.95,.21,.6)
-# back under the tree, quiet; then eight hands come for him
-S([38,45,50,57],54.5,2.1,.7,.4,.15,1300,.3); P([74,73,69,66,69,74],54.55,.31,.42)
-for i in range(8): put(whoosh(.28,400,3800,.6),56.62+.085*i,.35,(-1)**i*.5); put(bell([74,76,78,79,81,83,85,86][i],1.3),56.78+.085*i,.24,(-1)**i*.3,.6)
-S([43,55,59,62,67],56.6,.95,.9,.1,.05,3400,.8); put(boom(2.5,130,32,.6),57.55,1.0,send=.6); S([38,50,57,62,66,69,74],57.55,1.85,1.1,.04,.5,5200); put(clap(),57.55,.6); put(clap(),58.38,.45); [put(tom([84,96,110][k]),58.33+.2063*k,.45) for k in range(3)]; put(boom(1.2,130,36,.6),58.95,.8)
+# back under the tree, quiet; five tubs pop in; then eight hands come for him
+def pop(m): t=tt(.16); return np.sin(2*np.pi*np.cumsum(m*(1+1.2*np.exp(-t*50)))/SR)*np.exp(-t*26)*.8
+S([38,45,50,57],54.3,1.85,.7,.4,.1,1300,.3); P([74,73,69,66,69],54.4,.31,.42)
+S([43,55,59,62,67,71],56.15,1.6,.85,.04,.08,3200,.3); beat(56.15,57.7,.2063,.4)
+for i,q in enumerate((.12,.24,.36,.48,.62)): put(pop((330,370,415,494,587)[i]),56.17+q,.75,(-.5,.5,-.5,.5,0)[i],.3); put(bell((74,78,81,83,86)[i],1.2),56.19+q,.22,0,.6)
+put(clap(),56.79,.5); put(ding(93),56.8,.4)
+for i in range(8): put(whoosh(.24,400,3800,.6),57.8+.06*i,.35,(-1)**i*.5); put(bell([74,76,78,79,81,83,85,86][i],1.2),57.9+.06*i,.22,(-1)**i*.3,.6)
+S([43,55,59,62,67],57.8,.7,.9,.06,.05,3400,.8); put(boom(2,130,32,.6),58.45,1.0,send=.6); S([38,50,57,62,66,69,74],58.45,1.4,1.1,.04,.4,5200); put(clap(),58.45,.6); [put(tom([84,96,110][k]),58.85+.2063*k,.45) for k in range(3)]; put(boom(1,130,36,.6),59.45,.7)
 # Christmas: sleigh bells and a small music-box line
 def jing(v=1): t=tt(.22); return (hp(rng.normal(size=len(t)),6000)*.25+sum(np.sin(2*np.pi*q*t+q) for q in(4100,5230,6470,7900))*.09)*np.exp(-t*22)*v
-for a,b in((24.2,27.6),(43.1,46.7),(50.72,54.4),(54.6,59.0)):
+for a,b in((24.2,27.6),(43.1,46.7),(50.72,54.4),(54.4,59.4)):
     t0=a; k=0
     while t0<b: put(jing([1,.5,.75,.5][k%4]),t0,.5,.35,.4); t0+=.2063; k+=1
 [put(bell(m,1.4),24.35+.31*i,.2,-.3,.7) for i,m in enumerate((86,85,81,78,81,85,86,90))]
 t=tt(3); ir=np.stack([lp(rng.normal(size=len(t)),6000) for _ in 'lr'],1)*np.exp(-t*2.4)[:,None]*np.minimum(1,t/.02)[:,None]; ir/=np.sqrt((ir**2).sum(0)); y=hp(dry[:N]+.75*np.stack([fftconvolve(hp(wet[:,c],180),ir[:,c])[:N] for c in(0,1)],1),28); y/=np.abs(y).max()
 v=np.zeros((N,2)); key=np.zeros(N)
-for i,t0 in enumerate((.05,4.1,6.15,9.0,10.95,16.4,21.65,24.12,27.78,29.75,32.2,35.9,38.05,40.35,43.25,46.2,54.6,56.65)):
+for i,t0 in enumerate((.05,4.1,6.15,9.0,10.95,16.4,21.65,24.12,27.78,29.75,32.2,35.9,38.05,40.35,43.25,46.2,54.4,56.2,57.9)):
     sr,a=wavfile.read(f'{sys.argv[1]}/l{i:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max(); a=hp(resample_poly(a,SR,sr),85); a=np.tanh(a*2)/np.tanh(2.); a/=np.sqrt((a[np.abs(a)>.05]**2).mean())/.20; k=int(t0*SR); n=min(len(a),N-k); v[k:k+n]+=a[:n,None]; key[k:k+n]=1
 q=int(.18*SR); key=np.convolve(key,np.hanning(q)/np.hanning(q).sum(),'same'); m=np.tanh(y*2)*.8*(1-.62*key)[:,None]+v*.95; m=np.tanh(m*1.15)/np.tanh(1.15)*.86; m[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]; wavfile.write(sys.argv[2],SR,(np.clip(m,-1,1)*32767).astype(np.int16))
