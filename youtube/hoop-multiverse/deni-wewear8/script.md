@@ -228,3 +228,15 @@ Sources: nba.com/news/trail-blazers-suns-play-in, portlandtribune.com (Apr 15, 2
 - **Pace.** About 4.5 s of slack was cut to make room; still 59.9 s.
 - **Music.** Same score and sync points, now played by sampled instruments (`orchestra.py`: FluidR3 GM soundfont by Frank Wen, MIT licence, through fluidsynth): strings, basses, brass, choir, piano, taiko, cymbals. One theme, A-D-E-F#, returns each time somebody chooses the ball.
 - Faces untouched.
+
+## T. v18: movement pass (video-director fix cards; nothing else changes)
+One action with a meaning for each near-static shot. Same story, voice, music, faces and length.
+- Old gym: his head sinks and the ball rolls after him. The second boy's ball does the same (rhyme).
+- Back pain: he flinches on each hit and puts a hand on his back.
+- Older boys: they shove him from side to side, three times.
+- Bedroom: he sighs, looks up at the light, reaches for the ball as it rolls to him.
+- Two ways out: he looks at the exit, then at the ball, then reaches for it.
+- He picks up the ball, tosses it and catches it.
+- Traded: he turns over in his sleep.
+- Into the light: Deni and the boy look at each other; the boy dribbles.
+Rig: `window.BP` (aura.js) lets a figure seen from behind lean, sink its shoulders, turn its head and use an arm.
