@@ -197,3 +197,10 @@ Same story, words and timing as section K. New pictures: the draft hall (his fac
 
 ## N. The code in the Tokyo shot is real
 It opens the official ballot, https://vote.nba.com (voting closes Jan 19, 2027). The phone zooms in on it so a viewer can pause and scan. Check by decoding frames of the finished video. Open point for the organiser: does a code that leads to the league's site fit rule 5.6 (no league names or logos)? No league name or logo is on screen.
+
+## O. His season (owner's request) and the new faces
+- After "seventh": "So he took his team to the playoffs. Twenty-three points, seven rebounds, six assists... a night." On screen: 41 POINTS IN ONE GAME (play-in win over Phoenix, April 14, 2026, which clinched the No. 7 seed), then 23 / 7 / 6.
+- Averages on Dec 26, 2026: 23.4 / 7.5 / 6.4 over 28 games, rounded down. RECHECK on the day it is submitted.
+- Cut to keep 59.9 s: "It was too much", the calendar month, the silent 6-4-2-1 montage.
+- The boy's four eating faces are the owner's drawings (faces/hb_open, chew, choc, det). In the last shot he holds one drawn tub; no product photos.
+Sources: nba.com/news/trail-blazers-suns-play-in, portlandtribune.com (Apr 15, 2026), hoopsnightly.com and deniavdija.com (averages; read as search excerpts only).
