@@ -106,6 +106,7 @@ v=np.zeros((N,2)); key=np.zeros(N)
 ED=lambda a,sr,t: next((k for k in sorted(range(int((t-.12)*sr),int((t+.12)*sr),sr//200),key=lambda k:np.abs(a[k:k+sr//100]).mean())),0)
 L=[(i,t) for i,t in enumerate((.15,1.72,3.95,6.35,9.7,13.85,16.2,20.4,22.7,25.0,27.05,31.3,33.5,38.6,42.2,50.35,53.1,55.95,58.5,99.87,101.5,102.27,200.08,202.03))]+[((11,a,b),t) for a,b,t in((0,.5,45.6),(.5,1.12,46.7),(1.12,1.56,47.8),(1.56,9,48.75))]
 for i,t0 in L:
+    if any(a0<t0<b0 for a0,b0 in DROP): continue # a line that was cut
     n0=i if isinstance(i,int) else i[0]; sr,a=wavfile.read(f'{sys.argv[1 if isinstance(i,int) or n0==15 else 2]}/l{n0:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max()
     if n0!=i: a=a[(ED(a,sr,i[1]) if i[1] else 0):(ED(a,sr,i[2]) if i[2]<5 else None)]; z=np.where(np.abs(a)>.02)[0]; a=a[max(0,z[0]-200):z[-1]+400]; a[:120]*=np.linspace(0,1,120); a[-300:]*=np.linspace(1,0,300)
     hall=(isinstance(i,int) or n0==15) and n0 in(0,1,15,17); a=hp(resample_poly(a,SR,sr),70 if hall else 85)
