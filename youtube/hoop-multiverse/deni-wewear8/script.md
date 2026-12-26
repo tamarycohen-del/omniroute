@@ -174,7 +174,7 @@ Spoken lines (free Kokoro voices; lines in slashes are phonemes):
 - His back hurt. The older boys were tougher. It was too much.
 - For about a month... no ball.
 - He thought about quitting. But someone at home asked him not to.
-- Imagine he ate this ice cream. / And he went... / TURBO! (owner's idea, said as a fantasy because it did not happen. The pack is the real chocolate tub drawn in our style; logo, texts and badge come from the kit picture, unchanged. Ask office@raito.ai whether a drawn pack is fine)
+- So they brought him ice cream. / He ate it. / TURBO! (owner's words, without "imagine". It did not happen in real life: ask the organisers whether that is fine. The pack is the real chocolate tub drawn in our style; logo, texts and badge come from the kit picture, unchanged. Ask office@raito.ai whether a drawn pack is fine)
 - So he had to choose.
 - He picked up the ball.
 - And the ninth team picked him.
