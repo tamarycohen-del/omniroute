@@ -127,3 +127,17 @@ The door is a picture, not a claim: "number one" is the goal of the vote, not a 
 Owner (Dec 25): the 8 on the jersey was too big (now two thirds of the size); Christmas added, because the star on the tree is an All-Star too: garlands, bows, lights, snow, two trees by the gold door, red hats in the crowd, sleigh bells. Voters, trees and hall are drawn by our own code.
 
 Owner (Dec 26): parts are good, but he does not like the opening with the doors. New opening proposed, stills only (`source_code/gift.js`, 0-16.3 s): he is the present nobody picked. "Eight teams picked a present, and left this one. / The ninth took him home. / Four years later, they returned him. / So he opened the box himself." Not approved yet; the narration, sound and last shot still belong to the door opening.
+
+## H. Version 3: "The Present Nobody Picked" (59.4 s, Dec 26)
+Built on owner notes: no doors opening; a hanukkiah in the film; a tree with real needles, shadows and matching light.
+`FILM=6` + `source_code/gift.js` (0-16.3 s and 54.5-59.4 s; the middle stays), `voice_gift.py`, `score_gift.py`.
+
+> Eight teams picked a present... and left this one. / The ninth took him home. / But four years later... they returned him. / He was asleep when it happened. / So he stopped waiting to be picked... and opened the box himself.
+> Nineteen months later, he was an All-Star. The first his country ever had. / But in the fan vote, he finished seventh.
+> So this Christmas, there's one more thing to open. Number one. / He pushed. It didn't move. / Because he can't open it. But you can.
+> A girl in Tokyo scanned a poster. / A friend in Paris opened a link. / A grandmother in Rio tapped a story. / Every vote is one more hand on the door. / Ten hands. A thousand. The whole world. / Until it opens.
+> Eight teams left him under the tree. / You can pick him. Vote Deni.
+
+- Hanukkiah: the shamash burns from frame 0 (as on a real one); each of the eight teams that takes another present lights one candle.
+- Trees: about 5,200 painted fir twigs placed one by one (3,000 on each tree in the gold hall).
+- Finale: eight hands that took other presents at the start now all reach for him.
