@@ -163,8 +163,7 @@ Story: as a boy he had a back injury, stopped playing for about a month, thought
 
 Films: `source_code/choice.js` (AURA=2), voice `voice_choice.py`, sound `score_choice.py`. One ball on the floor three times: the boy picks it up, the man picks it up, and the third time the world does.
 
-The number on our own jersey follows his real numbers, with no team names or logos: 8 as a boy, 9 after the draft, back to 8 (changed in July 2023, before the trade), and 8 ever since.
-Source for the numbers: https://x.com/chasedcsports/status/1677395813255749652 and https://www.nbcwashington.com/news/sports/nbcsports/first-round-pick-deni-avdija-to-wear-no-44-for-the-wizards/2482533/ (search excerpts; recheck before submitting).
+One 8 on our own jersey joins the three places he played: yellow and blue, red and navy, black with red and white stripes. Colours only, no team names or logos (rule 5.6). Not cleared with the organisers; ask office@raito.ai if in doubt.
 
 Spoken lines (free Kokoro voices; lines in slashes are phonemes):
 
