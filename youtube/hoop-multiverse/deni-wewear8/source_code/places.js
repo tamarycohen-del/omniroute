@@ -3,6 +3,7 @@
 const { RR } = window.L3, TAU = Math.PI * 2, HZ = 1200, OX = 360, OY = 420, BAKED = {};
 // static parts are drawn once and reused; hz = where the floor starts on screen
 const bake = (key, draw) => { if (BAKED[key]) return BAKED[key]; const c = document.createElement('canvas'); c.width = (W + 2 * OX) * SC; c.height = (H + 2 * OY) * SC; const x = c.getContext('2d'); x.setTransform(SC, 0, 0, SC, OX * SC, OY * SC); const k = g; g = x; try { draw(); } finally { g = k; } return (BAKED[key] = c); };
+const follow = (z, hz, f) => { g.save(); g.translate(540, hz); g.scale(z, z); g.translate(-540, -hz); f(); g.restore(); };
 const place = (key, hz, draw) => { const c = bake(key, draw); g.drawImage(c, -OX, -OY + hz - HZ, W + 2 * OX, H + 2 * OY); };
 const lgv = (y0, y1, ...c) => { const q = g.createLinearGradient(0, y0, 0, y1); c.forEach((a, i) => q.addColorStop(i / (c.length - 1), a)); return q; };
 const full = (y0, y1, f) => { g.fillStyle = f; g.fillRect(-OX, y0, W + 2 * OX, y1 - y0); };
@@ -45,6 +46,6 @@ const square = (hz) => { place('square', hz, () => { full(-OY, HZ, lgv(-200, HZ,
 
 // the heads from behind, and the boy's face. k = [ear-to-ear width in the 1200 x 1800 figure, y of the hair top, where the neck starts to taper, where it ends (share of the picture height)]
 const HCACHE = {}; const headImg = (n) => { if (HCACHE[n]) return HCACHE[n]; const im = window.HB[n], [a, b, to] = { man: [0.70, 0.865, 0.76], kid: [0.70, 0.865, 0.76], face: [0.80, 0.90, 0.84] }[n], c = document.createElement('canvas'); c.width = im.width; c.height = Math.round(im.height * b); const x = c.getContext('2d'); for (let y = 0; y < c.height; y++) { const t = clamp((y / im.height - a) / (b - a) * 1.6), k = lerp(1, to, t * t * (3 - 2 * t)); x.drawImage(im, 0, y, im.width, 1, im.width * (1 - k) / 2, y, im.width * k, 1); } return (HCACHE[n] = c); };
-window.headBack = (x, n) => { const c = headImg(n), [w, bot] = { man: [262, 392], kid: [262, 392], face: [262, 392] }[n], h = w * c.height / c.width; x.imageSmoothingQuality = 'high'; x.drawImage(c, 600 - w / 2, bot - h, w, h); };
-window.PL = { court, stage, SCR, crowdF, arena, street, bed, blanket, square, glowAt };
+window.headBack = (x, n, cx, bot, w) => { const c = headImg(n), h = w * c.height / c.width; x.imageSmoothingQuality = 'high'; x.drawImage(c, cx - w / 2, bot - h, w, h); };
+window.PL = { follow, court, stage, SCR, crowdF, arena, street, bed, blanket, square, glowAt };
 })();
