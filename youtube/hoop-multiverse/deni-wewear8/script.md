@@ -213,3 +213,9 @@ Sources: nba.com/news/trail-blazers-suns-play-in, portlandtribune.com (Apr 15, 2
 ## Q. "So he woke up." (owner asked for something other than picking the ball up again)
 - "They traded him while he slept. So he woke up." On screen: his face in bed, the eyes open, then he stands in blue fire and the TRADED stamp breaks in two.
 - The ball is now picked up once by the boy, and at the end it rolls to the viewer.
+
+## R. v15: fixes after the 1-10 rating (everything but the music)
+- Voice: new expressive narrator (Chatterbox, MIT, local, free). Pitch movement 4.4 vs 3.3 semitones for the old voice. Lines are cut at their pauses so each phrase lands on its caption. Announcer unchanged.
+- Movement: a real jump shot, rebound and pass on 23 / 7 / 6; the walk has more weight; standing poses breathe.
+- Pace: 0.4 s moved from the All-Star TV shot to the averages. Length still 59.9 s.
+- Second version: the same story as anime clips (Agnes, free, up to 12 s each). First test = the first 12 s of the film. One clip, then the owner decides.
