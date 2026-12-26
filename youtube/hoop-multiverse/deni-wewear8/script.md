@@ -219,3 +219,12 @@ Sources: nba.com/news/trail-blazers-suns-play-in, portlandtribune.com (Apr 15, 2
 - Movement: a real jump shot, rebound and pass on 23 / 7 / 6; the walk has more weight; standing poses breathe.
 - Pace: 0.4 s moved from the All-Star TV shot to the averages. Length still 59.9 s.
 - Second version: the same story as anime clips (Agnes, free, up to 12 s each). First test = the first 12 s of the film. One clip, then the owner decides.
+
+## S. v16: another kid (owner: "bring everything but the faces to 10, do idea 2, then the music")
+- **New ending.** After the onions: "And tonight, another kid is ready to quit." A girl, seen only from behind, walks away from the ball in the same framing as his childhood gym. A screen lights up with Deni in the arena, the announcer calls his name, her fists go up, her hands take the ball. Then she and Deni walk into the light together: "Now... choose him." It replaces the wide arena shot.
+- **Opening.** A ribbon under the name, "THE KID WHO ALMOST QUIT", tells people who don't know him what the film is about.
+- **Design.** Richer gym (panels, wall bars, pennants, light shafts, floor lines) and bedroom (shelf with cups, string lights, rug, moonlight). Cut flashes are capped so frames no longer wash out white. Every frame gets a soft bloom and a little contrast.
+- **Movement.** He throws his arms open when he wakes up and drops his head at the seventh place.
+- **Pace.** About 4.5 s of slack was cut to make room; still 59.9 s.
+- **Music.** Same score and sync points, now played by sampled instruments (`orchestra.py`: FluidR3 GM soundfont by Frank Wen, MIT licence, through fluidsynth): strings, basses, brass, choir, piano, taiko, cymbals. One theme, A-D-E-F#, returns each time somebody chooses the ball.
+- Faces untouched.
