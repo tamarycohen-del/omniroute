@@ -70,5 +70,6 @@ window.CAPS6 = [[0, 1.45, ['*EIGHT DOORS', 'CLOSED ON HIM']], [1.45, 3.0, ['*IN 
  [54.6, 56.25, ['*EIGHT DOORS', 'CLOSED ON HIM']], [56.45, 59.4, ['YOU CAN OPEN', '*THIS ONE']]];
 // snow falls in the door halls (not over the phones)
 const SN = [[3.95, 7.75, 1], [16.3, 21.5, 0.8], [24.1, 32.1, 1], [43.1, 48.2, 1], [50.75, 54.5, 0.9], [56.7, 60, 1]], snow = (t) => { const s = SN.find(([a, b]) => t >= a && t < b); if (!s) return; for (let i = 0; i < 110; i++) { const d = hash(i * 3.3), r = 2.5 + 8 * d * d, y = ((hash(i * 7.7) * 2100 + t * (130 + 330 * d)) % 2100) - 90, x = ((hash(i * 1.9) * 1200 + 46 * Math.sin(t * 0.9 + i) + t * 22) % 1200) - 60; g.fillStyle = `rgba(255,255,255,${(0.45 + 0.4 * hash(i * 5)) * s[2]})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } };
+window.D7 = { hand, wide, JUMP, ARMS, starT, chips, flash, snow, conf };
 window.frame8 = (t) => { T = t; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, W, H); let k = S6.length - 1; while (k > 0 && t < S6[k][0]) k--; g.save(); S6[k][1](t - S6[k][0]); g.restore(); T = t; snow(t); caps(t); };
 })();

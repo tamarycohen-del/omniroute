@@ -125,3 +125,5 @@ Eight doors closed on him in one night. / Eight teams said no. / The ninth said 
 The door is a picture, not a claim: "number one" is the goal of the vote, not a result. The voters are invented. Facts and sources: section F. The last shot leads back into the first one (loop).
 
 Owner (Dec 25): the 8 on the jersey was too big (now two thirds of the size); Christmas added, because the star on the tree is an All-Star too: garlands, bows, lights, snow, two trees by the gold door, red hats in the crowd, sleigh bells. Voters, trees and hall are drawn by our own code.
+
+Owner (Dec 26): parts are good, but he does not like the opening with the doors. New opening proposed, stills only (`source_code/gift.js`, 0-16.3 s): he is the present nobody picked. "Eight teams picked a present, and left this one. / The ninth took him home. / Four years later, they returned him. / So he opened the box himself." Not approved yet; the narration, sound and last shot still belong to the door opening.
