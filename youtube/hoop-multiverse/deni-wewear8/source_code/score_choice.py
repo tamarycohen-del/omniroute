@@ -31,10 +31,10 @@ def walk(t0,t1,L=1,bass=(35,35,31,33)):
         if L>2: put(hat(.03),t+.125,.35,-.2,.1); put(tom(96),t+.375,.3,.3,.2)
         t+=.5; k+=1
 # old time -> film time (same cuts as in choice.js); 100+u = the ice cream beat
-CUT=((5.9,6.1),(9.35,9.6),(13.35,13.6),(15.8,16.1),(21.85,22.1),(24.15,24.5),(30.3,30.5),(32.95,33.2),(37.9,38.3),(40.95,41.4))
+CUT=((5.9,6.1),(9.35,9.6),(13.35,13.6),(15.8,16.1),(21.85,22.1),(24.15,24.8),(30.3,30.85),(32.95,33.2),(37.9,38.3),(40.95,41.75))
 def M(t): 
     if t>=99: return 19.1+t-100
-    return t-sum(min(max(t-a,0),b-a) for a,b in CUT)+(2.9 if t>=20.1 else 0)
+    return t-sum(min(max(t-a,0),b-a) for a,b in CUT)+(3.9 if t>=20.1 else 0)
 put0=put
 def put(x,t,*a,**k): put0(x,M(t),*a,**k)
 # 0: the draft. eight lights slam off, a held breath, the name, the roar
@@ -53,8 +53,8 @@ def bounce(v=1): t=tt(.4); return (np.sin(2*np.pi*np.cumsum(105+95*np.exp(-t*50)
 # the dark room; the door opens and the chords turn warm
 S([40,47,55],16.1,1.6,.35,.3,.2,800); put(piano(59,2.5,.35),16.2,.35,0,.8); S([43,50,55,59,62],17.6,2.5,.75,.6,.15,2000,.7); [put(piano(m,2.4,.55),17.75+.4*i,.42,(-1)**i*.25,.7) for i,m in enumerate((67,71,74,79,78))]; put(whoosh(1,250,1500,.6),17.6,.3)
 # ice cream: a small tune, the spoon, then the spark
-[put(bell(m,1.4),100.05+.18*i,.32,(-1)**i*.35,.5) for i,m in enumerate((79,83,86,91,88,86,91))]; S([43,55,59,62,67],100,1.55,.55,.05,.05,2400,.7); put(ding(95),100.75,.35); put(whoosh(.7,300,5000,.95),100.85,.6)
-put(whoosh(.6,250,6000,.97),101.45,.8); put(boom(4,150,27,1),102.05,1.4,send=.8); put(slap(),102.05,.9); S([38,50,57,62,66,69,74],102.05,.95,1.15,.02,.05,5000); [put(bell(m,2),102.07+.06*i,.26,(-1)**i*.4,.7) for i,m in enumerate((74,78,81,86,90))]; T0=102.05; fire(.95,.5)
+[put(bell(m,1.4),100.05+.18*i,.32,(-1)**i*.35,.5) for i,m in enumerate((79,83,86,91,88,86,91))]; S([43,55,59,62,67],100,2.3,.55,.05,.05,2400,.7); put(ding(95),100.75,.35); put(whoosh(.7,300,5000,.95),100.85,.6)
+put(whoosh(.95,250,6000,.97),102.2,.8); S([45,52,57,61,64],102.2,.93,.7,.7,.02,3000,1.2); [put(boom(.6,75,42,.2),102.3+.27*i,.6+.15*i) for i in range(3)]; put(boom(4,150,27,1),103.13,1.4,send=.8); put(slap(),103.13,.9); S([38,50,57,62,66,69,74],103.13,.85,1.15,.02,.05,5000); [put(bell(m,2),103.15+.06*i,.26,(-1)**i*.4,.7) for i,m in enumerate((74,78,81,86,90))]; T0=103.13; fire(.85,.5)
 # choose
 [put(boom(.6,75,42,.2),20.15+.5*i,.7+.1*i) for i in range(4)]; S([45,52,57,59],20.1,1.95,.6,.2,.02,1400,1.2); put(whoosh(.8,300,4500,.97),21.45,.5)
 # he picks it up
@@ -90,7 +90,7 @@ def pop(m): t=tt(.16); return np.sin(2*np.pi*np.cumsum(m*(1+1.2*np.exp(-t*50)))/
 t=tt(3); ir=np.stack([lp(rng.normal(size=len(t)),6000) for _ in 'lr'],1)*np.exp(-t*2.4)[:,None]*np.minimum(1,t/.02)[:,None]; ir/=np.sqrt((ir**2).sum(0)); y=hp(dry[:N]+.75*np.stack([fftconvolve(hp(wet[:,c],180),ir[:,c])[:N] for c in(0,1)],1),28); y/=np.abs(y).max()
 v=np.zeros((N,2)); key=np.zeros(N)
 ED=lambda a,sr,t: next((k for k in sorted(range(int((t-.12)*sr),int((t+.12)*sr),sr//200),key=lambda k:np.abs(a[k:k+sr//100]).mean())),0)
-L=[(i,t) for i,t in enumerate((.15,1.72,3.95,6.35,9.7,13.85,16.2,20.4,22.7,25.0,27.05,31.3,33.5,38.6,42.2,50.35,53.1,55.95,58.5,99.87,101.5))]+[((15,0,9),102.05)]+[((11,a,b),t) for a,b,t in((0,.5,45.6),(.5,1.12,46.7),(1.12,1.56,47.8),(1.56,9,48.75))]
+L=[(i,t) for i,t in enumerate((.15,1.72,3.95,6.35,9.7,13.85,16.2,20.4,22.7,25.0,27.05,31.3,33.5,38.6,42.2,50.35,53.1,55.95,58.5,99.87,101.5,102.27))]+[((11,a,b),t) for a,b,t in((0,.5,45.6),(.5,1.12,46.7),(1.12,1.56,47.8),(1.56,9,48.75))]
 for i,t0 in L:
     n0=i if isinstance(i,int) else i[0]; sr,a=wavfile.read(f'{sys.argv[1 if isinstance(i,int) or n0==15 else 2]}/l{n0:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max()
     if n0!=i: a=a[(ED(a,sr,i[1]) if i[1] else 0):(ED(a,sr,i[2]) if i[2]<5 else None)]; z=np.where(np.abs(a)>.02)[0]; a=a[max(0,z[0]-200):z[-1]+400]; a[:120]*=np.linspace(0,1,120); a[-300:]*=np.linspace(1,0,300)

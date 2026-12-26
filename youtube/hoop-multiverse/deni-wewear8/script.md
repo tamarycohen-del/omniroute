@@ -191,3 +191,6 @@ Spoken lines (free Kokoro voices; lines in slashes are phonemes):
 
 ## L. Version 6: real places
 Same story, words and timing as section K. New pictures: the draft hall (his face from frame 0, picks 1 to 9 on the screen), a neighbourhood court in Israel for all three "ball on the floor" moments, his bed for the trade, a rainy city / gym / full arena for "nineteen months later", people voting in the street for "seventh". Heads from behind and the boy's face are the owner's drawings (faces/hb_*.png). The boy eats the ice cream on camera. "Avdija" is now one word in the narration. Code: places.js + choice.js.
+
+## M. Ice cream line (owner's wording)
+"He ate it. And it turned into a turbo." The announcer no longer shouts "Turbo!" there; the logo lands on the word "turbo" of the sentence. The beat is 3.9 s; one second of silence was cut elsewhere, so the film stays 59.9 s.
