@@ -163,7 +163,7 @@ Story: as a boy he had a back injury, stopped playing for about a month, thought
 
 Films: `source_code/choice.js` (AURA=2), voice `voice_choice.py`, sound `score_choice.py`. One ball on the floor three times: the boy picks it up, the man picks it up, and the third time the world does.
 
-One 8 on our own jersey joins the three places he played: yellow and blue, red and navy, black with red and white stripes. Colours only, no team names or logos (rule 5.6). Not cleared with the organisers; ask office@raito.ai if in doubt.
+One 8 on our own jersey joins the three places he played: a block 8 cut in three leaning parts, yellow with a blue edge, white with red stripes and three navy stars, red with a black stripe, with a thin gap in the jersey colour between them. Colours only, no team names or logos (rule 5.6). Not cleared with the organisers; ask office@raito.ai if in doubt.
 
 Spoken lines (free Kokoro voices; lines in slashes are phonemes):
 
