@@ -142,3 +142,4 @@ Built on owner notes: no doors opening; a hanukkiah in the film; a tree with rea
 - Trees: about 5,200 painted fir twigs placed one by one (3,000 on each tree in the gold hall).
 - Finale: eight hands that took other presents at the start now all reach for him.
 - Ending with his brand (owner request): "Eight teams left him under the tree. / So he brought ice cream. Turbo. / You can pick him. Vote Deni." The five official TURBO tubs come unchanged from the contest kit (`KIT=.../05_Products`, not in the repo). `finale.js`, 54.3-59.9 s. No opened lid (packaging may not be altered) and he is never "returned" inside a tub (the brand may not be shown negatively).
+- Jersey (owner request): team name ALL STAR over the 8, and the campaign's own All-Star star (PHX 27, `KIT=.../08_AllStar`, unchanged, not in the repo) where the league patch would sit. The real NBA / All-Star Game logo is not used: rule 5.6 forbids it.
