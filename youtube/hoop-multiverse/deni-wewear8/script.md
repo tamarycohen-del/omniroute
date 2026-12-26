@@ -204,3 +204,8 @@ It opens the official ballot, https://vote.nba.com (voting closes Jan 19, 2027).
 - Cut to keep 59.9 s: "It was too much", the calendar month, the silent 6-4-2-1 montage.
 - The boy's four eating faces are the owner's drawings (faces/hb_open, chew, choc, det). In the last shot he holds one drawn tub; no product photos.
 Sources: nba.com/news/trail-blazers-suns-play-in, portlandtribune.com (Apr 15, 2026), hoopsnightly.com and deniavdija.com (averages; read as search excerpts only).
+
+## P. The onions joke and the tub's size (owner's requests)
+- Right before the end: "He chose basketball. He even chose onions on pizza. Now... choose him." It is true and a known meme: in his team's "Would You Rather" topping video (March 2025) he picks onions over every other topping (ESPN's TikTok clip, nba.com/blazers video page; search excerpts only).
+- Room came from short silences, so the film stays 59.9 s.
+- The tub is now a real 250 ml size next to a hand and a head, in all three shots.

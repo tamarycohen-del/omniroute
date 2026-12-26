@@ -17,7 +17,7 @@ L=[("With the ninth pick...",.88,A),("/dˈɛni ˌævdˈiːjɑ!",.72,A),
 ("But in the fan vote, he finished seventh.",.92,N),
 ("And this time, the choice isn't his. It's yours.",.9,N),
 ("Turbo!",.8,A),("He chose basketball. Now... choose him.",.9,N),
-("/nˈʌmbɚ ˈeɪt! dˈɛni ˌævdˈiːjɑ!",.76,A),("/vˈOt dˈɛni.",.88,N),("So they brought him ice cream.",1.08,N),("He ate it.",1.0,N),("And it turned into a turbo.",1.0,N),("So he took his team to the playoffs.",1.0,N),("Twenty-three points, seven rebounds, six assists... a night.",1.15,N)]
+("/nˈʌmbɚ ˈeɪt! dˈɛni ˌævdˈiːjɑ!",.76,A),("/vˈOt dˈɛni.",.88,N),("So they brought him ice cream.",1.08,N),("He ate it.",1.0,N),("And it turned into a turbo.",1.0,N),("So he took his team to the playoffs.",1.0,N),("Twenty-three points, seven rebounds, six assists... a night.",1.15,N),("He even chose onions on pizza.",1.1,N)]
 out=sys.argv[1]; os.makedirs(out,exist_ok=True); M=os.environ['MODEL']; k=Kokoro(M+'/kokoro-v1.0.onnx',M+'/voices-v1.0.bin'); from faster_whisper import WhisperModel; w=WhisperModel(os.environ.get('WH','base.en'),compute_type='int8',cpu_threads=2); R=[]; ONLY=[int(q) for q in os.environ.get('ONLY','').split(',') if q]
 for i,(t,s,v) in enumerate(L):
     if ONLY and i not in ONLY: continue

@@ -31,7 +31,7 @@ def walk(t0,t1,L=1,bass=(35,35,31,33)):
         if L>2: put(hat(.03),t+.125,.35,-.2,.1); put(tom(96),t+.375,.3,.3,.2)
         t+=.5; k+=1
 # old time -> film time (same cuts as in choice.js); 100+u = the ice cream beat
-SEG=((0,5.9),(6.1,9.35),(9.6,12.2),(16.1,20.1),(100,103.9),(20.1,21.85),(22.1,24.15),(24.8,30.3),(30.85,32.95),(33.2,37.9),(38.3,40.95),(200,205.35),(42.0,51.35),(53.1,59.95))
+SEG=((0,3.2),(3.8,5.9),(6.1,9.35),(9.6,12.2),(16.1,19.85),(100,103.9),(20.1,21.85),(22.1,24.15),(24.8,26.65),(27.0,30.3),(30.85,32.95),(33.35,37.9),(38.5,40.95),(200,205.35),(42.0,51.1),(53.1,54.2),(300,302.0),(54.3,59.85))
 def M(t):
     if 99<=t<100: t0=M(100); return t0+t-100
     n=0; best=None
@@ -44,7 +44,7 @@ def M(t):
         if a>t and a<100: return n
         n+=b-a
     return 59.9
-DROP=((12.19,16.05),(51.36,53.09))
+DROP=((12.19,16.05),(26.66,26.99),(51.09,53.09),(54.21,54.29))
 put0=put
 def put(x,t,*a,**k):
     if not any(a0<t<b0 for a0,b0 in DROP): put0(x,M(t),*a,**k)
@@ -97,6 +97,9 @@ put(boom(4,150,27,1),50.3,1.5,send=.9); put(slap(),50.3,.9); S([38,50,57,62,66,6
 for i in range(4): q=51.7+.36*i; put(boom(1.6,120+10*i,34,.7),q,1.0+.1*i); put(clap(),q,.6); S([[43,55,59,62,67],[45,57,61,64,69],[47,59,62,66,71],[50,57,62,66,69,74]][i],q,.36,1.05,.02,.03,4200,.3)
 # the boy, then the man, into the light
 [put(step(),53.1+.5*k,.75,(-1)**k*.15,.8) for k in range(5)]; x=nz(2.7,80,500,.6,.02)*np.linspace(.3,1.4,int(2.7*SR))[:,None]; put(x,53.1,1.0,0,.6); S([43,50,55,59],53.1,1.2,.6,.2,.05,1600,.6); S([33,45,52,57,61],54.3,1.55,.9,.05,.02,2200,1.4); put(boom(1.6,100,34,.4),54.3,.8); put(whoosh(1.4,250,6000,.98),54.4,.9); [put(piano(m,2,.5),53.15+.38*i,.4,0,.7) for i,m in enumerate((67,71,74))]
+# the onions: the music stops, a cheeky pluck, then they all land
+[put(bell(m,.5),300.02+.12*i,.5,(-1)**i*.3,.15) for i,m in enumerate((74,78,81))]; put(ding(93),300.5,.7); [put(tom(150-10*i),300.8+.1*i,.5,0,.1) for i in range(2)]
+put(slap(),301.03,.8); put(boom(1.2,120,40,.5),301.03,.9); [put(tom(190+60*(i%4)),301.1+.05*i,.32,(-1)**i*.5,.1) for i in range(12)]; S([43,55,59,62,67],301.03,.9,.8,.02,.05,4200,.3)
 # the arena
 put(boom(4,140,28,1),55.85,1.4,send=.9); crowd(55.85,4.0,.85,.05); [S(c,t,d,1.15,.03,.1,5200) for c,t,d in(([38,50,57,62,66,69,74],55.85,1.05),([43,55,62,67,71,74],56.9,.95),([45,57,64,69,73,76],57.85,.65),([38,50,57,62,66,69,74],58.5,1.35))]; beat(56.4,58.45,.125,.5); [put(clap(),56.9+.5*k,.5) for k in range(4)]
 def pop(m): t=tt(.16); return np.sin(2*np.pi*np.cumsum(m*(1+1.2*np.exp(-t*50)))/SR)*np.exp(-t*26)*.8
@@ -104,10 +107,10 @@ def pop(m): t=tt(.16); return np.sin(2*np.pi*np.cumsum(m*(1+1.2*np.exp(-t*50)))/
 t=tt(3); ir=np.stack([lp(rng.normal(size=len(t)),6000) for _ in 'lr'],1)*np.exp(-t*2.4)[:,None]*np.minimum(1,t/.02)[:,None]; ir/=np.sqrt((ir**2).sum(0)); y=hp(dry[:N]+.75*np.stack([fftconvolve(hp(wet[:,c],180),ir[:,c])[:N] for c in(0,1)],1),28); y/=np.abs(y).max()
 v=np.zeros((N,2)); key=np.zeros(N)
 ED=lambda a,sr,t: next((k for k in sorted(range(int((t-.12)*sr),int((t+.12)*sr),sr//200),key=lambda k:np.abs(a[k:k+sr//100]).mean())),0)
-L=[(i,t) for i,t in enumerate((.15,1.72,3.95,6.35,9.7,13.85,16.2,20.4,22.7,25.0,27.05,31.3,33.5,38.6,42.2,50.35,53.1,55.95,58.5,99.87,101.5,102.27,200.08,202.03))]+[((11,a,b),t) for a,b,t in((0,.5,45.6),(.5,1.12,46.7),(1.12,1.56,47.8),(1.56,9,48.75))]
+L=[(i,t) for i,t in enumerate((.15,1.72,3.95,6.35,9.7,13.85,16.2,20.4,22.7,25.0,27.05,31.3,33.5,38.6,42.2,50.35,None,55.95,58.5,99.87,101.5,102.27,200.08,202.03,None,300.03)) if t]+[((11,a,b),t) for a,b,t in((0,.5,45.6),(.5,1.12,46.7),(1.12,1.56,47.8),(1.56,9,48.75))]+[((16,0,1.0),53.1),((16,1.0,9),54.3)]
 for i,t0 in L:
     if any(a0<t0<b0 for a0,b0 in DROP): continue # a line that was cut
-    n0=i if isinstance(i,int) else i[0]; sr,a=wavfile.read(f'{sys.argv[1 if isinstance(i,int) or n0==15 else 2]}/l{n0:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max()
+    n0=i if isinstance(i,int) else i[0]; sr,a=wavfile.read(f'{sys.argv[1 if isinstance(i,int) or n0!=11 else 2]}/l{n0:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max()
     if n0!=i: a=a[(ED(a,sr,i[1]) if i[1] else 0):(ED(a,sr,i[2]) if i[2]<5 else None)]; z=np.where(np.abs(a)>.02)[0]; a=a[max(0,z[0]-200):z[-1]+400]; a[:120]*=np.linspace(0,1,120); a[-300:]*=np.linspace(1,0,300)
     hall=(isinstance(i,int) or n0==15) and n0 in(0,1,15,17); a=hp(resample_poly(a,SR,sr),70 if hall else 85)
     a=np.tanh(a*2)/np.tanh(2.); a/=np.sqrt((a[np.abs(a)>.05]**2).mean())/.20
