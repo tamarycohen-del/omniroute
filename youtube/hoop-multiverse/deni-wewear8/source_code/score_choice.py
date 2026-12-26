@@ -107,7 +107,7 @@ def pop(m): t=tt(.16); return np.sin(2*np.pi*np.cumsum(m*(1+1.2*np.exp(-t*50)))/
 t=tt(3); ir=np.stack([lp(rng.normal(size=len(t)),6000) for _ in 'lr'],1)*np.exp(-t*2.4)[:,None]*np.minimum(1,t/.02)[:,None]; ir/=np.sqrt((ir**2).sum(0)); y=hp(dry[:N]+.75*np.stack([fftconvolve(hp(wet[:,c],180),ir[:,c])[:N] for c in(0,1)],1),28); y/=np.abs(y).max()
 v=np.zeros((N,2)); key=np.zeros(N)
 ED=lambda a,sr,t: next((k for k in sorted(range(int((t-.12)*sr),int((t+.12)*sr),sr//200),key=lambda k:np.abs(a[k:k+sr//100]).mean())),0)
-L=[(i,t) for i,t in enumerate((.15,1.72,3.95,6.35,9.7,13.85,16.2,20.4,22.7,25.0,27.05,31.3,33.5,38.6,42.2,50.35,None,55.95,58.5,99.87,101.5,102.27,200.08,202.03,None,300.03)) if t]+[((11,a,b),t) for a,b,t in((0,.5,45.6),(.5,1.12,46.7),(1.12,1.56,47.8),(1.56,9,48.75))]+[((16,0,1.0),53.1),((16,1.0,9),54.3)]
+L=[(i,t) for i,t in enumerate((.15,1.72,3.95,6.35,9.7,13.85,16.2,20.4,22.7,25.0,27.05,31.3,33.5,38.6,42.2,50.35,None,55.95,58.5,99.87,101.5,102.27,200.08,202.03,None,300.24)) if t]+[((11,a,b),t) for a,b,t in((0,.5,45.6),(.5,1.12,46.7),(1.12,1.56,47.8),(1.56,9,48.75))]+[((16,0,1.32),53.1),((16,1.32,9),54.52)]
 for i,t0 in L:
     if any(a0<t0<b0 for a0,b0 in DROP): continue # a line that was cut
     n0=i if isinstance(i,int) else i[0]; sr,a=wavfile.read(f'{sys.argv[1 if isinstance(i,int) or n0!=11 else 2]}/l{n0:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max()
