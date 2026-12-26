@@ -65,6 +65,8 @@ for a,b in((24.2,27.6),(43.1,46.7),(50.72,54.4),(54.4,59.4)):
 [put(bell(m,1.4),24.35+.31*i,.2,-.3,.7) for i,m in enumerate((86,85,81,78,81,85,86,90))]
 t=tt(3); ir=np.stack([lp(rng.normal(size=len(t)),6000) for _ in 'lr'],1)*np.exp(-t*2.4)[:,None]*np.minimum(1,t/.02)[:,None]; ir/=np.sqrt((ir**2).sum(0)); y=hp(dry[:N]+.75*np.stack([fftconvolve(hp(wet[:,c],180),ir[:,c])[:N] for c in(0,1)],1),28); y/=np.abs(y).max()
 v=np.zeros((N,2)); key=np.zeros(N)
-for i,t0 in enumerate((.05,4.1,6.15,9.0,10.95,16.4,21.65,24.12,27.78,29.75,32.2,35.9,38.05,40.35,43.25,46.2,54.4,56.2,57.9)):
-    sr,a=wavfile.read(f'{sys.argv[1]}/l{i:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max(); a=hp(resample_poly(a,SR,sr),85); a=np.tanh(a*2)/np.tanh(2.); a/=np.sqrt((a[np.abs(a)>.05]**2).mean())/.20; k=int(t0*SR); n=min(len(a),N-k); v[k:k+n]+=a[:n,None]; key[k:k+n]=1
+for i,t0 in enumerate((.05,4.1,6.15,9.0,10.95,16.4,21.65,24.12,27.78,29.75,32.2,35.9,38.05,40.35,43.25,46.2,54.2,56.12,57.98)):
+    sr,a=wavfile.read(f'{sys.argv[1]}/l{i:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max();
+    if i==17: e=np.convolve(np.abs(a),np.ones(sr//50)/(sr//50),'same'); z=np.where(e[int(.8*sr):int(1.7*sr)]<.02)[0]+int(.8*sr); z=max(np.split(z,np.where(np.diff(z)>1)[0]+1),key=len); print('pause',len(z)/sr); c0=max(0,len(z)-int(.12*sr)); a=np.delete(a,z[len(z)//2-c0//2:len(z)//2-c0//2+c0])  # shorter pause before the brand name
+    a=hp(resample_poly(a,SR,sr),85); a=np.tanh(a*2)/np.tanh(2.); a/=np.sqrt((a[np.abs(a)>.05]**2).mean())/.20; k=int(t0*SR); n=min(len(a),N-k); v[k:k+n]+=a[:n,None]; key[k:k+n]=1
 q=int(.18*SR); key=np.convolve(key,np.hanning(q)/np.hanning(q).sum(),'same'); m=np.tanh(y*2)*.8*(1-.62*key)[:,None]+v*.95; m=np.tanh(m*1.15)/np.tanh(1.15)*.86; m[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]; wavfile.write(sys.argv[2],SR,(np.clip(m,-1,1)*32767).astype(np.int16))
