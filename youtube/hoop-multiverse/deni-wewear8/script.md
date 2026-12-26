@@ -209,3 +209,7 @@ Sources: nba.com/news/trail-blazers-suns-play-in, portlandtribune.com (Apr 15, 2
 - Right before the end: "He chose basketball. He even chose onions on pizza. Now... choose him." It is true and a known meme: in his team's "Would You Rather" topping video (March 2025) he picks onions over every other topping (ESPN's TikTok clip, nba.com/blazers video page; search excerpts only).
 - Room came from short silences, so the film stays 59.9 s.
 - The tub is now a real 250 ml size next to a hand and a head, in all three shots.
+
+## Q. "So he woke up." (owner asked for something other than picking the ball up again)
+- "They traded him while he slept. So he woke up." On screen: his face in bed, the eyes open, then he stands in blue fire and the TRADED stamp breaks in two.
+- The ball is now picked up once by the boy, and at the end it rolls to the viewer.
