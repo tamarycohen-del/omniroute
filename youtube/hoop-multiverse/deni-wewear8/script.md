@@ -143,3 +143,8 @@ Built on owner notes: no doors opening; a hanukkiah in the film; a tree with rea
 - Finale: eight hands that took other presents at the start now all reach for him.
 - Ending with his brand (owner request): "Eight teams left him under the tree. / So he brought ice cream. Turbo. / You can pick him. Vote Deni." The five official TURBO tubs come unchanged from the contest kit (`KIT=.../05_Products`, not in the repo). `finale.js`, 54.3-59.9 s. No opened lid (packaging may not be altered) and he is never "returned" inside a tub (the brand may not be shown negatively).
 - Jersey (owner request): team name ALL STAR over the 8, and the campaign's own All-Star star (PHX 27, `KIT=.../08_AllStar`, unchanged, not in the repo) where the league patch would sit. The real NBA / All-Star Game logo is not used: rule 5.6 forbids it.
+
+## I. Version 4 (proposed Dec 26): "He Kept Walking"
+Owner on version 3: not creative enough; wants something built on Turbo, with aura. Look test only: `source_code/aura.js` (`AURA=1 FILM=6`, six stills). One walk in the dark; every "no" makes the ice-blue aura bigger; seventh = he stops and it nearly goes out; TURBO turns it orange. No purple tint. The eight giants with their backs turned still need work.
+
+> Eight teams passed on him. / He kept walking. / The ninth took him. Then traded him in his sleep. / He kept walking. / Nineteen months later... All-Star. The first his country ever had. / He kept walking. / Then came the fan vote. Seventh. / He stopped. / Because the last step isn't his. / It's yours. / Tokyo. Paris. Rio. One vote. One more gear. / TURBO. / Sixth. Fourth. Second. First. / Now walk him in. Vote Deni.
