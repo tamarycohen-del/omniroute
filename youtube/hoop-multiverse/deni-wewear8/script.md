@@ -250,3 +250,7 @@ The joke now follows his averages: "...a night. He even chose onions on pizza. B
 
 ## W. v21: new faces (owner sheet, Dec 26)
 prd = "A night"; win = the All-Star TV and the kid's TV; wor = the seventh place. The fourth (wet eyes) was tried on the end card and looked sad next to the product, so the end keeps the smile.
+
+## X. v22: new faces for everyone (owner's nine sheets, Dec 27)
+Curly hair for Deni and for the boy, front and back. All sheets share one framing, so `face_cut_1024.py` cuts them by fixed coordinates and the moods line up. neu, det, hap, joy, shut and the four boy faces are the owner's; "surprised" and "worried" are small warps of neu; win = joy, prd = hap. The backs of the heads are ours: his curls over the old back.
+`rig.html` is a fixed copy of the figure page (the shared one changed for the Wemby films and broke this film). Story, voice, music and timing did not change.

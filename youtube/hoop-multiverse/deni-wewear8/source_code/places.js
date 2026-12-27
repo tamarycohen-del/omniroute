@@ -46,6 +46,7 @@ const square = (hz) => { place('square', hz, () => { full(-OY, HZ, lgv(-200, HZ,
 
 // the heads from behind, and the boy's face. k = [ear-to-ear width in the 1200 x 1800 figure, y of the hair top, where the neck starts to taper, where it ends (share of the picture height)]
 const HCACHE = {}; const headImg = (n) => { if (HCACHE[n]) return HCACHE[n]; const im = window.HB[n], [a, b, to] = { man: [0.70, 0.865, 0.76], kid: [0.70, 0.865, 0.76], face: [0.80, 0.90, 0.84] }[n] || [0.80, 0.90, 0.84], c = document.createElement('canvas'); c.width = im.width; c.height = Math.round(im.height * b); const x = c.getContext('2d'); for (let y = 0; y < c.height; y++) { const t = clamp((y / im.height - a) / (b - a) * 1.6), k = lerp(1, to, t * t * (3 - 2 * t)); x.drawImage(im, 0, y, im.width, 1, im.width * (1 - k) / 2, y, im.width * k, 1); } return (HCACHE[n] = c); };
-window.headBack = (x, n, cx, bot, w) => { const c = headImg(n), h = w * c.height / c.width; x.imageSmoothingQuality = 'high'; x.drawImage(c, cx - w / 2, bot - h, w, h); };
+window.headBack = (x, n, cx, bot, w) => { const c = headImg(n); w *= c.width / (c.width - 2 * ({ man: 50, kid: 38 }[n] || 20)); const h = w * c.height / c.width;   // w = ear to ear; the curls stick out on both sides
+  x.imageSmoothingQuality = 'high'; x.drawImage(c, cx - w / 2, bot - h, w, h); };
 window.PL = { follow, court, stage, SCR, crowdF, arena, street, bed, blanket, square, glowAt };
 })();
