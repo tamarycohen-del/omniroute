@@ -32,3 +32,6 @@ On screen over the last line: Send this to your dad. Debate question (caption): 
 
 ## Animation pass (v3): Christmas set pieces, same story, words and faces
 Bulb sign "UP 23" behind him; the game inside a snow globe; Bronny as a present; jerseys on the garland; 40,000 points fall as basketball ornaments; dad and boy become the players' shadows; fadeaway under a star; ball camera, the miss flies into the lens; flip board 1-0; ending pulls out of the same globe.
+
+## Light pass (trial, off by default)
+`QS='?fx=1' bash full.sh ...` adds light beams the players cut, a warm edge light on them, and snow with depth. Without it the film is the same as v3. The owner decides if we keep it.
