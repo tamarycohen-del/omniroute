@@ -269,3 +269,6 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 - Owner: the earlier music (the part that repeats, song 1.25x, CLEAN mix) is good after all, back to it (no SHIFT). The sound of the two-finger stop 2.5 dB lower (4th argument of open5_sfx.py).
 - Cover for part 3 ("LEBRON LOST ON PURPOSE", thumbs.js 3): LeBron in the Iron Man suit under white-hood Victor; no Embiid or Brunson, to keep the surprise.
 - Cover for part 3 changed: LeBron under Victor looked like the cover of part 2. New one: LeBron in front with Shai, Tatum, KD, Steph and Mitchell, "ALL-STARS ASSEMBLE".
+
+## Dec 27: part 2 Trial Reels, letter colours only (owner: "the hook stays, this video worked")
+Three versions of the posted cut: red, gold + white, ice blue. Only titles and captions change (`PALS` / `setPal` in `endcard.js`, default = the posted film); rendered with `trial_colors.mjs` from the Dec 24 code, reel sound copied.
