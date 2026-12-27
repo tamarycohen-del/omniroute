@@ -35,3 +35,6 @@ Bulb sign "UP 23" behind him; the game inside a snow globe; Bronny as a present;
 
 ## Light pass (trial, off by default)
 `QS='?fx=1' bash full.sh ...` adds light beams the players cut, a warm edge light on them, and snow with depth. Without it the film is the same as v3. The owner decides if we keep it.
+
+## People (v5)
+Nick Nurse (coach) replaces the black shape and says his own quote; Austin Reaves #15 replaces the generic Laker (Doncic did not play that night). Faces: owner's sheets.
