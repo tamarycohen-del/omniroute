@@ -11,7 +11,8 @@ k = 'if ((PART3 || t >= CUE.end) && !CLEAN) caption2('; i = s.index(k); j = s.in
 one("fetch(P3Q ? './p3_words.json' : './p2_words.json')", "fetch('./lb_words.json')"); one("if (!P3Q) fetch('./p2_warp.json')", "if (false) fetch('./p2_warp.json')")
 k = 'const spritesP = '; i = s.index(k); s = s[:i] + open(os.path.join(H, 'film.js')).read() + "\nfor (const k in SPRK) delete SPRK[k];\nObject.assign(SPRK, { LJ: 'lj_neu', LJ_AN: 'lj_ser', LJ_SD: 'lj_wow', LJ_SM: 'lj_hap', LJL: 'lj_lau', BRO: 'br_neu', BRO_AN: 'br_ser', BRO_SD: 'br_wow', BRO_SM: 'br_hap' });\n" + s[i:]
 one("fetch('./sprites.json')", "fetch('./faces/sprites.json')"); one("imgL('./' + n + '.png')", "imgL('./faces/' + n + '.png')")
-one("contrast(1.12) saturate(1.25)", "contrast(1.1) saturate(1.06)")   # owner: no red skin
+one("contrast(1.12) saturate(1.25)", "contrast(1.05) saturate(0.98)")   # owner: no red skin
+one('rgba(255,240,220,0.22)', 'rgba(250,250,250,0.14)'); one('rgba(255,214,170,0.08)', 'rgba(230,230,230,0.05)')
 one("const capF = (s) => `${Math.round(s * 1.06)}px ${EFONT}`;", "const capF = (s) => `${Math.round(s * 1.0)}px Anton`;")   # a true story: plain heavy captions, not the superhero metal ones
 i = s.index('const capWord = '); j = s.index('g.drawImage(e.c', i); s = s[:i] + s[i:j].replace("#04100a", "#0b0d13") + s[j:]
 open(os.path.join(H, 'lb.html'), 'w').write(s); print('ok')
