@@ -29,3 +29,6 @@ On screen over the last line: Send this to your dad. Debate question (caption): 
 - `source_code/film.js` (28 shots cut on the words), `build.py` -> `lb.html` (reuses the rig page of wemby-battleworld), `voice.py` (free temporary voice, Kokoro), `sfx.py` (own effects, no music), `full.sh` (render). 46.6 s.
 - Faces: owner's sheets, cut with `tools/face_cut.py`, then `face_finish.py` (white headband put back, narrow soft neck, no red skin).
 - The coach is only a shape, the dad and the boy at sunset are an illustration, not a real event.
+
+## Animation pass (v3): Christmas set pieces, same story, words and faces
+Bulb sign "UP 23" behind him; the game inside a snow globe; Bronny as a present; jerseys on the garland; 40,000 points fall as basketball ornaments; dad and boy become the players' shadows; fadeaway under a star; ball camera, the miss flies into the lens; flip board 1-0; ending pulls out of the same globe.
