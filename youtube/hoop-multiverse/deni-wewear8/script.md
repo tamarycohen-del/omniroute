@@ -254,3 +254,5 @@ prd = "A night"; win = the All-Star TV and the kid's TV; wor = the seventh place
 ## X. v22: new faces for everyone (owner's nine sheets, Dec 27)
 Curly hair for Deni and for the boy, front and back. All sheets share one framing, so `face_cut_1024.py` cuts them by fixed coordinates and the moods line up. neu, det, hap, joy, shut and the four boy faces are the owner's; "surprised" and "worried" are small warps of neu; win = joy, prd = hap. The backs of the heads are ours: his curls over the old back.
 `rig.html` is a fixed copy of the figure page (the shared one changed for the Wemby films and broke this film). Story, voice, music and timing did not change.
+
+v23: the backs of the two heads are now the owner's own sheets (Deni and the boy).

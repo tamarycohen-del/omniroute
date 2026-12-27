@@ -41,22 +41,9 @@ if __name__=='__main__':
     json.dump(SP,open(F+'sprites.json','w'),indent=1)
     for n,m in (('det','kdet'),('open','kopen'),('chew','kchew'),('choc','kchoc'),('face','kdet')):
         c,al=matte(u(m)); x0,x1=X(512-262),X(512+262); y0,y1=Y(90),Y(932); save('hb_'+n,c[y0:y1,x0:x1],al[y0:y1,x0:x1],720/(2*496))   # ears = 720 px wide, the curls stick out 20 px each side
-    # the head from behind: his new curls over the old back (ears, neck, short fade stay)
-    c,al=matte(neu); g=cv2.cvtColor(neu,cv2.COLOR_BGR2GRAY); h,w=g.shape
-    dark=((g<105)&(np.arange(h)[:,None]<Y(392))).astype(np.float32)*al; top=al*(np.arange(h)[:,None]<Y(330)); 
-    ys,xs=np.mgrid[0:h,0:w].astype(np.float32); sx=(xs/2+230); sy=(ys/2+70)
-    base=np.array([26,29,38],np.float32)   # darkest hair (bgr)
-    base=np.median(neu[Y(330):Y(420),X(285):X(305)].reshape(-1,3),0).astype(np.float32)
-    nape=545-95*np.clip(abs(sx-512)/215,0,1)**2.2+9*np.sin(sx*.33)*np.cos(sx*.11)+6*np.sin(sx*.79); cap=np.clip((nape-sy)/1.2,0,1)*np.clip((228-abs(sx-512))/1.5,0,1)*(sy>255); sidec=al*(sy<455)*((sx<330)|(sx>690)); hair=np.maximum.reduce([np.where(sy<270,al,0),cap*np.where(sy<455,np.maximum(al,0),1),sidec])
-    C=np.broadcast_to(base,neu.shape).copy(); hi=((g>38)&(g<105)&(sy<310)).astype(np.float32); lum=neu.astype(np.float32); up=(sy<268)[...,None]; C=np.where(up,c,C)
-    curl=(np.clip((g.astype(np.float32)-g[Y(330):Y(420),X(285):X(305)].mean()-8)/14,0,1)*(g<110)*(sy>150)*(sy<300))
-    for dx,dy,fl,am in ((0,118,1,.95),(26,212,0,.8),(-34,268,1,.55)):
-        m=curl[:, ::-1] if fl else curl; q=neu[:, ::-1] if fl else neu; M=np.float32([[1,0,2*dx],[0,1,2*dy]]); m2=cv2.warpAffine(m,M,(w,h)); q2=cv2.warpAffine(q,M,(w,h)).astype(np.float32); m2=m2*am*(sy>262)*np.clip((nape-10-sy)/12,0,1); C=C*(1-m2[...,None])+q2*m2[...,None]
-    for n in ('man','kid'):
-        o=cv2.imread(H+'hb_'+n+'.png',-1) if not os.path.exists(N+'old_hb_'+n+'.png') else cv2.imread(N+'old_hb_'+n+'.png',-1); cv2.imwrite(N+'old_hb_'+n+'.png',o); S=o.shape[1]/(2*(482 if n=='man' else 496)); pad=round(26*2*S); x0,x1=512-(241 if n=='man' else 248)-26,512+(241 if n=='man' else 248)+26
-        cw=o.shape[1]+2*pad; Cr=cv2.resize(C[Y(90):,X(x0):X(x1)].astype(np.float32),None,fx=S,fy=S,interpolation=cv2.INTER_AREA); Hr=cv2.resize(hair[Y(90):,X(x0):X(x1)].astype(np.float32),None,fx=S,fy=S,interpolation=cv2.INTER_AREA)
-        T=np.zeros((o.shape[0],cw,4),np.float32); T[:,pad:pad+o.shape[1]]=o; hh,ww=min(T.shape[0],Hr.shape[0]),min(cw,Hr.shape[1]); Hm=np.zeros(T.shape[:2],np.float32); Hm[:hh,:ww]=Hr[:hh,:ww]; Cm=np.zeros(T.shape[:2]+(3,),np.float32); Cm[:hh,:ww]=Cr[:hh,:ww]
-        yk=int(.38*T.shape[0]); T[:yk,:,3]=0; A=T[...,3]/255; A2=Hm+A*(1-Hm); T[...,:3]=(Cm*Hm[...,None]+T[...,:3]*(A*(1-Hm))[...,None])/np.maximum(A2,1e-3)[...,None]; T[...,3]=A2*255; cv2.imwrite(F+'hb_'+n+'.png',np.clip(T,0,255).round().astype(np.uint8)); print(n,T.shape,'pad',pad)
+    # the head from behind (owner's sheets, same framing); ears = 936 / 720 px wide, the curls stick out: pad = PADS in places.js
+    for n,ew,px in (('man',488,936),('kid',500,720)):
+        c,al=matte(u('b'+n)); S=px/(2*ew); y0,y1=Y(90),Y(932); o=save('hb_'+n,c[y0:y1,X(246):X(778)],al[y0:y1,X(246):X(778)],S); print(n,o.shape,'pad',round((532-ew)*S))
     I=[]
     for k in ['d8_'+q for q in ('neu','det','hap','joy','shut','wor','sho')]+['hb_'+q for q in ('det','open','chew','choc','man','kid')]:
         a=cv2.imread(F+k+'.png',-1).astype(np.float32); al=a[...,3:]/255; o=a[...,:3]*al+np.array([60,120,40])*(1-al); o=cv2.resize(o.astype(np.uint8),(round(520*o.shape[1]/o.shape[0]),520),interpolation=cv2.INTER_AREA); cv2.putText(o,k,(4,18),0,.6,(255,255,255),2); I.append(o)
