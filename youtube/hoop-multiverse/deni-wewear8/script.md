@@ -256,3 +256,8 @@ Curly hair for Deni and for the boy, front and back. All sheets share one framin
 `rig.html` is a fixed copy of the figure page (the shared one changed for the Wemby films and broke this film). Story, voice, music and timing did not change.
 
 v23: the backs of the two heads are now the owner's own sheets (Deni and the boy).
+
+## Y. Cinematic light (from the owner's three.js brief, drawn in 2D: `fx.js`)
+Story, faces, timing, camera and sound did not change. Switches: `LOOK=beams,shadow,refl,fog,dust,grain,rim` (default all), `LOOK=0` = the film without it.
+Taken: light beams that the actor cuts, real shadows on the floor, polished floors that reflect, low haze, floating dust with depth inside the beams, wood fibres, edge light in the colour of the place.
+Left out because the film has no such thing or it would hurt: terrain, trees, snow, 3D materials, collapse, 16:9 / 24 fps. Nothing is drawn over the Turbo tub shots.
