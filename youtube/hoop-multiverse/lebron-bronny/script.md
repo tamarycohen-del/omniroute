@@ -24,3 +24,8 @@ On screen over the last line: Send this to your dad. Debate question (caption): 
 - Nick Nurse: "You need to go guard that guy out there." LeBron: "He got the stop", "1-0, Bronny."
 - LeBron 24 points, 12 rebounds, 6 assists, number 23; Bronny number 9, 7 points. Bronny did not speak to reporters.
 - Not known, so never claimed: that he missed on purpose.
+
+## Film (v1, Dec 27)
+- `source_code/film.js` (28 shots cut on the words), `build.py` -> `lb.html` (reuses the rig page of wemby-battleworld), `voice.py` (free temporary voice, Kokoro), `sfx.py` (own effects, no music), `full.sh` (render). 46.6 s.
+- Faces: owner's sheets, cut with `tools/face_cut.py`, then `face_finish.py` (white headband put back, narrow soft neck, no red skin).
+- The coach is only a shape, the dad and the boy at sunset are an illustration, not a real event.
