@@ -1,0 +1,26 @@
+# LeBron vs Bronny (Christmas Day 2026)
+
+Owner chose it Dec 27. True story, no superheroes. Text NOT approved for recording yet.
+
+## Narration
+1. LeBron was up twenty-three points. So why did he walk back in?
+2. It was Christmas. His Sixers were destroying the Lakers.
+3. But then a Lakers guard came off the bench. Bronny. His son.
+4. For two years, they wore the same jersey. But in the entire history of the NBA, no father had ever played against his son.
+5. So his coach yelled, "You need to go guard that guy out there."
+6. LeBron checked back in. And he got the ball.
+7. But Bronny was standing in front of him.
+8. Over forty thousand career points... against his own kid.
+9. He turned. He faded away.
+10. And he missed.
+11. The Sixers won by twenty-two. But after the game, LeBron gave a different score.
+12. "One-zero... Bronny."
+
+On screen over the last line: Send this to your dad. Debate question (caption): Did LeBron miss on purpose?
+
+## Facts (read through search results; the sites are blocked here)
+- 76ers 126, Lakers 104, Dec 25 2026, Los Angeles. First father and son to play against each other in the NBA (ESPN, ABC, Sky Sports).
+- Bronny in with 5:48 left in the 4th; LeBron back in at 4:28 to 4:30 with Philadelphia up 114-91; 1:12 against each other; LeBron took the only shot, a turnaround fadeaway, and missed.
+- Nick Nurse: "You need to go guard that guy out there." LeBron: "He got the stop", "1-0, Bronny."
+- LeBron 24 points, 12 rebounds, 6 assists, number 23; Bronny number 9, 7 points. Bronny did not speak to reporters.
+- Not known, so never claimed: that he missed on purpose.
