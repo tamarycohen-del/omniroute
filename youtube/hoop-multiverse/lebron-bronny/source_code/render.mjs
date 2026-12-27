@@ -10,5 +10,6 @@ pg.on('pageerror', (e) => console.error('PAGEERR', e.message));
 await pg.goto(`http://127.0.0.1:${port}/lb.html${process.env.QS || ''}`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
 fs.mkdirSync(out, { recursive: true });
 const LIST = process.env.FRAMES ? process.env.FRAMES.split(',').map(Number) : Array.from({ length: Math.floor((b - a) / step) + 1 }, (_, i) => +a + i * step);   // FRAMES=1,5,9 renders only those
-for (const f of LIST) { const t0 = Date.now(); const d = await pg.evaluate((f) => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.97); }, f); fs.writeFileSync(path.join(out, `f${String(f).padStart(4, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64')); if (process.env.TIME) console.log(f, Date.now() - t0); }
+const WP = JSON.parse(fs.readFileSync(path.join(ROOT, 'lb_warp.json'))); const wf = (n) => { const t = n / 30; let i = 0; while (i < WP.length - 2 && t >= WP[i + 1][0]) i++; const [p, q] = [WP[i], WP[i + 1]]; return 30 * (p[1] + (t - p[0]) / (q[0] - p[0]) * (q[1] - p[1])); };   // real time -> shot clock
+for (const f of LIST) { const t0 = Date.now(); const d = await pg.evaluate((f) => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.97); }, wf(f)); fs.writeFileSync(path.join(out, `f${String(f).padStart(4, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64')); if (process.env.TIME) console.log(f, Date.now() - t0); }
 await br.close(); srv.close(); console.log('done', a, b);

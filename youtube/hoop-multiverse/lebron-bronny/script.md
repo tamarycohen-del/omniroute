@@ -1,6 +1,6 @@
 # LeBron vs Bronny (Christmas Day 2026)
 
-Owner chose it Dec 27. True story, no superheroes. Text NOT approved for recording yet.
+Owner chose it Dec 27. True story, no superheroes. Text approved and recorded Dec 27.
 
 ## Narration
 1. LeBron was up twenty-three points. So why did he walk back in?
@@ -38,3 +38,7 @@ Bulb sign "UP 23" behind him; the game inside a snow globe; Bronny as a present;
 
 ## People (v5)
 Nick Nurse (coach) replaces the black shape and says his own quote; Austin Reaves #15 replaces the generic Laker (Doncic did not play that night). Faces: owner's sheets.
+
+## Recording and final (Dec 27)
+Clancy (FLpz0UhC9a7CIfUSBo6S), eleven_v4, one take, 717 credits, 43.7 s film. `voice_el.py` keeps the take whole (three longer silences) and writes `lb_warp.json`; `render.mjs` and `sfx.py` use it, so shots and effects follow the new voice. Final render: `QS='?fx=1'`, frames 0-1311. No music (the owner adds it). Free ElevenLabs plan: needs attribution.
+Caption question: Did LeBron miss on purpose?

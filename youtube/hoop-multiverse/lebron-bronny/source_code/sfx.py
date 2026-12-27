@@ -2,7 +2,7 @@
 import os, sys, wave, json, numpy as np
 from scipy.signal import resample_poly
 H = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(H, '..', '..', 'wemby-battleworld', 'source_code', 'sfx2.py')).read(); src = src[:src.index('# Victor / the worlds')]
-a = src.index('WA='); b = src.index('\n', a); src = src[:a] + 'real=lambda t: t' + src[b:]; src = src.replace('END=real(54.9)', 'END=46.6'); exec(src)
+REAL, SHOT = zip(*json.load(open(os.path.join(H, 'lb_warp.json')))); a = src.index('WA='); b = src.index('\n', a); src = src[:a] + 'real=lambda t: float(np.interp(t, SHOT, REAL))' + src[b:]; src = src.replace('END=real(54.9)', 'END=REAL[-1]'); exec(src)
 bell = lambda t, f, a: add(t, sum(np.sin(2 * np.pi * f * m * T(.9)) * np.exp(-T(.9) * (5 + 3 * m)) for m in (1, 2.76)), a)
 crowd(0, 1.9, .2); whoosh(.35, .5, .7); boom(.68, 1.0); steps(.2, 5, .49, .4); boom(1.88, .7, 70); whoosh(2.74, .3, .6); boom(3.14, 1.5, 60, 1.3); boom(3.36, .9)
 whoosh(4.2, .35, .7); crowd(4.2, 3.5, .3); [add(4.3 + k * .13, sum(np.sin(2 * np.pi * f * m * T(.5)) * np.exp(-T(.5) * (9 + 3 * m)) for m in (1, 2.76)), .06) for k, f in enumerate((2093, 2093, 2349, 2093, 2637))]; [bounce(4.3 + k * .45, .5) for k in range(3)]
