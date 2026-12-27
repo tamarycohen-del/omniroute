@@ -272,3 +272,4 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 
 ## Dec 27: part 2 Trial Reels, letter colours only (owner: "the hook stays, this video worked")
 Three versions of the posted cut: red, gold + white, ice blue. Only titles and captions change (`PALS` / `setPal` in `endcard.js`, default = the posted film); rendered with `trial_colors.mjs` from the Dec 24 code, reel sound copied.
+Same day (owner): the man who opens Steph's door stays a black shadow to the end, so viewers ask who it is (`WHO=1` in `trial_colors.mjs`, `shadowMan` in `p2.js`). The posted film is unchanged.

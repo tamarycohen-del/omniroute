@@ -6,6 +6,7 @@ const types = { '.html': 'text/html', '.json': 'application/json', '.ttf': 'font
 const srv = http.createServer((q, r) => { const nm = decodeURIComponent(q.url.split('?')[0]); let f = path.join(ROOT, nm); if (!fs.existsSync(f)) f = path.join(ROOT, '../../wemby-doom/source_code', nm); if (nm.includes('..') || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise((res) => srv.listen(0, '127.0.0.1', res)); const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 1440, height: 2560 } });
 pg.on('pageerror', (e) => console.error('PAGEERR', e.message)); await pg.goto(`http://127.0.0.1:${srv.address().port}/bw.html?v=4`); await pg.waitForFunction(() => window.ready === true && window.P2W && window.P2A, null, { timeout: 30000 });
+if (process.env.WHO) await pg.evaluate(() => { window.WHO = 1; });   // the man at Steph's door stays a shadow
 fs.mkdirSync(out, { recursive: true });
 const shot = async (f) => (await pg.evaluate(([f, P]) => P.map((n) => { window.setPal(n); window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.95); }), [f, P])).map((d) => Buffer.from(d.split(',')[1], 'base64'));
 if (list) for (const f of list.split(',')) (await shot(+f)).forEach((d, i) => fs.writeFileSync(path.join(out, `${P[i]}_${f.padStart(4, '0')}.jpg`), d));
