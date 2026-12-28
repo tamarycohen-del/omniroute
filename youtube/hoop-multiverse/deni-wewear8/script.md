@@ -261,3 +261,12 @@ v23: the backs of the two heads are now the owner's own sheets (Deni and the boy
 Story, faces, timing, camera and sound did not change. Switches: `LOOK=beams,shadow,refl,fog,dust,grain,rim` (default all), `LOOK=0` = the film without it.
 Taken: light beams that the actor cuts, real shadows on the floor, polished floors that reflect, low haze, floating dust with depth inside the beams, wood fibres, edge light in the colour of the place.
 Left out because the film has no such thing or it would hurt: terrain, trees, snow, 3D materials, collapse, 16:9 / 24 fps. Nothing is drawn over the Turbo tub shots.
+
+## Z. v25: we see his face (owner: "too many shots look at him from behind, people want to see Deni"; he did not like the body from behind)
+Same story, voice, music, captions, light and length. About 19 seconds that showed Deni or the boy from behind are now from the front.
+- `front.js`: a real front body for the boy (two-bone arms and legs, weight from leg to leg, hands with fingers), standing, walking and sitting. The old body was the back view with a face on it.
+- `kid_moods.py`: sad and "ouch", small warps of the owner's own drawings of the boy.
+- The boy lets the ball go and walks to us; flinches and holds his back; is pushed around; sits with his chin in his hands; turns to the open door and puts a hand on the ball; looks at the exit, then at the ball; dribbles to us.
+- Deni jumps with joy at the ninth pick, dribbles hand to hand in the arena, loads up and bursts into TURBO, and at the end hands the ball to the next boy ("Now... choose him").
+- `dribble_sfx.py`: soft bounces for the new dribbles on top of the finished mix.
+Still from behind on purpose: the children in front of the TV and the next boy (he has no face drawing).
