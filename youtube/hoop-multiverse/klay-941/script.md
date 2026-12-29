@@ -42,4 +42,4 @@ On screen at the end: Send this to a Warriors fan. Caption question: Would you h
 
 ## Film
 `source_code/film.js` (31 shots cut on the words), `build.py` -> `kl.html` (reuses the rig page of wemby-battleworld), `voice.py`, `sfx.py` (own effects, no music), `full.sh`.
-Heads are our own stand-ins until the owner's sheets arrive. He is always seen from the front.
+Heads: the owner's sheets (Klay 5 moods, Curry 3, Kerr 2), cut with `face_finish.py` (colour key on the flat grey, neck cut along the jaw). He is always seen from the front.
