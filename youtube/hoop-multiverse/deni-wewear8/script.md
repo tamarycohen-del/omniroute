@@ -270,3 +270,7 @@ Same story, voice, music, captions, light and length. About 19 seconds that show
 - Deni jumps with joy at the ninth pick, dribbles hand to hand in the arena, loads up and bursts into TURBO, and at the end hands the ball to the next boy ("Now... choose him").
 - `dribble_sfx.py`: soft bounces for the new dribbles on top of the finished mix.
 Still from behind on purpose: the children in front of the TV and the next boy (he has no face drawing).
+
+## Final: ElevenLabs narration (owner approved, Dec 30)
+Clancy (FLpz0UhC9a7CIfUSBo6S), eleven_v4, one take, 994 credits. The picture is v25, untouched: `voice_el.py` cuts the take into 41 phrases and puts each on its caption (largest speed-up 7%); `EL=<dir> score_choice.py` mixes them with our score, then `dribble_sfx.py`. 59.9 s, 1080x1920, -14.1 LUFS, peak -1.9 dBFS. The code in the Tokyo shot was decoded in 32 frames in a row.
+Averages rechecked Dec 30: 22.6 / 7.5 / 6.3 before the 34-point game of Dec 29, so 23 / 7 / 6 holds. The organisers had not answered the open questions (drawn tub, the code's address, the 8's colours) when it was posted.

@@ -28,6 +28,11 @@ for tag, a, b, c, d in sm.get_opcodes():
     elif tag == 'replace':
         s, e = W[c][1], W[d-1][2]; D.update({a+k: (s+(e-s)*k/(b-a), s+(e-s)*(k+1)/(b-a)) for k in range(b-a)})
         print('differs:', [w[0] for w in T[a:b]], '->', [w[0] for w in W[c:d]])
+    elif tag == 'delete':   # a shout whisper skipped: the loudest stretch of sound between its neighbours
+        g = int(W[c-1][2]*SR), int(W[c][1]*SR); e = np.sqrt(np.convolve(x[g[0]:g[1]]**2, np.ones(2400)/2400, 'same')); k = int(np.argmax(e)); q = k; r = k
+        while q > 0 and e[q] > .008: q -= 1
+        while r < len(e)-1 and e[r] > .008: r += 1
+        D.update({a+j: ((g[0]+q+(r-q)*j/(b-a))/SR, (g[0]+q+(r-q)*(j+1)/(b-a))/SR) for j in range(b-a)}); print('found by sound:', [w[0] for w in T[a:b]], round((g[0]+q)/SR,2), round((g[0]+r)/SR,2))
     else: print(tag, [w[0] for w in T[a:b]], [w[0] for w in W[c:d]])
 first = [next(k for k, t in enumerate(T) if t[1] == i) for i in range(len(P))]; last = [max(k for k, t in enumerate(T) if t[1] == i) for i in range(len(P))]
 env = np.sqrt(np.convolve(x**2, np.ones(720)/720, 'same')); cut = [0]
