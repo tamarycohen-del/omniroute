@@ -293,3 +293,6 @@ Risk: rule 10 lets the brand reuse the film on TV and in shops, where a credit i
 
 ## Contest cover
 `node render8.mjs <dir> t -1` draws it: the kid and the man, both in the 8, "HE ALMOST QUIT" / "WE WEAR 8". All text sits inside the 3:4 crop of the profile grid.
+
+## 4K
+`RES=2160 OUTW=2160 CRF=20 node render8.mjs ...` draws the same film at 2160 x 3840: the figure canvas is twice as fine, glows, blurs and haze scale with the picture. Without RES the old 1440 canvas is used.
