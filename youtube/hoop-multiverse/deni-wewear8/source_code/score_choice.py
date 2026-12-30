@@ -50,6 +50,11 @@ DROP=((3.16,3.7),(5.75,6.05),(12.06,16.05),(26.66,26.99),(51.09,53.09),(54.21,54
 put0=put
 def put(x,t,*a,**k):
     if not any(a0<t<b0 for a0,b0 in DROP): put0(x,M(t),*a,**k)
+MUS=os.environ.get('MUS') # a licensed track, already cut to 59.9 s (music_cut.py): only our effects stay, every note and beat of our own score is silent
+if MUS:
+    S=P=horn=beat=lambda *a,**k: None
+    piano=bell=ding=tom=clap=hat=sub=crash=lambda *a,**k: np.zeros(480)
+    def walk(t0,t1,*a,**k): [put(step(),t0+.5*i,.75,(-1)**i*.15,.4) for i in range(int((t1-t0+.45)/.5))]
 # 0: the draft. eight lights slam off, a held breath, the name, the roar
 S([23,35,47],0,1.7,.6,.02,.05,700,.6); [put(lampoff(),q,.55+.04*i,(-1)**i*.3,.5) for i,q in enumerate((.12,.28,.44,.6,.76,.92,1.08,1.24))]; put(whoosh(.6,300,4000,.95),1.1,.5); put(bell(83,2),1.3,.4,0,.7)
 put(boom(3,130,30,.8),1.7,1.2,send=.8); S([35,47,54,59,62,66],1.7,2.1,1.0,.03,.4,3400); crowd(2.6,1.4,.5); T0=1.7; fire(2,.3); put(boom(2,110,34,.5),2.34,.8)
@@ -114,6 +119,7 @@ for t,g in((1.7,.45),(22.62,.35),(31.85,.4),(35.05,.14),(200.0,.4),(50.3,.55),(5
 def pop(m): t=tt(.16); return np.sin(2*np.pi*np.cumsum(m*(1+1.2*np.exp(-t*50)))/SR)*np.exp(-t*26)*.8
 [put(pop((370,415,494,587)[i]),58.36+.08*i,.8,(-.5,.5,-.5,.5)[i],.3) for i in range(4)]; put(boom(2.5,130,30,.7),58.5,1.1)
 t=tt(3); ir=np.stack([lp(rng.normal(size=len(t)),6000) for _ in 'lr'],1)*np.exp(-t*2.4)[:,None]*np.minimum(1,t/.02)[:,None]; ir/=np.sqrt((ir**2).sum(0)); y=hp(dry[:N]+.75*np.stack([fftconvolve(hp(wet[:,c],180),ir[:,c])[:N] for c in(0,1)],1),28); y/=np.abs(y).max()
+if MUS: mu=wavfile.read(MUS)[1][:N]/32768; mu=mu/np.sqrt((mu**2).mean())*.115; y*=.5; y[:len(mu)]+=mu
 v=np.zeros((N,2)); key=np.zeros(N)
 ED=lambda a,sr,t: next((k for k in sorted(range(int((t-.12)*sr),int((t+.12)*sr),sr//200),key=lambda k:np.abs(a[k:k+sr//100]).mean())),0)
 CITY=((0,.62,45.6),(.62,1.34,46.7),(1.34,2.15,47.76),(2.15,9,48.75)) # "Tokyo... Paris... Tel Aviv... Every vote, one more gear."

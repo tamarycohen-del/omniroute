@@ -283,3 +283,8 @@ Averages rechecked Dec 30: 22.6 / 7.5 / 6.3 before the 34-point game of Dec 29, 
 Sources (search excerpts): oregonlive.com Dec 2025, basketballnetwork.net, blazersedge.com Sep 2024.
 
 **v27 (owner):** a longer breath before "So they brought him ice cream" (about 0.4 s instead of almost none), so the line starts on the picture of the tub. Length unchanged, 59.9 s.
+
+## Licensed music options (Dec 30, owner to choose)
+`MUS=<cut.wav> score_choice.py ...` silences every note and beat of our own score, keeps the effects and lays a licensed track under the voice. `music_cut.py` picks the start so that the track's accents fall on the film's big moments, and stops it for the onions.
+All by Kevin MacLeod (incompetech.com), Creative Commons By Attribution 4.0, commercial use allowed, **credit required in the caption**: "Heroic Age" (recommended), "Rynos Theme", "Long Road Ahead". The tracks themselves are not in the repo.
+Risk: rule 10 lets the brand reuse the film on TV and in shops, where a credit is hard to show. Our own score needs no licence.
