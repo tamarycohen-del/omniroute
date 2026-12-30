@@ -12,7 +12,7 @@ def M(t):
         n += b - a
 # phrase, old clock, hall
 P = [("With the ninth pick",.15,1),("Deni Avdija",1.72,1),("But this almost never happened",3.95,0),("Years earlier this kid stopped playing basketball",6.35,0),("His back hurt",9.75,0),("The older boys were tougher",10.72,0),
-("He thought about quitting",16.22,0),("But someone at home asked him not to",17.6,0),("So they brought him ice cream",99.87,0),("He ate it",101.5,0),("And it turned into a turbo",102.27,0),("So he had to choose",20.35,0),("He picked up the ball",22.72,0),("And the ninth team picked him",25.02,0),
+("He thought about quitting",16.22,0),("But someone at home asked him not to",17.5,0),("So they brought him ice cream",100.2,0),("He ate it",101.67,0),("And it turned into a turbo",102.27,0),("So he had to choose",20.35,0),("He picked up the ball",22.72,0),("And the ninth team picked him",25.02,0),
 ("But four years later",27.2,0),("they traded him while he slept",28.5,0),("So he woke up",31.5,0),("Nineteen months later",33.52,0),("All-Star",35.05,0),("The first his country ever had",35.83,0),("But in the fan vote",38.68,0),("he finished only seventh",39.6,0),
 ("So he took his team to the playoffs",200.08,0),("Twenty-three points",202.05,0),("seven rebounds",203.05,0),("six assists",204.0,0),("a night",205.0,0),("He even chose onions on pizza",300.1,0),("But this time the choice isn't his",42.25,0),("It's yours",44.4,0),
 ("Tokyo",45.6,0),("Paris",46.7,0),("Tel Aviv",47.76,0),("Every vote one more gear",48.75,0),("Turbo",50.35,1),("He chose basketball",53.1,0),("Tonight another kid wanted to quit",400.08,0),("Then he saw Deni",402.1,0),("So he kept playing",403.3,0),("Now choose him",54.4,0),("Vote Deni",58.5,1)]

@@ -281,3 +281,5 @@ Averages rechecked Dec 30: 22.6 / 7.5 / 6.3 before the 34-point game of Dec 29, 
 - **The boy's room.** A small TV with a pixel basketball game and a controller: he learned English from video games and cartoons, and the nickname comes from the turbo button of a basketball game (teammates' accounts differ on who said it first). No brand is shown.
 - Two finished files, same picture: ElevenLabs voice, and the free voice (allowed for commercial use, as rules 5.6 and 10.1 ask).
 Sources (search excerpts): oregonlive.com Dec 2025, basketballnetwork.net, blazersedge.com Sep 2024.
+
+**v27 (owner):** a longer breath before "So they brought him ice cream" (about 0.4 s instead of almost none), so the line starts on the picture of the tub. Length unchanged, 59.9 s.
