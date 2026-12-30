@@ -274,3 +274,10 @@ Still from behind on purpose: the children in front of the TV and the next boy (
 ## Final: ElevenLabs narration (owner approved, Dec 30)
 Clancy (FLpz0UhC9a7CIfUSBo6S), eleven_v4, one take, 994 credits. The picture is v25, untouched: `voice_el.py` cuts the take into 41 phrases and puts each on its caption (largest speed-up 7%); `EL=<dir> score_choice.py` mixes them with our score, then `dribble_sfx.py`. 59.9 s, 1080x1920, -14.1 LUFS, peak -1.9 dBFS. The code in the Tokyo shot was decoded in 32 frames in a row.
 Averages rechecked Dec 30: 22.6 / 7.5 / 6.3 before the 34-point game of Dec 29, so 23 / 7 / 6 holds. The organisers had not answered the open questions (drawn tub, the code's address, the 8's colours) when it was posted.
+
+## v26 (owner, Dec 30): the boy's neck, and things that are really Deni's
+- **Neck.** The drawing of the head is cut on its own jaw line (`JAW` in front.js) and the neck is one soft shape from jaw to shoulders: it bends with the head, the jaw's shadow slides on it, two tendons stretch. Faces untouched. The old neck was a slab stuck to the head.
+- **The throttle.** On "Turbo!" he does his real celebration, twisting a motorbike throttle; the needle of a rev counter jumps to a red 8 on each twist. `rev_sfx.py` adds two short synthesised revs to the finished mix.
+- **The boy's room.** A small TV with a pixel basketball game and a controller: he learned English from video games and cartoons, and the nickname comes from the turbo button of a basketball game (teammates' accounts differ on who said it first). No brand is shown.
+- Two finished files, same picture: ElevenLabs voice, and the free voice (allowed for commercial use, as rules 5.6 and 10.1 ask).
+Sources (search excerpts): oregonlive.com Dec 2025, basketballnetwork.net, blazersedge.com Sep 2024.
