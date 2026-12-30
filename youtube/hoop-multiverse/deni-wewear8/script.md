@@ -288,3 +288,5 @@ Sources (search excerpts): oregonlive.com Dec 2025, basketballnetwork.net, blaze
 `MUS=<cut.wav> score_choice.py ...` silences every note and beat of our own score, keeps the effects and lays a licensed track under the voice. `music_cut.py` picks the start so that the track's accents fall on the film's big moments, and stops it for the onions.
 All by Kevin MacLeod (incompetech.com), Creative Commons By Attribution 4.0, commercial use allowed, **credit required in the caption**: "Heroic Age" (recommended), "Rynos Theme", "Long Road Ahead". The tracks themselves are not in the repo.
 Risk: rule 10 lets the brand reuse the film on TV and in shops, where a credit is hard to show. Our own score needs no licence.
+
+**Chosen by the owner: "Heroic Age"**, from 27.86 s of the track. Final files: v4, both voices, picture identical to v3. The credit line goes in the caption.
