@@ -122,11 +122,14 @@ L=[(0,.15),(1,1.72),(2,3.95),(3,6.35),(6,16.22),(8,22.75),(9,25.02),(11,31.5),(1
 L+=[((4,0,.75),9.75),((4,.75,9),10.72),((7,0,.35),20.35),((7,.5,9),20.72),((10,0,.85),27.2),((10,.85,9),28.5),((12,0,.85),33.52),((12,.85,1.45),35.05),((12,1.45,9),35.83),((13,0,.97),38.68),((13,.97,9),39.6),((16,0,1.05),53.1),((16,1.05,9),54.5),((19,0,.35),99.87),((19,.45,9),100.2)]
 L+=[((23,0,.87),202.05),((23,.87,1.62),203.05),((23,1.62,2.5),204.0),((23,2.5,9),205.0)]
 L+=[((11,a,b),t) for a,b,t in CITY]
+EL=os.environ.get('EL')   # the ElevenLabs take, already cut to phrases (voice_el.py)
+if EL: import json; L=[(('el',q,h),t) for q,t,h in json.load(open(EL+'/segs.json'))]
 for i,t0 in L:
     if any(a0<t0<b0 for a0,b0 in DROP): continue # a line that was cut
-    n0=i if isinstance(i,int) else i[0]; sr,a=wavfile.read(f'{sys.argv[1 if isinstance(i,int) or n0!=11 else 2]}/l{n0:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max()
-    if n0!=i: a=a[(ED(a,sr,i[1]) if i[1] else 0):(ED(a,sr,i[2]) if i[2]<5 else None)]; z=np.where(np.abs(a)>.02)[0]; a=a[max(0,z[0]-200):z[-1]+400]; a[:120]*=np.linspace(0,1,120); a[-300:]*=np.linspace(1,0,300)
-    hall=(isinstance(i,int) or n0==15) and n0 in(0,1,15,17); a=hp(resample_poly(a,SR,sr),70 if hall else 85)
+    if EL: n0=0; sr,a=wavfile.read(f'{EL}/p{i[1]:02d}.wav')
+    else: n0=i if isinstance(i,int) else i[0]; sr,a=wavfile.read(f'{sys.argv[1 if isinstance(i,int) or n0!=11 else 2]}/l{n0:02d}.wav'); a=a.astype(np.float32); a/=np.abs(a).max()
+    if n0!=i and not EL: a=a[(ED(a,sr,i[1]) if i[1] else 0):(ED(a,sr,i[2]) if i[2]<5 else None)]; z=np.where(np.abs(a)>.02)[0]; a=a[max(0,z[0]-200):z[-1]+400]; a[:120]*=np.linspace(0,1,120); a[-300:]*=np.linspace(1,0,300)
+    hall=(isinstance(i,int) or n0==15) and n0 in(0,1,15,17); hall=bool(i[2]) if EL else hall; a=hp(resample_poly(a,SR,sr),70 if hall else 85)
     a=np.tanh(a*2)/np.tanh(2.); a/=np.sqrt((a[np.abs(a)>.05]**2).mean())/.20
     if hall:
         a*=1.18 # a PA in a big hall
