@@ -290,3 +290,6 @@ All by Kevin MacLeod (incompetech.com), Creative Commons By Attribution 4.0, com
 Risk: rule 10 lets the brand reuse the film on TV and in shops, where a credit is hard to show. Our own score needs no licence.
 
 **Chosen by the owner: "Heroic Age"**, from 27.86 s of the track. Final files: v4, both voices, picture identical to v3. The credit line goes in the caption.
+
+## Contest cover
+`node render8.mjs <dir> t -1` draws it: the kid and the man, both in the 8, "HE ALMOST QUIT" / "WE WEAR 8". All text sits inside the 3:4 crop of the profile grid.
