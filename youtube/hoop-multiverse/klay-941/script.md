@@ -1,6 +1,6 @@
 # Klay Thompson, 941 days (two parts, true story)
 
-Owner chose it Dec 28 2026 ("another video with a promise for the next episode"). Not recorded in ElevenLabs yet: the voice in the draft is a free temporary one (Kokoro).
+Owner chose it Dec 28 2026 ("another video with a promise for the next episode"). Part 1 was recorded in ElevenLabs on Dec 31 2026 at the owner's request (one take, voice Clancy, eleven_v4, 774 credits; the take itself is not in the repo). v3 = the same film with the free Kokoro voice.
 
 ## Part 1: "Two minutes"
 1. Klay Thompson just tore his knee in the NBA Finals. So why is he walking back out?
@@ -41,5 +41,7 @@ On screen at the end: Send this to a Warriors fan. Caption question: Would you h
 - To check before part 2 is recorded: whether the floater was his first shot attempt (we only say first time he scores).
 
 ## Film
-`source_code/film.js` (31 shots cut on the words), `build.py` -> `kl.html` (reuses the rig page of wemby-battleworld), `voice.py`, `sfx.py` (own effects, no music), `full.sh`.
+`source_code/film.js` (31 shots cut on the words), `build.py` -> `kl.html` (reuses the rig page of wemby-battleworld), `voice.py` (free voice), `voice_el.py` (puts the ElevenLabs take on the film's phrase times and re-times the captions), `sfx.py` (own effects, no music), `full.sh`.
 Heads: the owner's sheets (Klay 5 moods, Curry 3, Kerr 2), cut with `face_finish.py` (colour key on the flat grey, neck cut along the jaw). He is always seen from the front.
+
+ElevenLabs free plan: no commercial licence, and the description needs `Voice: elevenlabs.io`.
