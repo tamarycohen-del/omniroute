@@ -45,3 +45,8 @@ On screen at the end: Send this to a Warriors fan. Caption question: Would you h
 Heads: the owner's sheets (Klay 5 moods, Curry 3, Kerr 2), cut with `face_finish.py` (colour key on the flat grey, neck cut along the jaw). He is always seen from the front.
 
 ElevenLabs free plan: no commercial licence, and the description needs `Voice: elevenlabs.io`.
+
+## Music (Dec 31 2026, owner's choice pending)
+Legal tracks from `../MUSIC_LIBRARY.md`, credit needed in the caption. Strong part 0-18.28 s, silence from "wrong" until 24.96 s, build-up, hit on the second "Good" (34.24 s):
+`music_hit.py <track> <hit s> kl_words.json voice.wav mix.wav out.wav hit=Good.#2-0.06 stop=wrong.#1+0.04 back=So#3-1.3`
+1. Long Road Ahead, 33.67 (recommended: almost silent just before the shot). 2. Magistar, 158.59. 3. Movement Proposition, 108.61.
