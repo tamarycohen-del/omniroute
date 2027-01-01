@@ -285,3 +285,4 @@ Instagram limited two of the colour trials ("looks like something you shared bef
 - Cover of the full film (owner, Jan 1): "THE END OF THE WORLD", and the title has to answer it: "LeBron Lost on Purpose to Save the World (Full Story)".
 - Owner: the picture should fit the words, both players are not needed. Cover is now Victor by a breaking Earth under a burning sky, gold letters (`PAL=gold`, `thumbs.mjs <out> 0`).
 - Final cover (owner): an incursion, two Earths crashing behind Victor, in the film colours (green, silver letters), not yellow. The breaking-Earth one is kept as `thumbBreak`.
+- Final cover (owner): clearer incursion, more professional, the crash not green, space in the colour of space. `incursion_bg.py` computes two Earths with real coastlines, lava cracks and debris; `INC=<bg.png> HD=<heads> node thumbs.mjs <out> 0` adds Victor and the letters.
