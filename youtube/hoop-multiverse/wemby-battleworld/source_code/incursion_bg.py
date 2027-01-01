@@ -20,7 +20,7 @@ land=np.asarray(m,float)/255; shelf=gaussian_filter(land,14,mode=('nearest','wra
 V=gaussian_filter(rng.standard_normal((96,96,96)),1.15,mode='wrap'); V/=V.std()
 def fbm(P,f,o=5,s=0): return sum(map_coordinates(V,[(P[...,i]*f*2**j+s+17*j+i*31)%96 for i in range(3)],order=1,mode='grid-wrap')*.55**j for j in range(o))/1.6
 yy,xx=np.mgrid[0:H,0:W].astype(float); img=np.zeros((H,W,3))
-A=(np.array([1000.,590.]),345.,-95,12); B=(np.array([1560.,250.]),365.,22,8)   # centre, radius, longitude and latitude facing us
+A=(np.array([548.,305.]),408.,-92,14); B=(np.array([1372.,165.]),420.,20,4)   # centre, radius, longitude and latitude facing us
 ax=B[0]-A[0]; D=np.hypot(*ax); ax/=D; hit=A[0]+ax*(A[1]+(D-A[1]-B[1])/2); perp=np.array([-ax[1],ax[0]])
 # space: dark green haze and stars
 hx,hy=hit*k; R=np.hypot(xx-hx,yy-hy)/k; img+=np.array([.003,.005,.014]); N2=np.stack([xx/k/260,yy/k/260,xx*0+3],-1); neb=np.clip(fbm(N2,1.0,6)*.5+.45,0,1)**2

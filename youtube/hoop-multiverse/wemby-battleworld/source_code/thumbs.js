@@ -44,9 +44,8 @@ const thumbFlat = () => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalA
   VW = 1; vicBust(540, 318, 158, 'WBS'); VW = 0; greenEyes(540, 318, 130, 0.7);
   const q = g.createLinearGradient(0, 390, 0, 608); q.addColorStop(0, 'rgba(0,8,4,0)'); q.addColorStop(0.6, 'rgba(0,8,4,0.82)'); q.addColorStop(0.85, 'rgba(0,8,4,1)'); q.addColorStop(1, 'rgba(0,8,4,1)'); g.fillStyle = q; g.fillRect(0, 390, W, 230); g.restore(); grade();
   headline('THE END OF THE WORLD', 540, 524, 130, 0.6, { still: true, maxW: 920 }); };
-// owner: clearer that it is an incursion, and more professional. Two computed Earths (incursion_bg.py, window.INC), the crash in the open, Victor beside it.
-const thumbWide = () => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.save(); g.drawImage(window.INC, 0, 0, 1080, 607.5); glow(262, 250, 430, '70,120,220', 0.22);
-  VW = 1; vicBust(262, 244, 262, 'WBS'); VW = 0; greenEyes(262, 244, 216, 0.55);
-  { g.save(); g.globalCompositeOperation = 'multiply'; const q = g.createLinearGradient(60, 0, 480, 0); q.addColorStop(0, 'rgba(80,92,125,0.6)'); q.addColorStop(0.55, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 520, 608); g.restore(); }
-  const q = g.createLinearGradient(0, 400, 0, 608); q.addColorStop(0, 'rgba(2,4,10,0)'); q.addColorStop(0.5, 'rgba(2,4,10,0.74)'); q.addColorStop(1, 'rgba(2,4,10,0.96)'); g.fillStyle = q; g.fillRect(0, 400, W, 220); g.restore(); grade();
+// owner: clearer that it is an incursion, and more professional. Two computed Earths (incursion_bg.py, window.INC), Victor in the centre (owner), the crash in the open above his head.
+const thumbWide = () => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.save(); g.drawImage(window.INC, 0, 0, 1080, 607.5); glow(540, 300, 330, '255,110,45', 0.4);
+  VW = 1; vicBust(540, 350, 152, 'WBS'); VW = 0; greenEyes(540, 350, 125, 0.7);
+  const q = g.createLinearGradient(0, 446, 0, 608); q.addColorStop(0, 'rgba(2,4,10,0)'); q.addColorStop(0.35, 'rgba(2,4,10,0.72)'); q.addColorStop(0.82, 'rgba(2,4,10,1)'); q.addColorStop(1, 'rgba(2,4,10,1)'); g.fillStyle = q; g.fillRect(0, 446, W, 174); g.restore(); grade();
   headline('THE END OF THE WORLD', 540, 524, 130, 0.6, { still: true, maxW: 940 }); };
