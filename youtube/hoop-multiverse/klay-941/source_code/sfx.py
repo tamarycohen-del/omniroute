@@ -2,7 +2,7 @@
 import os, sys, wave, json, numpy as np
 from scipy.signal import resample_poly
 H = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(H, '..', '..', 'wemby-battleworld', 'source_code', 'sfx2.py')).read(); src = src[:src.index('# Victor / the worlds')]
-REAL, SHOT = zip(*json.load(open(os.path.join(H, 'kl_warp.json')))); a = src.index('WA='); b = src.index('\n', a); src = src[:a] + 'real=lambda t: float(np.interp(t, SHOT, REAL))' + src[b:]; src = src.replace('END=real(54.9)', 'END=50.9'); exec(src)
+REAL, SHOT = zip(*json.load(open(os.path.join(H, 'kl_warp.json')))); a = src.index('WA='); b = src.index('\n', a); src = src[:a] + 'real=lambda t: float(np.interp(t, SHOT, REAL))' + src[b:]; src = src.replace('END=real(54.9)', 'END=52.5'); exec(src)
 bell = lambda t, f, a: add(t, sum(np.sin(2 * np.pi * f * m * T(.9)) * np.exp(-T(.9) * (5 + 3 * m)) for m in (1, 2.76)), a)
 heart = lambda t, a=.8: (boom(t, a, 58), boom(t + .16, a * .7, 52))
 buzz = lambda t, d=.5, a=.25: add(t, np.sign(np.sin(2 * np.pi * 220 * T(d))) * .5 * np.minimum(1, (d - T(d)) / .03), a)
@@ -18,7 +18,7 @@ heart(30.55, .7); bounce(30.5, .35); swish(31.84, 1.0); boom(31.86, 1.0); crowd(
 boom(35.42, 1.4); whoosh(36.25, .3, .6); boom(36.78, .7); boom(37.08, .7); clang(37.6, .25, 240, .5); boom(37.6, 1.4)
 whoosh(38.5, .3, .5); crowd(38.6, 3.2, .3); boom(39.4, .8); boom(41.88, 1.0); buzz(41.9, .18, .1); boom(42.36, 1.3); [tick(42.96 + k * .06, .2, 1700) for k in range(12)]
 tone(43.75, 2.9, (41, 49, 62), .14); [tick(43.8 + k * .07, .2, 700 + 6 * k) for k in range(29)]; boom(45.84, 2.0, 55, 1.6); clang(45.84, .2, 200, .6)
-riser(46.2, .55, .5); boom(46.76, 1.8, 60, 1.5); tone(46.75, 3.9, (98, 147, 196, 247), .07); steps(46.9, 8, .47, .45); crowd(46.8, 4.0, .4); boom(49.98, 1.1); boom(50.14, 1.0)
+riser(46.2, .55, .5); boom(46.76, 1.8, 60, 1.5); tone(46.75, 5.4, (98, 147, 196, 247), .07); steps(46.9, 11, .47, .45); crowd(46.8, 5.5, .4); boom(49.42, 1.6, 60, 1.3); boom(50.62, 1.1); boom(50.78, 1.0)
 w = wave.open(sys.argv[1]); q = w.getframerate(); v = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768.; v = resample_poly(v, R, q); v = v[:N]; v = np.pad(v, (0, N - len(v)))
 env = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same'); o = np.tanh(o * .62) * (1 - .45 * np.clip(env / .05, 0, 1)); k = .1 / np.sqrt(np.mean(v[np.abs(v) > .01] ** 2)); y = np.tanh(v * k * 1.9 + o * .55); y[-9600:] *= np.linspace(1, 0, 9600); y *= .86 / np.abs(y).max()
 z = wave.open(sys.argv[2], 'wb'); z.setnchannels(2); z.setsampwidth(2); z.setframerate(R); z.writeframes((np.repeat(y[:, None], 2, 1) * 32767).astype(np.int16).tobytes()); print('ok', len(y) / R)

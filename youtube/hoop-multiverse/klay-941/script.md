@@ -15,16 +15,15 @@ Owner chose it Dec 28 2026 ("another video with a promise for the next episode")
 10. Thirty points. The last two, on a torn ACL.
 11. But Klay didn't think he was done. He told his coach he just needed two minutes.
 12. It took nine hundred and forty-one days.
-13. Part two: the first thing he did when he came back.
+13. And what he did next might shock you. Part two.
 
 On screen at the end: Send this to a Warriors fan. Caption question: Would you have let him back in?
 
-### New ending, proposed Jan 1 2027 (owner's idea, waiting for his OK before recording)
-Lines 1-12 stay. Line 13 becomes: "And what he did next might shock you. Part two." Only "And what he did next might shock you." is new (37 characters, about 41 credits); "Part two" is cut from the existing take. On screen: WHAT DID HE DO NEXT? It is paid off in part 2 by the dunk (the move that tore his knee).
+### Final (Jan 1 2027)
+Line 13 recorded at the owner's request (ElevenLabs, Clancy, eleven_v4, 37 credits; "Part two" is cut from the first take). On screen: WHAT DID HE DO NEXT? / PART 2 / SEND THIS TO A WARRIORS FAN. Paid off in part 2 by the dunk (the move that tore his knee). 52.5 s, 1575 frames. Two versions: with Long Road Ahead (credit needed) and without music.
 
-### Faces still missing (owner, Jan 1: nobody without a face)
-Part 1: Danny Green (#14), Jordan Bell, Jonas Jerebko. Kevin Durant exists already (`../wemby-battleworld/source_code/kdw_*`). Part 2: Jarrett Allen, Lamar Stevens.
-Fix with the new faces: the shot "off the floor" shows Curry and a faceless #9; a reporter quoted by ESPN saw Jordan Bell and Jonas Jerebko on either side of him.
+### Players without a face
+Part 1: the Raptors defender and the two teammates who help him off are black silhouettes (face sheets were not sent). If sheets come: Danny Green (#14), Jordan Bell, Jonas Jerebko. Part 2: Jarrett Allen, Lamar Stevens.
 
 ## Part 2: "Forty seconds" (draft, so the promise is kept)
 1. Klay Thompson waited nine hundred and forty-one days to play again. He needed forty seconds.
@@ -54,7 +53,7 @@ Heads: the owner's sheets (Klay 5 moods, Curry 3, Kerr 2), cut with `face_finish
 
 ElevenLabs free plan: no commercial licence, and the description needs `Voice: elevenlabs.io`.
 
-## Music (Dec 31 2026, owner's choice pending)
+## Music (Dec 31 2026, option 1 used in the final)
 Legal tracks from `../MUSIC_LIBRARY.md`, credit needed in the caption. Strong part 0-18.28 s, silence from "wrong" until 24.96 s, build-up, hit on the second "Good" (34.24 s):
 `music_hit.py <track> <hit s> kl_words.json voice.wav mix.wav out.wav hit=Good.#2-0.06 stop=wrong.#1+0.04 back=So#3-1.3`
 1. Long Road Ahead, 33.67 (recommended: almost silent just before the shot). 2. Magistar, 158.59. 3. Movement Proposition, 108.61.

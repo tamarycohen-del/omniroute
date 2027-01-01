@@ -4,8 +4,8 @@ H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, '..', '..', 
 def one(a, b):
     global s
     assert s.count(a) == 1, (s.count(a), a[:70]); s = s.replace(a, b)
-i = s.index('const KEY2 = ') if 'const KEY2 = ' in s else s.index(' KEY2 = PART3Q ?'); j = s.index(';\n', i); s = s[:i] + " KEY2 = /^(KLAY|THOMPSON|KNEE|NBA|FINALS|SIX|WARRIORS|OVER|DURANT|OUT|TWENTY-EIGHT|THIRD|DUNK|WRONG|RULE|FREE|THROWS|CAN'T|TURNS|AROUND|ARENA|GOOD|THIRTY|ACL|DONE|TWO|MINUTES|NINE|HUNDRED|FORTY-ONE|DAYS|FIRST|CAME|BACK)$/" + s[j:]
-i = s.index('const HIDE2 = '); j = s.index(';', i); s = s[:i] + "const HIDE2 = [[31.75, 32.7], [34.15, 35.1], [46.7, 47.7], [49.95, 60]]" + s[j:]
+i = s.index('const KEY2 = ') if 'const KEY2 = ' in s else s.index(' KEY2 = PART3Q ?'); j = s.index(';\n', i); s = s[:i] + " KEY2 = /^(KLAY|THOMPSON|KNEE|NBA|FINALS|SIX|WARRIORS|OVER|DURANT|OUT|TWENTY-EIGHT|THIRD|DUNK|WRONG|RULE|FREE|THROWS|CAN'T|TURNS|AROUND|ARENA|GOOD|THIRTY|ACL|DONE|TWO|MINUTES|NINE|HUNDRED|FORTY-ONE|DAYS|FIRST|CAME|BACK|NEXT|SHOCK)$/" + s[j:]
+i = s.index('const HIDE2 = '); j = s.index(';', i); s = s[:i] + "const HIDE2 = [[31.75, 32.7], [34.15, 35.1], [49.4, 60]]" + s[j:]
 one('film(t);', 'filmKL(t);')
 k = 'if ((PART3 || t >= CUE.end) && !CLEAN) caption2('; i = s.index(k); j = s.index(' : t - SHIFT);', i); s = s[:i] + 'if (!CLEAN) caption2(t);' + s[j + len(' : t - SHIFT);'):]
 one("fetch(P3Q ? './p3_words.json' : './p2_words.json')", "fetch('./kl_words.json')"); one("if (!P3Q) fetch('./p2_warp.json')", "if (false) fetch('./p2_warp.json')")

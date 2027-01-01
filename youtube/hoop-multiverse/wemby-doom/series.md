@@ -296,3 +296,6 @@ Instagram limited two of the colour trials ("looks like something you shared bef
 - Pages: part 1 = wd.html `?v=3` frames 0-1643, `?v=5` 1644-1722, then bw.html `?v=4&tease=1` 0-75; part 2 = bw.html `?v=4` from 128 (film frame = n + 1665); link `&link=1`; part 3 `?v=4&part=3&open=5`.
 - Part 3 as posted mixes page versions: frames 0-1657 = today's page; after that commit b5c656a (3dbb1f3 for old frames 2329-2472) with that commit's p3_words.json, frame number minus 121. Today's page gives different cuts there, so do not use it for the posted film.
 - Delivered: victor_full_film_16x9.mp4 (3:43, 6680 frames, same sound as the Motherlode version). Joining the pieces: give each one its exact `duration` in the ffmpeg concat list, otherwise two frames share a time stamp.
+
+### One lettering for the whole film (Jan 1)
+Owner: captions and titles must be the same in the whole film. `tools/unify_victor_part1.py <bw.html> <widened wd.html> <out>` gives part 1 the metal EndTitle titles and the white/gold/green captions of parts 2 and 3. Scoreboards and ladders stay as they are. The posted vertical part 1 is not changed.
