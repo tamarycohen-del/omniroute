@@ -49,6 +49,8 @@ Dropped from that doc (conflicts or doesn't fit): the Sandcastles plugin and cre
 - **What brings followers (our numbers, Jan 1 2027):** the Victor series (432K, 924K, 273K views) came with 249 -> 1,160 followers since Dec 21. The "249 followers" videos got 1.4K-4.3K views each. So: a series, not a video that asks for a follow.
 - **Comment ask, only in a series and only when the next script is ready:** `Comment "<WORD>" and I'll tell you when part 2 is out.` When it is out: one pinned comment, and replies to some of the people. ("PART 3 IS OUT NOW" got 159 likes under part 2.)
 
+- **The ask is part of the story (Jan 1 2027, from a reel the owner sent; a test, not proven for us):** in a series, the one follow line uses the feeling the story just left, not a bare "Follow for more". Example for our "nobody believed in them" theme: "Nobody believed in Klay. Follow if you did." It is still ONE line, after the payoff, and it replaces the plain follow wording, it is not added to it. Measure it by followers gained that day, against the last series video.
+
 ## Keyword "גורילה" (gorilla) — owner, Dec 19
 When the owner says **גורילה**, open and show this reel and use it as THE reference for how the narration should sound (together with the "learn how to speak" reel):
 - Gorilla reel: https://www.instagram.com/reel/Dg_0TWFg6Dx/ (Adley Kinsman, "the duh test", 37 s)
@@ -66,5 +68,6 @@ What she says (content, already in our rules): the "duh test": if a viewer could
 1. Can the hook's question be said in one sentence? Is it closed only in the last line?
 1b. **The duh test:** could a viewer answer the hook with "duh, everyone knows that"? Then rewrite it. (From the gorilla reel.)
 2. Does every line make the viewer need the next one?
+2b. **Don't explain the lesson:** is there a line that tells the viewer what the story means or how to feel ("he proved that...", "this shows...")? Cut it and let the action or a real quote say it. (Explaining the moral is reported as a typical mark of AI stories in the StoryScope study; read in summaries only, not in the paper.)
 3. Are there more than 2 different stats in a row anywhere? Then fix it.
 4. Have all facts been checked, with sources?
