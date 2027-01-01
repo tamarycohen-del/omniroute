@@ -276,7 +276,7 @@ Same day (owner): the man who opens Steph's door stays a black shadow to the end
 Instagram limited two of the colour trials ("looks like something you shared before"): colour alone is not a new video. Owner: two more with a real change, but NOT the opening. `trial_recut.py` makes them from the same recording: `door` (37.6 s, straight to Steph, ends on WHO OPENED THE DOOR?) and `prisoners` (44.9 s, Luka, Spida, Shai, Steph; the narrator never says LeBron). Both without music.
 
 ## Full film for YouTube (Jan 1, 2027)
-- Owner: one full film out of the three parts, add linking scenes only if needed. None needed.
-- 1 to 2: part 1 already ends on the crash, so part 2 starts at its frame 120 on the same hull shot (6-frame dissolve, looks like one shot). The second crash and the "VICTOR MISSED ONE" title are out. 2 to 3: straight cut from Victor's eyes behind LeBron and Steph to the fight.
-- Sound: part 2 without the song (YouTube blocked it), parts 1 and 3 as they are on YouTube. `tools/join_victor_parts.py`, run from the scratchpad.
-- 3:35 and vertical: over 3 minutes, so a normal video and not a Short. Wide cover: `thumbs.mjs <out> 0`.
+- Owner: one full film out of the three parts, add linking scenes only if needed. First cut had none.
+- 1 to 2: part 1 already ends on the crash, so part 2 starts at its frame 120 on the same hull shot (6-frame dissolve, looks like one shot). The second crash and the "VICTOR MISSED ONE" title are out. 2 to 3: owner said the straight cut felt empty, so there is a linking scene (`link.js`, `bw.html?v=4&part=3&open=5&link=1`, 8.6 s): out through the vault, Steph "You can't beat him alone.", LeBron "I know." (free Kokoro voices am_michael / am_fenrir; it sets up the last line), the suit closes around him, take-off, and Victor waiting in the exact framing of part 3's first shot. Sound: `link_sfx.py`, all our own.
+- Sound: owner wants each part's own music. Two versions: with part 2's song (YouTube blocked that song on Dec 27) and without it. `tools/join_victor_parts.py`, run from the scratchpad.
+- 3:44 and vertical: over 3 minutes, so a normal video and not a Short. Wide cover: `thumbs.mjs <out> 0`.
