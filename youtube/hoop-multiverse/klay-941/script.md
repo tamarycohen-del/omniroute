@@ -19,6 +19,13 @@ Owner chose it Dec 28 2026 ("another video with a promise for the next episode")
 
 On screen at the end: Send this to a Warriors fan. Caption question: Would you have let him back in?
 
+### New ending, proposed Jan 1 2027 (owner's idea, waiting for his OK before recording)
+Lines 1-12 stay. Line 13 becomes: "And what he did next might shock you. Part two." Only "And what he did next might shock you." is new (37 characters, about 41 credits); "Part two" is cut from the existing take. On screen: WHAT DID HE DO NEXT? It is paid off in part 2 by the dunk (the move that tore his knee).
+
+### Faces still missing (owner, Jan 1: nobody without a face)
+Part 1: Danny Green (#14), Jordan Bell, Jonas Jerebko. Kevin Durant exists already (`../wemby-battleworld/source_code/kdw_*`). Part 2: Jarrett Allen, Lamar Stevens.
+Fix with the new faces: the shot "off the floor" shows Curry and a faceless #9; a reporter quoted by ESPN saw Jordan Bell and Jonas Jerebko on either side of him.
+
 ## Part 2: "Forty seconds" (draft, so the promise is kept)
 1. Klay Thompson waited nine hundred and forty-one days to play again. He needed forty seconds.
 2. In 2019 he tore his left knee. So he sat out the whole season.
@@ -38,6 +45,7 @@ On screen at the end: Send this to a Warriors fan. Caption question: Would you h
 - About halfway to the locker room he turned around; the arena went wild. The rule: a fouled player who leaves without shooting cannot return (SF Chronicle, The Ringer). Kerr: he asked for a "two-minute rest" (SFGate, SI).
 - Durant ruptured his Achilles in Game 5. Warriors were scheduled to wear the dark "The Town" uniform, Raptors red (SportsLogos, a schedule from before the series).
 - Return: Jan 9 2022, 941 days, first basket a driving floater about 40 seconds in, later a one-handed dunk, 17 points, 96-82 win over Cleveland (CBS, ABC7, NBA.com). Achilles: November 2020. Title: June 2022.
+- Part 2: the first basket came over Jarrett Allen (NBC Bay Area); the dunk at 2:56 left in the first half, with Lamar Stevens and Lauri Markkanen defending (AP caption, Marin IJ).
 - To check before part 2 is recorded: whether the floater was his first shot attempt (we only say first time he scores).
 
 ## Film
