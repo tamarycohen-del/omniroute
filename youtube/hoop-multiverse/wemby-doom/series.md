@@ -282,3 +282,4 @@ Instagram limited two of the colour trials ("looks like something you shared bef
 - 3:44 and vertical: over 3 minutes, so a normal video and not a Short. Wide cover: `thumbs.mjs <out> 0`.
 - Linking scene, owner (Jan 1): record it in ElevenLabs and run the music through it. Steph recorded: "You can't beat him alone." (Jacob L. - Action Hero, eleven_v4, 25 credits). LeBron "I know." (Nick - Deep, Warm & Confident, 7 credits) recorded later the same day. Music: part 3 enters its song at 6.187 s, so those first 6.19 s now play in the scene and run on into part 3; our own tuned bed is out.
 - Owner (Jan 1): the "NOW THERE ARE TWO" title is out of the full film. Part 2 stops at 57.07 s, after "You're late.", and cuts to the two of them walking out. Full film now 3:43; part 3 begins at 2:01.
+- Cover of the full film (owner, Jan 1): "THE END OF THE WORLD", and the title has to answer it: "LeBron Lost on Purpose to Save the World (Full Story)".

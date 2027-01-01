@@ -21,4 +21,4 @@ const thumbWide = () => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalA
   const A = (d) => ({ lean: 0, sh: [-0.3, 0.3], el: [-0.2, 0.2], hip: [-0.1, 0.1], kn: [0, 0], head: 0.03 * d }), o = { live: true, noShadow: true };
   VW = 1; vicBust(300, 235, 250, 'WBS'); VW = 0; greenEyes(300, 235, 206, 0.5);
   o5leb(800, 1416, 1.5, A(0), 'neu', o); const q = g.createLinearGradient(0, 380, 0, 608); q.addColorStop(0, 'rgba(0,8,4,0)'); q.addColorStop(1, 'rgba(0,8,4,0.88)'); g.fillStyle = q; g.fillRect(0, 380, W, 230); g.restore(); grade();
-  headline('VICTOR VS EVERYONE', 500, 490, 118, 0.6, { still: true, maxW: 930 }); headline('THE FULL STORY', 500, 569, 56, 0.6, { still: true, maxW: 560 }); };
+  headline('THE END OF THE WORLD', 540, 524, 130, 0.6, { still: true, maxW: 920 }); };   // owner, Jan 1 (was VICTOR VS EVERYONE / THE FULL STORY)
