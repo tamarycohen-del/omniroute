@@ -22,6 +22,10 @@ On screen at the end: Send this to a Warriors fan. Caption question: Would you h
 ### Final (Jan 1 2027)
 Line 13 recorded at the owner's request (ElevenLabs, Clancy, eleven_v4, 37 credits; "Part two" is cut from the first take). On screen: WHAT DID HE DO NEXT? / PART 2 / SEND THIS TO A WARRIORS FAN. Paid off in part 2 by the dunk (the move that tore his knee). 52.5 s, 1575 frames. Two versions: with Long Road Ahead (credit needed) and without music.
 
+### Shorter cut (Jan 1)
+Owner: cut the long moments without content, about 6 s. `trim.py` removes 14 silent pieces, each ending on a shot change (6.1 s): 46.4 s, 1392 frames. The flight of both free throws and the fall stay.
+Owner: **no music unless he asks for it, or it is very clear he wants it; when in doubt, ask first.** The final has no music.
+
 ### Faces (owner's sheets, Jan 1)
 Part 1: Danny Green (`dg_*`, Raptors #14), Jordan Bell (`jb_*`, #2) and Jonas Jerebko (`jj_*`, #21) help him off. Ready for part 2: Jarrett Allen (`ja_*`), Lamar Stevens (`ls_*`).
 
