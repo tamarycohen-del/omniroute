@@ -7,7 +7,7 @@ def au(f,n,g,lag=0):
     a=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,'-ac','2','-ar',str(R),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2)*10**(g/20)
     a=np.concatenate([np.zeros((lag,2)),a]); y=np.zeros((n*S,2)); m=min(len(a),n*S); y[:m]=a[:m]; return y
 def sound(song):
-    a,l,c=au(P[0],N[0],0),au('link/link.wav',NL,1.0),au(P[2],N[2],0); b=au(D+'victor_part2_youtube.mp4',N[1],0,int(.0257*R)) if song else au(P[1],N[1],-.9); b=b[CUT*S:].copy(); k=X*S
+    a,l,c=au(P[0],N[0],0),au('link/link2.wav',NL,0),au(P[2],N[2],0); b=au(D+'victor_part2_youtube.mp4',N[1],0,int(.0257*R)) if song else au(P[1],N[1],-.9); b=b[CUT*S:].copy(); k=X*S
     r=np.linspace(0,np.pi/2,k)[:,None]; b[-480:]*=np.linspace(1,0,480)[:,None]; l[-240:]*=np.linspace(1,0,240)[:,None]
     y=np.concatenate([a[:-k],a[-k:]*np.cos(r)+b[:k]*np.sin(r),b[k:],l,c]); assert len(y)==(sum(N)+NL-CUT-X)*S
     f='full/a%d.wav'%song; w=wave.open(f,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes()); w.close(); return f

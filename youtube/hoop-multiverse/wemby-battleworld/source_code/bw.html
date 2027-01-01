@@ -2152,7 +2152,7 @@ OPN[5] = { ns: 7.45, od: 9.4, fn: (u0) => { const u = u0 - 0.85, o5c = () => o5c
 // Full film (owner, Jan 1, 2027): the scene between part 2 and part 3, so nobody asks why LeBron is suddenly alone with Victor in a metal suit. bw.html?v=4&part=3&open=5&link=1, 8.6 s, time starts at 0.
 // 0 they walk out through the vault | 1.7 Steph: you can't beat him alone | 3.55 LeBron: I know | 4.85 the suit closes around him | 6.7 take-off | 7.7 Victor is waiting (same place and framing as part 3's first shot)
 const LINK = new URLSearchParams(location.search).get('link');
-const LNKW = [['You', 1.95, 2.05], ["can't", 2.05, 2.39], ['beat', 2.39, 2.57], ['him', 2.57, 2.87], ['alone.', 2.87, 3.2], ['I', 4.0, 4.12], ['know.', 4.12, 4.5]].map(([w, s, e], k) => ({ w, s, e, l: k < 5 ? 0 : 1 }));
+const LNKW = [['You', 1.84, 1.95], ["can't", 1.95, 2.38], ['beat', 2.38, 2.54], ['him', 2.54, 2.74], ['alone.', 2.74, 3.25], ['I', 4.0, 4.12], ['know.', 4.12, 4.5]].map(([w, s, e], k) => ({ w, s, e, l: k < 5 ? 0 : 1 }));
 let LNKC = null; const linkCap = (t) => { const sv = [window.P2W, CH2]; window.P2W = LNKW; CH2 = LNKC; try { caption2(t); LNKC = CH2; } finally { [window.P2W, CH2] = sv; } };
 const P2SUIT = { jc: '#2e3138', jc2: '#1f2126', trim: '#8e1a1f', side: '#8e1a1f', glove: '#17181b', pantsCol: '#2b2e35', shoeCol: '#141416', shoeBack: '#0d0d0f', sole: '#8e1a1f', armor: false };   // the dark suit he still wears at the end of part 2
 const noArmor = (f) => { const o = Object.assign({}, LOOK.suitLB); Object.assign(LOOK.suitLB, P2SUIT); window.SUITM = 1; try { return f(); } finally { window.SUITM = 0; Object.assign(LOOK.suitLB, o); } };
