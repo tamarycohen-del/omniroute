@@ -284,3 +284,4 @@ Instagram limited two of the colour trials ("looks like something you shared bef
 - Owner (Jan 1): the "NOW THERE ARE TWO" title is out of the full film. Part 2 stops at 57.07 s, after "You're late.", and cuts to the two of them walking out. Full film now 3:43; part 3 begins at 2:01.
 - Cover of the full film (owner, Jan 1): "THE END OF THE WORLD", and the title has to answer it: "LeBron Lost on Purpose to Save the World (Full Story)".
 - Owner: the picture should fit the words, both players are not needed. Cover is now Victor by a breaking Earth under a burning sky, gold letters (`PAL=gold`, `thumbs.mjs <out> 0`).
+- Final cover (owner): an incursion, two Earths crashing behind Victor, in the film colours (green, silver letters), not yellow. The breaking-Earth one is kept as `thumbBreak`.
