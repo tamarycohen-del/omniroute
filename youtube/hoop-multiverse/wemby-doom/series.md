@@ -299,3 +299,7 @@ Instagram limited two of the colour trials ("looks like something you shared bef
 
 ### One lettering for the whole film (Jan 1)
 Owner: captions and titles must be the same in the whole film. `tools/unify_victor_part1.py <bw.html> <widened wd.html> <out>` gives part 1 the metal EndTitle titles and the white/gold/green captions of parts 2 and 3. Scoreboards and ladders stay as they are. The posted vertical part 1 is not changed.
+
+### No commercial song at all (Jan 1)
+- The uploaded 16:9 film was "partially blocked" (the song of part 3), owner deleted it and asked for a version that should be fine. `tools/clean_part3_music.py` builds the linking scene and part 3 again from their song-free mixes, with "Magistar" by Kevin MacLeod (CC BY 4.0): one unbroken run from 1:53, its big hit (158.59 s) on the Sentry's flash (film 208.65 s). Parts 1 and 2 untouched, picture copied. Both tracks need credit in the description.
+- Still from the film itself: the short spoken line at 2:01. YouTube never claimed it, but it is the only sound left that is not ours or licensed.
