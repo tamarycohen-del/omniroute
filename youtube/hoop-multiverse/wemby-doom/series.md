@@ -274,3 +274,9 @@ The last line is our fiction ("a hundred million" is rounded from 113).
 Three versions of the posted cut: red, gold + white, ice blue. Only titles and captions change (`PALS` / `setPal` in `endcard.js`, default = the posted film); rendered with `trial_colors.mjs` from the Dec 24 code, reel sound copied.
 Same day (owner): the man who opens Steph's door stays a black shadow to the end, so viewers ask who it is (`WHO=1` in `trial_colors.mjs`, `shadowMan` in `p2.js`). The posted film is unchanged.
 Instagram limited two of the colour trials ("looks like something you shared before"): colour alone is not a new video. Owner: two more with a real change, but NOT the opening. `trial_recut.py` makes them from the same recording: `door` (37.6 s, straight to Steph, ends on WHO OPENED THE DOOR?) and `prisoners` (44.9 s, Luka, Spida, Shai, Steph; the narrator never says LeBron). Both without music.
+
+## Full film for YouTube (Jan 1, 2027)
+- Owner: one full film out of the three parts, add linking scenes only if needed. None needed.
+- 1 to 2: part 1 already ends on the crash, so part 2 starts at its frame 120 on the same hull shot (6-frame dissolve, looks like one shot). The second crash and the "VICTOR MISSED ONE" title are out. 2 to 3: straight cut from Victor's eyes behind LeBron and Steph to the fight.
+- Sound: part 2 without the song (YouTube blocked it), parts 1 and 3 as they are on YouTube. `tools/join_victor_parts.py`, run from the scratchpad.
+- 3:35 and vertical: over 3 minutes, so a normal video and not a Short. Wide cover: `thumbs.mjs <out> 0`.

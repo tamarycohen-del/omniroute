@@ -15,3 +15,10 @@ const thumb = (n) => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlph
   else if (n === 3) { headline('ALL-STARS', 540, 1325, 175, 0.6, { still: true, maxW: 950 }); headline('ASSEMBLE', 540, 1475, 185, 0.6, { still: true, maxW: 940 }); }
   else { headline('HE TOOK', 540, 1315, 190, 0.6, { still: true, maxW: 900 }); headline('THE NBA', 540, 1470, 190, 0.6, { still: true, maxW: 940 }); }
   headline('PART ' + n, 540, 1590, 92, 0.6, { still: true, maxW: 500 }); };
+
+// wide cover (16:9) for the full film on YouTube: the top 1080 x 607.5 of the canvas. Bottom right stays empty, the length badge sits there.
+const thumbWide = () => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.save(); starBg(170); glow(330, 250, 900, '40,210,110', 0.45); rays(540, 260, '60,240,140', 0.36, 18, 0.1); embers(T, 40, 0.9);
+  const A = (d) => ({ lean: 0, sh: [-0.3, 0.3], el: [-0.2, 0.2], hip: [-0.1, 0.1], kn: [0, 0], head: 0.03 * d }), o = { live: true, noShadow: true };
+  VW = 1; vicBust(300, 235, 250, 'WBS'); VW = 0; greenEyes(300, 235, 206, 0.5);
+  o5leb(800, 1416, 1.5, A(0), 'neu', o); const q = g.createLinearGradient(0, 380, 0, 608); q.addColorStop(0, 'rgba(0,8,4,0)'); q.addColorStop(1, 'rgba(0,8,4,0.88)'); g.fillStyle = q; g.fillRect(0, 380, W, 230); g.restore(); grade();
+  headline('VICTOR VS EVERYONE', 500, 490, 118, 0.6, { still: true, maxW: 930 }); headline('THE FULL STORY', 500, 569, 56, 0.6, { still: true, maxW: 560 }); };
