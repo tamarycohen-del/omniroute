@@ -46,6 +46,6 @@ const thumbFlat = () => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalA
   headline('THE END OF THE WORLD', 540, 524, 130, 0.6, { still: true, maxW: 920 }); };
 // owner: clearer that it is an incursion, and more professional. Two computed Earths (incursion_bg.py, window.INC), Victor in the centre (owner), the crash in the open above his head.
 const thumbWide = () => { T = 2.2; g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.save(); g.drawImage(window.INC, 0, 0, 1080, 607.5); glow(540, 300, 330, '255,110,45', 0.4);
-  VW = 1; vicBust(540, 350, 152, 'WBS'); VW = 0; greenEyes(540, 350, 125, 0.7);
-  const q = g.createLinearGradient(0, 446, 0, 608); q.addColorStop(0, 'rgba(2,4,10,0)'); q.addColorStop(0.35, 'rgba(2,4,10,0.72)'); q.addColorStop(0.82, 'rgba(2,4,10,1)'); q.addColorStop(1, 'rgba(2,4,10,1)'); g.fillStyle = q; g.fillRect(0, 446, W, 174); g.restore(); grade();
-  headline('THE END OF THE WORLD', 540, 524, 130, 0.6, { still: true, maxW: 940 }); };
+  VW = 1; vicBust(540, 318, 146, 'WBS'); VW = 0; greenEyes(540, 318, 120, 0.7);
+  const q = g.createLinearGradient(0, 412, 0, 608); q.addColorStop(0, 'rgba(2,4,10,0)'); q.addColorStop(0.35, 'rgba(2,4,10,0.72)'); q.addColorStop(0.82, 'rgba(2,4,10,1)'); q.addColorStop(1, 'rgba(2,4,10,1)'); g.fillStyle = q; g.fillRect(0, 412, W, 208); g.restore(); grade();
+  if (!window.BARE) headline('THE END OF THE WORLD', 540, 524, 130, 0.6, { still: true, maxW: 940 }); };

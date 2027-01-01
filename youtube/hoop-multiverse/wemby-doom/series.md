@@ -287,3 +287,4 @@ Instagram limited two of the colour trials ("looks like something you shared bef
 - Final cover (owner): an incursion, two Earths crashing behind Victor, in the film colours (green, silver letters), not yellow. The breaking-Earth one is kept as `thumbBreak`.
 - Final cover (owner): clearer incursion, more professional, the crash not green, space in the colour of space. `incursion_bg.py` computes two Earths with real coastlines, lava cracks and debris; `INC=<bg.png> HD=<heads> node thumbs.mjs <out> 0` adds Victor and the letters.
 - Owner: the character in the centre. Victor in front, the two Earths crash above his head.
+- Owner: letters like the superhero poster he sent. `BARE=1` renders the cover without letters, `tools/metal_title.py` adds THE END (scratched metal, green rim) and OF THE WORLD (green, between two rules). Fonts: Russo One and Oxanium (OFL, from npm @fontsource). No Marvel or Avengers logo.
