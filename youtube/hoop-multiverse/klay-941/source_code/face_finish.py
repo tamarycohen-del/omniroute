@@ -15,7 +15,7 @@ for nm, b in zip(names, sys.argv[4:]):
     fg = (ff != 2).astype(np.uint8); n, L, st, _ = cv2.connectedComponentsWithStats(fg); fg = (L == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
     P = np.array([[p.x * w, p.y * h] for p in lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(a[..., ::-1]))).face_landmarks[0]])
     fw = np.linalg.norm(P[454] - P[234]); cx = float(P[1][0]); eye = (P[159][1] + P[386][1]) / 2; ys = np.arange(h)[:, None]; xs = np.arange(w)[None]
-    dark = (lab[..., 0] < 92) & (fg > 0); bot = np.where(dark[:, int(cx - 20):int(cx + 20)].any(1))[0].max()          # lowest beard pixel = chin of the sprite
+    dark = (lab[..., 0] < float(os.environ.get('DARK', 92))) & (fg > 0); bot = np.where(dark[:, int(cx - 20):int(cx + 20)].any(1))[0].max()          # lowest beard pixel = chin of the sprite
     # the sheet's neck: skin below a line that runs from the jaw corner to the side of the beard
     nk = fg[int(bot)]; q = np.where(nk)[0]; nl, nr = q.min(), q.max(); half = (nr - nl) / 2; mid = (nl + nr) / 2
     edge = (fg > 0).argmax(1); cy = next(y for y in range(int(P[152][1] - .5 * fw), int(bot)) if edge[y] >= nl - 12)   # where the jaw meets the neck
@@ -25,7 +25,8 @@ for nm, b in zip(names, sys.argv[4:]):
         X = np.array([x for x in range(int(nl) + 26, int(nr) - 26, 4) if dark[int(cy):bot + 1, x].any()]); Y = np.array([cy + np.where(dark[int(cy):bot + 1, x])[0].max() for x in X]); jw = np.interp(np.arange(w), np.r_[nl - 6, X, nr + 6], np.r_[cy, Y, cy]); neck = ys > jw[None] + 1
     n, L, st, _ = cv2.connectedComponentsWithStats((neck & (fg > 0)).astype(np.uint8), connectivity=4); keep = np.zeros(n, bool)
     for i in range(1, n): keep[i] = st[i, 1] + st[i, 3] > bot - 6          # only what is connected to the bottom, never the skin inside the beard
-    cut = keep[L]; fg[cut] = 0; n, L, st, _ = cv2.connectedComponentsWithStats(fg); fg = (L == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
+    cut = keep[L]; fg[cut] = 0; op = cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((13, 13), np.uint8)); lo = np.arange(h)[:, None] > P[152][1] - .45 * fw; fg = np.where(lo, op, fg).astype(np.uint8)   # thin neck outlines go
+    n, L, st, _ = cv2.connectedComponentsWithStats(fg); fg = (L == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
     er = cv2.erode(fg, np.ones((3, 3), np.uint8), iterations=2); al = cv2.GaussianBlur(cv2.erode(fg, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.1)
     # edge colour from the inside: no grey halo
     dt, lb = cv2.distanceTransformWithLabels(1 - er, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); yy, xx = np.where(er > 0); T = np.zeros((lb.max() + 1, 3), np.uint8); T[lb[yy, xx]] = a[yy, xx]; c = np.where((er > 0)[..., None], a, T[lb])

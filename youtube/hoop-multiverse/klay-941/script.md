@@ -22,8 +22,8 @@ On screen at the end: Send this to a Warriors fan. Caption question: Would you h
 ### Final (Jan 1 2027)
 Line 13 recorded at the owner's request (ElevenLabs, Clancy, eleven_v4, 37 credits; "Part two" is cut from the first take). On screen: WHAT DID HE DO NEXT? / PART 2 / SEND THIS TO A WARRIORS FAN. Paid off in part 2 by the dunk (the move that tore his knee). 52.5 s, 1575 frames. Two versions: with Long Road Ahead (credit needed) and without music.
 
-### Players without a face
-Part 1: the Raptors defender and the two teammates who help him off are black silhouettes (face sheets were not sent). If sheets come: Danny Green (#14), Jordan Bell, Jonas Jerebko. Part 2: Jarrett Allen, Lamar Stevens.
+### Faces (owner's sheets, Jan 1)
+Part 1: Danny Green (`dg_*`, Raptors #14), Jordan Bell (`jb_*`, #2) and Jonas Jerebko (`jj_*`, #21) help him off. Ready for part 2: Jarrett Allen (`ja_*`), Lamar Stevens (`ls_*`).
 
 ## Part 2: "Forty seconds" (draft, so the promise is kept)
 1. Klay Thompson waited nine hundred and forty-one days to play again. He needed forty seconds.
