@@ -46,6 +46,8 @@ Dropped from that doc (conflicts or doesn't fit): the Sandcastles plugin and cre
 - **Share line:** something fun to send ("Send this to a Mavs fan"), never something awkward ("someone who misses their dad").
 - **Opening:** after the hook go straight to the player. No shot of an object alone in the first 8 s (the Jordan reel lost about 38% there; the calendar shot is the suspect, not proven).
 - Not taken: "comment a word and I'll send you a file" (we have no file to send).
+- **What brings followers (our numbers, Jan 1 2027):** the Victor series (432K, 924K, 273K views) came with 249 -> 1,160 followers since Dec 21. The "249 followers" videos got 1.4K-4.3K views each. So: a series, not a video that asks for a follow.
+- **Comment ask, only in a series and only when the next script is ready:** `Comment "<WORD>" and I'll tell you when part 2 is out.` When it is out: one pinned comment, and replies to some of the people. ("PART 3 IS OUT NOW" got 159 likes under part 2.)
 
 ## Keyword "גורילה" (gorilla) — owner, Dec 19
 When the owner says **גורילה**, open and show this reel and use it as THE reference for how the narration should sound (together with the "learn how to speak" reel):
