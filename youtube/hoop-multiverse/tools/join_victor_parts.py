@@ -12,6 +12,6 @@ y=np.concatenate([a[:-k],a[-k:]*np.cos(r)+b[:k]*np.sin(r),b[k:],c]); F=sum(N)-CU
 w=wave.open('full/a.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes()); w.close(); print(F,F/30)
 j=(N[0]-X)/30
 fc=(f'[0:v]settb=1/30,setpts=N,fps=30,format=yuv420p[a];[1:v]trim=start_frame={CUT},settb=1/30,setpts=N,fps=30,format=yuv420p[b];[2:v]settb=1/30,setpts=N,fps=30,format=yuv420p[c];'
-    f'[a][b]xfade=transition=fade:duration={X/30}:offset={j}[ab];[ab]settb=1/30,setpts=N[ab2];[ab2][c]concat=n=2:v=1[v]')
+    f'[a][b]xfade=transition=fade:duration={X/30}:offset={j}[ab];[ab]settb=1/30,setpts=N[ab2];[ab2][c]concat=n=2:v=1,format=yuv420p[v]')
 col=['-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv'] if 'bt709' in sys.argv else []
-sp.run(['ffmpeg','-v','error','-stats','-y']+sum([['-i',p] for p in P],[])+['-i','full/a.wav','-filter_complex',fc,'-map','[v]','-map','3:a','-c:v','libx264','-preset','fast','-crf','16','-maxrate','14M','-bufsize','28M','-r','30']+col+['-c:a','aac','-b:a','256k','-movflags','+faststart','full/victor_full_film.mp4'],check=True)
+sp.run(['ffmpeg','-v','error','-stats','-y']+sum([['-i',p] for p in P],[])+['-i','full/a.wav','-filter_complex',fc,'-map','[v]','-map','3:a','-c:v','libx264','-preset','fast','-crf','16','-maxrate','14M','-bufsize','28M','-r','30','-pix_fmt','yuv420p']+col+['-c:a','aac','-b:a','256k','-movflags','+faststart','full/victor_full_film.mp4'],check=True)
