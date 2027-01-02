@@ -17,6 +17,6 @@ def one(a, b):
     assert s.count(a) == 1, (s.count(a), a[:70]); s = s.replace(a, b)
 one("KR_WR: 'kr_wor' }", "KR_WR: 'kr_wor', JA: 'ja_neu', JA_SD: 'ja_sur', JA_AN: 'ja_neu', JA_SM: 'ja_neu', LS: 'ls_neu', LS_SD: 'ls_sur', LS_AN: 'ls_neu', LS_SM: 'ls_neu' }"); one("SC_SM: 'sc_neu'", "SC_SM: 'sc_hap'")
 one("fetch('./kl_words.json')", "fetch('./kl2_words.json')")
-t = lambda l, w: L[l][w]['s']; i = s.index('const HIDE2 = '); j = s.index(';', i); s = s[:i] + f"const HIDE2 = [[{t(15,0)-.3}, {t(15,0)+.8}], [{t(5,1)-.02}, {t(6,0)-.05}], [{t(18,0)-.05}, {t(19,0)-.05}], [{t(20,0)-.05}, {t(21,0)-.05}], [{t(23,0)-.05}, {t(24,0)-.05}], [{t(24,5)-.05}, 99]]" + s[j:]
+t = lambda l, w: L[l][w]['s']; i = s.index('const HIDE2 = '); j = s.index(';', i); s = s[:i] + f"const HIDE2 = [[{t(15,0)-.3}, {t(16,0)-.05}], [{t(5,1)-.02}, {t(6,0)-.05}], [{t(18,0)-.05}, {t(19,0)-.05}], [{t(20,0)-.05}, {t(21,0)-.05}], [{t(23,0)-.05}, {t(24,0)-.05}], [{t(24,5)-.05}, 99]]" + s[j:]
 i = s.index(' KEY2 = /^('); j = s.index(';\n', i); s = s[:i] + " KEY2 = /^(KLAY|THOMPSON|KNEE|DUNK|ANOTHER|MISSED|SEASON|MONTH|OTHER|LEG|ACHILLES|ZERO|TWO|SEASONS|NOT|ONE|GAME|JANUARY|NINTH|2022|WARRIORS|NAME|THREE|STRAIGHT|RIM|NINE|HUNDRED|FORTY-ONE|DAYS|GOOD|DONE|HALFTIME|OPEN|DEFENDERS|SAME|JUMP|UP|LANDS|CHAMPION|AGAIN)$/" + s[j:]
 open('kl2.html', 'w').write(s); print('ok', len(re.findall(r'^ \[', n, re.M)), 'shots')
