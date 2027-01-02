@@ -15,7 +15,8 @@ L = [("Klay Thompson tore his knee on a dunk.", 1.02, .12), ("Now he's going up 
  ("But he wasn't done.", 1.0, .15), ("Right before halftime, he sees the lane open up.", 1.05, .2),
  ("Two defenders.", .95, .15), ("Same jump.", .93, .15), ("Same knee.", .9, .3),
  ("So he goes up.", .95, .3), ("And this time...", .9, .45), ("he lands.", .85, .5),
- ("Five months later, he was a champion again.", 1.0, .35),
+ ("He asked for two minutes.", .97, .22), ("It took nine hundred and forty-one days.", .97, .4),
+ ("But five months later, he was a champion again.", 1.0, .35),
  ("Send this to someone who's coming back from an injury.", 1.02, .7)]
 out = sys.argv[1]; M = os.environ['MODEL']; k = Kokoro(M + '/kokoro-v1.0.onnx', M + '/voices-v1.0.bin'); wh = WhisperModel('base.en', compute_type='int8', cpu_threads=2)
 A, W, t = [], [], .12; A.append(np.zeros(int(.12 * 24000)))

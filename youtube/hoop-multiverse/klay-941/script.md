@@ -41,8 +41,9 @@ Part 1: Danny Green (`dg_*`, Raptors #14), Jordan Bell (`jb_*`, #2) and Jonas Je
 9. But he wasn't done. Right before halftime, he sees the lane open up.
 10. Two defenders. Same jump. Same knee.
 11. So he goes up. And this time... he lands.
-12. Five months later, he was a champion again.
-13. Send this to someone who's coming back from an injury.
+12. He asked for two minutes. It took nine hundred and forty-one days.
+13. But five months later, he was a champion again.
+14. Send this to someone who's coming back from an injury.
 
 Why v2: part 1 kept half the viewers to the end but had few shares (0.2%), likes (4%) and saves. So: the hook is the question part 1 left open, the story closes on the landing, no teaser, one request only, and the narrator says it over Klay's face.
 
@@ -71,3 +72,7 @@ Legal tracks from `../MUSIC_LIBRARY.md`, credit needed in the caption. Strong pa
 - On-screen facts: 65 games missed in 2019-20 (Warriors finished 15-50), day 941, June 2022.
 - Not verified: which jersey the Warriors wore on Jan 9 2022 (drawn in plain white).
 - The dunk came with 2:56 left in the half, so "right before halftime" is loose.
+
+### Series finale (Jan 2, approved by the owner)
+- Owner: part 2 is the end of the series. Line 12 goes back to the end of part 1 (two minutes, 941 days), with Kerr and the 941 counter; "PART 2: THE FINAL PART" is on screen for the first 1.5 s. No teaser.
+- Lines 1-11 keep the same voice and timing as before. 56.4 s, 43 shots, free voice, no music.
