@@ -29,19 +29,22 @@ Owner: **no music unless he asks for it, or it is very clear he wants it; when i
 ### Faces (owner's sheets, Jan 1)
 Part 1: Danny Green (`dg_*`, Raptors #14), Jordan Bell (`jb_*`, #2) and Jonas Jerebko (`jj_*`, #21) help him off. Ready for part 2: Jarrett Allen (`ja_*`), Lamar Stevens (`ls_*`).
 
-## Part 2: "Forty seconds" (draft, so the promise is kept)
-1. Klay Thompson waited nine hundred and forty-one days to play again. He needed forty seconds.
-2. In 2019 he tore his left knee. So he sat out the whole season.
-3. He was almost back. But in November 2020, his other leg went. The Achilles.
-4. So he started again. From zero. Another year.
-5. January ninth, 2022. They finally call his name.
-6. And everyone knows what Klay does. He shoots threes.
-7. But the first time he scores, it isn't a three.
-8. He drives. Straight at the rim. The same place his knee tore.
-9. Forty seconds in. Good.
-10. But he wasn't done. Later that night, he went up for a dunk. Again.
-11. And this time... he landed.
-12. Five months later, he was a champion. Again.
+## Part 2: "The same jump" (v2, Jan 2; waits for the owner)
+1. Klay Thompson tore his knee on a dunk. Now he's going up for another one.
+2. After that night, he missed the whole next season.
+3. But one month before he was supposed to come back, his other leg went. The Achilles.
+4. So he started again. From zero.
+5. Two seasons. Not one game.
+6. Then, January ninth, 2022. The Warriors finally call his name.
+7. Everybody is waiting for a three. But he gets the ball and drives straight at the rim.
+8. His first shot in nine hundred and forty-one days. Good.
+9. But he wasn't done. Right before halftime, he sees the lane open up.
+10. Two defenders. Same jump. Same knee.
+11. So he goes up. And this time... he lands.
+12. Five months later, he was a champion again.
+13. Send this to someone who's coming back from an injury.
+
+Why v2: part 1 kept half the viewers to the end but had few shares (0.2%), likes (4%) and saves. So: the hook is the question part 1 left open, the story closes on the landing, no teaser, one request only, and the narrator says it over Klay's face.
 
 ## Facts (read through search results)
 - June 13 2019, Game 6, Raptors won 114-110 and the series 4-2. Fouled by Danny Green, 2:22 left in the 3rd, torn left ACL. He made both free throws (85-80) and finished with 30.
@@ -49,7 +52,7 @@ Part 1: Danny Green (`dg_*`, Raptors #14), Jordan Bell (`jb_*`, #2) and Jonas Je
 - Durant ruptured his Achilles in Game 5. Warriors were scheduled to wear the dark "The Town" uniform, Raptors red (SportsLogos, a schedule from before the series).
 - Return: Jan 9 2022, 941 days, first basket a driving floater about 40 seconds in, later a one-handed dunk, 17 points, 96-82 win over Cleveland (CBS, ABC7, NBA.com). Achilles: November 2020. Title: June 2022.
 - Part 2: the first basket came over Jarrett Allen (NBC Bay Area); the dunk at 2:56 left in the first half, with Lamar Stevens and Lauri Markkanen defending (AP caption, Marin IJ).
-- To check before part 2 is recorded: whether the floater was his first shot attempt (we only say first time he scores).
+- Checked Jan 2: the floater was his first shot attempt (Yahoo Sports, "scores on first attempt"), less than 40 seconds in (CBS). Dunk defenders differ by source (Markkanen + Windler: ABC/ESPN; Stevens + Markkanen: AP), so we say "two defenders". Achilles Nov 18 2020, the season started Dec 22 2020.
 
 ## Film
 `source_code/film.js` (31 shots cut on the words), `build.py` -> `kl.html` (reuses the rig page of wemby-battleworld), `voice.py` (free voice), `voice_el.py` (puts the ElevenLabs take on the film's phrase times and re-times the captions), `sfx.py` (own effects, no music), `full.sh`.
