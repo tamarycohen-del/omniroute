@@ -1,0 +1,12 @@
+curious | What if CJ McCollum was pregnant? | 1.08 | 350
+curious | Month one. Nobody can tell. He's still cooking defenders with that step back jumper. | 1.05 | 300
+urgent | Just one problem. Every time he smells the arena popcorn... he sprints to the bench. | 1.05 | 300
+urgent | Month four. The cravings hit. Pickles and ice cream. During the timeout. | 1.05 | 300
+curious | The coach draws up a play. CJ draws up a snack list. | 1.05 | 300
+urgent | Month six. The baby starts kicking. Every free throw, a little kick. And somehow, he still makes them all. | 1.05 | 300
+urgent | Month eight. He can't see his own shoes. But nobody can get around him either. | 1.05 | 300
+tense | Then, game seven. Ten seconds left. CJ steps to the free throw line... and his water breaks. | 1.0 | 350
+urgent | The whole arena panics. The ref drops his whistle. The mascot faints. | 1.08 | 300
+urgent | A nurse runs onto the court. Push, CJ! I'm trying! | 1.08 | 350
+warm | Ten minutes later... It's a boy! Seven pounds, three ounces. | 1.0 | 350
+curious | And his very first word? Step back. | 1.0 | 300

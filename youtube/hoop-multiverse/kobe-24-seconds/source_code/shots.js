@@ -1,0 +1,77 @@
+// Kobe "24 seconds" — 10 shots, one per narration line (approved script, kobe-24-seconds/script.md). Free voice: Edge TTS Andrew.
+// Owner rules: action from frame 1, big glowing hook title at the start only, no gore (the crash is never shown), no end card.
+const MONT = 1.0;
+let DRAWN = []; { const ft = g.fillText.bind(g); g.fillText = (t, x, y, m) => { DRAWN.push(String(t).toUpperCase()); return m === undefined ? ft(t, x, y) : ft(t, x, y, m); }; }
+const flash = (v, a = 0.85, len = 0.12) => { if (v >= 0 && v < len) { g.fillStyle = `rgba(255,255,255,${a * (1 - v / len)})`; g.fillRect(0, 0, W, H); } };
+const glowT = (t, y, sz, col = '#ffd23f', sh = 'rgba(253,185,39,1)', u = 0) => { g.save(); g.font = anton(sz); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.shadowColor = sh; for (const b of [110, 80, 55, 35, 18]) { g.shadowBlur = b * (0.85 + 0.15 * Math.sin(u * 5)); g.fillText(t, 540, y); } g.restore(); };
+// red LED shot clock
+const shotClock = (x, y, s, val, a = 1, red = '#ff2a2a') => { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = '#0b0b0f'; g.strokeStyle = '#3a3a44'; g.lineWidth = 10; g.beginPath(); g.roundRect(-200, -150, 400, 300, 30); g.fill(); g.stroke(); g.fillStyle = '#c9ced8'; g.font = anton(34); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SHOT CLOCK', 0, -112); g.font = anton(210); g.fillStyle = 'rgba(255,42,42,0.12)'; g.fillText('88', 0, 30); g.shadowColor = red; g.shadowBlur = 40; g.fillStyle = red; g.fillText(String(val), 0, 30); g.restore(); };
+const heli = (x, y, s, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = '#1a1c26'; g.beginPath(); g.ellipse(0, 0, 120, 58, 0, 0, 7); g.fill(); g.fillRect(80, -18, 230, 26); g.beginPath(); g.moveTo(300, -18); g.lineTo(330, -70); g.lineTo(345, -70); g.lineTo(325, 8); g.fill(); g.fillStyle = 'rgba(170,200,255,0.35)'; g.beginPath(); g.ellipse(-60, -10, 46, 30, 0, 0, 7); g.fill(); g.strokeStyle = '#1a1c26'; g.lineWidth = 10; g.beginPath(); g.moveTo(-90, 70); g.lineTo(90, 70); g.moveTo(-50, 50); g.lineTo(-55, 70); g.moveTo(50, 50); g.lineTo(55, 70); g.moveTo(0, -58); g.lineTo(0, -80); g.stroke(); const r = 260 * Math.abs(Math.cos(T * 40)); g.lineWidth = 8; g.globalAlpha = a * 0.7; g.beginPath(); g.moveTo(-r, -82); g.lineTo(r, -82); g.stroke(); g.restore(); };
+// a tall and a small silhouette holding hands (Kobe and Gigi from behind; Gigi never gets a face)
+const pair = (x, y, s, step, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = '#0d0a14'; const legs = (cx, top, len, w, ph) => { for (const sd of [-1, 1]) { g.save(); g.translate(cx + sd * w * 0.5, top); g.rotate(sd * 0.18 * Math.sin(step + ph)); g.fillRect(-w * 0.45, 0, w * 0.9, len); g.restore(); } };
+  legs(0, -260, 260, 44, 0); g.beginPath(); g.roundRect(-62, -520, 124, 280, 40); g.fill(); g.beginPath(); g.arc(0, -585, 54, 0, 7); g.fill();
+  legs(190, -150, 150, 30, 1.5); g.beginPath(); g.roundRect(146, -310, 88, 175, 28); g.fill(); g.beginPath(); g.arc(190, -358, 40, 0, 7); g.fill(); g.beginPath(); g.ellipse(214, -330, 14, 34, -0.4, 0, 7); g.fill();
+  g.lineWidth = 22; g.strokeStyle = '#0d0a14'; g.lineCap = 'round'; g.beginPath(); g.moveTo(55, -470); g.quadraticCurveTo(110, -330, 150, -280); g.stroke(); g.restore(); };
+const heart = (x, y, s, col) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 20; g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(-60, -10, -40, -60, 0, -30); g.bezierCurveTo(40, -60, 60, -10, 0, 30); g.fill(); g.restore(); };
+const jersey24 = (x, y, s, a = 1) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = GOLD; g.beginPath(); g.moveTo(-150, -260); g.lineTo(-70, -260); g.quadraticCurveTo(0, -200, 70, -260); g.lineTo(150, -260); g.lineTo(200, -150); g.lineTo(150, -120); g.lineTo(150, 260); g.lineTo(-150, 260); g.lineTo(-150, -120); g.lineTo(-200, -150); g.closePath(); g.fill(); g.strokeStyle = PUR; g.lineWidth = 14; g.stroke(); g.restore(); st1('LAKERS', x, y - 110 * s, 58 * s, PUR); st1('24', x, y + 60 * s, 230 * s, PUR); };
+const phones = (y0, y1, n, a) => { for (let i = 0; i < n; i++) { const x = hash(i) * W, y = y0 + hash(i + 9) * (y1 - y0), f = 0.6 + 0.4 * Math.sin(T * 2 + i); glow(x, y, 40, '255,255,240', 0.35 * a * f); g.fillStyle = `rgba(255,255,245,${a * f})`; g.fillRect(x - 6, y - 10, 12, 20); } };
+const dark = (a) => { if (a > 0) { g.fillStyle = `rgba(0,0,0,${a})`; g.fillRect(-400, -400, W + 800, H + 800); } };
+// accelerated shot clock for line 5 ("Five seconds. Ten. Twenty.")
+const S = [
+  // 0 "The day Kobe Bryant died, NBA games started… the wrong way."  (tip-off: the ball goes up and the game freezes)
+  (u, d) => { const tW = WT(/^wrong/, 0) ?? d * 0.75, fr = u > tW; g.save(); cam(zoomIn(u, 1.1, 1.0, d), 540, 1300); celArena(u, { jump: 0.3, flash: 0.5 }); cur(390, 1800, 0.95, LOOK.spg, P.hesi, 'neu'); cur(690, 1800, 0.95, LOOK.tor, P.hesi, 'neu', { flip: true });
+    const bt = Math.min(u, tW), by = 1250 - 480 * (1 - (1 - bt / tW) * (1 - bt / tW)); ball(540, by, 34, bt * 8); g.restore(); if (fr) { g.fillStyle = 'rgba(20,12,40,0.45)'; g.fillRect(0, 0, W, H); } flash(u - tW, 0.7);
+    glowT('THE DAY', 220, 130, '#ffd23f', 'rgba(253,185,39,1)', u); glowT('KOBE DIED', 375, 150, '#ffd23f', 'rgba(253,185,39,1)', u); pop('THE DAY', 540, 220, 130, '#ffd23f', u + 0.3); pop('KOBE DIED', 540, 375, 150, '#ffd23f', u + 0.3);
+    if (fr) stamp(540, 560, 'THE WRONG WAY', u - tW, 96, '#ffffff'); },
+  // 1 "And the reason made the whole league cry."  (one tear falls onto the court logo)
+  (u, d) => { const tC = WT(/^cry/, 1) ?? d * 0.8, k = clamp(u / tC); g.save(); cam(zoomIn(u, 1.0, 1.08, d), 540, 1200); navyBg('#1c1233', '#05030b'); crowd(1300, 14, 0.6, 0, 0); floor(1500, 0.5); glow(540, 1600, 380, '253,185,39', 0.18);
+    const ty = 300 + 1250 * k * k; g.save(); g.translate(540, ty); g.fillStyle = 'rgba(170,200,255,0.9)'; g.shadowColor = 'rgba(170,200,255,1)'; g.shadowBlur = 30; g.beginPath(); g.moveTo(0, -60); g.quadraticCurveTo(40, 10, 0, 40); g.quadraticCurveTo(-40, 10, 0, -60); g.fill(); g.restore(); if (u > tC) shock(540, 1560, u - tC, 420, '170,200,255'); g.restore();
+    pop('THE REASON', 540, 240, 120, '#ffffff', u - 0.02); },
+  // 2 "That morning, Kobe and his thirteen-year-old daughter Gigi got on a helicopter, to go to her basketball game. They never made it."
+  (u, d) => { const tG = WT(/^gigi/, 2) ?? d * 0.35, tH = WT(/^helicopter/, 2) ?? d * 0.5, tN = WT(/^never/, 2) ?? d * 0.85, fog = clamp((u - tN + 0.3) / 1.0);
+    if (u < tG - 0.1) { g.save(); cam(zoomIn(u, 1.0, 1.06, tG), 540, 1200); navyBg('#f0a35e', '#4a2a5e'); glow(540, 1500, 700, '255,220,160', 0.45); cur(540, 1900, 0.95, LOOK.kb, null, 'hap'); g.restore(); pop('THAT MORNING', 540, 240, 120, '#ffffff', u - 0.02); return; }
+    const v = u - tG; g.save(); cam(zoomIn(v, 1.0, 1.08, d - tG), 540, 1200); const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#5a3c7a'); q.addColorStop(0.6, '#f3a35a'); q.addColorStop(1, '#2b1a2e'); g.fillStyle = q; g.fillRect(-400, -400, W + 800, H + 800); glow(540, 1350, 600, '255,220,150', 0.5); g.fillStyle = '#1a1220'; g.fillRect(-400, 1600, W + 800, 800);
+    if (u > tH - 0.4) { const hk = clamp((u - tH + 0.4) / 0.6); heli(lerp(1300, 700, ease(hk)) - 140 * clamp((u - tH) / 3), 700 - 120 * clamp((u - tH) / 3), 1.0, 1 - fog); }
+    pair(300 + 60 * v, 1640, 0.95, v * 6, 1 - 0.6 * fog); for (let i = 0; i < 4; i++) smoke(200 + i * 260, 900 + (i % 2) * 300, 900, 500, 0.95 * fog, i); g.restore(); dark(0.85 * clamp((u - tN - 0.4) / 1.0));
+    if (u < tN) { pop('GIGI, 13', 540, 240, 120, GOLD, v - 0.02); } else { pop('THEY NEVER', 540, 240, 120, '#ffffff', u - tN); pop('MADE IT', 540, 380, 130, '#ffffff', u - tN - 0.2); } },
+  // 3 "Hours later, NBA players still had to walk onto the court."  (tunnel walk toward the light)
+  (u, d) => { const tW = WT(/^walk/, 3) ?? d * 0.6; g.save(); cam(zoomIn(u, 1.0, 1.1, d), 540, 1200); navyBg('#0a0a12', '#000000'); g.fillStyle = 'rgba(255,240,210,0.9)'; g.beginPath(); g.roundRect(330, 650, 420, 700, 40); g.fill(); glow(540, 1000, 700, '255,240,210', 0.35);
+    for (const [x, s, ph] of [[420, 0.7, 0], [660, 0.66, 1.3]]) { const y = 1900 - 90 * clamp(u / d) + 6 * Math.sin(u * 7 + ph); cur(x, y, s, LOOK.spg, null, 'sad'); } g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(-400, -400, W + 800, H + 800); g.restore(); glow(540, 1000, 360, '255,240,210', 0.25);
+    pop('HOURS LATER', 540, 240, 120, '#ffffff', u - 0.02); },
+  // 4 "In San Antonio, the Spurs got the ball. And they didn't shoot."
+  (u, d) => { const tB = WT(/^ball/, 4) ?? d * 0.5, tS = WT(/^shoot/, 4) ?? d * 0.9, e = Math.max(0, u - tB); g.save(); cam(zoomIn(u, 1.04, 1.0, d), 540, 1300); celArena(u, { jump: 0.1, flash: 0.2 }); cur(420, 1800, 0.95, LOOK.spg, Math.floor(u * 4) % 2 ? P.dribA : P.dribB, 'sad', { ball: true }); cur(820, 1780, 0.85, LOOK.tor, null, 'sad', { flip: true }); g.restore();
+    pop('SAN ANTONIO', 540, 230, 110, '#ffffff', u - 0.02); if (u > tB) shotClock(540, 560, 0.75, 24 - Math.floor(e), clamp((u - tB) / 0.2)); if (u > tS) stamp(540, 820, 'NO SHOT', u - tS, 110, '#ff4d4d'); },
+  // 5 "Five seconds. Ten. Twenty."  (giant shot clock, time jumps with each number)
+  (u, d) => { const t5 = WT(/^five/, 5) ?? d * 0.05, t10 = WT(/^ten/, 5) ?? d * 0.5, t20 = WT(/^twenty/, 5) ?? d * 0.8, e = u < t10 ? 5 : u < t20 ? 10 : 20, v = u < t10 ? u - t5 : u < t20 ? u - t10 : u - t20;
+    g.save(); cam(1.0 + 0.04 * clamp(u / d), 540, 1100); navyBg('#140c1e', '#030205'); g.globalAlpha = 0.35; cur(540, 2000, 0.8, LOOK.spg, Math.floor(u * 4) % 2 ? P.dribA : P.dribB, 'sad', { ball: true }); g.globalAlpha = 1; g.restore(); if (v < 0.25) shake(8 * (1 - v / 0.25));
+    shotClock(540, 820, 1.7 + 0.08 * clamp(1 - v / 0.2), 24 - e); flash(v, 0.3, 0.08); },
+  // 6 "Then the Raptors got the ball… and did the same thing."
+  (u, d) => { const tB = WT(/^ball/, 6) ?? d * 0.4, tS = WT(/^same/, 6) ?? d * 0.8, e = Math.max(0, u - tB); g.save(); cam(zoomIn(u, 1.04, 1.0, d), 540, 1300); celArena(u, { jump: 0.1, flash: 0.2 }); cur(660, 1800, 0.95, LOOK.tor, Math.floor(u * 4) % 2 ? P.dribA : P.dribB, 'sad', { ball: true, flip: true }); cur(260, 1780, 0.85, LOOK.spg, null, 'sad'); g.restore();
+    pop('THEN THE RAPTORS', 540, 230, 104, '#ffffff', u - 0.02); if (u > tB) shotClock(540, 560, 0.75, 24 - Math.floor(e * 3), clamp((u - tB) / 0.2)); if (u > tS) stamp(540, 820, 'SAME THING', u - tS, 110, '#ff4d4d'); },
+  // 7 "But it wasn't a mistake."  (close on the clock: 3, 2, 1)
+  (u, d) => { const tM = WT(/^mistake/, 7) ?? d * 0.7, n = Math.max(1, 3 - Math.floor(u / (d / 3))); g.save(); cam(1.0 + 0.1 * clamp(u / d), 540, 900); navyBg('#120a1a', '#000000'); g.restore(); shotClock(540, 900, 2.1, n); if (u > tM) stamp(540, 300, 'NOT A MISTAKE', u - tM, 110, GOLD); },
+  // 8 "Twenty-four seconds. For number 24."  (buzzer at 0, then the 24 becomes his jersey)
+  (u, d) => { const tN = WT(/^number/, 8) ?? d * 0.6, jk = clamp((u - tN + 0.2) / 0.5); g.save(); if (u < 0.5) shake(16 * (1 - u / 0.5)); cam(1.0 + 0.05 * clamp(u / d), 540, 1000); navyBg('#2a1550', '#07030f'); glow(540, 1000, 700, '253,185,39', 0.15 + 0.3 * jk); if (jk > 0) jersey24(540, 1050, 1.6 * (0.8 + 0.2 * ease(jk)), jk); g.restore();
+    if (jk < 1) shotClock(540, 1000, 1.7, 0, 1 - jk); flash(u, 0.9, 0.15); pop('24 SECONDS', 540, 280, 140, '#ffffff', u - 0.05); if (u > tN - 0.2) pop('FOR #24', 540, 440, 130, GOLD, u - tN + 0.2); },
+  // 9 "That night, the whole league stopped… for Kobe."  (standing arena, phones up, KOBE on the big screen) + share line
+  (u, d) => { const tS = WT(/^stopped/, 9) ?? d * 0.5, tK = WT(/^kobe/, 9) ?? d * 0.8; g.save(); cam(zoomIn(u, 1.08, 1.0, d), 540, 1100); navyBg('#1c1030', '#04020a'); g.fillStyle = '#0d0a16'; g.beginPath(); g.roundRect(170, 420, 740, 560, 24); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 10; g.stroke();
+    g.save(); g.beginPath(); g.rect(180, 430, 720, 540); g.clip(); g.fillStyle = PUR; g.fillRect(180, 430, 720, 540); glow(540, 700, 400, '253,185,39', 0.35); face('KB', 'neu', 540, 640, 300); g.restore(); st1('KOBE', 540, 900, 110, GOLD);
+    crowd(1500, 16, 0.9, 0.4, 0); phones(1150, 1750, 46, 0.4 + 0.6 * clamp((u - tS) / 0.6)); g.restore(); if (u > tK) glowT('FOR KOBE', 240, 140, '#ffd23f', 'rgba(253,185,39,1)', u); if (u > tK) pop('FOR KOBE', 540, 240, 140, '#ffd23f', u - tK);
+    if (u > tK + 0.35) { const a = clamp((u - tK - 0.35) / 0.3); g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,4,16,0.75)'; g.beginPath(); g.roundRect(90, 1150, 900, 250, 30); g.fill(); g.restore(); st1('SEND THIS TO SOMEONE', 540, 1220, 74, '#ffffff', { a }); st1('WHO MISSES HIM', 500, 1320, 74, '#ffffff', { a }); g.save(); g.globalAlpha = a; heart(840, 1318, 0.6, '#8a4fd8'); heart(910, 1318, 0.6, GOLD); g.restore(); } },
+];
+// 1-word captions of what the narrator says (y 1460, gold key words). Lines 5, 8, 9 carry their words on screen already.
+const NOCAP = new Set([5, 8, 9]);
+const KEY = /^(KOBE|BRYANT|GIGI|HELICOPTER|NEVER|SPURS|RAPTORS|SHOOT|MISTAKE|CRY|WRONG|24|TWENTYFOUR|STOPPED)$/;
+const caption = (t) => { const i = WORDS.findIndex((w, k) => t >= w.s - 0.03 && t < (WORDS[k + 1] ? Math.min(WORDS[k + 1].s, w.e + 0.35) : w.e + 0.35)); if (i < 0) return; const w = WORDS[i].w.toUpperCase().replace('TWENTYFOUR', '24').replace('THIRTEENYEAROLD', '13-YEAR-OLD'); const p = 1 + 0.16 * clamp(1 - (t - WORDS[i].s) / 0.1); g.save(); g.translate(540, 1460); g.scale(p, p); st1(w, 0, 0, 120, KEY.test(w) ? GOLD : '#ffffff'); g.restore(); };
+const lineAt = (t) => { let i = 0; while (i + 1 < LINES.length && t >= LINES[i + 1].s - 0.15) i++; return i; };
+const SC = cv.width / W;
+window.renderFrame = (f) => { const t = f / 30; T = t; DRAWN = []; g.setTransform(SC, 0, 0, SC, 0, 0); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H); const i = lineAt(t); const s0 = i === 0 ? 0 : LINES[i].s - 0.15; const d = (LINES[i + 1] ? LINES[i + 1].s - 0.15 : window.TOTAL) - s0;
+  g.save(); { const uu = t - s0; const pk = i > 0 ? 1 + 0.07 * Math.pow(clamp(1 - uu / 0.3), 2) : 1; g.translate(W / 2 + Math.sin(t * 0.8) * 5, H / 2 + Math.cos(t * 0.65) * 5); g.scale(pk * 1.012, pk * 1.012); g.translate(-W / 2, -H / 2); } S[i](t - s0, d); g.restore(); g.setTransform(SC, 0, 0, SC, 0, 0);
+  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.78); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  if (!NOCAP.has(i)) caption(t);
+  return true; };
+const imgL = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
+// HD Kobe heads cut from the owner's Gemini sheet (lin-sanity/assets/ref/kobe_sheet.png) with tools/face_cut.py
+const SPRK = { KB: 'kb_neu', KB_SM: 'kb_hap', KB_SD: 'kb_sad' };
+const spritesP = fetch('./sprites.json').then((r) => r.json()).then((m) => Promise.all(Object.entries(SPRK).map(([k, n]) => imgL('./' + n + '.png').then((im) => { if (im && m[n]) { window[k] = im; window[k + '_M'] = m[n]; } }))));
+Promise.all([new FontFace('Anton', 'url(./Anton-Regular.ttf)').load().then((f) => document.fonts.add(f)), fetch('./words.json').then((r) => r.json()), fetch('./lines.json').then((r) => r.json()), spritesP]).then(([_f, w, ln]) => { WORDS = w; LINES = ln; window.TOTAL = ln[ln.length - 1].e + MONT; window.ready = true; });

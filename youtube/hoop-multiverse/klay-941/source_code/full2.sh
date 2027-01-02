@@ -1,0 +1,3 @@
+# full render of part 2: bash full2.sh <work dir> <mix.wav> <out.mp4>   (4 workers, straight to video)
+cd "$(dirname "$0")"; export PAGE=kl2.html WARP=kl2_warp.json; N=$(python3 -c "import json;print(int((json.load(open('kl2_words.json'))[-1]['e']+.9)*30)-1)"); Q=$((N/4+1)); : > $1/l.txt; for k in 0 1 2 3; do a=$((k*Q)); b=$((a+Q-1)); [ $b -gt $N ] && b=$N; echo "file '$1/p$k.mp4'" >> $1/l.txt; node render.mjs $1/p$k.mp4 $a $b & done; wait
+ffmpeg -y -loglevel error -f concat -safe 0 -i $1/l.txt -i $2 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart $3 && ffprobe -v error -show_entries stream=width,height,nb_frames,duration -of csv $3

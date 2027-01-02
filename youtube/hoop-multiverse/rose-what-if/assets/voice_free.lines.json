@@ -1,0 +1,56 @@
+[
+ {
+  "emotion": "curious",
+  "text": "What if Derrick Rose never got injured?",
+  "s": 0.0,
+  "e": 2.08
+ },
+ {
+  "emotion": "urgent",
+  "text": "Before that night, he was the youngest MVP in NBA history. Twenty two years old.",
+  "s": 7.28,
+  "e": 12.36
+ },
+ {
+  "emotion": "urgent",
+  "text": "The number one pick. Rookie of the Year. Sixty two wins. And the top seed in the East.",
+  "s": 12.86,
+  "e": 18.18
+ },
+ {
+  "emotion": "tense",
+  "text": "Then he went down. And Miami won the next two championships. LeBron's first two rings.",
+  "s": 18.68,
+  "e": 23.88
+ },
+ {
+  "emotion": "curious",
+  "text": "Now rewind. What if Rose stays healthy, and Chicago meets Miami in twenty twelve?",
+  "s": 24.43,
+  "e": 28.95
+ },
+ {
+  "emotion": "tense",
+  "text": "Chicago wins. LeBron's first ring? Gone. Twenty thirteen? Bulls again. His second ring? Gone.",
+  "s": 29.5,
+  "e": 35.1
+ },
+ {
+  "emotion": "warm",
+  "text": "LeBron ends with two titles, not four. And Rose, the kid from Chicago, gets a ring in his own city. Maybe two. And the greatest of all time debate... changes.",
+  "s": 35.65,
+  "e": 45.17
+ },
+ {
+  "emotion": "dread",
+  "text": "One knee. One landing. And history changed.",
+  "s": 45.72,
+  "e": 48.88
+ },
+ {
+  "emotion": "urgent",
+  "text": "So how many rings would Rose have won?",
+  "s": 49.38,
+  "e": 51.9
+ }
+]

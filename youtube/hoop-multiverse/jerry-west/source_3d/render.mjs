@@ -1,0 +1,8 @@
+// node render.mjs <outDir> <threeDir> <frame|from-to> ... : renders the given frames as JPG (WebGL in headless Chromium)
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+const [out, three, ...list] = process.argv.slice(2), root = path.resolve(import.meta.dirname, '..'); const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf' };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/three/') ? path.join(three, u.slice(7)) : path.join(root, u); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', (e) => console.log('PAGEERR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log('ERR', m.text().slice(0, 300)));
+await p.goto(`http://127.0.0.1:${srv.address().port}/source_3d/index.html`); await p.waitForFunction('window.ready', null, { timeout: 40000 }); fs.mkdirSync(out, { recursive: true });
+for (const a of list) { const [x, y = x] = a.split('-').map(Number); for (let f = x; f <= y; f++) { const d = await p.evaluate((f) => { renderFrame(f); return document.getElementById('o').toDataURL('image/jpeg', 0.95); }, f); fs.writeFileSync(path.join(out, `f${String(f).padStart(4, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64')); } }
+await b.close(); srv.close();

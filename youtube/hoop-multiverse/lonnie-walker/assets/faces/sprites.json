@@ -1,0 +1,62 @@
+{
+ "lonnie_spurs_neu": {
+  "cx": 224,
+  "chin": 770,
+  "headH": 770,
+  "w": 585,
+  "h": 882,
+  "eye": 443,
+  "faceW": 406,
+  "skin": "#ae653d"
+ },
+ "lonnie_spurs_hap": {
+  "cx": 224,
+  "chin": 807,
+  "headH": 807,
+  "w": 586,
+  "h": 919,
+  "eye": 475,
+  "faceW": 411,
+  "skin": "#af653c"
+ },
+ "lonnie_spurs_sad": {
+  "cx": 226,
+  "chin": 834,
+  "headH": 834,
+  "w": 587,
+  "h": 946,
+  "eye": 502,
+  "faceW": 409,
+  "skin": "#af653e"
+ },
+ "lonnie_lakers_neu": {
+  "cx": 267,
+  "chin": 665,
+  "headH": 665,
+  "w": 530,
+  "h": 786,
+  "eye": 305,
+  "faceW": 440,
+  "skin": "#b2673f"
+ },
+ "lonnie_lakers_hap": {
+  "cx": 268,
+  "chin": 667,
+  "headH": 667,
+  "w": 531,
+  "h": 787,
+  "eye": 305,
+  "faceW": 437,
+  "skin": "#b3683f"
+ },
+ "lonnie_lakers_sad": {
+  "cx": 264,
+  "chin": 675,
+  "headH": 675,
+  "w": 529,
+  "h": 796,
+  "eye": 303,
+  "faceW": 442,
+  "skin": "#b2693e"
+ }
+}

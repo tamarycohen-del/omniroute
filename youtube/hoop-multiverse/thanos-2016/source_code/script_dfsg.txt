@@ -1,0 +1,3 @@
+tense | I don't feel so good... | 0.95 | 300
+calm | I don't feel so good... | 0.9 | 300
+urgent | I don't feel so good... | 0.95 | 300

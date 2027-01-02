@@ -1,0 +1,74 @@
+[
+ {
+  "emotion": "curious",
+  "text": "What if CJ McCollum was pregnant?",
+  "s": 0.0,
+  "e": 1.96
+ },
+ {
+  "emotion": "curious",
+  "text": "Month one. Nobody can tell. He's still cooking defenders with that step back jumper.",
+  "s": 2.31,
+  "e": 6.79
+ },
+ {
+  "emotion": "urgent",
+  "text": "Just one problem. Every time he smells the arena popcorn... he sprints to the bench.",
+  "s": 7.09,
+  "e": 12.17
+ },
+ {
+  "emotion": "urgent",
+  "text": "Month four. The cravings hit. Pickles and ice cream. During the timeout.",
+  "s": 12.47,
+  "e": 16.99
+ },
+ {
+  "emotion": "curious",
+  "text": "The coach draws up a play. CJ draws up a snack list.",
+  "s": 17.29,
+  "e": 20.01
+ },
+ {
+  "emotion": "urgent",
+  "text": "Month six. The baby starts kicking. Every free throw, a little kick. And somehow, he still makes them all.",
+  "s": 20.31,
+  "e": 26.74
+ },
+ {
+  "emotion": "urgent",
+  "text": "Month eight. He can't see his own shoes. But nobody can get around him either.",
+  "s": 27.04,
+  "e": 31.79
+ },
+ {
+  "emotion": "tense",
+  "text": "Then, game seven. Ten seconds left. CJ steps to the free throw line... and his water breaks.",
+  "s": 32.09,
+  "e": 37.49
+ },
+ {
+  "emotion": "urgent",
+  "text": "The whole arena panics. The ref drops his whistle. The mascot faints.",
+  "s": 37.84,
+  "e": 42.08
+ },
+ {
+  "emotion": "urgent",
+  "text": "A nurse runs onto the court. Push, CJ! I'm trying!",
+  "s": 42.38,
+  "e": 45.3
+ },
+ {
+  "emotion": "warm",
+  "text": "Ten minutes later... It's a boy! Seven pounds, three ounces.",
+  "s": 45.65,
+  "e": 49.37
+ },
+ {
+  "emotion": "curious",
+  "text": "And his very first word? Step back.",
+  "s": 49.72,
+  "e": 51.82
+ }
+]
