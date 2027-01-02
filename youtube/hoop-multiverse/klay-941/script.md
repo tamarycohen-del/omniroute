@@ -64,3 +64,10 @@ ElevenLabs free plan: no commercial licence, and the description needs `Voice: e
 Legal tracks from `../MUSIC_LIBRARY.md`, credit needed in the caption. Strong part 0-18.28 s, silence from "wrong" until 24.96 s, build-up, hit on the second "Good" (34.24 s):
 `music_hit.py <track> <hit s> kl_words.json voice.wav mix.wav out.wav hit=Good.#2-0.06 stop=wrong.#1+0.04 back=So#3-1.3`
 1. Long Road Ahead, 33.67 (recommended: almost silent just before the shot). 2. Magistar, 158.59. 3. Movement Proposition, 108.61.
+
+## Part 2 build (Jan 2)
+- Approved script, free Kokoro voice, no music, 51.6 s, 40 shots. Sources: `voice2.py` -> `kl2_words.json` -> `build2.py` (film.js helpers + `film2.js` shots) -> `kl2.html`; `sfx2.py`, `full2.sh`.
+- Shot times are words (`@line:word`), so a new voice moves the cuts: run the new take -> kl2_words.json -> build2 -> sfx2 -> full2.
+- On-screen facts: 65 games missed in 2019-20 (Warriors finished 15-50), day 941, June 2022.
+- Not verified: which jersey the Warriors wore on Jan 9 2022 (drawn in plain white).
+- The dunk came with 2:56 left in the half, so "right before halftime" is loose.
